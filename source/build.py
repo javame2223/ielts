@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds ielts/IELTS_4_Skills.html and the modular web site from source/src."""
-import glob, html, json, os, re, shutil
+import glob, hashlib, html, json, os, re, shutil
 from html.parser import HTMLParser
 from gram_build import build_grammar, STAGES
 from live_build import script as live_script
@@ -20,9 +20,13 @@ INSTR = {
     "SHORT": "Answer the questions. Write <b>NO MORE THAN THREE WORDS AND/OR A NUMBER</b> from the passage for each answer.",
     "MATCH": "Which paragraph contains the following information? Choose the correct letter.",
     "HEAD": "Choose the correct heading for each paragraph from the list of headings below.",
+    "MATCHF": "Look at the following statements and the list below. Match each statement with the correct letter.",
+    "SENT": "Complete each sentence with the correct ending from the list below.",
     "LGAP": "Complete the notes. Write <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> for each answer.",
     "LMCQ": "Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b>.",
     "LSHORT": "Answer the questions. Write <b>NO MORE THAN THREE WORDS AND/OR A NUMBER</b>.",
+    "LMAP": "Label the map below. Choose the correct letter for each place.",
+    "LMATCH": "What comment does the speaker make about each item? Choose the correct letter.",
 }
 FULL = {"T": "TRUE", "F": "FALSE", "NG": "NOT GIVEN", "Y": "YES", "N": "NO"}
 
@@ -41,7 +45,7 @@ def render_questions(groups, nparas, errors, where):
             continue
         out.append(f"<div class='qgroup'><p class='instr'>{INSTR[kind]}</p>")
         heads = []
-        if kind == "HEAD":
+        if kind in ("HEAD", "MATCHF", "SENT", "LMATCH"):
             heads = [h.strip() for h in head.split(";") if h.strip()]
             out.append("<ul class='heads'>" + "".join(f"<li>{E(h)}</li>" for h in heads) + "</ul>")
         for it in items:
@@ -73,18 +77,23 @@ def render_questions(groups, nparas, errors, where):
                 if ans not in letters:
                     errors.append(f"{where}: q{n} MATCH answer {ans} out of range")
                 q = f"{E(body)} {select(letters, aria)}"
-            elif kind == "HEAD":
-                nums = [h.split(".")[0].strip() for h in heads]
+            elif kind in ("HEAD", "MATCHF", "SENT", "LMATCH"):
+                nums = [h.split(".")[0].strip() if kind == "HEAD" else h.split()[0].strip() for h in heads]
                 if ans not in nums:
-                    errors.append(f"{where}: q{n} HEAD answer {ans} not in list")
+                    errors.append(f"{where}: q{n} {kind} answer {ans} not in list")
                 q = f"{E(body)} {select(nums, aria)}"
+            elif kind == "LMAP":
+                opts = [h.strip() for h in head.split(";") if h.strip()]
+                if ans not in opts:
+                    errors.append(f"{where}: q{n} LMAP answer {ans} not in list")
+                q = f"{E(body)} {select(opts, aria)}"
             else:  # gap / short
                 inp = f"<input type='text' autocomplete='off' aria-label='{E(aria)}'>"
                 if "____" in body:
                     q = E(body).replace("____", inp, 1)
                 else:
                     q = f"{E(body)} {inp}"
-            out.append(f"<div class='q' data-a=\"{E(shown)}\"><span class='n'>{n}</span> "
+            out.append(f"<div class='q' data-qt='{kind}' data-a=\"{E(shown)}\"><span class='n'>{n}</span> "
                        f"<span class='qt'>{q}</span> <span class='ans'>✔ {E(shown)}</span></div>")
         out.append("</div>")
     out.append("<div class='btns'><button class='chk'>Проверить</button>"
@@ -248,22 +257,37 @@ def build_reading(errors):
     return num, total_q, units, meta, search
 
 
-def listening_units():
-    """All listening sections, ordered Section 1..4 (stable within a section)."""
+def _parse_l_file(path):
     units = []
-    for f in sorted(glob.glob(os.path.join(SRC, "l*.txt"))):
-        for block in parse_blocks(open(f, encoding="utf-8").read()):
-            title, sec, groups = parse_block(block)
-            name, _, cat = [x.strip() for x in title.partition("|")]
-            lines = []
-            for ln in sec.get("S", []):
-                m = re.match(r"^([A-Z][A-Za-z .]{0,18}):\s*(.*)$", ln)
-                lines.append((m.group(1), m.group(2)) if m else ("", ln))
-            voices = dict(x.split("=") for x in " ".join(sec.get("VOICES", [])).split())
-            units.append({"name": name, "cat": cat, "ctx": " ".join(sec.get("CTX", [])),
-                          "lines": lines, "voices": voices, "groups": groups})
-    units.sort(key=lambda u: u["cat"])
+    for block in parse_blocks(open(path, encoding="utf-8").read()):
+        title, sec, groups = parse_block(block)
+        name, _, cat = [x.strip() for x in title.partition("|")]
+        lines = []
+        for ln in sec.get("S", []):
+            m = re.match(r"^([A-Z][A-Za-z .]{0,18}):\s*(.*)$", ln)
+            lines.append((m.group(1), m.group(2)) if m else ("", ln))
+        voices = dict(x.split("=") for x in " ".join(sec.get("VOICES", [])).split())
+        maps = []
+        for ml in sec.get("MAP", []):
+            mp = [x.strip() for x in ml.split("|")]
+            if len(mp) >= 5:
+                maps.append({"title": mp[0], "w": mp[1], "h": mp[2], "bg": mp[3], "spec": mp[4]})
+        units.append({"name": name, "cat": cat, "ctx": " ".join(sec.get("CTX", [])),
+                      "lines": lines, "voices": voices, "groups": groups, "maps": maps})
     return units
+
+
+def listening_units():
+    """All listening sections: Section 1..4 (stable l1..l50), then optional l_extra.txt."""
+    units = []
+    extra = []
+    for f in sorted(glob.glob(os.path.join(SRC, "l*.txt"))):
+        if os.path.basename(f) == "l_extra.txt":
+            extra.extend(_parse_l_file(f))
+        else:
+            units.extend(_parse_l_file(f))
+    units.sort(key=lambda u: u["cat"])
+    return units + extra
 
 
 def build_listening(errors):
@@ -290,16 +314,22 @@ def build_listening(errors):
         meta.append({"k": k, "n": num, "title": name, "cat": cat})
         search.append({"g": "Listening", "t": f"Listening {num}. {name}", "s": cat,
                        "h": fold(f"{name} {u['ctx']} {script_txt}"), "go": f"#{k}", "w": fold(name)})
+        map_html = ""
+        if u.get("maps"):
+            map_html = "<div class='maps'>" + "".join(
+                f"<canvas class='map' data-title=\"{E(mp['title'])}\" data-w='{E(mp['w'])}' data-h='{E(mp['h'])}' data-bg='{E(mp['bg'])}' data-map=\"{E(mp['spec'])}\"></canvas>"
+                for mp in u["maps"]) + "</div>"
         units_map[k] = (
             f"<section class='unit listen active' id='{k}' data-k='{k}' data-n='{num}' data-title=\"{E(name)}\" "
             f"data-cat=\"{E(cat)}\"><p class='ctx'>{E(u['ctx'])}</p>"
             f"<div class='player'><audio controls preload='metadata' src='{audio}'></audio>"
             f"<label>Скорость <select class='rate' aria-label='Скорость воспроизведения'><option value='0.85'>0.85×</option>"
             f"<option value='1' selected>1×</option><option value='1.15'>1.15×</option></select></label>"
+            f"<label class='exam-lbl'><input type='checkbox' class='exam-lock'> Режим экзамена (1 раз)</label>"
             f"<a class='dl' href='{audio}' download>mp3</a>"
             f"<span class='tts' hidden><button class='play'>▶ Озвучить браузером</button>"
             f"<button class='stop'>■ Стоп</button></span><span class='pstat'></span></div>"
-            f"<div class='qs'>{qhtml}</div>"
+            f"{map_html}<div class='qs'>{qhtml}</div>"
             f"<details class='script'><summary>Транскрипт (открывай только после проверки)</summary>"
             f"{''.join(script)}</details></section>")
     return len(units), units_map, meta, search
@@ -351,6 +381,8 @@ def build_cards(errors):
             if not 140 <= wc <= 230:
                 errors.append(f"Speaking card {n}: model answer is {wc} words")
             model = (f"<details class='model'><summary>Образец ответа (Band 8), разбор и ответы Part 3</summary>"
+                     f"<div class='sp-audio'><button type='button' class='sp-play' data-src='audio/sample/c-{n}.mp3' data-txt=\"{E(a['A'])}\">▶ Послушать образец</button>"
+                     f"<select class='sp-rate' aria-label='Скорость озвучки'><option value='0.85'>0.85×</option><option value='1' selected>1×</option><option value='1.15'>1.15×</option></select></div>"
                      f"<p>{E(a['A'])}</p><div class='note'><b>Лексика:</b> {vocab_html(a['V'])}</div>"
                      f"<div class='note'><b>Разбор:</b> {E(a['G'])}</div><div class='note'><b>Part 3 — образцы ответов</b></div><ol class='p3'>"
                      + "".join(f"<li><i>{E(q)}</i><p>{E(x)}</p></li>" for q, x in zip(qs, a["3"])) + "</ol></details>")
@@ -383,9 +415,12 @@ def build_part1(errors):
             elif l.startswith("N:"):
                 note = l[2:].strip()
         pn += 1
+        qa_html = "".join(
+            f"<p><i>{E(q)}</i><br>{E(a)} <button type='button' class='sp-play mini' data-src='audio/sample/p1-{pn}-{qi}.mp3' data-txt=\"{E(a)}\" aria-label='Послушать ответ на вопрос {qi}'>▶ Послушать</button></p>"
+            for qi, (q, a) in enumerate(qa, 1))
         out.append(
             f"<details class='model p1' id='p{pn}' data-k='p{pn}' data-title=\"Part 1: {E(name)}\"><summary><span class='t'>{E(name)}.</span> " + " · ".join(E(q) for q, _ in qa) + "</summary>"
-            + "".join(f"<p><i>{E(q)}</i><br>{E(a)}</p>" for q, a in qa)
+            + qa_html
             + (f"<div class='note'><b>Лексика:</b> {vocab_html(voc)}</div>" if voc else "")
             + (f"<div class='note'><b>Разбор:</b> {E(note)}</div>" if note else "")
             + f"<button class='done' data-k='p{pn}'>Отметить как сделано</button></details>")
@@ -686,8 +721,10 @@ def main():
     page = page.replace("{{MDATA}}", dump_js(mdata))
     head, body = page.split("<!--BODY-->")
     head_meta = (
-        "<meta name=\"description\" content=\"Бесплатный тренажёр для подготовки к IELTS: 100 текстов Reading, 50 записей Listening, Writing с образцами Band 9, Speaking, Live Speaking с голосовым экзаменатором, 27 тем Grammar и 2 215 слов.\">\n"
-        "<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232348a6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='20'%3EIELTS%3C/text%3E%3C/svg%3E\">\n"
+        f"<meta name=\"description\" content=\"Бесплатный тренажёр для подготовки к IELTS: {nr} текстов Reading, {nl} записей Listening, Writing с образцами Band 9, Speaking, Live Speaking с голосовым экзаменатором, {len(gt)} тем Grammar и {len(VOCAB['r']) + len(VOCAB['w'])} слов.\">\n"
+        "<meta name=\"theme-color\" content=\"#2348a6\">\n"
+        "<link rel=\"manifest\" href=\"manifest.webmanifest\">\n"
+        "<link rel=\"icon\" type=\"image/svg+xml\" href=\"icon.svg\">\n"
     )
 
     chunks = {
@@ -718,13 +755,52 @@ def main():
     site = parent if os.path.exists(os.path.join(parent, "audio")) else os.path.join(parent, "docs")
     data_dir = os.path.join(site, "data")
     os.makedirs(data_dir, exist_ok=True)
+    chunk_files = []
     for cname, cdata in chunks.items():
-        open(os.path.join(data_dir, f"{cname}.js"), "w", encoding="utf-8").write(
+        cf = os.path.join(data_dir, f"{cname}.js")
+        open(cf, "w", encoding="utf-8").write(
             f"window.__IELTS_CHUNK({json.dumps(cname)},{dump_js(cdata)});\n")
-    open(os.path.join(site, "index.html"), "w", encoding="utf-8").write(
+        chunk_files.append(f"./data/{cname}.js")
+    idx_html = (
         "<!doctype html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light\">\n"
         + head_meta + head + "</head>\n<body>\n" + body.replace("{{AUDIONOTE}}", "") + "</body>\n</html>\n")
+    open(os.path.join(site, "index.html"), "w", encoding="utf-8").write(idx_html)
+    ver = hashlib.sha1(idx_html.encode("utf-8")).hexdigest()[:10]
+    sw_js = f"""const CACHE = 'ielts-pack-{ver}';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+self.addEventListener('install', e => {{
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+}});
+self.addEventListener('activate', e => {{
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('ielts-pack-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+}});
+self.addEventListener('fetch', e => {{
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  if (url.pathname.includes('/audio/')) {{
+    if (req.headers.get('range')) return;
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {{
+      if (res && res.status === 200) {{
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy));
+      }}
+      return res;
+    }})));
+    return;
+  }}
+  e.respondWith(fetch(req).then(res => {{
+    if (res && res.status === 200) {{
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(req, copy));
+    }}
+    return res;
+  }}).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined))));
+}});
+"""
+    open(os.path.join(site, "sw.js"), "w", encoding="utf-8").write(sw_js)
     open(os.path.join(site, ".nojekyll"), "w").close()
     if site != parent:
         os.makedirs(os.path.join(site, "audio"), exist_ok=True)

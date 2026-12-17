@@ -1,0 +1,79 @@
+## The Architects of Timekeeping | History & Science
+For thousands of years, human societies measured time by watching shadows cross the ground or water drip steadily from a stone vessel. Yet accurate mechanical timekeeping arrived surprisingly late, driven less by curiosity than by two practical emergencies: monastic discipline and ocean navigation.
+
+In medieval Europe, monasteries followed strict daily schedules of prayer, even before dawn when sundials were useless. Early weight-driven tower clocks appeared in Italian and English towns around the late thirteenth century, using a verge-and-foliot mechanism to release energy in small, regular steps. Historian Jacques Le Goff argued that the spread of public tower clocks transformed medieval society by replacing the flexible rhythms of agriculture and church bells with uniform merchant time, measured in equal, purchasable hours.
+
+A far sharper crisis arrived with long-distance sea voyages. Sailors could easily determine their latitude from the height of the Sun or North Star, yet calculating longitude required knowing the exact time at a reference port. Errors of just a few minutes translated into hundreds of miles off course, resulting in catastrophic shipwrecks. Astronomer Galileo Galilei proposed using the regular eclipses of Jupiter's moons as a celestial clock in the sky, though the rolling deck of a ship made precise telescopic observation practically impossible at sea.
+
+In 1656, Dutch mathematician Christiaan Huygens built the first working pendulum clock, reducing daily drift from roughly fifteen minutes to under fifteen seconds. However, pendulums swung erratically on pitching ships and changed pace as temperature altered the length of the metal rod. It was an English carpenter and self-taught clockmaker, John Harrison, who finally conquered the sea. Across four decades of stubborn experimentation, Harrison invented bimetallic temperature compensation and, in 1759, completed his compact H4 marine chronometer, which lost only five seconds during an eighty-one-day voyage to Jamaica.
+
+Modern technology pushed precision far beyond gears and springs. Today, atomic clocks count oscillations of caesium atoms to stay accurate within one second over tens of millions of years, quietly anchoring satellite navigation, financial networks, and power grids across the globe.
+
+@V
+vessel = сосуд
+monastery = монастырь
+uniform = единообразный, ровный
+latitude = широта
+longitude = долгота
+celestial = небесный
+pendulum = маятник
+erratically = неравномерно, со сбоями
+chronometer = хронометр
+oscillation = колебание
+
+@Q MATCHF A Jacques Le Goff; B Galileo Galilei; C Christiaan Huygens; D John Harrison
+Proposed observing astronomical events in place of onboard devices | B
+Showed that town clocks reshaped how people viewed work and time | A
+Dramatically cut daily error on land using a swinging weight | C
+Solved temperature interference in timepieces for ocean travel | D
+@Q TFNG
+Medieval sundials were reliable during pre-dawn prayers. | F
+Sailors could determine latitude without knowing reference port time. | T
+Galileo's moon-eclipse method worked smoothly on rough ocean waves. | F
+John Harrison received formal university training in horology. | F
+Atomic clocks support modern satellite navigation systems. | T
+@Q GAP
+Early weight-driven tower clocks used a ____ mechanism to step energy forward. | verge-and-foliot
+Harrison's H4 marine chronometer lost just ____ seconds on a voyage to Jamaica. | five/5
+Modern atomic clocks measure the oscillations of ____ atoms. | caesium
+What does atomic timekeeping quietly anchor alongside satellite navigation and power grids? | financial networks
+
+## Rewiring the Urban Forest | Environment & Cities
+For decades, municipal planners treated street trees largely as decoration—green ornaments tucked into concrete pavements wherever space remained. Yet as heatwaves intensify and extreme rainfall overwhelms ageing storm drains, urban ecologists increasingly view city trees as critical public infrastructure rather than optional landscaping.
+
+The cooling power of a mature tree canopy is remarkable. Leaves intercept solar radiation before it warms dark asphalt, while transpiration releases moisture that lowers surrounding street temperatures by several degrees. In addition, a single large oak can absorb thousands of litres of rainwater during a downpour, slowing runoff and relieving pressure on underground sewers.
+
+Still, planting more trees does not automatically create a resilient urban forest. Many cities made the mistake of lining whole districts with a single fashionable species, such as London plane or ash. When an imported beetle or fungal disease arrives, entire avenues can die within a few seasons. Modern forestry guidelines therefore stress biodiversity: no single tree species should exceed ten per cent of a city's stock, and no genus more than twenty per cent.
+
+Equally decisive is what happens beneath the pavement. Conventional tree pits often trap roots inside cramped boxes of compacted rubble, starving them of oxygen and water so that urban trees die decades before their forest cousins. Engineers now build continuous soil trenches beneath porous pavements using structural soil cells—interlocking plastic crates filled with loose, uncompacted earth that still carry the weight of delivery trucks above.
+
+Finally, planners warn that planting campaigns fail without long-term maintenance budgets. Young saplings need regular watering during their first three summers; otherwise, mortality rates soar and cities lose both money and years of future shade.
+
+@V
+ornament = украшение
+canopy = крона, полог деревьев
+transpiration = транспирация (испарение влаги листьями)
+downpour = ливень
+runoff = поверхностный сток воды
+resilient = устойчивый
+biodiversity = биоразнообразие
+compacted = уплотнённый
+porous = пористый
+sapling = саженец
+
+@Q SENT A can wipe out whole streets lined with a single species; B carry heavy traffic above while keeping soil loose below; C help ease demand on underground drainage systems; D struggle to survive without watering in their early years; E remain far cheaper than maintaining public parks; F block solar radiation before it heats up dark road surfaces
+Large tree leaves cool city streets because they ____ | F
+Heavy urban canopies protect drainage networks since they ____ | C
+Imported pests pose a severe danger because they ____ | A
+Structural soil cells succeed beneath busy roads as they ____ | B
+Newly planted saplings often fail because they ____ | D
+@Q YNNG
+Street trees were historically treated as vital infrastructure by most planners. | N
+Urban biodiversity targets limit both individual species and broader plant genera. | Y
+Urban trees generally live longer than trees growing in natural forests. | N
+Most cities allocate sufficient funding for watering young saplings. | NG
+@Q MCQ
+What problem occurs when tree roots are trapped in compacted rubble? | A Pavements immediately crack from excess moisture. | B Roots lack enough air and water, shortening tree lifespan. | C Foliage grows too dense for street lighting. | D Fungal diseases spread faster underground. | B
+According to the passage, what percentage limit is recommended for any single species in a city? | A 5 per cent | B 10 per cent | C 20 per cent | D 30 per cent | B
+Which measure helps roots survive beneath delivery routes? | A pouring thicker concrete around the trunk | B planting only fast-growing plane trees | C using interlocking structural soil cells | D replacing soil with decorative gravel | C
+What happens if young trees are neglected during their first three summers? | A Their roots grow into underground sewers. | B Their mortality rate rises sharply. | C They produce fewer leaves only in winter. | D They lose resistance to traffic noise. | B

@@ -1,0 +1,53 @@
+## Riverside Community Sports Centre | Section 2
+@CTX You will hear a facility coordinator welcoming new members to the Riverside Community Sports Centre and explaining a site map.
+@VOICES Guide=f
+@MAP Riverside Sports Centre | 100 | 72 | grass | l 0 58 100 58 8 road Main Road; r 36 52 28 7 car Entrance; r 8 6 24 22 build Main Hall; r 38 6 24 18 water A; r 68 6 24 20 sport B; r 8 34 22 18 room C; r 38 30 24 18 cafe D; r 68 32 24 18 shop E; r 70 53 22 6 park F; t 14 48 West; t 86 48 East
+@S
+Guide: Welcome everyone to our induction tour of the newly expanded Riverside Community Sports Centre. Before we walk around, let's look at the map on your handout so you can get your bearings.
+Guide: You came in through the main entrance at the bottom, right off Main Road. Directly in front of you, slightly to the right of the entrance path, is the Reception Lounge, marked with the letter D on your map. You can pick up locker wristbands and meet your trainers there.
+Guide: On the far left side, in the north-west corner behind the Main Hall, actually no—let's keep that clear: the large building in the top-left is the Main Hall for indoor basketball and badminton. Directly below the Main Hall, in the lower-left zone labelled C, we have our Yoga and Mobility Studio. It overlooks the quiet lawn on the west side.
+Guide: Now look along the top row to the right of the Main Hall. In the top-middle section, marked A, is our twenty-five-metre Swimming Pool. Just be aware that lane swimming runs from six to nine every morning.
+Guide: To the right of the pool, in the north-east corner at letter B, are the outdoor Tennis Courts, which are floodlit until ten p.m.
+Guide: Below the Tennis Courts, at letter E on the eastern side, you'll find our Bike Workshop and Equipment Hire desk—very handy if you'd like to cycle along the river path. Finally, just to the right of the entrance gate near Main Road is F, our outdoor Picnic Garden.
+Guide: Membership covers unlimited access to the Main Hall, the Swimming Pool, and all group fitness classes. Please note that towel hire costs two pounds per visit unless you have the Gold package.
+Guide: For safety, outdoor shoes are not allowed inside the Yoga Studio or Main Hall—please bring clean trainers with non-marking soles. Lockers operate with a digital wristband rather than coins, and lost bands cost five pounds to replace.
+Guide: Our peak hours are between five and eight p.m. on weekdays, when you should book courts forty-eight hours in advance via the mobile app. Weekend classes open for booking every Wednesday morning.
+@Q LMAP A; B; C; D; E; F
+Swimming Pool | A
+Tennis Courts | B
+Yoga and Mobility Studio | C
+Reception Lounge | D
+Bike Workshop and Equipment Hire | E
+@Q LGAP
+Towel hire costs ____ pounds for standard members. | 2/two
+Trainers worn inside the Main Hall must have ____ soles. | non-marking
+Replacing a lost digital wristband costs ____ pounds. | 5/five
+During weekday peak hours, courts should be booked ____ hours ahead. | 48/forty-eight
+Weekend classes become open for booking every ____ morning. | Wednesday
+
+## Campus Sustainability Audit | Section 3
+@CTX You will hear two students, Maya and Liam, discussing feedback from their tutor on five campus sustainability projects.
+@VOICES Maya=f Liam=m
+@S
+Maya: Hi Liam, did you read Dr Patel's comments on the five student audit proposals?
+Liam: Yes, I just went through them. Honestly, her feedback was super specific. Look at the Library Lighting Sensor project first—she loved how realistic the budget was, especially since LED fittings were already half-installed, though she warned the installation team shouldn't disrupt exam week.
+Maya: Right, so for Library Lighting, the main takeaway was keeping the schedule clear during exams? Actually wait—she specifically wrote that its payback time was the fastest of all five proposals. Let's note that down.
+Liam: Fair enough. What about the Cafeteria Composting project? I thought she'd praise the cost savings, yet she was mostly concerned about where the bins would sit behind the kitchen. She said space is too tight and pests could become a problem if collections aren't daily.
+Maya: True—practical storage and hygiene was her biggest worry there. Then look at Cycle-Share Expansion. Both of us assumed bikes were too expensive, but Dr Patel pointed out that local council grants could cover seventy per cent of the fleet if we submit a joint application.
+Liam: Oh, that's encouraging! And for Dormitory Water Savers, she mentioned students actually resisted low-flow showerheads in last year's pilot because water pressure dropped too much. So she recommended testing two different nozzle brands first before ordering in bulk.
+Maya: Good catch—testing user comfort before full rollout. Finally, the Paperless Exam Archive: she was enthusiastic about long-term savings, though she reminded us that older departmental forms still need legal signatures on paper for another two years.
+Liam: So we can't go completely digital overnight. What should our next step be?
+Maya: Dr Patel suggested we run a two-week survey outside the student union before presenting to the finance committee next Tuesday. Oh, and she wants us to include clear carbon-reduction estimates in tonnes rather than percentages so the board can compare projects easily.
+Liam: Let's divide the work: I'll draft the survey questions tonight, and you can verify the carbon figures with the estates office tomorrow afternoon.
+@Q LMATCH A needs external grant funding; B faces legal barriers to full digital shift; C offers the shortest financial payback; D requires prior testing for student comfort; E raises hygiene and space concerns; F lacks student volunteers; G depends on solar panel prices
+Library Lighting Sensors | C
+Cafeteria Composting | E
+Cycle-Share Expansion | A
+Dormitory Water Savers | D
+Paperless Exam Archive | B
+@Q LMCQ
+What did Dr Patel warn about regarding Library Lighting installation? | A LED bulbs are out of stock. | B Work must avoid disrupting exam week. | C Electricians need special university permits. | B
+What percentage of Cycle-Share costs could council grants cover? | A 50% | B 60% | C 70% | C
+How should carbon savings be presented to the finance committee? | A in percentage terms only | B in tonnes of carbon reduced | C as estimated cost per student | B
+When will Maya and Liam present to the finance committee? | A this Friday | B next Tuesday | C in two weeks | B
+Who will check the carbon figures with the estates office? | A Maya | B Liam | C Dr Patel | A
