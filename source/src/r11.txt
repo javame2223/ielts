@@ -10,16 +10,16 @@ In 1656, Dutch mathematician Christiaan Huygens built the first working pendulum
 Modern technology pushed precision far beyond gears and springs. Today, atomic clocks count oscillations of caesium atoms to stay accurate within one second over tens of millions of years, quietly anchoring satellite navigation, financial networks, and power grids across the globe.
 
 @V
-vessel = container holding measured water
-monastery = religious community following strict schedule
-uniform = constant and unvarying
-latitude = north-south coordinate on Earth
-longitude = east-west coordinate at sea
-celestial = relating to stars and moon
-pendulum = swinging clock weight
-erratically = in uneven unpredictable jumps
-chronometer = high-precision marine timepiece
-oscillation = regular back-and-forth swing
+vessel = сосуд
+monastery = монастырь
+uniform = единообразный, ровный
+latitude = широта
+longitude = долгота
+celestial = небесный
+pendulum = маятник
+erratically = неравномерно, со сбоями
+chronometer = хронометр
+oscillation = колебание
 
 @Q MATCHF A Jacques Le Goff; B Galileo Galilei; C Christiaan Huygens; D John Harrison
 Proposed observing astronomical events in place of onboard devices | B
@@ -50,16 +50,16 @@ Equally decisive is what happens beneath the pavement. Conventional tree pits of
 Finally, planners warn that planting campaigns fail without long-term maintenance budgets. Young saplings need regular watering during their first three summers; otherwise, mortality rates soar and cities lose both money and years of future shade.
 
 @V
-ornament = purely decorative feature
-canopy = high overhead layer of branches
-transpiration = release of water vapour via leaves
-downpour = sudden heavy rainstorm
-runoff = rainwater flowing rapidly off streets
-resilient = able to recover from stress
-biodiversity = variety of living plants and wildlife
-compacted = pressed tightly into dense crust
-porous = full of tiny spaces letting water pass
-sapling = young newly planted tree
+ornament = украшение
+canopy = крона, полог деревьев
+transpiration = транспирация (испарение влаги листьями)
+downpour = ливень
+runoff = поверхностный сток воды
+resilient = устойчивый
+biodiversity = биоразнообразие
+compacted = уплотнённый
+porous = пористый
+sapling = саженец
 
 @Q SENT A can wipe out whole streets lined with a single species; B carry heavy traffic above while keeping soil loose below; C help ease demand on underground drainage systems; D struggle to survive without watering in their early years; E remain far cheaper than maintaining public parks; F block solar radiation before it heats up dark road surfaces
 Large tree leaves cool city streets because they ____ | F

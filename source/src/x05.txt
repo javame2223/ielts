@@ -6,10 +6,10 @@ Bilingual speakers frequently move between their languages within a single conve
 
 Is there an age after which a language can no longer be learned perfectly? A study published in 2018, based on a grammar quiz completed online by more than 600,000 people, concluded that the ability to learn grammar remains strong until about seventeen, later than had been supposed. To reach the level of a native speaker, however, learners generally needed to have started by the age of ten. Adults have advantages of their own: they learn vocabulary faster and can study rules consciously.
 @V
-pregnancy = period when a baby develops inside
-infant = very young baby under one year
-code-switching = mixing or switching between two languages
-consciously = deliberately and with full awareness
+pregnancy = беременность
+infant = младенец
+code-switching = переключение между языками
+consciously = сознательно
 @Q TFNG
 Newborn babies are unable to distinguish between two languages. | F
 Linguists regard code-switching as evidence of poor language skills. | F
@@ -26,10 +26,10 @@ An influential idea about children's play came from Denmark. In the 1930s the la
 
 Since then playgrounds in much of the world have moved in the opposite direction, with soft rubber surfaces and low equipment designed above all to prevent injury. Some researchers think this has gone too far. The Norwegian psychologist Ellen Sandseter argues that children have a natural appetite for mild risk, such as climbing high or moving fast, and that by mastering it they gradually overcome their fears. A child who is never allowed to feel slightly afraid, she suggests, may grow up more fearful, not less.
 @V
-pounce = jump suddenly forward to catch prey
-plank = long flat piece of cut wood
-mastering (master) = learning to control something with skill
-overcome = successfully defeat a fear or difficulty
+pounce = набрасываться
+plank = доска
+mastering (master) = овладевать
+overcome = преодолевать
 @Q TFNG
 Rats that were unable to play when young behave normally as adults. | F
 Sorensen got his idea from watching where children chose to play. | T
@@ -46,10 +46,10 @@ How pupils work may be more important than how long. Researchers in Spain who st
 
 Some authorities have tried to abolish homework by law. In France, written homework for primary school children has officially been forbidden since 1956, on the grounds that it increases inequality, but teachers have continued to set it and most parents expect it. Several American primary schools have recently replaced all homework with a simple request that pupils read a book of their own choice each evening.
 @V
-comparison = act of examining similarities and differences
-relied (rely) = depended on someone else for help
-assistance = help or support given to someone
-inequality = unfair difference in opportunities between groups
+comparison = сравнение
+relied (rely) = полагаться
+assistance = помощь
+inequality = неравенство
 @Q TFNG
 Pupils in Finland and South Korea do well although they do little homework. | T
 Spanish pupils who were helped by their parents achieved the best results. | F
@@ -66,10 +66,10 @@ Teachers have looked for practical ways of applying the idea. Dweck often descri
 
 Sport supplies some of the favourite illustrations. The American basketball player Michael Jordan, often called the greatest in the history of the game, was not selected for the senior team at his high school at the age of fifteen. By his own account the disappointment drove him to practise for hours each morning before lessons. Stories of this kind are inspiring, though critics point out that they prove little, since nobody collects the stories of those who practised just as hard without becoming famous.
 @V
-path = steady route leading towards a goal
-fraction = mathematical part of a whole number
-disappointment = sad feeling after failing or rejection
-inspiring = encouraging others to try harder
+path = путь
+fraction = дробь
+disappointment = разочарование
+inspiring = вдохновляющий
 @Q TFNG
 Children who were praised for effort as toddlers later tended to enjoy difficult tasks. | T
 At the Chicago school, students who had not passed were given the grade 'Not Yet'. | T
@@ -86,10 +86,10 @@ Hugo's trick is an example of what economists call a commitment device: a way of
 
 Underlying all this is a conflict between the person we are now and the person we expect to be. In one study, volunteers were asked to choose films to watch. For the same evening most picked light comedies, but for an evening a week ahead they chose serious, 'improving' films. When that evening came, of course, many wanted to change. We are generous in making plans for our future selves and reluctant to carry them out.
 @V
-shawl = large cloth worn around the shoulders
-commitment = firm promise forcing future action
-submit = hand in work for formal assessment
-penalties (penalty) = punishments for missing deadlines or rules
+shawl = шаль
+commitment = обязательство
+submit = сдавать, подавать
+penalties (penalty) = штраф, наказание
 @Q TFNG
 Victor Hugo had his clothes locked away so that he would stay at home and write. | T
 Students who could hand in their work at any time achieved the best marks. | F
@@ -106,10 +106,10 @@ The number of books in a home turns out to be a surprisingly powerful indicator.
 
 One simple practice deserves mention: reading aloud. Most parents read to their small children but stop once the child can read alone, usually at about seven. Surveys suggest that many children are sorry when this happens. Listening allows them to enjoy stories that are still too difficult to read for themselves, with richer vocabulary and longer sentences, and it keeps books associated with warmth and attention rather than with schoolwork.
 @V
-overestimate = think something is greater than reality
-skimming (skim) = reading quickly for only general meaning
-indicator = clear sign showing a likely result
-shelf = flat board fixed for storing books
+overestimate = переоценивать
+skimming (skim) = бегло просматривать
+indicator = показатель
+shelf = полка
 @Q TFNG
 Readers using screens often believed they had understood more than they really had. | T
 The effect of books at home disappeared when the parents' education was taken into account. | F
@@ -126,10 +126,10 @@ The attraction of such tools is easier to understand in the light of a finding p
 
 Software that adapts to each learner, offering easier or harder questions according to previous answers, is an attempt to meet that challenge, and the newest programs can hold a conversation and give hints rather than answers. Whether they come close to a human tutor is not yet known. Early trials suggest that students learn more when the program guides them step by step, and less when it simply supplies solutions that they copy.
 @V
-tutor = private teacher helping one student
-embarrassed = feeling awkward or ashamed before others
-afford = have enough money to pay for
-hint = helpful clue without the full answer
+tutor = репетитор, наставник
+embarrassed = смущённый
+afford = позволить себе
+hint = подсказка
 @Q TFNG
 Khan's cousins preferred his recorded lessons to being taught by him directly. | T
 In Bloom's study, tutored students performed slightly worse than those in a class. | F
@@ -146,10 +146,10 @@ Some governments organise such years themselves. Germany has run a 'voluntary so
 
 What separates a valuable year from a wasted one? Studies point to two things. The first is a clear aim, even a modest one, such as reaching a certain level in a language or saving a particular sum. The second is reflection. Students who kept a record of what they did and thought about what they had learned from it were better able to explain the experience afterwards, and it is this ability, rather than the travel itself, that impresses admissions tutors and employers.
 @V
-military service = compulsory time spent in armed forces
-annually = once every single year
-kindergarten = school for very young children
-reflection = careful thought about past experiences
+military service = военная служба
+annually = ежегодно
+kindergarten = детский сад
+reflection = осмысление, размышление
 @Q TFNG
 Students in Denmark and Norway usually start university straight after school. | F
 Participants in the German scheme receive a full salary. | F
@@ -166,10 +166,10 @@ Early training seems to be essential for one rare ability: perfect pitch, the ca
 
 The benefits of playing may be most evident late in life. Older adults who have played an instrument for many years are better than others of the same age at following a conversation in a noisy room, a skill that normally declines with age even when hearing itself is good. The explanation appears to be that long practice in picking out one line of music from many sharpens the brain's processing of sound in general.
 @V
-cautious = careful and avoiding exaggerated claims
-capacity = natural ability to do something
-reference = known standard used for comparison
-sharpens (sharpen) = makes a skill keener and clearer
+cautious = осторожный
+capacity = способность
+reference = ориентир, эталон
+sharpens (sharpen) = обострять
 @Q TFNG
 The best violinists in Ericsson's study had practised more than the weakest. | T
 Later research concluded that practice explains almost all the differences between musicians. | F
@@ -186,10 +186,10 @@ If writing by hand helps because it forces the mind to work on the material, dra
 
 Education authorities have reached different conclusions about what all this means for schools. In 2016 Finland stopped requiring schools to teach joined-up handwriting and put more emphasis on typing, arguing that fluent keyboard skills are what pupils will need. Several American states have moved the other way and passed laws obliging primary schools to teach it again.
 @V
-handicap = disadvantage making learning harder
-browsing (browse) = casually looking at unrelated websites
-sketch = simple quick drawing made by hand
-obliging (oblige) = legally forcing someone to do something
+handicap = помеха, недостаток
+browsing (browse) = просматривать сайты
+sketch = набросок
+obliging (oblige) = обязывать
 @Q TFNG
 Students who could see another person's screen were affected more than those who were browsing themselves. | T
 People who made better drawings remembered more words. | F

@@ -7,14 +7,14 @@ For much of their history museums were quiet places where objects sat in glass c
 
 Museums today also face difficult questions about their past. Many famous objects were acquired during the colonial period, sometimes by force. Greece has long asked for the return of the marble sculptures removed from the Parthenon in Athens in the early nineteenth century and now held in London, and Nigeria has requested the Benin Bronzes, taken by British soldiers in 1897. Some museums have begun to send such items back; others argue that they can be seen by more people, and in a wider context, where they are.
 @V
-institution = long-established public organisation
-assemble = bring or gather together
-cram = pack tightly into limited room
-admit = allow visitors to enter
-studious = earnestly focused on learning
-interactive = allowing active hands-on use
-acquire = obtain objects or collections
-colonial = created during foreign rule/empires
+institution = учреждение
+assemble = собирать
+cram = набивать битком
+admit = впускать
+studious = прилежный, любознательный
+interactive = интерактивный
+acquire = приобретать
+colonial = колониальный
 @Q TFNG
 Cabinets of curiosities were open to the general public. | F
 Entry to the British Museum was free when it opened. | T
@@ -36,14 +36,14 @@ A third theory emphasises group bonding. When people sing, drum or dance togethe
 
 Not everyone agrees that music needs an evolutionary explanation. The psychologist Steven Pinker famously called it 'auditory cheesecake': a pleasant by-product of abilities that evolved for other purposes, such as language. Whatever its origin, music affects us deeply. Brain scans show that a favourite piece activates the same reward system as food, and familiar songs can awaken memories in people with dementia who no longer recognise their own relatives.
 @V
-funeral = ceremony honouring the dead
-worship = religious devotion or ritual
-ivory = hard cream tusk bone
-courtship = mating display to win a partner
-soothing = gently calming
-lullaby = gentle song helping babies sleep
-bonding = forming close social trust
-by-product = unintended secondary result
+funeral = похороны
+worship = богослужение, поклонение
+ivory = слоновая (мамонтовая) кость
+courtship = ухаживание
+soothing = успокаивающий
+lullaby = колыбельная
+bonding = укрепление связей
+by-product = побочный продукт
 @Q TFNG
 The oldest known musical instruments were found in Germany. | T
 Darwin believed music developed from the sounds mothers make to babies. | F
@@ -65,14 +65,14 @@ Curiously, Louis Lumière is said to have believed that the cinema was 'an inven
 
 For three decades films had no recorded dialogue, though they were rarely silent, since a pianist or orchestra played in the cinema. The Jazz Singer of 1927 was the first feature film with synchronised speech, and within a few years silent films had disappeared.
 @V
-basement = underground room below ground level
-audience = group of paying viewers
-hose = flexible water pipe
-project = beam moving images onto screen
-spectator = person watching a live event
-terror = sudden intense fear
-magician = performer doing optical illusions
-synchronised = matched accurately in timing
+basement = подвал
+audience = зрители, публика
+hose = шланг
+project = проецировать
+spectator = зритель
+terror = ужас
+magician = фокусник
+synchronised = синхронизированный
 @Q TFNG
 The first Lumière films were each about ten minutes long. | F
 Edison's Kinetoscope could be watched by only one person at a time. | T
@@ -94,14 +94,14 @@ Since then a broader movement known as street art has developed, using stencils,
 
 This success has created a paradox. An art form that began as illegal rebellion is now used by city councils to attract tourists and by property developers to make neighbourhoods fashionable. Districts once considered dangerous, such as Shoreditch in London, have become expensive partly because of their murals, and the artists who painted them can often no longer afford to live there.
 @V
-graffiti = unauthorised public wall lettering/art
-reputation = shared public opinion of character
-carriage = passenger railway car
-vandalism = deliberate destruction of property
-celebrated = widely admired and famous
-stencil = cut-out template for spraying paint
-rebellion = act of resisting accepted rules
-mural = large artwork painted on wall
+graffiti = граффити
+reputation = репутация
+carriage = вагон
+vandalism = вандализм
+celebrated = прославленный
+stencil = трафарет
+rebellion = бунт
+mural = настенная роспись
 @Q TFNG
 Graffiti writers gained status by writing their names in risky places. | T
 New York's authorities encouraged the painting of trains. | F
@@ -122,14 +122,14 @@ Oral knowledge can be remarkably accurate. Some Aboriginal Australian stories de
 
 Printing and mass education reduced the importance of the storyteller, but the appetite for spoken stories has never disappeared. Radio drama, audiobooks and podcasts are its modern forms, and research suggests that listening to a story engages the brain's language and emotional regions in much the same way as reading it.
 @V
-vehicle = means for preserving stories
-narrative = structured spoken/written story
-oral = passed on by speech rather than writing
-rhyme = matching sounds at line endings
-epic = long heroic traditional narrative
-stock = memorised set of ready phrases
-accurate = faithful to exact details
-appetite = strong public desire for something
+vehicle = средство (передачи)
+narrative = повествование
+oral = устный
+rhyme = рифма
+epic = эпический
+stock = запас
+accurate = точный
+appetite = интерес, тяга
 @Q TFNG
 For most of history, the majority of people were unable to read. | T
 The Balkan singers memorised their poems word for word. | F
@@ -151,14 +151,14 @@ Chess has long been used as a test of machine intelligence. In 1997 the IBM comp
 
 Far from killing the game, computers have helped it to flourish. Players use programs to train, and online platforms allow anyone to find an opponent at any hour. Interest surged in 2020, when lockdowns kept people at home and a popular television drama about a chess prodigy sent sales of chess sets soaring.
 @V
-trace = follow historical origins backwards
-infantry = foot soldiers
-cavalry = mounted horse soldiers
-conquest = military takeover of territory
-diagonal = moving slanted across squares
-defeat = beat decisively in competition
-flourish = grow rapidly and succeed
-prodigy = child with extraordinary genius
+trace = прослеживать (историю)
+infantry = пехота
+cavalry = кавалерия
+conquest = завоевание
+diagonal = диагональный
+defeat = побеждать
+flourish = процветать
+prodigy = вундеркинд
 @Q TFNG
 Chess is generally believed to have begun in Persia. | F
 The queen has always been the strongest piece. | F
@@ -180,14 +180,14 @@ Why should this loss concern anyone else? Each language is a unique record of ho
 
 Decline is not always final. Hebrew, which for almost two thousand years had been used mainly for prayer and study, was revived as an everyday spoken language at the end of the nineteenth century and now has millions of native speakers. Welsh and Maori have been strengthened by schools that teach entirely in those languages. Technology is helping too: linguists record elderly speakers, and communities are creating dictionaries and learning apps.
 @V
-distribute = spread out geographically
-endangered = at high risk of dying out
-shift = gradually switch over to
-indigenous = native to a region originally
-boarding school = residential school far from home
-mother tongue = first native language learned
-identity = shared cultural sense of self
-revive = bring back into living use
+distribute = распределять
+endangered = находящийся под угрозой исчезновения
+shift = переходить, смещаться
+indigenous = коренной
+boarding school = школа-интернат
+mother tongue = родной язык
+identity = идентичность
+revive = возрождать
 @Q TFNG
 Half of the world's people speak one of only twenty-five languages. | T
 Languages usually die out because all their speakers are killed. | F
@@ -209,14 +209,14 @@ The widest gaps are crossed by suspension bridges, in which the roadway hangs fr
 
 Suspension bridges are light and flexible, and this can be a danger. In 1940 the Tacoma Narrows Bridge in the United States began to twist violently in a moderate wind and collapsed just four months after opening; the only victim was a dog. Since then, designs have been tested in wind tunnels. The current record holder, the 1915 Çanakkale Bridge in Turkey, opened in 2022, has a main span of just over two kilometres.
 @V
-beam = straight horizontal support bar
-sag = bend downwards under weight
-arch = curved stone weight-bearing span
-load = total weight carried
-suspension = hanging structure supported by cables
-gorge = deep narrow steep-sided valley
-reassure = ease fears and build confidence
-span = distance crossed between supports
+beam = балка
+sag = провисать
+arch = арка
+load = нагрузка
+suspension = подвес, подвесной
+gorge = ущелье
+reassure = успокаивать
+span = пролёт
 @Q TFNG
 A long beam bridge tends to bend downwards in the centre. | T
 Roman arch bridges needed very little stone. | F
@@ -238,14 +238,14 @@ In England, meanwhile, William Henry Fox Talbot had invented a process that prod
 
 Photography remained a business for professionals until 1888, when the American George Eastman launched the Kodak camera with the slogan 'You press the button, we do the rest'. It came loaded with a roll of film for a hundred pictures; the customer posted the whole camera back to the factory for developing. Photography became a popular hobby. The latest revolution began in 1975, when an engineer at Eastman's own company built the first digital camera. Ironically, the firm was slow to develop the idea, and in 2012 it was declared bankrupt.
 @V
-faintly = barely visible or pale
-exposure = time light enters camera plate
-courtyard = open enclosed space inside building
-likeness = accurate visual portrait
-unique = one-of-a-kind original
-negative = reversed image for making prints
-slogan = short memorable advertising phrase
-ironically = contrary to original expectation
+faintly = слабо, едва заметно
+exposure = выдержка, экспозиция
+courtyard = внутренний двор
+likeness = изображение, портрет
+unique = единственный в своём роде
+negative = негатив
+slogan = лозунг, слоган
+ironically = по иронии судьбы
 @Q TFNG
 The first photograph needed an exposure of several hours. | T
 The French government kept Daguerre's process secret. | F
@@ -267,14 +267,14 @@ Football spread quickly among industrial workers, who by then had Saturday after
 
 The game's success owes much to its simplicity. It needs only a ball and some open ground, and its basic rules can be explained in a minute. Today it is estimated that several billion people follow the World Cup, making it the most watched sporting event on Earth.
 @V
-leather = tanned animal hide material
-medieval = dating from the Middle Ages
-injury = physical bodily harm
-confusion = chaotic disorder from unclear rules
-representative = delegate chosen by a group
-tavern = traditional public inn or meeting house
-forbid = strictly prohibit
-host nation = country organising a major event
+leather = кожа (материал)
+medieval = средневековый
+injury = травма
+confusion = путаница
+representative = представитель
+tavern = таверна
+forbid = запрещать
+host nation = страна-хозяйка
 @Q TFNG
 Medieval kings in England strongly supported mob football. | F
 Different English schools played by different rules. | T

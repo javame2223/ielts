@@ -6,10 +6,10 @@ Today the most determined efforts are being made where land is scarcest. Singapo
 
 One such technique combines plants with fish. In an aquaponic system, fish are raised in tanks and the water, rich in their waste, is pumped through beds of vegetables. Bacteria convert the waste into nutrients that the plants absorb, and the cleaned water returns to the fish. The result is two crops from the same water, with almost nothing discharged. The method is not simple, however, since the needs of fish, plants and bacteria must be kept in careful balance.
 @V
-lawn = area of short cut grass
-target = specific goal set to achieve
-grant = official money given without repayment
-tank = large container holding liquid or fish
+lawn = газон
+target = цель, целевой показатель
+grant = субсидия, грант
+tank = резервуар, бак
 @Q TFNG
 Victory gardens produced a significant share of American vegetables during the war. | T
 Cubans began urban farming because their government banned imported food. | F
@@ -26,10 +26,10 @@ Damage is not confined to the areas that are actually cleared. As roads and fiel
 
 A popular response has been to plant trees, and governments and companies have announced schemes to plant billions. Scientists caution that such projects are no substitute for protecting what already exists. Many consist of a single fast-growing species, such as eucalyptus, grown in rows for timber; these plantations shelter few animals and hold far less carbon than an old forest. Where conditions allow, simply fencing off damaged land and letting the forest return naturally is often cheaper and more effective.
 @V
-infertile = poor soil unable to grow crops
-penetrate = enter and pass deep inside something
-territories (territory) = large areas claimed by wild animals
-substitute = thing replacing another of equal value
+infertile = неплодородный
+penetrate = проникать
+territories (territory) = территория
+substitute = замена
 @Q TFNG
 The soil in tropical forests is rich in nutrients. | F
 Large animals are the first to vanish from small patches of forest. | T
@@ -46,10 +46,10 @@ Rivers are the main route by which plastic from the land reaches the sea. It was
 
 Records kept by volunteers who clean beaches give a useful picture of what is being thrown away. Year after year, the commonest items are much the same: cigarette ends, food wrappers, bottles and their caps, bags and straws. Almost all are objects designed to be used once, for a few minutes, and then discarded.
 @V
-gear = nets and equipment used for fishing
-intercept = catch and stop before going further
-wrapper = paper or plastic covering around food
-discarded (discard) = thrown away after single use
+gear = снасти, снаряжение
+intercept = перехватывать
+wrapper = обёртка
+discarded (discard) = выбрасывать
 @Q TFNG
 Fishing nets stop catching animals once they have been lost. | F
 Recent studies suggest that most river plastic comes from a few very large rivers. | F
@@ -66,10 +66,10 @@ Because most great rivers flow through several countries, it is often predicted 
 
 Cities, too, can run short. In early 2018, after three years of drought, the South African city of Cape Town announced that within weeks it would have to turn off the taps in most homes, a moment officials named 'Day Zero'. Residents were limited to fifty litres a person per day, less than a short shower and a few flushes of a toilet require. The city's consumption fell to roughly half its previous level, the rains returned that winter, and Day Zero never arrived.
 @V
-arid = extremely dry with very little rain
-tension = hostility and strain between two sides
-reassurance = comforting words that reduce worry
-taps (tap) = valves controlling household water supply
+arid = засушливый
+tension = напряжённость
+reassurance = успокоение, утешение
+taps (tap) = водопроводный кран
 @Q TFNG
 More water is needed to produce a kilogram of beef than a cotton T-shirt. | T
 Countries that share rivers have usually gone to war over them. | F
@@ -86,10 +86,10 @@ A modern turbine works on the same principle as an aircraft wing. Air flowing ov
 
 Public attitudes depend a good deal on who benefits. In Denmark many early turbines were bought by cooperatives of local residents, and by the early 2000s more than 100,000 families owned shares in one. People who receive an income from a turbine, it appears, are much less inclined to object to the sight of it. Where wind farms belong to distant companies, opposition from neighbours has often been fierce.
 @V
-pioneer = first person to develop new technology
-breeze = gentle and light wind
-gale = extremely strong and dangerous wind
-fierce = intense, strong, and angry
+pioneer = первопроходец
+breeze = лёгкий ветер
+gale = буря, очень сильный ветер
+fierce = яростный
 @Q TFNG
 Charles Brush's turbine was bigger than James Blyth's. | T
 Turbines continue to operate in the strongest storms. | F
@@ -106,10 +106,10 @@ Yellowstone is not the only place where the removal of a predator has had unexpe
 
 In Europe, wolves are coming back without human help. Protected by law since the 1980s, they have spread from the east and south into countries where they had been absent for a century or more; the first pack in modern Germany was recorded in 2000, and there are now well over a hundred. The animals have shown that they can live surprisingly close to people, but attacks on sheep have made their return controversial, and governments pay for electric fences and guard dogs.
 @V
-channel = passage along which a river flows
-extinction = complete disappearance of a species
-fur = thick soft hair covering an animal
-spiny = covered with sharp stiff needles
+channel = русло
+extinction = вымирание, истребление
+fur = мех
+spiny = колючий
 @Q MATCH
 an example of a similar process in the sea | E
 wolves returning without being reintroduced by people | F
@@ -127,10 +127,10 @@ Melting also creates a serious hazard. As a glacier shrinks, water collects in a
 
 Some communities have tried to slow the melting directly. Each summer, workers in Switzerland cover part of the Rhone Glacier with white blankets, which reflect sunlight and have been shown to cut the loss of ice beneath them by more than half. The measure protects an ice cave visited by tourists, but nobody pretends that it could save a whole glacier: the cost would be enormous.
 @V
-hiker = person walking long distances in mountains
-hazard = serious danger or safety risk
-avalanche = sudden mass of snow sliding downhill
-blanket = large protective sheet covering a surface
+hiker = пеший турист
+hazard = опасность
+avalanche = лавина
+blanket = покрывало, одеяло
 @Q TFNG
 The hikers realised at once that the body was thousands of years old. | F
 Lakes formed by melting glaciers can burst suddenly. | T
@@ -147,10 +147,10 @@ True quiet has since become rare. Gordon Hempton, an American sound recordist wh
 
 Not all harmful noise is imposed on us; some we choose. The World Health Organization has warned that more than a billion young people risk damaging their hearing by listening to music at high volume through earphones. Hearing lost in this way does not return, because the delicate cells of the inner ear cannot be replaced. Specialists advise keeping the volume below sixty per cent of the maximum and taking regular breaks.
 @V
-campaign = work actively to change public policy
-din = loud, unpleasant, continuous noise
-imposed (impose) = forced onto people without choice
-delicate = fragile and easily damaged
+campaign = вести кампанию
+din = грохот, шум
+imposed (impose) = навязывать
+delicate = хрупкий, нежный
 @Q TFNG
 Julia Barnett Rice's campaign began with the noise made by boats. | T
 Hempton has found hundreds of quiet places in the United States. | F
@@ -167,10 +167,10 @@ The problem is growing. Measurements from satellites indicate that the area of t
 
 A new source of interference comes from above. Since 2019 private companies have launched thousands of small communication satellites into low orbits, and tens of thousands more are planned. Shortly after sunset and before sunrise they reflect sunlight and cross the long-exposure photographs taken by telescopes as bright streaks. Astronomers are negotiating with the operators, some of whom have agreed to fit their satellites with darker surfaces.
 @V
-dawn = first light just before sunrise
-anxious = worried and nervous about something unusual
-interference = unwanted disruption to clear observation
-streak = long thin bright line across sky
+dawn = рассвет
+anxious = встревоженный
+interference = помехи
+streak = полоса, след
 @Q TFNG
 People in Los Angeles immediately recognised the Milky Way in 1994. | F
 LED lamps use more electricity than older street lights. | F
@@ -187,10 +187,10 @@ What becomes of unwanted clothes is clearest in places such as the Kantamanto ma
 
 There are signs of change. Websites on which people resell their own clothes have grown rapidly, and several well-known brands now offer repairs or take back used items. In 2023 France introduced a scheme under which the state pays part of the bill when a customer has a garment or a pair of shoes mended. The European Union is drawing up rules that would require clothes to be more durable and easier to recycle.
 @V
-reluctant = unwilling and hesitant to do something
-outfit = matching set of clothes worn together
-bale = large tightly tied bundle of clothes
-mended (mend) = repaired when torn or damaged
+reluctant = неохотный, не желающий
+outfit = наряд, комплект одежды
+bale = тюк
+mended (mend) = чинить
 @Q TFNG
 All clothing returned to online shops is sold again. | F
 Traders at Kantamanto can inspect the clothes before they buy a bale. | F

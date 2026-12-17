@@ -7,14 +7,14 @@ The effects on the mind are equally impressive. Exercise increases the flow of b
 
 Importantly, the greatest gain comes from the first step. The difference in health between people who do nothing and those who do a little is much larger than the difference between moderate exercisers and athletes. Nor is a gym necessary. Gardening, dancing, cycling to work and taking the stairs all count. Researchers add a warning, however: an hour of exercise does not fully cancel out the harm of sitting still for the rest of the day.
 @V
-prescribe = formally recommend as medical treatment
-stroke = sudden disruption of blood to brain
-moderate = gentle or medium in intensity
-brisk = energetic and fairly fast
-shift = change toward healthier habits
-stimulate = trigger activity or circulation
-trial = controlled medical study
-medication = prescribed drugs/medicine
+prescribe = прописывать (лекарство)
+stroke = инсульт
+moderate = умеренный
+brisk = быстрый, энергичный
+shift = смена (рабочая)
+stimulate = стимулировать
+trial = испытание, исследование
+medication = лекарства
 @Q TFNG
 Around a quarter of adults worldwide do not do enough exercise. | T
 Bus drivers in Morris's study had fewer heart attacks than conductors. | F
@@ -36,14 +36,14 @@ The consequences for health are serious. Sugar is the main cause of tooth decay.
 
 Governments have begun to respond. More than fifty countries have introduced a tax on sugary drinks. In Britain a levy announced in 2016 led manufacturers to cut the sugar in many drinks before it even came into force. Critics object that such taxes fall most heavily on the poor, while supporters reply that the poor also suffer most from the diseases concerned.
 @V
-ancestor = distant forebear in history
-plantation = large estate growing a single crop
-consumption = amount eaten or drunk regularly
-exceed = go beyond recommended safe limits
-decay = tooth damage (cavities)
-obesity = condition of excess body fat
-play down = deliberately make seem less serious
-levy = special government tax on a product
+ancestor = предок
+plantation = плантация
+consumption = потребление
+exceed = превышать
+decay = разрушение, кариес
+obesity = ожирение
+play down = преуменьшать
+levy = сбор, налог
 @Q TFNG
 Humans probably developed a taste for sweetness because sweet foods provided energy. | T
 In 1700 the English ate about thirty kilograms of sugar a year each. | F
@@ -65,14 +65,14 @@ A safer method came from the English countryside. It was commonly said that milk
 
 By modern standards the experiment was highly unethical, but its results spread around the world within a few years. In 1967 the World Health Organization launched a campaign to eliminate smallpox entirely. The last natural case occurred in Somalia in 1977, and in 1980 the disease was declared eradicated, the first, and so far the only, human disease to be wiped out.
 @V
-infect = enter the body and cause disease
-scar = leave permanent marks on skin
-sore = painful blister or skin lesion
-procedure = controlled medical step/method
-ambassador = influential supporter who promoted vaccination
-unethical = morally unacceptable by modern standards
-eliminate = remove completely in an area
-eradicate = wipe out worldwide forever
+infect = заражать
+scar = оставлять шрамы; шрам
+sore = язва, болячка
+procedure = процедура
+ambassador = посол
+unethical = неэтичный
+eliminate = устранять, ликвидировать
+eradicate = искоренять
 @Q TFNG
 Smallpox killed roughly thirty per cent of infected people. | T
 The older method of protection brought from Constantinople was completely safe. | F
@@ -94,14 +94,14 @@ Human behaviour has speeded up the process enormously. Antibiotics are frequentl
 
 Meanwhile, few new antibiotics are being developed. A drug that is taken for a week and deliberately used as little as possible earns much less than one taken daily for years, so pharmaceutical companies have little incentive. Proposed solutions include public funding for research, stricter rules on farm use, and rapid tests that tell a doctor whether an infection is bacterial at all.
 @V
-mould = fungal growth producing penicillin
-infection = illness caused by harmful microbes
-curable = able to be treated and healed
-resistant = no longer killed by standard drugs
-natural selection = evolutionary survival of adapted organisms
-prescription = doctor's formal written order for medicine
-pharmaceutical = relating to drug development
-incentive = financial reward motivating drug research
+mould = плесень
+infection = инфекция
+curable = излечимый
+resistant = устойчивый
+natural selection = естественный отбор
+prescription = рецепт
+pharmaceutical = фармацевтический
+incentive = стимул
 @Q TFNG
 Fleming discovered penicillin as a result of a planned experiment. | F
 Fleming was aware that bacteria might become resistant. | T
@@ -125,14 +125,14 @@ The advantages are not only physical. Experiments at Stanford University found t
 
 Sadly, modern cities often discourage walking. Wide roads, long distances between homes and shops, and a lack of pavements make the car the only practical choice. Planners are now trying to design neighbourhoods in which daily needs lie within a fifteen-minute walk.
 @V
-equipment = specialised gear needed for an activity
-fee = payment required for entry
-pedometer = device counting daily steps
-markedly = by a clear and noticeable amount
-levelled off (level off) = stopped increasing and stayed steady
-pace = steady walking speed
-stroll = gentle, relaxed walk
-pavement = raised path along streets for walkers
+equipment = оборудование, снаряжение
+fee = плата, взнос
+pedometer = шагомер
+markedly = заметно, существенно
+levelled off (level off) = выравниваться, стабилизироваться
+pace = темп
+stroll = неторопливая прогулка
+pavement = тротуар
 @Q TFNG
 The goal of 10,000 steps a day was established by medical researchers. | F
 In the American study, benefits kept increasing far beyond 7,500 steps. | F
@@ -154,14 +154,14 @@ Its origins seem to lie in play. Young chimpanzees and gorillas make a panting s
 
 Is laughter also 'the best medicine'? The claims are often exaggerated, but there is some evidence. Laughing with others raises the level at which people begin to feel pain, apparently because it releases the brain's natural painkillers, endorphins. It also reduces stress hormones for a short time. Perhaps its most important effect, however, is indirect: by strengthening relationships, laughter helps to protect people from loneliness, which is itself a danger to health.
 @V
-inborn = present naturally from birth
-assume = suppose incorrectly without checking
-episode = distinct brief period of activity
-remark = spoken comment or observation
-tickle = lightly touch skin to cause laughter
-mock = playful and not genuine
-exaggerate = make something seem larger than true
-loneliness = distress caused by lacking company
+inborn = врождённый
+assume = полагать, предполагать
+episode = эпизод, случай
+remark = замечание, реплика
+tickle = щекотать
+mock = ненастоящий, притворный
+exaggerate = преувеличивать
+loneliness = одиночество
 @Q TFNG
 Babies learn to laugh by copying adults. | F
 Most laughter recorded in Provine's study followed jokes. | F
@@ -182,14 +182,14 @@ Enthusiasm has, however, run ahead of the evidence. Mindfulness has been promote
 
 Nor is meditation free of risk. A minority of participants report unpleasant experiences, including increased anxiety. Critics add that offering stressed employees a meditation app may distract attention from the causes of their stress, such as excessive workloads. Meditation, it seems, is a useful tool for some people, not a cure for all problems.
 @V
-mindfulness = non-judgemental present-moment attention
-deliberate = intentional and conscious
-wander = drift away aimlessly (thoughts)
-relieve = reduce stress or painful symptoms
-relapse = return of an earlier illness
-promote = publicly endorse and spread
-minority = smaller proportion of people
-workload = amount of work assigned
+mindfulness = осознанность
+deliberate = намеренный, сознательный
+wander = блуждать, отвлекаться
+relieve = облегчать
+relapse = рецидив
+promote = продвигать, рекламировать
+minority = меньшинство
+workload = рабочая нагрузка
 @Q YNNG
 Mindfulness requires religious belief. | N
 The evidence for mindfulness is weaker than its popularity suggests. | Y
@@ -211,14 +211,14 @@ Several explanations have been suggested. Green areas encourage walking and play
 
 City authorities are beginning to act on such findings. Some are planting trees along roads and turning disused railway lines into parks. In Japan the practice of 'forest bathing', spending quiet time among trees, is officially encouraged, and doctors in several countries have begun to give 'green prescriptions' advising patients to spend time outdoors.
 @V
-recover = heal faster and regain strength
-identical = completely alike in structure
-painkiller = medication reducing physical pain
-overweight = carrying unhealthy extra weight
-income = household money earned
-filter = clean trapped airborne pollutants
-authorities = official city/government decision makers
-disused = no longer used for original purpose
+recover = выздоравливать
+identical = одинаковый
+painkiller = обезболивающее
+overweight = с избыточным весом
+income = доход
+filter = фильтровать, очищать
+authorities = власти
+disused = заброшенный
 @Q TFNG
 Patients in Ulrich's study had undergone different kinds of operations. | F
 Patients who could see trees left hospital sooner. | T
@@ -240,14 +240,14 @@ Social factors appear just as important. Older people in these communities are n
 
 The Blue Zones idea has been questioned. Some researchers have pointed out that in certain regions birth records were unreliable, so a number of supposed hundred-year-olds may be younger than claimed. In Okinawa, moreover, the advantage is disappearing as younger generations adopt fast food and cars. Even so, the general advice drawn from these communities, to eat mostly plants, keep moving and stay connected to others, agrees well with what medical research has found elsewhere.
 @V
-demographer = scientist studying population trends
-peninsula = land surrounded by sea on three sides
-inhabitant = person living in a place
-grain = cereal crop such as barley
-shepherd = person tending grazing sheep
-steep = rising sharply upward (terrain)
-isolated = physically separated with weak links
-unreliable = not dependable or consistent
+demographer = демограф
+peninsula = полуостров
+inhabitant = житель
+grain = зерно, злак
+shepherd = пастух
+steep = крутой
+isolated = изолированный, одинокий
+unreliable = ненадёжный
 @Q TFNG
 All five Blue Zones are islands. | F
 People in Blue Zones eat meat every day. | F
@@ -269,14 +269,14 @@ He ordered everyone to wash their hands in a chlorine solution before examining 
 
 The reaction of the medical profession was hostile. Semmelweis could not explain what the 'particles' were, since the role of germs in disease had not yet been discovered, and many doctors were offended by the suggestion that they themselves were killing their patients. He lost his post, grew increasingly bitter, and died in an asylum in 1865, aged forty-seven. Only later, when Louis Pasteur and Joseph Lister established the germ theory, was he proved right. Today hand washing is recognised as the single most effective way of preventing the spread of infection in hospitals.
 @V
-maternity = relating to childbirth care
-midwife = trained birth attendant
-beg = plead desperately
-breakthrough = vital sudden medical discovery
-ward = hospital patient room
-corpse = dead body examined by doctors
-hostile = unfriendly and strongly opposed
-germ = microscopic agent causing infection
+maternity = родильный, материнство
+midwife = акушерка
+beg = умолять
+breakthrough = прорыв
+ward = палата, отделение
+corpse = труп
+hostile = враждебный
+germ = микроб
 @Q TFNG
 The clinic run by midwives had a higher death rate than the doctors' clinic. | F
 Semmelweis found the answer after the death of a colleague. | T

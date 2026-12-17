@@ -7,14 +7,14 @@ For several hundred years the technique remained in East Asia. Its journey westw
 
 Europeans at first distrusted the new material, considering it less durable than parchment, which was made from animal skin. Opinions changed when printing with movable type appeared in the fifteenth century. A single large Bible on parchment required the skins of about 170 calves; paper made mass production possible. Books became cheaper, literacy rose, and ideas began to travel faster than ever before.
 @V
-drawback = disadvantage or limitation
-damp = slightly wet
-soak = submerge in liquid until soft
-pulp = soft mashed plant fibre mixture
-fragment = small broken piece
-craft = skilled manual trade
-durable = long-lasting and hard to damage
-literacy = ability to read and write
+drawback = недостаток
+damp = влажный, сырой
+soak = замачивать
+pulp = бумажная масса, пульпа
+fragment = обрывок, фрагмент
+craft = ремесло
+durable = прочный, долговечный
+literacy = грамотность
 @Q TFNG
 Papyrus was well suited to wet weather. | F
 Cai Lun was the very first person to make paper. | F
@@ -36,14 +36,14 @@ The great oasis cities of Central Asia, among them Samarkand, Bukhara and Merv, 
 
 The overland trade declined after the fifteenth century. European sailors found sea routes to Asia, and ships could carry far more cargo than camels at a lower cost. The old cities lost much of their importance, although their magnificent buildings still attract visitors today.
 @V
-network = interconnected system of routes
-merchant = trader buying and selling goods
-caravan = group travelling together across deserts
-inn = roadside lodging for travellers
-oasis = fertile watered spot in desert
-commerce = large-scale trade activity
-scholar = academic expert or researcher
-cargo = goods carried by vehicle/animal
+network = сеть
+merchant = купец, торговец
+caravan = караван
+inn = постоялый двор
+oasis = оазис
+commerce = торговля
+scholar = учёный
+cargo = груз
 @Q TFNG
 The term 'Silk Road' was used by ancient Chinese traders. | F
 Most merchants completed the entire journey from China to the Mediterranean. | F
@@ -65,14 +65,14 @@ Around 1455 he completed his famous Bible, of which about 180 copies were printe
 
 The invention itself spread with extraordinary speed. By 1500 there were printing presses in more than 250 European towns, and millions of books had been produced. The effects were profound. Scientists could share accurate copies of their results, religious reformers could reach huge audiences, and ordinary languages such as German, French and English began to replace Latin in print. Some historians regard printing as the most important invention of the last thousand years.
 @V
-scribe = professional manuscript copyist
-goldsmith = skilled worker crafting gold items
-carve = cut designs into hard material
-movable type = reusable individual letter blocks
-impractical = unrealistic or inefficient in practice
-mould = hollow frame for shaping molten metal
-profit = make financial gain
-profound = deep and far-reaching
+scribe = писец, переписчик
+goldsmith = ювелир, золотых дел мастер
+carve = вырезать
+movable type = подвижные литеры
+impractical = непрактичный
+mould = форма для литья
+profit = получать прибыль
+profound = глубокий, значительный
 @Q TFNG
 Before Gutenberg, books in Europe were affordable for most people. | F
 Movable type had been tried in China before Gutenberg's time. | T
@@ -94,14 +94,14 @@ Most of the limestone was cut in quarries close by. The finer white stone for th
 
 The blocks were probably dragged on wooden sledges up ramps made of mud brick and rubble. A wall painting shows a man pouring water on the sand in front of a sledge; experiments have confirmed that wet sand cuts the force needed to pull a heavy load by about half.
 @V
-align = line up accurately with directions
-monument = ancient landmark structure
-crane = lifting machine for heavy loads
-excavation = careful archaeological digging
-labourer = worker doing heavy manual tasks
-quarry = open pit where stone is extracted
-sledge = wooden frame for dragging heavy stones
-ramp = sloped walkway for raising loads
+align = выравнивать
+monument = памятник, монумент
+crane = подъёмный кран
+excavation = раскопки
+labourer = рабочий
+quarry = каменоломня, карьер
+sledge = сани, волокуша
+ramp = пандус, наклонный настил
 @Q TFNG
 The Great Pyramid was the world's tallest man-made structure for about four thousand years. | T
 Herodotus saw the pyramid being built. | F
@@ -123,14 +123,14 @@ Britain's thirst created a problem: China would accept only silver in payment. T
 
 All true tea comes from one plant, Camellia sinensis. Whether it becomes green, oolong or black depends on how long the leaves are exposed to the air before they are dried. Today the largest producers are China and India, followed by Kenya and Sri Lanka, and around two billion people begin their day with a cup.
 @V
-legend = traditional story from the past
-monk = member of a religious order
-elaborate = detailed and intricate
-luxury = rare, expensive pleasure item
-smuggle = transport illegally across borders
-dependence = heavy reliance on another
-botanist = scientist who studies plants
-expose = leave open to outside conditions
+legend = легенда
+monk = монах
+elaborate = сложный, изысканный
+luxury = роскошь
+smuggle = провозить контрабандой
+dependence = зависимость
+botanist = ботаник
+expose = подвергать воздействию
 @Q TFNG
 Tea was originally used in China for medical purposes. | T
 The Japanese tea ceremony was invented by Dutch traders. | F
@@ -152,14 +152,14 @@ Accurate time was most urgently needed at sea. Sailors could find their latitude
 
 Even then every town kept its own local time, set by the sun. It was the railways that forced a change, since timetables were impossible without a common standard. Britain adopted a single railway time in the 1840s, and in 1884 an international conference divided the world into time zones based on the line through Greenwich in London.
 @V
-dusk = period just before nightfall
-device = tool or mechanical instrument
-drip = fall in steady small drops
-monastery = residence of religious monks
-pendulum = hanging weight swinging rhythmically
-latitude = distance north or south of equator
-longitude = distance east or west on globe
-voyage = long sea journey
+dusk = сумерки
+device = устройство
+drip = капать
+monastery = монастырь
+pendulum = маятник
+latitude = широта
+longitude = долгота
+voyage = морское путешествие
 @Q TFNG
 Sundials could be used in any weather. | F
 The first mechanical clocks were accurate to within a few seconds a day. | F
@@ -180,14 +180,14 @@ Although designed for military purposes, the roads soon carried merchants, offic
 
 After the empire collapsed in the fifth century, the roads were no longer maintained, and many were robbed of their stone for other buildings. Yet their routes survived. A number of modern European highways follow exactly the lines that Roman surveyors laid out two thousand years ago.
 @V
-paved = surfaced with flat fitted stones
-milestone = roadside marker showing distance
-march = walk steadily together like soldiers
-trench = long narrow dug channel
-gravel = coarse crushed stone layer
-ditch = drainage channel along a road
-maintain = keep in good working order
-surveyor = specialist measuring land and routes
+paved = мощёный
+milestone = мильный камень, веха
+march = маршировать
+trench = траншея, ров
+gravel = гравий
+ditch = канава
+maintain = поддерживать в порядке, обслуживать
+surveyor = землемер, геодезист
 @Q TFNG
 The Appian Way connected Rome with southern Italy. | T
 Roman roads usually curved around hills. | F
@@ -209,14 +209,14 @@ Medieval European maps were often religious pictures rather than practical guide
 
 Today satellites photograph every corner of the planet, and digital maps are updated daily. Yet a map is still a selection. Someone decides what to show and what to leave out, and those choices shape how we imagine the world.
 @V
-tablet = flat clay writing slab
-disc = flat circular shape
-abandon = give up using completely
-sphere = round three-dimensional globe
-grid = network of crossing coordinate lines
-preserve = keep accurate proportions intact
-distortion = bending or stretching of real shapes
-equator = imaginary line circling Earth's middle
+tablet = табличка
+disc = диск
+abandon = отказываться, бросать
+sphere = сфера, шар
+grid = сетка
+preserve = сохранять
+distortion = искажение
+equator = экватор
 @Q YNNG
 Mapmakers have generally tended to put their own country at the centre. | Y
 Medieval European maps were helpful for people travelling by sea. | N
@@ -238,14 +238,14 @@ Because everyone needed it, salt was an ideal thing to tax. Chinese emperors con
 
 Salt also created wealth. The city of Venice grew rich partly through its salt trade, and in West Africa caravans carried slabs of salt across the Sahara to Timbuktu, where it was at times exchanged for gold. Things changed in the nineteenth and twentieth centuries. New drilling methods revealed vast underground deposits, while canning and freezing reduced the need for salted food. Today the bulk of the salt produced worldwide is used not in kitchens but in the chemical industry and for melting ice on roads.
 @V
-scarce = hard to obtain; in short supply
-refrigeration = artificial chilling to keep food fresh
-preserve = treat food to stop spoiling
-allowance = regular payment or ration
-grievance = unfair complaint causing resentment
-monopoly = exclusive state/company control
-slab = thick rectangular cut block
-deposit = natural underground mineral layer
+scarce = дефицитный, редкий
+refrigeration = охлаждение
+preserve = консервировать, сохранять
+allowance = денежное довольствие
+grievance = недовольство, жалоба
+monopoly = монополия
+slab = плита, брусок
+deposit = залежь, месторождение
 @Q TFNG
 In the past, salt was used to stop food from going bad. | T
 The word 'salary' is connected with payments made to Roman soldiers. | T
@@ -267,14 +267,14 @@ Light was as much of a challenge as structure. Early lamps burned coal, candles 
 
 For centuries lighthouses were looked after by keepers, who lived in isolation for weeks on end. Automation has made the job disappear. Satellite navigation has reduced the need for lighthouses, yet most remain in service as a backup.
 @V
-harbour = sheltered port for ships
-wreck = destroy a ship at sea
-swept away (sweep away) = washed off cleanly by strong force
-interlocking = fitted tightly together like puzzle pieces
-trunk = main vertical wooden tree stem
-lens = curved glass focusing light
-beam = narrow focused ray of light
-isolation = state of being alone and remote
+harbour = гавань
+wreck = разбивать (судно); крушение
+swept away (sweep away) = сметать, уносить
+interlocking = сцепляющийся
+trunk = ствол
+lens = линза
+beam = луч
+isolation = изоляция, уединение
 @Q TFNG
 The Pharos of Alexandria was destroyed by fire. | F
 Henry Winstanley died in the lighthouse he had built. | T

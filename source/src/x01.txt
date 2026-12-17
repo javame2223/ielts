@@ -6,10 +6,10 @@ The economic value of this labour is enormous. Farmers of crops such as apples, 
 
 It should also be remembered that the honeybee is only one of some 20,000 species of bee. Most of the others are solitary and make no honey, but many are excellent pollinators. Bumblebees, for instance, can shake pollen loose from tomato flowers by vibrating their bodies, something honeybees cannot do. Studies comparing fields in several countries have found that harvests are larger where wild bees are abundant, even when hives are present. Wild species, however, are harder to count than managed hives, and their decline has attracted far less publicity.
 @V
-larvae = immature wingless stage of insects
-drone = male bee doing no work
-orchard = land planted with fruit trees
-solitary = living alone rather than in groups
+larvae = личинки
+drone = трутень
+orchard = фруктовый сад
+solitary = одиночный
 @Q TFNG
 Most of the bees in a hive are male. | F
 A worker bee does the same job throughout its life. | F
@@ -26,10 +26,10 @@ Reefs also suffer from pressures closer to home. Fertiliser and soil washed off 
 
 Fortunately, reefs have a remarkable ability to renew themselves if they are given the chance. On a few nights each year, usually shortly after a full moon, the corals over a wide area release their eggs at almost exactly the same moment, filling the water with what divers describe as an underwater snowstorm. The young that result drift for days or weeks before settling on a hard surface to begin a new colony. Reefs in protected zones, where fishing is banned, have been shown to recover from bleaching considerably faster than those outside.
 @V
-dissolve = break down slowly in liquid
-smother = cover completely and choke growth
-shatter = break suddenly into tiny pieces
-drift = float slowly carried by water
+dissolve = растворяться
+smother = душить, заглушать
+shatter = разбивать вдребезги
+drift = дрейфовать
 @Q MATCH
 a comparison between reefs inside and outside protected areas | F
 damage caused by visitors | E
@@ -47,10 +47,10 @@ Octopuses kept in laboratories show marked individual differences, which their k
 
 What makes all this so intriguing is the evolutionary distance involved. The last ancestor shared by humans and octopuses was probably a small worm-like creature that lived about 600 million years ago. Complex brains therefore evolved twice, quite independently. Many biologists believe that the octopus became clever after its ancestors lost their protective shell. A soft body with no armour is an easy meal, so survival depended on hiding, escaping and outwitting predators.
 @V
-shelter = safe covered place for protection
-bold = confident and not easily frightened
-squirt = shoot liquid in a thin stream
-armour = hard outer protective body covering
+shelter = укрытие
+bold = смелый
+squirt = брызгать струёй
+armour = броня, панцирь
 @Q TFNG
 The coconut shells slowed the octopuses down while they were carrying them. | T
 The two people in the Seattle experiment wore different clothes. | F
@@ -68,10 +68,10 @@ The reason for these exhausting journeys is food. The far north offers an enormo
 
 Birds also save energy by the way they fly. Geese and cranes travel in a V-shaped formation, in which each bird gains lift from the air disturbed by the wings of the one in front; the leader, which works hardest, changes regularly. Many small birds migrate at night, when the air is cooler and calmer and there are fewer hawks about. Height is no obstacle either. Bar-headed geese cross the Himalayas on their way between Central Asia and India, at altitudes where a human climber would struggle to breathe.
 @V
-spear = long pointed hunting or fighting weapon
-fuel = stored energy source for movement
-departure = act of leaving on a journey
-altitude = height above sea level
+spear = копьё
+fuel = топливо
+departure = отправление
+altitude = высота (над уровнем моря)
 @Q SHORT
 In which country was the stork with the spear found? | Germany
 What do migrating birds use as fuel? | fat/stored fat
@@ -88,10 +88,10 @@ The explosion of Krakatoa, an island volcano in Indonesia, in August 1883 showed
 
 Even a modest eruption can disrupt modern life. In April 2010 a volcano beneath a glacier in Iceland produced a plume of fine ash that drifted over Europe. Because such ash can melt inside jet engines and stop them, most of the continent's airspace was closed for six days. About 100,000 flights were cancelled and millions of passengers were stranded, although nobody was hurt.
 @V
-runny = thin and flowing easily like liquid
-sticky = thick and tending to stick
-blast = sudden loud violent explosion
-plume = rising column of smoke or ash
+runny = жидкий, текучий
+sticky = вязкий, липкий
+blast = взрыв
+plume = столб, шлейф
 @Q TFNG
 Lava flows in Hawaii usually move too fast for people to escape. | F
 The sound of Krakatoa's explosion was heard thousands of kilometres away. | T
@@ -108,10 +108,10 @@ Since plants cannot grow without light, almost everything that lives in the deep
 
 Deep-sea animals cope with the pressure in a simple way. Their bodies contain no air spaces that could be squeezed, and their tissue is largely water, which can hardly be compressed. Brought quickly to the surface, many of them lose their shape altogether. Some grow to remarkable sizes. The giant squid, which can exceed twelve metres in length, was known for centuries only from dead specimens washed ashore; it was not filmed alive in its natural home until 2012.
 @V
-formidable = impressive and extremely difficult
-descent = downward journey to lower depth
-scavenger = animal feeding on dead remains
-specimen = individual example studied by scientists
+formidable = грандиозный, очень трудный
+descent = спуск, погружение
+scavenger = падальщик
+specimen = экземпляр, образец
 @Q SHORT
 What was the name of the vessel used in the 1960 dive? | Trieste
 How long did the two men stay on the seabed? | twenty minutes/20 minutes
@@ -128,10 +128,10 @@ Far more common than total loss of sleep is mild, continual shortage, and its ef
 
 The timing of sleep is governed by an internal clock in the brain, which runs on a cycle of roughly twenty-four hours and is reset each morning by daylight. This clock is not the same for everyone, and it changes with age. During adolescence it shifts later, so that teenagers genuinely find it hard to fall asleep early and to wake early. Some schools in the United States that moved their first lesson to a later hour have reported better attendance and higher marks.
 @V
-irritable = easily annoyed or made angry
-alert = wide awake and paying attention
-adolescence = stage between childhood and adulthood
-attendance = presence at school or events
+irritable = раздражительный
+alert = бодрый, внимательный
+adolescence = подростковый возраст
+attendance = посещаемость
 @Q TFNG
 Randy Gardner suffered permanent damage as a result of his experiment. | F
 Tired people usually recognise how badly they are performing. | F
@@ -148,10 +148,10 @@ For the plants and animals of the shore, the tide is the main fact of life. The 
 
 People who misjudge the tide can pay heavily. When Julius Caesar landed in Britain in 55 BC, his soldiers, who were used to the almost tideless Mediterranean, pulled their ships onto the beach. A few nights later a spring tide combined with a storm filled the ships with water and smashed many of them. Even today, rescue services are regularly called out to walkers who have been cut off by water rising behind them across flat sands.
 @V
-friction = force resisting two rubbing surfaces
-fossil = ancient remains preserved in rock
-shell = hard protective outer animal covering
-misjudge = estimate wrongly or misunderstand risks
+friction = трение
+fossil = ископаемое, окаменелость
+shell = раковина
+misjudge = неверно оценить
 @Q GAP
 Tidal friction is gradually slowing the Earth's ____ . | rotation
 Evidence about the length of ancient days comes from fossil ____ . | corals
@@ -168,10 +168,10 @@ The secret of the plant's rapid growth lies underground. Bamboo spreads by means
 
 Bamboo is also eaten. The young shoots are a popular vegetable across East Asia, although most kinds must be boiled first to remove bitter, mildly poisonous substances. For the giant panda, bamboo is practically the whole menu. Because the plant contains so little nourishment, an adult panda has to eat for as long as twelve hours a day, consuming more than twelve kilograms of leaves and stems.
 @V
-grove = small group of trees growing together
-shoot = new young stem growing upward
-erosion = gradual wearing away of soil
-nourishment = food needed for healthy growth
+grove = роща
+shoot = побег, росток
+erosion = эрозия
+nourishment = питательность, питание
 @Q TFNG
 Edison used bamboo from Japan in his electric lamps. | T
 A bamboo shoot becomes thicker every year. | F
@@ -188,10 +188,10 @@ The hippocampus can also change with use. To obtain a licence, London taxi drive
 
 Ordinary people can improve their memories considerably with technique. The oldest method, attributed to the Greek poet Simonides, is to imagine a familiar building and place the items to be remembered in different rooms; to recall them, one simply takes a walk through the building in the mind. Competitors in modern memory championships use this approach to memorise the order of a pack of playing cards in under half a minute. Tests suggest that such people are not born with unusual brains: they have simply trained.
 @V
-surgeon = doctor trained to perform operations
-recollection = memory of a past event
-layout = way streets or areas are arranged
-attribute = credit as created by someone
+surgeon = хирург
+recollection = воспоминание
+layout = расположение, планировка
+attribute = приписывать
 @Q TFNG
 The operation on Henry Molaison failed to help his epilepsy. | F
 After the operation, Molaison was still able to learn new physical skills. | T

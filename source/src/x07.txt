@@ -6,10 +6,10 @@ Now that work can be done from anywhere, some people have asked why it should be
 
 Technology has also made it harder to stop working. When the office is a laptop, messages arrive in the evening and at weekends, and many employees feel obliged to answer. In 2017 France gave workers in larger companies a legal 'right to disconnect', requiring employers to agree hours during which staff need not reply, and several other countries have followed. Some firms have gone in the opposite direction, installing software that records every keystroke of employees working at home.
 @V
-coined (coin) = invented a brand new word
-nomad = person moving frequently without fixed home
-rents (rent) = regular payments for using property
-disconnect = stop checking work messages after hours
+coined (coin) = придумать (слово)
+nomad = кочевник
+rents (rent) = арендная плата
+disconnect = отключаться
 @Q TFNG
 Jack Nilles's first trial of telecommuting continued for many years. | F
 Estonia was the first country to offer a visa for digital nomads. | T
@@ -26,10 +26,10 @@ Small communities can be overwhelmed almost overnight when an image spreads on s
 
 There is a wider cost as well. A detailed study published in 2018 calculated that tourism is responsible for about eight per cent of the world's emissions of greenhouse gases, several times more than earlier estimates, once flights, hotels, food and shopping are all included. Air travel is the largest element, and it is growing faster than engineers can make aircraft more efficient.
 @V
-immune = completely protected or unaffected by something
-summit = highest top point of a mountain
-ridge = long narrow edge along a mountain
-overwhelmed (overwhelm) = flooded by more people than manageable
+immune = защищённый, невосприимчивый
+summit = вершина
+ridge = гребень (горы)
+overwhelmed (overwhelm) = перегружать, захлёстывать
 @Q TFNG
 Climbers near the summit of Everest in 2019 had to wait in a long queue. | T
 Most visitors to Hallstatt stay for several days. | F
@@ -46,10 +46,10 @@ Some of the most effective advertising does not look like advertising at all. In
 
 Children are a particular concern. Research shows that most children under about eight do not understand that an advertisement is trying to sell them something; they take its claims as simple information. For this reason Sweden prohibited television advertising aimed at children under twelve in 1991, and several other countries restrict the marketing of sweets and fast food to the young.
 @V
-subscription = regular payment to receive a service
-bargain = item bought for unusually good value
-tempts (tempt) = attracts someone into doing something
-restrict = place official limits on something
+subscription = подписка
+bargain = выгодная покупка
+tempts (tempt) = заманивать, соблазнять
+restrict = ограничивать
 @Q TFNG
 Most students chose the subscription to the printed edition alone. | F
 The best-known sweet company agreed to have its product shown in E.T. | F
@@ -66,10 +66,10 @@ Interest in a shorter week revived in the 2010s. Between 2015 and 2019 the city 
 
 A different version of the idea is to keep the same hours but pack them into fewer days. In 2022 Belgium gave employees the right to ask to work their full week in four long days instead of five. Critics observe that a ten-hour day is tiring and may be difficult for parents, and that this arrangement, unlike a true reduction, gives workers no extra time of their own.
 @V
-laboured (labour) = worked long and physically hard
-nursery = daytime care place for small children
-reduction = decrease in size or amount
-trade union = association defending workers and pay
+laboured (labour) = трудиться
+nursery = ясли, детский сад
+reduction = сокращение
+trade union = профсоюз
 @Q TFNG
 Keynes's prediction about working hours has come true. | F
 Staff in the Icelandic trials were paid the same as before. | T
@@ -86,10 +86,10 @@ Instant coffee itself was the answer to a problem of oversupply. In the 1930s Br
 
 The substance that gives coffee its appeal is, from the plant's point of view, a poison. Caffeine paralyses insects that try to eat the leaves and seeds. In the human brain it has a milder effect, blocking the chemical signal that makes us feel tired. Because the body needs five or six hours to remove half of a dose, a cup drunk in the late afternoon can still disturb sleep at midnight. For most healthy adults, up to about four cups a day is considered harmless.
 @V
-blend = mixture of different varieties combined
-soluble = able to dissolve easily in water
-rations (ration) = fixed food supplies issued to soldiers
-dose = measured single amount of a substance
+blend = смесь
+soluble = растворимый
+rations (ration) = паёк
+dose = доза
 @Q TFNG
 Robusta contains less caffeine than arabica. | F
 Instant coffee was developed because Brazil had more coffee than it could sell. | T
@@ -106,10 +106,10 @@ All such services depend on trust between strangers, and the usual tool for buil
 
 It is worth remembering that sharing was normal long before the internet. Farmers in a village commonly owned a plough or a threshing machine in common, and the public library, perhaps the most successful sharing institution ever devised, has been lending books at no charge for well over a century.
 @V
-activist = person campaigning actively for social change
-rating = score showing quality or user trust
-award = officially give a score or prize
-devised (devise) = invented or carefully planned
+activist = активист
+rating = рейтинг, оценка
+award = присуждать, выставлять
+devised (devise) = придумывать, разрабатывать
 @Q TFNG
 Most of the white bicycles in Amsterdam were still in use after a year. | F
 Bicycle sharing in China resulted in huge numbers of abandoned bicycles. | T
@@ -126,10 +126,10 @@ Jakarta, the capital of Indonesia, faces a still stranger difficulty: it is sink
 
 At the other extreme stands Tokyo, proof that enormous size need not mean disorder. Its railways carry some forty million passengers a day, and the average delay on the high-speed lines is measured in seconds. Crime is low, the streets are clean, and because rules on building are relatively relaxed, the supply of housing has kept pace with demand, so that homes cost less than in London or New York.
 @V
-lagoon = shallow coastal water separated from sea
-poles (pole) = tall wooden posts supporting raised houses
-sinking (sink) = dropping gradually below sea level
-disorder = lack of order or chaotic state
+lagoon = лагуна
+poles (pole) = свая, шест
+sinking (sink) = опускаться, тонуть
+disorder = беспорядок
 @Q TFNG
 The population of Lagos is known precisely. | F
 Jakarta is sinking because water is being pumped from beneath the ground. | T
@@ -146,10 +146,10 @@ Some companies have profited from the lesson. When a large manufacturer reduced 
 
 Making choices also seems to be tiring in itself. A study of more than a thousand decisions by judges considering whether to release prisoners early found that a prisoner's chances were best at the beginning of the day and immediately after a meal break, at about sixty-five per cent, and sank steadily to almost nothing just before the next break. Saying no was the easier option for a weary mind. Several well-known business leaders and politicians claim to wear the same style of clothes every day for precisely this reason, to save their energy for decisions that matter.
 @V
-fund = pool of money invested for savers
-range = complete selection of products offered
-judge = official deciding legal cases in court
-weary = mentally or physically tired out
+fund = фонд
+range = ассортимент
+judge = судья
+weary = усталый
 @Q TFNG
 More employees joined savings plans when a large number of funds was offered. | F
 The shampoo manufacturer's sales rose after it reduced the number of varieties. | T
@@ -166,10 +166,10 @@ That last point is crucial. When researchers ask volunteers how they began, the 
 
 Economists have tried to put a figure on all this unpaid effort by calculating what it would cost to employ people to do the same work. Estimates for a country such as Britain run to tens of billions of pounds a year. The exercise has a political edge. When public budgets are cut, there is a temptation to hand services over to volunteers; several hundred British public libraries are now staffed entirely by unpaid local residents. Critics welcome their dedication but fear that it makes the loss of professional librarians permanent.
 @V
-consistent = staying steady and unchanging over time
-conversely = on the opposite side or view
-budget = money planned for public spending
-dedication = strong loyal commitment to a cause
+consistent = устойчивый, последовательный
+conversely = наоборот
+budget = бюджет
+dedication = преданность делу
 @Q TFNG
 People without jobs volunteer more than those in full-time work. | F
 Most volunteers started because someone asked them personally. | T
@@ -186,10 +186,10 @@ In the United States, cooperatives brought electricity to the countryside. In th
 
 The cooperative principle is even applied in professional sport. FC Barcelona is not owned by a wealthy individual or a company but by well over a hundred thousand members, who pay a yearly fee and elect the club's president. In Germany a rule requires that members hold a majority of the votes in nearly every professional football club, which is one reason why ticket prices there have remained lower than in England.
 @V
-dairy = producing milk and milk products
-market = advertise and sell goods commercially
-elect = choose a leader by voting
-majority = more than half of a group
+dairy = молочный
+market = сбывать, продавать
+elect = избирать
+majority = большинство
 @Q TFNG
 Before 1946 the Gujarat farmers could choose between many buyers. | F
 Private companies were eager to supply electricity to American farms. | F

@@ -7,14 +7,14 @@ There are further benefits. Food grown where it is eaten does not need to be tra
 
 Critics are not convinced that vertical farms can feed cities. The lamps and climate control consume a great deal of electricity, and several well-funded companies have gone bankrupt because of energy costs. Moreover, the crops that grow well indoors are leafy vegetables, which supply few calories. Wheat, rice and maize, the staple foods of humanity, need far too much space and light to be grown this way at a reasonable price. Urban farms may add welcome freshness to city diets, but the countryside will remain essential.
 @V
-plot = small area of ground
-disused = abandoned and no longer operating
-stack = arrange in vertical layers
-nutrient = mineral food needed by plants
-sealed = closed airtight against outside
-drought = prolonged lack of rainfall
-bankrupt = unable to pay debts
-staple = essential everyday food crop
+plot = участок земли
+disused = заброшенный, неиспользуемый
+stack = складывать ярусами
+nutrient = питательное вещество
+sealed = герметичный
+drought = засуха
+bankrupt = обанкротившийся
+staple = основной (продукт питания)
 @Q TFNG
 Vertical farms grow plants in soil brought from the countryside. | F
 Crops in vertical farms are protected from bad weather. | T
@@ -36,14 +36,14 @@ The consequences reach far beyond the forest itself. Tropical forests contain mo
 
 There are some encouraging signs. Satellite monitoring now allows illegal clearing to be spotted within days. Costa Rica, which pays landowners to protect trees, has doubled its forest cover since the 1980s. Consumers have a role too, since several large companies have promised, under public pressure, to buy only products that are not linked to deforestation.
 @V
-shrink = become noticeably smaller
-clear = remove trees from land
-cattle = cows raised for beef/dairy
-logging = commercial cutting down of timber
-settler = person establishing farms in new land
-rot = decompose naturally
-moisture = water vapour and wetness in air
-monitoring = continuous tracking via sensors/satellites
+shrink = сокращаться
+clear = расчищать, вырубать
+cattle = крупный рогатый скот
+logging = заготовка леса
+settler = поселенец
+rot = гнить
+moisture = влага
+monitoring = наблюдение, мониторинг
 @Q TFNG
 Forests are disappearing most rapidly in tropical regions. | T
 Most South American soya is eaten by local people. | F
@@ -67,14 +67,14 @@ The harm to wildlife is well documented. Turtles mistake plastic bags for jellyf
 
 Cleaning the open ocean is extremely difficult, so most specialists believe efforts should focus on stopping plastic at its source, by improving waste collection in coastal cities and reducing throwaway packaging.
 @V
-dump = site where waste is piled
-overboard = thrown off a ship into sea
-debris = scattered broken waste fragments
-misleading = giving a false impression
-decay = break down chemically over time
-entangle = get trapped and twisted around
-swallow = ingest down the throat
-packaging = wrapping and containers for goods
+dump = свалка
+overboard = за борт
+debris = мусор, обломки
+misleading = вводящий в заблуждение
+decay = разлагаться
+entangle = запутывать(ся)
+swallow = глотать
+packaging = упаковка
 @Q TFNG
 Most plastic in the sea was originally thrown from ships. | F
 The Great Pacific Garbage Patch is a solid island of rubbish. | F
@@ -96,14 +96,14 @@ The results are visible in many regions. Great rivers such as the Colorado and t
 
 Solutions exist, but none is simple. Drip irrigation, which delivers water directly to the roots of plants, can cut a farm's use by half compared with flooding fields. Cities lose a great deal through leaking pipes, in some cases a third or more of their supply. Removing salt from seawater is technically possible but remains expensive. Many economists argue that water is wasted mainly because it is priced too low, although raising the price of something so essential is politically difficult.
 @V
-glacier = slow-moving mass of ancient ice
-fraction = very small share of total
-household = domestic home unit
-consumer = person buying and using goods
-reserve = stored underground supply
-severe = extreme and damaging
-irrigation = artificial watering of farmland
-leak = escape accidentally from pipes
+glacier = ледник
+fraction = доля, часть
+household = домохозяйство
+consumer = потребитель
+reserve = запас
+severe = серьёзный, суровый
+irrigation = орошение
+leak = протекать; утечка
 @Q TFNG
 Most of the world's fresh water is found in rivers and lakes. | F
 Farming uses more water than industry and households combined. | T
@@ -125,14 +125,14 @@ Increasingly, turbines are being built out at sea. Offshore winds are more power
 
 Wind power has drawbacks. Its output varies with the weather, so other sources or storage are needed for calm days. Turbines kill birds and bats, though studies indicate that the numbers are far smaller than those killed by cats or by collisions with buildings. Old blades, made of materials that are hard to recycle, often end up buried in the ground. Nevertheless, wind now provides more than half of Denmark's electricity, and its share is rising steadily worldwide.
 @V
-mill = early wind-driven grinding tower
-invest = put capital money into projects
-blade = long turning wing on a turbine
-quadruple = multiply by four times
-offshore = located in sea away from coast
-foundation = heavy base anchoring a structure
-anchor = fasten securely to the seabed
-collision = violent impact between two objects
+mill = мельница
+invest = инвестировать
+blade = лопасть
+quadruple = увеличивать в четыре раза
+offshore = морской, в открытом море
+foundation = фундамент
+anchor = закреплять якорем
+collision = столкновение
 @Q TFNG
 Wind was first used to generate electricity in the 1970s. | F
 Turbine blades can be longer than the wings of big aeroplanes. | T
@@ -153,14 +153,14 @@ In 1995, after years of argument, biologists brought fourteen wolves from Canada
 
 The story has become a famous example of what ecologists call a trophic cascade, in which a change at the top of the food chain flows down through every level. Some scientists warn that it has been simplified: milder winters, drought and hunting outside the park also affected the elk. Even so, few now doubt that large predators shape the landscapes they live in. Farmers near the park, whose sheep and cattle are sometimes attacked, remain less enthusiastic.
 @V
-pest = animal damaging crops or habitats
-pack = hunting group of wolves
-multiply = increase rapidly in numbers
-dam = barrier built across a stream
-pond = small calm body of water
-trap = hold back and slow down
-cascade = chain reaction of ecosystem effects
-landscape = visible natural terrain features
+pest = вредитель
+pack = стая
+multiply = размножаться
+dam = плотина
+pond = пруд
+trap = загонять в ловушку
+cascade = каскад
+landscape = ландшафт
 @Q TFNG
 Wolves were deliberately removed from Yellowstone. | T
 After the wolves disappeared, the number of beavers rose. | F
@@ -182,14 +182,14 @@ Today almost all of the world's glaciers are retreating. Photographs taken a cen
 
 The loss matters to people far from the mountains. Glaciers act as natural reservoirs, storing water in winter and releasing it in the dry summer months when rivers would otherwise run low. Hundreds of millions of people in South and Central Asia depend on rivers fed by the ice of the Himalayas and neighbouring ranges, including the Amu Darya and the Syr Darya. As glaciers shrink, river flow first increases, sometimes causing floods, and then declines permanently. Melting land ice also adds to the rise in sea level, which threatens low-lying coasts and islands.
 @V
-compress = press tightly together under weight
-dense = tightly packed together
-ice sheet = vast continental mass of ice
-sculptor = force carving rock surfaces
-basin = natural hollow filled by lake
-retreat = shrink backwards upslope
-sensitive = reacting quickly to tiny changes
-reservoir = artificial lake storing fresh water
+compress = сжимать
+dense = плотный
+ice sheet = ледяной щит
+sculptor = скульптор
+basin = котловина, бассейн
+retreat = отступать
+sensitive = чувствительный
+reservoir = водохранилище, резервуар
 @Q TFNG
 Glaciers generally move several metres each day. | F
 Norway's fjords were formed by glaciers. | T
@@ -213,14 +213,14 @@ Wildlife suffers as well. Birds in cities sing at a higher pitch or at night in 
 
 Remedies are available. Quieter road surfaces, lower speed limits, barriers and better insulation in buildings all make a difference. Electric vehicles are quieter at low speeds, although at higher speeds most traffic noise comes from tyres rather than engines.
 @V
-underestimate = judge to be less harmful than real
-trace = slight evidence or sign
-dismiss = reject as unimportant
-exposure = contact with loud sound over time
-vulnerable = easily harmed or disrupted
-pitch = highness or lowness of sound
-interfere = disrupt normal natural signals
-insulation = material blocking sound or heat
+underestimate = недооценивать
+trace = след
+dismiss = отмахиваться, не принимать всерьёз
+exposure = воздействие
+vulnerable = уязвимый
+pitch = высота (звука)
+interfere = мешать
+insulation = изоляция
 @Q YNNG
 Noise deserves to be taken more seriously than it usually is. | Y
 Noise affects the body only when a person is awake. | N
@@ -242,14 +242,14 @@ Human beings are affected too. Light in the evening reduces the body's productio
 
 Unlike most forms of pollution, this one is easy to reverse. Much outdoor lighting is simply wasted, shining upwards or sideways rather than down onto the ground. Lamps that are shielded, dimmed late at night or fitted with motion sensors save energy and money as well as darkness. A growing number of regions have been declared dark-sky reserves, where lighting is strictly controlled and visitors come specifically to see the stars.
 @V
-pale = faint and weak in brightness
-scatter = bounce light in many directions
-observatory = scientific centre housing telescopes
-evolve = develop gradually across generations
-hatch = emerge from eggs
-illuminated = lit up artificially
-exhausted = completely drained of energy
-shield = cover to block stray upward light
+pale = бледный
+scatter = рассеивать(ся)
+observatory = обсерватория
+evolve = эволюционировать, развиваться
+hatch = вылупляться
+illuminated = освещённый
+exhausted = обессиленный
+shield = экранировать, прикрывать
 @Q TFNG
 Most people in Europe are unable to see the Milky Way from home. | T
 Baby turtles naturally move away from bright light. | F
@@ -271,14 +271,14 @@ There is a human cost too. Most clothes are sewn in low-wage countries, often in
 
 Less than one per cent of the material in old clothes is recycled into new ones, and much of what is donated to charity is shipped abroad and eventually dumped. Campaigners therefore urge shoppers to buy fewer, better items, to repair them and to choose second-hand. Some governments are considering making brands pay for the waste they generate.
 @V
-garment = individual piece of clothing
-transform = completely change the structure of
-fibre = thin thread-like textile material
-dye = add colour chemically to cloth
-sew = stitch fabric pieces together
-wage = regular worker pay
-collapse = cave in suddenly
-donate = give away free for charity
+garment = предмет одежды
+transform = преобразовывать, менять
+fibre = волокно
+dye = красить (ткань)
+sew = шить
+wage = заработная плата
+collapse = обрушиться
+donate = жертвовать, отдавать
 @Q TFNG
 Clothes are now worn fewer times than in the past before being discarded. | T
 Polyester is produced from a natural plant. | F

@@ -7,14 +7,14 @@ No single cause has been identified. Most researchers now believe that several p
 
 There is some reason for optimism. Several countries have restricted the most harmful pesticides, and farmers are being paid to plant strips of wild flowers along the edges of their fields. City residents are helping too: urban hives on rooftops often do surprisingly well, because gardens and parks offer a wide range of flowers throughout the year.
 @V
-nectar = sweet flower liquid
-pollination = pollen transfer to fertilise plants
-vanish = disappear suddenly
-hive = bee nest structure
-parasite = organism living off another
-pesticide = chemical killing crop pests
-navigate = find and steer a route
-meadow = grassy field of wildflowers
+nectar = нектар
+pollination = опыление
+vanish = исчезать
+hive = улей
+parasite = паразит
+pesticide = пестицид
+navigate = ориентироваться, находить путь
+meadow = луг
 @Q TFNG
 Honeybees are responsible for all of the pollination that food crops require. | F
 When colonies collapsed, large numbers of dead bees were usually found close to the hive. | F
@@ -36,14 +36,14 @@ The partnership is fragile, however. When sea temperatures rise by just one or t
 
 Reefs matter to people as well as to fish. They protect coastlines by breaking the force of waves, and hundreds of millions of people rely on them for food or for income from tourism. Scientists are now experimenting with growing heat-resistant corals in nurseries and planting them on damaged reefs. Such projects are promising, but most experts agree that they cannot succeed unless the warming of the oceans is slowed.
 @V
-marine = related to the sea
-skeleton = hard internal support frame
-accumulate = build up over time
-algae = tiny aquatic photosynthetic organisms
-shallow = having little depth
-fragile = easily damaged or broken
-expel = force out from within
-bleaching = loss of colour in stressed coral
+marine = морской
+skeleton = скелет
+accumulate = накапливаться
+algae = водоросли
+shallow = мелкий, неглубокий
+fragile = хрупкий
+expel = выбрасывать, изгонять
+bleaching = обесцвечивание
 @Q TFNG
 Coral reefs occupy a very small proportion of the sea bed. | T
 Polyps are a type of plant. | F
@@ -65,14 +65,14 @@ Octopuses are also masters of disguise. Special cells in the skin allow them to 
 
 Perhaps the most surprising fact is how short their lives are. Most species live for only one or two years, and they grow up without any contact with their parents. Unlike apes or dolphins, therefore, an octopus cannot learn from older animals. Everything it knows, it has discovered alone, which makes its intelligence all the more remarkable.
 @V
-relative = member of the same family/group
-secure = safe and firmly protected
-neuron = nerve cell transmitting signals
-squeeze = push through a narrow gap
-beak = hard pointed mouthpart
-disguise = appearance hiding true identity
-texture = surface feel or pattern
-remarkable = unusually impressive
+relative = родственник
+secure = надёжный, безопасный
+neuron = нейрон
+squeeze = протискиваться
+beak = клюв
+disguise = маскировка
+texture = текстура, фактура
+remarkable = поразительный
 @Q TFNG
 Octopuses are closely related to snails. | T
 Most of an octopus's neurons are found in its brain. | F
@@ -94,14 +94,14 @@ Birds can also detect the Earth's magnetic field, although exactly how they do s
 
 Migration is risky. Storms, hunger and predators kill many birds on the way, and human activity has added new dangers. Brightly lit cities confuse birds that fly at night, and the wetlands where they stop to rest and feed are disappearing. Protecting these stopover sites, researchers say, is as important as protecting the places where birds nest.
 @V
-breeding grounds = places where animals reproduce
-astonishing = extremely surprising or impressive
-steer = guide or direct movement
-orient = find direction relative to surroundings
-detect = sense or discover something hidden
-landmark = prominent feature used for navigation
-predator = animal that hunts others
-wetland = marsh or flooded land habitat
+breeding grounds = места гнездования
+astonishing = поразительный
+steer = держать курс, управлять
+orient = ориентироваться
+detect = обнаруживать, улавливать
+landmark = ориентир
+predator = хищник
+wetland = водно-болотное угодье
 @Q TFNG
 The bar-tailed godwit rests on the water during its Pacific crossing. | F
 Birds rely on a single method of navigation. | F
@@ -123,14 +123,14 @@ Given such dangers, it may seem surprising that hundreds of millions of people c
 
 Today scientists can often tell when an eruption is approaching. They measure small earthquakes, changes in the shape of the mountain and the gases escaping from it. Prediction is still far from exact, but timely warnings have saved many thousands of lives in recent decades.
 @V
-crust = Earth's solid outer shell
-molten = melted by extreme heat
-erupt = burst out violently (volcano)
-catastrophic = causing massive sudden damage
-bury = cover completely under debris/earth
-fertile = rich in nutrients for crops
-slope = slanted side of a mountain/hill
-prediction = forecast of a future event
+crust = кора (земная)
+molten = расплавленный
+erupt = извергаться
+catastrophic = катастрофический
+bury = погребать, засыпать
+fertile = плодородный
+slope = склон
+prediction = прогноз, предсказание
 @Q TFNG
 Most volcanoes are located in the middle of tectonic plates. | F
 About fifty volcanoes erupt on land in an average year. | T
@@ -152,14 +152,14 @@ Many deep-sea creatures produce their own light, an ability called bioluminescen
 
 The deep ocean is no longer beyond human reach. Plastic waste has been found in its deepest trenches, and companies now hope to mine the seabed for metals used in batteries. Many biologists argue that this should not begin until we know far more about what lives there.
 @V
-fade = gradually grow weaker or dimmer
-dim = faint and not bright
-crush = flatten or break by heavy pressure
-assume = accept as true without proof
-hot spring = geothermal vent of heated water
-prey = animal hunted for food
-scarce = rare and insufficient in supply
-trench = deep, narrow ocean depression
+fade = тускнеть, угасать
+dim = тусклый
+crush = раздавить
+assume = предполагать
+hot spring = горячий источник
+prey = добыча
+scarce = скудный, редкий
+trench = впадина, жёлоб
 @Q TFNG
 The ocean floor has been mapped in greater detail than Mars. | F
 There is no light at all below 1,000 metres. | T
@@ -181,14 +181,14 @@ Sleep is essential for memory as well. Studies show that people who sleep after 
 
 Most adults need between seven and nine hours a night, although teenagers need more. Yet in many countries people are sleeping less than they did fifty years ago. Artificial light is partly responsible. The blue light from phone and computer screens delays the release of melatonin, the hormone that makes us feel sleepy. Regular lack of sleep has been linked to weight gain, heart disease and low mood. Doctors therefore advise keeping the bedroom dark and cool, and switching off screens at least an hour before bed.
 @V
-intense = very strong or concentrated
-vivid = bright, clear and detailed
-tissue = group of biological body cells
-release = let out or discharge
-fluid = liquid substance
-storage = keeping something for future use
-delay = postpone or make happen later
-mood = emotional state of mind
+intense = интенсивный
+vivid = яркий, живой
+tissue = ткань (организма)
+release = выделять, высвобождать
+fluid = жидкость
+storage = хранение, хранилище
+delay = задерживать
+mood = настроение
 @Q YNNG
 Sleeping is an unproductive use of time. | N
 The brain removes waste more effectively at night. | Y
@@ -210,14 +210,14 @@ The shape of the coast makes an enormous difference. In the open ocean the water
 
 Tides have long been useful to people. Fishermen and sailors plan their work around them, and tidal mills were grinding grain in Europe over a thousand years ago. Today engineers are building turbines that generate electricity from tidal currents, a source of energy that, unlike wind, is entirely predictable.
 @V
-creep = move very slowly forward
-retreat = draw back or shrink away
-gravity = attractive force between masses
-bulge = swell outwards into a curve
-rotate = spin around an axis
-funnel = channel through a narrowing space
-grind = crush or wear down by friction
-predictable = able to be forecast reliably
+creep = медленно подкрадываться, ползти
+retreat = отступать
+gravity = гравитация, сила тяжести
+bulge = выпуклость; выпячиваться
+rotate = вращаться
+funnel = направлять (как в воронку)
+grind = молоть
+predictable = предсказуемый
 @Q TFNG
 Most coasts experience two high tides in about twenty-five hours. | T
 The Sun has a stronger effect on tides than the Moon. | F
@@ -239,14 +239,14 @@ One of the plant's strangest features is the way it flowers. Many species flower
 
 Bamboo is now attracting interest as an environmentally friendly material. It can be harvested after three to five years, compared with decades for most timber, and it grows back from its roots without replanting. It is being turned into flooring, paper and fabric. Critics point out, however, that producing soft bamboo fabric usually requires strong chemicals, so the finished product is not always as green as its label suggests.
 @V
-species = distinct biological type
-stem = main upright stalk of a plant
-hollow = empty inside
-joint = segment point where parts connect
-scaffolding = temporary frame for construction workers
-disastrous = causing extreme harm or ruin
-harvest = cut and gather ripe crops
-timber = wood prepared for building
+species = вид (биол.)
+stem = стебель
+hollow = полый
+joint = узел, соединение
+scaffolding = строительные леса
+disastrous = катастрофический, губительный
+harvest = собирать урожай
+timber = древесина
 @Q TFNG
 Bamboo is classified as a kind of tree. | F
 All species of bamboo grow nearly a metre a day. | F
@@ -268,14 +268,14 @@ The German psychologist Hermann Ebbinghaus studied forgetting in the 1880s by me
 
 Because memories are rebuilt, they can be distorted. In a well-known experiment by Elizabeth Loftus, people watched a film of a car accident. Those who were later asked how fast the cars were going when they 'smashed' into each other gave higher estimates than those who heard the word 'hit', and some even remembered broken glass that had not been shown. Such findings have made courts more cautious about relying on the testimony of eyewitnesses.
 @V
-reconstruction = rebuilding past events in memory
-recall = bring back from memory
-distinguish = recognise differences between things
-rehearse = repeat mentally to retain
-syllable = single unit of word pronunciation
-interval = gap of time between events
-distort = twist or alter accuracy
-testimony = spoken statement given as evidence
+reconstruction = воссоздание, реконструкция
+recall = вспоминать
+distinguish = различать
+rehearse = повторять, репетировать
+syllable = слог
+interval = промежуток
+distort = искажать
+testimony = показания (свидетеля)
 @Q TFNG
 Psychologists believe memory works like a video recorder. | F
 Short-term memory can hold information for several minutes without repetition. | F

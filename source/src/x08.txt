@@ -6,10 +6,10 @@ These stored collections sometimes prove valuable in ways their collectors could
 
 Whether museums should charge for entry is a matter of long debate. Britain's national museums abolished their entrance fees in 2001, and within a few years the number of visits to those that had previously charged rose by about seventy per cent. Opponents of free entry argue that it is really a subsidy for tourists and for the well-off, who would visit in any case, and surveys do suggest that the social background of visitors changed less than had been hoped.
 @V
-storeroom = room where reserve items are kept
-drawer = sliding box inside a storage cabinet
-insecticide = chemical used to kill insects
-subsidy = public money lowering costs for users
+storeroom = хранилище, запасник
+drawer = выдвижной ящик
+insecticide = инсектицид
+subsidy = субсидия
 @Q TFNG
 The British Museum displays most of the objects it owns. | F
 Ratcliffe found that eggshells became thinner after DDT came into use. | T
@@ -26,10 +26,10 @@ The ability to move in time to a beat, which seems so natural to us, is very rar
 
 Doctors have found practical uses for the link between music and the brain. Some people who lose the power of speech after a stroke can still sing the words of familiar songs, because singing draws on the undamaged side of the brain. Therapists exploit this by teaching patients to chant everyday phrases to a simple tune and then gradually to drop the melody.
 @V
-healing = recovering from illness or injury
-beat = regular main pulse in music
-imitate = copy sounds or behaviour of others
-chant = repeat words rhythmically in a tune
+healing = исцеление
+beat = ритм, такт
+imitate = подражать
+chant = напевать, произносить нараспев
 @Q TFNG
 Listeners needed to know a song's language in order to identify its purpose. | F
 Monkeys can easily learn to move in time to music. | F
@@ -46,10 +46,10 @@ The centre of the American industry was originally New York and its surroundings
 
 Early producers did not reveal the names of their actors, fearing that well-known performers would demand higher wages. That policy collapsed in 1910, when the producer Carl Laemmle hired a popular actress, Florence Lawrence, and spread a false newspaper story that she had been killed in an accident. He then announced indignantly that she was alive and would appear in his next film. Crowds gathered to see her, and the film star was born.
 @V
-admission = price paid to enter a place
-imitator = person or business copying a rival
-pursue = chase or take legal action against
-indignantly = speaking with anger at unfair treatment
+admission = плата за вход
+imitator = подражатель
+pursue = преследовать
+indignantly = с возмущением
 @Q TFNG
 Silent films were popular with immigrants because no English was needed. | T
 Film-makers moved to California partly to get away from Edison's agents. | T
@@ -66,10 +66,10 @@ Perhaps the most famous painted surface of all was the Berlin Wall. On its weste
 
 Cities have gradually learned to distinguish between kinds of wall painting. Many now provide 'legal walls' where anyone may paint without permission, in the hope of drawing writers away from trains and private property. Evidence on whether this works is mixed. Some studies report less unwanted graffiti nearby, while others find that legal walls simply attract more painters to the district.
 @V
-panel = flat rectangular board holding advertisements
-chalk = soft white stick used for drawing
-blank = empty and bare with no writing
-permission = official approval to do something
+panel = щит, панель
+chalk = мел
+blank = пустой, чистый
+permission = разрешение
 @Q TFNG
 Keith Haring drew on unused advertising panels in subway stations. | T
 Both sides of the Berlin Wall were covered with paintings before 1989. | F
@@ -86,10 +86,10 @@ Collectors soon noticed that the same plots occur in widely separated countries.
 
 Why are stories so easy to remember? Experiments at an American business school offer a clue. Students each gave a one-minute talk to their classmates, most of them filled with statistics. Ten minutes later, when the audience was asked what it recalled, only about one listener in twenty could remember any single figure, whereas almost two thirds remembered the stories that a few speakers had told.
 @V
-peasant = poor farmer working in the countryside
-plots (plot) = main storylines of a tale
-jealous = envious and resentful of other people
-blacksmith = craftsman shaping iron with a hammer
+peasant = крестьянин
+plots (plot) = сюжет
+jealous = завистливый, ревнивый
+blacksmith = кузнец
 @Q TFNG
 The Grimm brothers collected most of their tales from peasants in villages. | F
 A version of the Cinderella story existed in China more than a thousand years ago. | T
@@ -106,10 +106,10 @@ Is skill at chess a matter of inborn talent? A Hungarian teacher, Laszlo Polgar,
 
 The dream of a chess-playing machine goes back much further than the computer. In 1770 an inventor at the Austrian court unveiled a wooden figure in Turkish dress, seated at a cabinet full of gears, which played a strong game and defeated many opponents during decades of tours through Europe and America. Napoleon is said to have been among them. The 'Turk' was in fact a trick: a skilled human player was concealed inside the cabinet.
 @V
-walrus = large sea mammal with long tusks
-excel = perform extraordinarily well at something
-unveiled (unveil) = showed publicly for the first time
-concealed (conceal) = hidden carefully out of sight
+walrus = морж
+excel = преуспевать, выделяться
+unveiled (unveil) = представить публике
+concealed (conceal) = прятать, скрывать
 @Q TFNG
 The Lewis chess pieces were probably made in Scotland. | F
 Polgar believed that ability at chess depends mainly on training. | T
@@ -126,10 +126,10 @@ Counting languages is less straightforward than it sounds, because there is no a
 
 The end, when it comes, can be dated precisely. Eyak, once spoken on the southern coast of Alaska, died on 21 January 2008 with its last native speaker, Marie Smith Jones, at the age of eighty-nine. For years she had had nobody to converse with in her mother tongue except a visiting linguist, with whom she worked to compile a dictionary. None of her nine children had learned the language, because, as she explained, when they were young it was considered wrong to speak anything but English.
 @V
-straightforward = simple and easy to decide clearly
-dialect = regional form of a spoken language
-navy = armed military fleet operating at sea
-converse = talk together in friendly discussion
+straightforward = простой, однозначный
+dialect = диалект
+navy = военно-морской флот
+converse = беседовать
 @Q TFNG
 Papua New Guinea has more languages than Europe and the Americas together. | T
 Speakers of Danish, Norwegian and Swedish cannot understand one another. | F
@@ -146,10 +146,10 @@ The worst occurred in Scotland on a stormy night in December 1879, when the cent
 
 Not every bridge is built; a few are grown. In the wet hills of north-eastern India, where wooden structures quickly rot, the Khasi people guide the roots of a kind of fig tree across streams along hollow trunks or bamboo poles. After fifteen years or more the roots are thick enough to bear the weight of a person, and they go on strengthening for as long as the tree lives. Some of these living bridges are believed to be several centuries old.
 @V
-cast iron = hard metal poured into a mould
-carpenter = skilled worker who builds with wood
-cantilever = projecting beam balanced on central supports
-fig tree = tree producing sweet soft fruit
+cast iron = чугун
+carpenter = плотник
+cantilever = консоль, консольный
+fig tree = фиговое дерево, инжир
 @Q TFNG
 The builders of the bridge at Coalbrookdale were experienced in working with iron. | F
 The Forth Bridge contains far more metal than is strictly necessary. | T
@@ -166,10 +166,10 @@ Photography also revealed things too quick for the eye. For centuries artists ha
 
 Colour proved a harder problem. The first commercially successful process was introduced in 1907 by the Lumiere brothers, better known as pioneers of the cinema. Their glass plates were coated with millions of microscopic grains of potato starch dyed red, green and blue, which acted as tiny filters. The results were soft and beautiful but needed long exposures, and colour did not become common in family albums until the 1960s.
 @V
-darkroom = darkened room for developing photographs
-galloping (gallop) = running fast at top horse speed
-hooves (hoof) = hard lower feet of a horse
-starch = fine powdery substance from potatoes
+darkroom = фотолаборатория
+galloping (gallop) = скакать галопом
+hooves (hoof) = копыта
+starch = крахмал
 @Q TFNG
 Fenton's photographs show soldiers in the middle of battle. | F
 Muybridge's pictures showed that a horse's four hooves are sometimes all off the ground. | T
@@ -186,10 +186,10 @@ Yellow and red cards arrived much later. During the 1966 World Cup a player who 
 
 The women's game has had a more troubled history. During the First World War, teams formed by women working in English factories played matches for charity, and one of them drew a crowd of 53,000 in Liverpool in 1920. The following year the Football Association declared the sport unsuitable for women and banned them from its members' grounds. The ban was not lifted until 1971. The first official Women's World Cup was held twenty years after that, in China.
 @V
-referee = official enforcing rules during a match
-insult = offensive remark showing disrespect
-foul = break sport rules deliberately
-caution = official warning given to a player
+referee = судья (в спорте)
+insult = оскорбление
+foul = нарушать правила
+caution = предупреждение, осторожность
 @Q TFNG
 In early matches, disagreements were settled by the two captains. | T
 Amateur clubs welcomed the introduction of the penalty kick. | F

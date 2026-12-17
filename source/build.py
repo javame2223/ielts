@@ -248,7 +248,7 @@ def build_reading(errors):
                 f"<section class='unit reading active' id='{k}' data-k='{k}' data-n='{num}' data-title=\"{E(name)}\" "
                 f"data-cat=\"{E(cat)}\" data-words='{words}'>"
                 f"<div class='panes'><div class='pane pane-text'>"
-                f"<details class='vocab' open><summary>Key vocabulary ({len(vocab)})</summary><ul>{vhtml}</ul></details>"
+                f"<details class='vocab' open><summary>Словарь к тексту ({len(vocab)})</summary><ul>{vhtml}</ul></details>"
                 f"<div class='text'>{''.join(ptxt)}</div></div>"
                 f"<div class='pane pane-q'><div class='qs'>{qhtml}</div></div></div></section>")
     for t in exts:
@@ -383,7 +383,7 @@ def build_cards(errors):
             model = (f"<details class='model'><summary>Model answer (Band 8), examiner notes &amp; Part 3</summary>"
                      f"<div class='sp-audio'><button type='button' class='sp-play' data-src='audio/sample/c-{n}.mp3' data-txt=\"{E(a['A'])}\">▶ Listen to sample</button>"
                      f"<select class='sp-rate' aria-label='Sample playback speed'><option value='0.85'>0.85×</option><option value='1' selected>1×</option><option value='1.15'>1.15×</option></select></div>"
-                     f"<p>{E(a['A'])}</p><div class='note'><b>Vocabulary:</b> {vocab_html(a['V'])}</div>"
+                     f"<p>{E(a['A'])}</p><div class='note'><b>Словарь:</b> {vocab_html(a['V'])}</div>"
                      f"<div class='note'><b>Examiner breakdown:</b> {E(a['G'])}</div><div class='note'><b>Part 3 — sample answers</b></div><ol class='p3'>"
                      + "".join(f"<li><i>{E(q)}</i><p>{E(x)}</p></li>" for q, x in zip(qs, a["3"])) + "</ol></details>")
         out.append(
@@ -421,7 +421,7 @@ def build_part1(errors):
         out.append(
             f"<details class='model p1' id='p{pn}' data-k='p{pn}' data-title=\"Part 1: {E(name)}\"><summary><span class='t'>{E(name)}.</span> " + " · ".join(E(q) for q, _ in qa) + "</summary>"
             + qa_html
-            + (f"<div class='note'><b>Vocabulary:</b> {vocab_html(voc)}</div>" if voc else "")
+            + (f"<div class='note'><b>Словарь:</b> {vocab_html(voc)}</div>" if voc else "")
             + (f"<div class='note'><b>Breakdown:</b> {E(note)}</div>" if note else "")
             + f"<button class='done' data-k='p{pn}'>Mark as done</button></details>")
     return "\n".join(out)
@@ -558,7 +558,7 @@ def build_writing(errors):
         return (f"<button class='done' data-k='w-{key}'>Mark as done</button>"
                 f"<details class='model'><summary>Model answer (Band {8 if letter else 9}), {words} words — plan, vocabulary, breakdown</summary>"
                 f"<div class='note'><b>Plan:</b> {E(md['P'])}</div><div class='essay'>{paras}</div>"
-                f"<div class='note'><b>Useful vocabulary from the model</b> (highlighted above)<div class='tw'><table class='vt'>{rows}</table></div></div>"
+                f"<div class='note'><b>Полезная лексика из образца</b> (выделена в тексте)<div class='tw'><table class='vt'>{rows}</table></div></div>"
                 f"<div class='note'><b>Examiner breakdown:</b> {E(re.sub(r'^\\d+ words?\\. ', '', md['N']))}</div></details>")
 
     page = re.sub(r"\{\{E:([A-Za-z0-9]+)\}\}", render, page)
@@ -722,7 +722,7 @@ def main():
     head, body = page.split("<!--BODY-->")
     head_meta = (
         f"<meta name=\"description\" content=\"Free complete IELTS preparation trainer: {nr} Academic Reading passages, {nl} Listening recordings, Band 9 Writing models, Speaking audio answers, Live Speaking AI examiner, {len(gt)} Grammar topics, and {len(VOCAB['r']) + len(VOCAB['w'])} vocabulary items.\">\n"
-        "<meta name=\"theme-color\" content=\"#2348a6\">\n"
+        "<meta name=\"theme-color\" content=\"#101114\">\n"
         "<link rel=\"manifest\" href=\"manifest.webmanifest\">\n"
         "<link rel=\"icon\" type=\"image/svg+xml\" href=\"icon.svg\">\n"
     )
@@ -743,7 +743,7 @@ def main():
     # 1) standalone single-file HTML (works directly from ./audio without extra data files)
     open(OUT, "w", encoding="utf-8").write(
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light\">\n"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"dark light\">\n"
         + head_meta + head + "</head>\n<body>\n" + inline_chunks + body.replace("{{AUDIONOTE}}", note) + "</body>\n</html>\n")
 
     # 2) artifact web body
@@ -763,7 +763,7 @@ def main():
         chunk_files.append(f"./data/{cname}.js")
     idx_html = (
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light\">\n"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"dark light\">\n"
         + head_meta + head + "</head>\n<body>\n" + body.replace("{{AUDIONOTE}}", "") + "</body>\n</html>\n")
     open(os.path.join(site, "index.html"), "w", encoding="utf-8").write(idx_html)
     ver = hashlib.sha1(idx_html.encode("utf-8")).hexdigest()[:10]
