@@ -57,7 +57,7 @@ def render_questions(groups, nparas, errors, where):
                 errors.append(f"{where}: question {n} has no answer: {it}")
                 continue
             ctrl, shown = "", ans
-            aria = f"Вопрос {n}"
+            aria = f"Question {n}"
             if kind in ("TFNG", "YNNG", "TF"):
                 opts = {"TFNG": ["TRUE", "FALSE", "NOT GIVEN"], "YNNG": ["YES", "NO", "NOT GIVEN"], "TF": ["TRUE", "FALSE"]}[kind]
                 if FULL.get(ans) not in opts:
@@ -96,9 +96,9 @@ def render_questions(groups, nparas, errors, where):
             out.append(f"<div class='q' data-qt='{kind}' data-a=\"{E(shown)}\"><span class='n'>{n}</span> "
                        f"<span class='qt'>{q}</span> <span class='ans'>✔ {E(shown)}</span></div>")
         out.append("</div>")
-    out.append("<div class='btns'><button class='chk'>Проверить</button>"
-               "<button class='shw'>Показать ответы</button>"
-               "<button class='rst'>Сбросить</button><span class='score'></span></div>")
+    out.append("<div class='btns'><button class='chk'>Check</button>"
+               "<button class='shw'>Show answers</button>"
+               "<button class='rst'>Reset</button><span class='score'></span></div>")
     return "\n".join(out), n
 
 
@@ -193,7 +193,7 @@ def context(paras, phrase):
 
 
 def fold(s):
-    return re.sub(r"\s+", " ", s).strip().lower().replace("ё", "е")
+    return re.sub(r"\s+", " ", s).strip().lower()
 
 
 def build_reading(errors):
@@ -237,7 +237,7 @@ def build_reading(errors):
             for a, b in vocab:
                 VOCAB["r"].append([a.strip(), b.strip(), context(paras, a.strip()), num])
                 vtxt = f"{a.strip()} — {b.strip()}"
-                search.append({"g": "Новые слова", "t": vtxt, "s": f"Passage {num}. {name}",
+                search.append({"g": "Vocabulary", "t": vtxt, "s": f"Passage {num}. {name}",
                                "h": fold(vtxt), "go": f"#r{num}", "w": fold(vtxt)})
             k = f"r{num}"
             v_joined = " | ".join(a.strip() for a, _ in vocab)
@@ -248,7 +248,7 @@ def build_reading(errors):
                 f"<section class='unit reading active' id='{k}' data-k='{k}' data-n='{num}' data-title=\"{E(name)}\" "
                 f"data-cat=\"{E(cat)}\" data-words='{words}'>"
                 f"<div class='panes'><div class='pane pane-text'>"
-                f"<details class='vocab' open><summary>Новые слова ({len(vocab)})</summary><ul>{vhtml}</ul></details>"
+                f"<details class='vocab' open><summary>Key vocabulary ({len(vocab)})</summary><ul>{vhtml}</ul></details>"
                 f"<div class='text'>{''.join(ptxt)}</div></div>"
                 f"<div class='pane pane-q'><div class='qs'>{qhtml}</div></div></div></section>")
     for t in exts:
@@ -323,14 +323,14 @@ def build_listening(errors):
             f"<section class='unit listen active' id='{k}' data-k='{k}' data-n='{num}' data-title=\"{E(name)}\" "
             f"data-cat=\"{E(cat)}\"><p class='ctx'>{E(u['ctx'])}</p>"
             f"<div class='player'><audio controls preload='metadata' src='{audio}'></audio>"
-            f"<label>Скорость <select class='rate' aria-label='Скорость воспроизведения'><option value='0.85'>0.85×</option>"
+            f"<label>Speed <select class='rate' aria-label='Playback speed'><option value='0.85'>0.85×</option>"
             f"<option value='1' selected>1×</option><option value='1.15'>1.15×</option></select></label>"
-            f"<label class='exam-lbl'><input type='checkbox' class='exam-lock'> Режим экзамена (1 раз)</label>"
+            f"<label class='exam-lbl'><input type='checkbox' class='exam-lock'> Exam mode (play once)</label>"
             f"<a class='dl' href='{audio}' download>mp3</a>"
-            f"<span class='tts' hidden><button class='play'>▶ Озвучить браузером</button>"
-            f"<button class='stop'>■ Стоп</button></span><span class='pstat'></span></div>"
+            f"<span class='tts' hidden><button class='play'>▶ Play browser voice</button>"
+            f"<button class='stop'>■ Stop</button></span><span class='pstat'></span></div>"
             f"{map_html}<div class='qs'>{qhtml}</div>"
-            f"<details class='script'><summary>Транскрипт (открывай только после проверки)</summary>"
+            f"<details class='script'><summary>Transcript (open only after checking)</summary>"
             f"{''.join(script)}</details></section>")
     return len(units), units_map, meta, search
 
@@ -380,29 +380,29 @@ def build_cards(errors):
             wc = len(a["A"].split())
             if not 140 <= wc <= 230:
                 errors.append(f"Speaking card {n}: model answer is {wc} words")
-            model = (f"<details class='model'><summary>Образец ответа (Band 8), разбор и ответы Part 3</summary>"
-                     f"<div class='sp-audio'><button type='button' class='sp-play' data-src='audio/sample/c-{n}.mp3' data-txt=\"{E(a['A'])}\">▶ Послушать образец</button>"
-                     f"<select class='sp-rate' aria-label='Скорость озвучки'><option value='0.85'>0.85×</option><option value='1' selected>1×</option><option value='1.15'>1.15×</option></select></div>"
-                     f"<p>{E(a['A'])}</p><div class='note'><b>Лексика:</b> {vocab_html(a['V'])}</div>"
-                     f"<div class='note'><b>Разбор:</b> {E(a['G'])}</div><div class='note'><b>Part 3 — образцы ответов</b></div><ol class='p3'>"
+            model = (f"<details class='model'><summary>Model answer (Band 8), examiner notes &amp; Part 3</summary>"
+                     f"<div class='sp-audio'><button type='button' class='sp-play' data-src='audio/sample/c-{n}.mp3' data-txt=\"{E(a['A'])}\">▶ Listen to sample</button>"
+                     f"<select class='sp-rate' aria-label='Sample playback speed'><option value='0.85'>0.85×</option><option value='1' selected>1×</option><option value='1.15'>1.15×</option></select></div>"
+                     f"<p>{E(a['A'])}</p><div class='note'><b>Vocabulary:</b> {vocab_html(a['V'])}</div>"
+                     f"<div class='note'><b>Examiner breakdown:</b> {E(a['G'])}</div><div class='note'><b>Part 3 — sample answers</b></div><ol class='p3'>"
                      + "".join(f"<li><i>{E(q)}</i><p>{E(x)}</p></li>" for q, x in zip(qs, a["3"])) + "</ol></details>")
         out.append(
             f"<div class='cue' id='c{n}' data-k='c{n}' data-title=\"{E(topic)}\"><b>{n}. {E(topic)}</b>{'<b class=new>NEW</b>' if new else ''}"
             "<div>You should say:</div><ul>" + "".join(f"<li>{E(b.strip())}</li>" for b in bullets.split(";")) +
             "</ul><div><i>Part 3:</i></div><ul>" + "".join(f"<li>{E(q)}</li>" for q in qs) + "</ul>" + model
-            + f"<button class='done' data-k='c{n}'>Отметить как сделано</button></div>")
+            + f"<button class='done' data-k='c{n}'>Mark as done</button></div>")
     return "\n".join(out), n
 
 
 def build_part1(errors):
-    out, core_done = ["<h4>Обязательные темы (одна из них будет всегда)</h4>"], False
+    out, core_done = ["<h4>Core topics (always included)</h4>"], False
     pn = 0
     for block in parse_blocks(open(os.path.join(SRC, "p1.txt"), encoding="utf-8").read()):
         lines = [l.strip() for l in block.split("\n") if l.strip()]
         name, _, kind = [x.strip() for x in lines[0].partition("|")]
         if kind != "core" and not core_done:
             core_done = True
-            out.append("<h4>Сменные темы сезона</h4>")
+            out.append("<h4>Seasonal rotating topics</h4>")
         qa, voc, note = [], "", ""
         for l in lines[1:]:
             if l.startswith("Q:"):
@@ -416,14 +416,14 @@ def build_part1(errors):
                 note = l[2:].strip()
         pn += 1
         qa_html = "".join(
-            f"<p><i>{E(q)}</i><br>{E(a)} <button type='button' class='sp-play mini' data-src='audio/sample/p1-{pn}-{qi}.mp3' data-txt=\"{E(a)}\" aria-label='Послушать ответ на вопрос {qi}'>▶ Послушать</button></p>"
+            f"<p><i>{E(q)}</i><br>{E(a)} <button type='button' class='sp-play mini' data-src='audio/sample/p1-{pn}-{qi}.mp3' data-txt=\"{E(a)}\" aria-label='Play sample answer {qi}'>▶ Listen</button></p>"
             for qi, (q, a) in enumerate(qa, 1))
         out.append(
             f"<details class='model p1' id='p{pn}' data-k='p{pn}' data-title=\"Part 1: {E(name)}\"><summary><span class='t'>{E(name)}.</span> " + " · ".join(E(q) for q, _ in qa) + "</summary>"
             + qa_html
-            + (f"<div class='note'><b>Лексика:</b> {vocab_html(voc)}</div>" if voc else "")
-            + (f"<div class='note'><b>Разбор:</b> {E(note)}</div>" if note else "")
-            + f"<button class='done' data-k='p{pn}'>Отметить как сделано</button></details>")
+            + (f"<div class='note'><b>Vocabulary:</b> {vocab_html(voc)}</div>" if voc else "")
+            + (f"<div class='note'><b>Breakdown:</b> {E(note)}</div>" if note else "")
+            + f"<button class='done' data-k='p{pn}'>Mark as done</button></details>")
     return "\n".join(out)
 
 
@@ -555,11 +555,11 @@ def build_writing(errors):
             errors.append(f"Writing {key}: only {len(items)} vocabulary items")
         paras = "".join(highlight(body, items, key, errors))
         rows = "".join(f"<tr><td>{E(a)}</td><td>{E(m)}" + (f"<span class='u'>{E(u)}</span>" if u else "") + "</td></tr>" for a, m, u in items)
-        return (f"<button class='done' data-k='w-{key}'>Отметить как сделано</button>"
-                f"<details class='model'><summary>Образец (Band {8 if letter else 9}), {words} слов — план, лексика, разбор</summary>"
-                f"<div class='note'><b>План:</b> {E(md['P'])}</div><div class='essay'>{paras}</div>"
-                f"<div class='note'><b>Полезная лексика из образца</b> (выделена в тексте)<div class='tw'><table class='vt'>{rows}</table></div></div>"
-                f"<div class='note'><b>Разбор:</b> {E(re.sub(r'^\d+ слов\w*\. ', '', md['N']))}</div></details>")
+        return (f"<button class='done' data-k='w-{key}'>Mark as done</button>"
+                f"<details class='model'><summary>Model answer (Band {8 if letter else 9}), {words} words — plan, vocabulary, breakdown</summary>"
+                f"<div class='note'><b>Plan:</b> {E(md['P'])}</div><div class='essay'>{paras}</div>"
+                f"<div class='note'><b>Useful vocabulary from the model</b> (highlighted above)<div class='tw'><table class='vt'>{rows}</table></div></div>"
+                f"<div class='note'><b>Examiner breakdown:</b> {E(re.sub(r'^\\d+ words?\\. ', '', md['N']))}</div></details>")
 
     page = re.sub(r"\{\{E:([A-Za-z0-9]+)\}\}", render, page)
     wex2 = build_wex(errors, "wex2.txt")
@@ -679,7 +679,7 @@ def extract_doc_meta(writing_html, speaking_html):
         if "cue" in n.cls:
             ti = n.attrs.get("data-title", "")
             cid = n.attrs.get("id", "")
-            sp_search.append({"g": "Speaking", "t": ti, "s": f"Part 2 · карточка {cid[1:]}",
+            sp_search.append({"g": "Speaking", "t": ti, "s": f"Part 2 · card {cid[1:]}",
                               "h": fold(n.plain()), "v": "speaking", "sid": cid, "w": fold(ti)})
         elif n.tag == "details" and "p1" in n.cls:
             ti = n.attrs.get("data-title", "")
@@ -721,7 +721,7 @@ def main():
     page = page.replace("{{MDATA}}", dump_js(mdata))
     head, body = page.split("<!--BODY-->")
     head_meta = (
-        f"<meta name=\"description\" content=\"Бесплатный тренажёр для подготовки к IELTS: {nr} текстов Reading, {nl} записей Listening, Writing с образцами Band 9, Speaking, Live Speaking с голосовым экзаменатором, {len(gt)} тем Grammar и {len(VOCAB['r']) + len(VOCAB['w'])} слов.\">\n"
+        f"<meta name=\"description\" content=\"Free complete IELTS preparation trainer: {nr} Academic Reading passages, {nl} Listening recordings, Band 9 Writing models, Speaking audio answers, Live Speaking AI examiner, {len(gt)} Grammar topics, and {len(VOCAB['r']) + len(VOCAB['w'])} vocabulary items.\">\n"
         "<meta name=\"theme-color\" content=\"#2348a6\">\n"
         "<link rel=\"manifest\" href=\"manifest.webmanifest\">\n"
         "<link rel=\"icon\" type=\"image/svg+xml\" href=\"icon.svg\">\n"
@@ -738,11 +738,11 @@ def main():
         "search": search_index,
     }
     inline_chunks = "<script>\nwindow.__CHUNKS = " + dump_js(chunks) + ";\n</script>\n"
-    note = " Аудиофайлы лежат в папке <b>audio</b> — она должна находиться рядом с этим файлом."
+    note = " Audio files live in the <b>audio</b> folder next to this file."
 
     # 1) standalone single-file HTML (works directly from ./audio without extra data files)
     open(OUT, "w", encoding="utf-8").write(
-        "<!doctype html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n"
+        "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light\">\n"
         + head_meta + head + "</head>\n<body>\n" + inline_chunks + body.replace("{{AUDIONOTE}}", note) + "</body>\n</html>\n")
 
@@ -762,7 +762,7 @@ def main():
             f"window.__IELTS_CHUNK({json.dumps(cname)},{dump_js(cdata)});\n")
         chunk_files.append(f"./data/{cname}.js")
     idx_html = (
-        "<!doctype html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n"
+        "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light\">\n"
         + head_meta + head + "</head>\n<body>\n" + body.replace("{{AUDIONOTE}}", "") + "</body>\n</html>\n")
     open(os.path.join(site, "index.html"), "w", encoding="utf-8").write(idx_html)

@@ -6,10 +6,10 @@ For people who claim they have no time, there is encouraging news. Researchers i
 
 Nor is it necessary to exercise every day. A large British study that followed more than 60,000 adults found that so-called weekend warriors, who packed all their activity into one or two days a week, had a risk of early death almost as low as that of people who spread the same amount over the week. What counts, apparently, is the total.
 @V
-anthropologist = антрополог
-scarcely = едва, почти не
-session = занятие, сеанс
-burst = рывок, короткий всплеск
+anthropologist = scientist who studies human cultures
+scarcely = almost not or barely at all
+session = scheduled period of training activity
+burst = short sudden period of intense effort
 @Q TFNG
 The Hadza use far more energy each day than Western office workers. | F
 Short sessions with intense bursts improved fitness almost as much as longer steady exercise. | T
@@ -26,10 +26,10 @@ Why should sugar in juice matter if sugar in fruit does not? The answer lies in 
 
 Artificial sweeteners, which provide the taste without the calories, seem an obvious solution. The first, saccharin, was discovered by accident in 1879 by a chemist who noticed a sweet taste on his fingers at dinner after a day in the laboratory. More than a century later, their value remains uncertain. Reviewing the evidence in 2023, the World Health Organization concluded that sweeteners do not help people to control their weight in the long term and advised against relying on them.
 @V
-ingredient = ингредиент
-digest = переваривать
-surge = резкий подъём
-sweetener = подсластитель
+ingredient = single substance used to make food
+digest = break down food inside the body
+surge = sudden sharp rise in amount
+sweetener = substance adding sweet taste to food
 @Q TFNG
 Sugar is always listed under the same name on food labels. | F
 The sugar in a whole orange enters the blood more slowly than the sugar in orange juice. | T
@@ -46,10 +46,10 @@ The virus has not entirely vanished. Samples are officially kept in two high-sec
 
 The campaign's success inspired others. A global effort against polio, begun in 1988, has reduced the number of cases by more than ninety-nine per cent, although the disease has proved stubborn in a few areas affected by conflict.
 @V
-freeze-dried = сублимированный
-needle = игла
-imaginary = воображаемый
-stubborn = упорный, трудноустранимый
+freeze-dried = preserved by freezing and removing water
+needle = thin sharp metal medical pin
+imaginary = existing only in the mind
+stubborn = difficult to cure or eliminate
 @Q TFNG
 Foege's method involved vaccinating everyone in a country. | F
 Samples of the smallpox virus still exist. | T
@@ -66,10 +66,10 @@ Britain at war could not spare factories, so Florey took the project to the Unit
 
 Success set off a search for similar drugs, most of them produced by bacteria and fungi living in the soil. Streptomycin, discovered in 1943, was the first effective treatment for tuberculosis, and the next two decades are remembered as a golden age in which most of the main families of antibiotics were found.
 @V
-extract = извлекать, выделять
-injection = инъекция
-strain = штамм
-tuberculosis = туберкулёз
+extract = separate and remove a pure substance
+injection = medicine delivered using a needle
+strain = specific genetic variety of an organism
+tuberculosis = serious infectious disease affecting the lungs
 @Q TFNG
 Fleming quickly turned penicillin into a usable medicine himself. | F
 The first patient treated with penicillin made a full recovery. | F
@@ -86,10 +86,10 @@ The speed at which an older person walks tells doctors a surprising amount. An a
 
 Yet people in rich countries walk far less than they used to. In the United States, almost half of all children walked or cycled to school in 1969; forty years later the proportion had fallen to about one in eight. Longer distances are only part of the explanation. Parents interviewed in surveys mention fear of traffic above all, a danger that grows as more of them choose to drive.
 @V
-footprint = след (ноги)
-upright = прямо, вертикально
-gait = походка
-pulse = пульс
+footprint = mark left by a foot
+upright = standing straight up on two legs
+gait = characteristic way a person walks
+pulse = regular beat of blood through arteries
 @Q TFNG
 Our ancestors walked upright before their brains became large. | T
 Chimpanzees use less energy than humans to cover the same distance. | F
@@ -106,10 +106,10 @@ Tickling raises a curious question: why can nobody tickle themselves? Experiment
 
 Not all laughter is spontaneous. We also laugh politely, to keep a conversation flowing or to please a superior. Listeners are surprisingly good at telling the two kinds apart. Genuine laughter is higher in pitch, contains longer bursts and is produced by parts of the brain over which we have little control, whereas the polite variety is closer to speech. According to tests on thousands of volunteers, the ability to distinguish them goes on improving until people are nearly forty.
 @V
-infectious = заразительный
-outbreak = вспышка
-palm = ладонь
-spontaneous = непроизвольный, спонтанный
+infectious = spreading easily from person to person
+outbreak = sudden start and spread of something
+palm = flat inner surface of a hand
+spontaneous = happening naturally without planning or force
 @Q TFNG
 Jokes seem funnier when people hear others laughing. | T
 Doctors discovered a physical illness behind the 1962 outbreak. | F
@@ -126,10 +126,10 @@ The largest test so far in schools produced a sobering result. Between 2016 and 
 
 Meanwhile mindfulness has become a substantial industry. Thousands of applications for mobile phones offer guided sessions, and the most popular have been downloaded tens of millions of times. Very few have been tested in properly designed trials, and figures from the companies themselves indicate that the majority of people who install one stop using it within a few weeks.
 @V
-intriguing = любопытный, интригующий
-correspond = соответствовать
-sobering = отрезвляющий
-downloaded (download) = скачивать
+intriguing = very interesting and arousing curiosity
+correspond = match closely or be equivalent
+sobering = making one think seriously and calmly
+downloaded (download) = copied from internet onto a device
 @Q TFNG
 The Harvard study involved a large number of participants. | F
 In the British trial, pupils who had mindfulness lessons showed better mental health. | F
@@ -146,10 +146,10 @@ How much contact with nature is needed? British researchers who questioned nearl
 
 A grim natural experiment points the same way. Since 2002 an Asian beetle accidentally introduced to North America has killed more than a hundred million ash trees. When scientists compared counties that had lost their trees with those the insect had not yet reached, they found higher rates of death from heart and lung disease in the affected areas, amounting to over 20,000 additional deaths.
 @V
-depressed = подавленный
-district = район
-beetle = жук
-counties (county) = округ
+depressed = feeling persistently sad and hopeless
+district = particular neighbourhood or city area
+beetle = insect with hard protective wing cases
+counties (county) = regional administrative areas within a country
 @Q TFNG
 The plots in Philadelphia were chosen for greening at random. | T
 Spending less than two hours a week in nature still improved health noticeably. | F
@@ -166,10 +166,10 @@ A striking illustration comes from a small town in the American state of Pennsyl
 
 The Californian zone shows that such results do not depend on isolation or tradition. Loma Linda is a modern town on the edge of Los Angeles, and many of its residents belong to a church that forbids smoking and alcohol, encourages a vegetarian diet and observes a strict day of rest each week. Members live several years longer than other Californians.
 @V
-inheritance = наследование
-heredity = наследственность
-immigrant = иммигрант
-lard = свиной жир
+inheritance = traits passed down from parents
+heredity = biological passing of genes between generations
+immigrant = person moving permanently to another country
+lard = solid cooking fat from pigs
 @Q MATCH
 a prediction that turned out to be correct | E
 evidence about the influence of genes on length of life | D
@@ -187,10 +187,10 @@ In Glasgow, the surgeon Joseph Lister had read Pasteur's work on microbes and re
 
 It would be pleasant to report that the lesson has been fully learned. Yet infections caught in hospital remain a serious problem, and studies in many countries have found that doctors and nurses clean their hands on fewer than half of the occasions when they should. Pressure of time is the usual reason. Gel dispensers placed beside every bed have helped, and so have simple checklists. When intensive care units in the American state of Michigan adopted a five-point checklist that began with hand washing, a common type of infection fell by about two thirds.
 @V
-ventilated (ventilate) = проветривать
-statistician = статистик
-amputation = ампутация
-checklist = контрольный список
+ventilated (ventilate) = supplied with circulating fresh air
+statistician = expert who collects and analyses numbers
+amputation = surgical removal of a damaged limb
+checklist = list of steps to verify carefully
 @Q TFNG
 In the Crimean War hospital, most deaths were caused by battle wounds. | F
 Lister's use of carbolic acid reduced deaths among his patients. | T

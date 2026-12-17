@@ -7,14 +7,14 @@ What makes the bilingual mind interesting is that both languages are active all 
 
 The most striking claim concerns old age. Studies of hospital patients in Canada and India have reported that people who used two languages throughout their lives showed symptoms of dementia four to five years later, on average, than those who spoke only one. Whatever the truth about the brain, the practical and cultural benefits of knowing a second language are not in doubt.
 @V
-suspicion = подозрение, недоверие
-confuse = путать, сбивать с толку
-background = происхождение, среда
-monolingual = одноязычный
-suppress = подавлять
-competitor = соперник, конкурент
-strengthen = укреплять
-dementia = деменция
+suspicion = doubt or mistrust about something
+confuse = mix up or disorient
+background = upbringing and home language
+monolingual = speaking only one language
+suppress = hold back an unwanted impulse
+competitor = word/signal competing in brain
+strengthen = make stronger with practice
+dementia = age-related decline in memory
 @Q TFNG
 In the past, some experts advised immigrant parents against using two languages at home. | T
 Early studies compared children from similar social backgrounds. | F
@@ -36,14 +36,14 @@ The Russian psychologist Lev Vygotsky observed in the 1930s that in play a child
 
 Despite this, time for play has been shrinking. In many countries formal lessons in reading and arithmetic begin earlier than they used to, school breaks have been shortened, and parents worried about traffic and strangers are less willing to let children play outside alone. Some experts connect these changes with rising levels of anxiety among young people. They point to Finland, where children do not start formal schooling until the age of seven, yet achieve excellent results later on.
 @V
-pretend = притворяться, воображать
-coordination = координация
-negotiate = договариваться
-impulse = порыв, импульс
-observe = замечать, наблюдать
-opportunity = возможность
-arithmetic = арифметика
-anxiety = тревожность
+pretend = act imaginatively in make-believe play
+coordination = smooth control of body movement
+negotiate = reach agreement through give-and-take
+impulse = sudden urge to act immediately
+observe = watch and study carefully
+opportunity = valuable chance to learn
+arithmetic = basic number calculation skills
+anxiety = persistent worry and stress
 @Q YNNG
 Play is an unimportant part of childhood. | N
 Pretend play helps children learn self-control. | Y
@@ -65,14 +65,14 @@ Supporters reply that test scores are not the only goal. Homework, they say, tea
 
 Many teachers have concluded that quality matters more than quantity. Short tasks that practise what was taught in class or that ask pupils to read for pleasure seem more valuable than long worksheets. Cooper himself recommends the 'ten-minute rule': ten minutes a night in the first year of school, increasing by ten minutes with each year.
 @V
-swung (swing) = колебаться, качаться
-abolish = отменять
-thorough = тщательный
-review = обзор
-achievement = успеваемость, достижение
-opponent = противник
-widen = расширять
-worksheet = рабочий лист с заданиями
+swung (swing) = shifted sharply from side to side
+abolish = officially end a practice
+thorough = careful and covering every detail
+review = comprehensive evaluation of studies
+achievement = measurable academic progress
+opponent = person who argues against
+widen = make larger (social gaps)
+worksheet = printed practice sheet of exercises
 @Q TFNG
 Opinions about homework have remained the same for over a century. | F
 The launch of a Soviet satellite led to more homework in the USA. | T
@@ -94,14 +94,14 @@ In one famous experiment, children were given a set of puzzles and then praised.
 
 These ideas have been enthusiastically adopted by schools, sometimes too simply. Dweck has criticised the notion that teachers need only praise effort; effort that leads nowhere should prompt a change of method. Moreover, large studies testing mindset lessons have found that the improvement in grades is modest, and concentrated among pupils who were previously struggling. A growth mindset appears to be helpful, but it is not a magic solution.
 @V
-mindset = установка, образ мышления
-challenge = трудная задача, вызов
-strategy = стратегия
-persist = упорствовать, не сдаваться
-praise = хвалить
-notion = представление, идея
-prompt = побуждать
-modest = скромный, умеренный
+mindset = attitude toward ability and effort
+challenge = demanding task testing ability
+strategy = deliberate method for solving tasks
+persist = keep trying despite difficulty
+praise = express approval of effort
+notion = belief or general concept
+prompt = trigger a specific reaction
+modest = small and realistic in size
 @Q TFNG
 People with a fixed mindset believe intelligence cannot be changed. | T
 Children praised for being smart usually chose the harder task. | F
@@ -123,14 +123,14 @@ Certain characteristics make a task more likely to be postponed. Deadlines that 
 
 Advice that follows from this view is quite practical. Large projects should be divided into small, specific actions, so that the first step takes only a few minutes. Deciding in advance exactly when and where to work, for instance 'at nine o'clock in the library', has been shown to increase the chance of starting. Removing temptations, such as putting the phone in another room, is more reliable than depending on willpower. Finally, research suggests that students who forgive themselves for past procrastination delay less the next time, perhaps because guilt is itself a feeling people try to escape.
 @V
-procrastination = прокрастинация, откладывание дел
-persistent = устойчивый, постоянный
-relief = облегчение
-guilt = чувство вины
-postpone = откладывать
-vague = расплывчатый, неясный
-temptation = соблазн
-willpower = сила воли
+procrastination = habitual delaying of required tasks
+persistent = continuing for a long time
+relief = short-term easing of discomfort
+guilt = regret over failing duties
+postpone = put off until later
+vague = unclear and lacking specific steps
+temptation = attractive short-term distraction
+willpower = mental self-control under pressure
 @Q YNNG
 Procrastination is mainly caused by laziness. | N
 People value present feelings more than future consequences. | Y
@@ -152,14 +152,14 @@ Part of the explanation is simply exposure to words. Books, including children's
 
 How can the habit be encouraged? Forcing children to read specified books and write reports on them is often counter-productive. What appears to work is choice. Children read more when they select their own material, whether it is a comic, a magazine or a novel, when they have books at home, and when they see adults around them reading for enjoyment.
 @V
-survey = опрос
-proportion = доля
-blame = винить
-complex = сложный
-spelling = правописание
-exposure = знакомство, контакт
-fiction = художественная литература
-counter-productive = приводящий к обратному результату
+survey = study questioning people on habits
+proportion = percentage or share of a group
+blame = hold responsible for a decline
+complex = rich, multi-layered and demanding
+spelling = correct arrangement of letters
+exposure = regular contact with varied texts
+fiction = novels and imaginative literature
+counter-productive = having the opposite of intended effect
 @Q TFNG
 The British survey has recorded a decline in children's enjoyment of reading. | T
 Reading for pleasure at ten was linked to later progress in mathematics. | T
@@ -181,14 +181,14 @@ Online learning nevertheless continued to grow, and in 2020 the pandemic forced 
 
 The lesson that many educators have drawn is that technology works best in combination with human contact. In the 'flipped classroom', students watch recorded lectures at home and use class time for discussion and problem-solving with the teacher's help. Short videos followed by quizzes hold attention better than hour-long lectures. Online courses have also found a secure place in professional training, where motivated adults need to learn a specific skill without leaving their jobs.
 @V
-enrol = записываться, зачисляться
-publicity = огласка, внимание прессы
-commentator = обозреватель
-disadvantaged = находящийся в невыгодном положении
-self-discipline = самодисциплина
-pandemic = пандемия
-reliable = надёжный
-lecture = лекция
+enrol = officially register for a course
+publicity = wide public attention
+commentator = media analyst giving opinions
+disadvantaged = lacking equal economic opportunities
+self-discipline = ability to manage own work independently
+pandemic = global outbreak of disease
+reliable = consistently dependable
+lecture = recorded or live academic talk
 @Q TFNG
 MOOCs were initially expected by some to replace universities. | T
 The majority of people who enrol on a MOOC finish it. | F
@@ -209,14 +209,14 @@ Supporters claim a number of benefits. Students arrive at university a year olde
 
 There are risks as well. A year spent mostly on the sofa is of little value, and some young people find it hard to return to study after earning a wage. Organised programmes abroad can cost thousands of pounds, which puts them beyond the reach of poorer families, and critics have questioned whether short-term volunteering by unskilled teenagers really helps the communities that receive them. In some cases it may even take paid work away from local people. Advisers therefore suggest that students should arrange their university place before the gap year begins, and choose projects run by organisations with long-term local partners.
 @V
-roots = корни, истоки
-volunteer = работать волонтёром
-definite = определённый, чёткий
-independent = самостоятельный
-motivated = мотивированный
-maturity = зрелость
-unskilled = неквалифицированный
-arrange = организовать, устроить
+roots = historical origins
+volunteer = do unpaid community work
+definite = clearly decided in advance
+independent = capable of living self-reliantly
+motivated = driven with clear personal purpose
+maturity = emotional and practical readiness
+unskilled = requiring no specialised training
+arrange = plan and coordinate ahead
 @Q TFNG
 The Grand Tour was available to young people of all social classes. | F
 Australian research found gap-year students less motivated than others. | F
@@ -238,14 +238,14 @@ Learning to play an instrument is a different matter. It is one of the most dema
 
 Whether these changes make musicians cleverer in general is less certain. Children who take music lessons do, on average, perform better at school, but they also tend to come from wealthier and better-educated families. Experiments that assign children to music lessons at random have found improvements in language skills, such as distinguishing similar sounds, while effects on general intelligence are small. Perhaps the wisest conclusion is that music is worth learning for its own sake: for discipline, for pleasure and for the experience of creating something with others.
 @V
-spatial = пространственный
-reasoning = рассуждение, мышление
-examination = изучение, проверка
-demanding = требующий усилий
-undertake = предпринимать
-adjust = подстраиваться, корректировать
-bundle = пучок
-assign = распределять, назначать
+spatial = relating to 3D space and shapes
+reasoning = logical problem-solving thought
+examination = close scientific inspection
+demanding = requiring intense mental effort
+undertake = take on a challenging task
+adjust = reorganise and adapt physically
+bundle = thick cable of nerve fibres
+assign = place participants into test groups
 @Q TFNG
 The 1993 study found a permanent increase in intelligence. | F
 A similar effect to the 'Mozart effect' can be caused by an enjoyable pop song. | T
@@ -267,14 +267,14 @@ The explanation seems to lie in speed itself. Students with laptops tended to ty
 
 Other research points in the same direction. Young children who practise forming letters by hand recognise them more easily than those who learn on a keyboard, and brain imaging shows more widespread activity during handwriting. It should be added that some later studies have failed to repeat Mueller and Oppenheimer's result exactly, so the debate is not closed. Nor does anyone suggest giving up computers. The sensible approach may be to use each tool for what it does best: the keyboard for producing long texts, and the pen for thinking and learning.
 @V
-scratch = скрип, царапанье
-tidy = аккуратный
-obvious = очевидный
-noticeably = заметно
-keep up = поспевать
-processing = обработка
-stick = закрепляться, запоминаться
-widespread = обширный, распространённый
+scratch = quiet scraping sound on paper
+tidy = neat and easy to organise
+obvious = clearly visible without explanation
+noticeably = to a clearly measurable degree
+keep up = match the fast speed of
+processing = deep mental analysis of meaning
+stick = stay remembered long term
+widespread = broad across many brain regions
 @Q TFNG
 The laptops in the 2014 study had internet access. | F
 Both groups performed similarly on factual questions. | T

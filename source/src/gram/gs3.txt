@@ -1,6 +1,6 @@
-# S3 | Итоговый тест этапа 3 | 3
-@INTRO 100 вопросов по темам 14–20: Present Perfect / Past Simple, герундий и инфинитив, условные предложения, пассив, косвенная речь, относительные придаточные, фразовые глаголы. Это уровень экзамена на Band 7+: почти в каждом вопросе есть ловушка. Часть C (перефразирование) проверяет, умеешь ли ты сам построить конструкцию. Около 60 минут, без подсказок. Цель — 85+.
-@TEST MCQ Часть A. Выбери правильный вариант (40)
+# S3 | Stage 3 Final Test | 3
+@INTRO 100 questions on Topics 14–20: Present Perfect / Past Simple, gerunds and infinitives, conditionals, passive voice, reported speech, relative clauses, and phrasal verbs. This is Band 7+ exam difficulty — almost every item contains a classic trap. Part C (paraphrasing) tests whether you can build the structure yourself. Allow ~60 minutes with no hints. Target score: 85+.
+@TEST MCQ Part A. Choose the correct option (40)
 I ____ in this city for most of my life, and I still love it. | A lived | B have lived | B
 The Titanic ____ in 1912. | A has sunk | B sank | B
 The number of cyclists in London ____ steadily since 2000. | A rose | B has risen | B
@@ -41,7 +41,7 @@ We need to ____ a solution quickly. | A come up with | B come up | A
 The concert was ____ due to the storm. | A called off | B called out | A
 I can't ____ his rudeness any more. | A put up | B put up with | B
 Prices ____ after the new tax was introduced. | A went up | B were gone up | A
-@TEST GAP Часть B. Впиши нужную форму (20)
+@TEST GAP Part B. Fill in the correct form (20)
 I ____ (not / see) my cousin since last summer. | have not seen/haven't seen
 When ____ (you / start) learning English? | did you start
 She ____ (work) here since 2018 and she loves it. | has worked/has been working
@@ -62,7 +62,7 @@ The man ____ car was stolen called the police. | whose
 That's the day ____ my life changed. | when
 Carry ____ working — you're almost done. | on
 The volunteers set ____ a website to collect donations. | up
-@TEST TR Часть C. Перепиши, сохранив смысл (15)
+@TEST TR Part C. Rewrite, keeping the same meaning (15)
 I started this job in 2020. → I ____ this job since 2020. | have had/have been doing/have done/'ve had
 The last time I went to the cinema was in May. → I ____ to the cinema since May. | haven't been/have not been/haven't gone/have not gone
 "Why don't we go by train?" he said. → He suggested ____ by train. | going/that we go/that we should go
@@ -78,7 +78,7 @@ Someone repaired my phone yesterday. → I had ____ yesterday. | my phone repair
 The woman is a doctor. I met her at the party. → The woman ____ at the party is a doctor. | I met/who I met/that I met/whom I met
 Unemployment rose. This caused social problems. → Unemployment rose, ____ social problems. | which caused
 They postponed the meeting. → They ____ the meeting. (phrasal verb) | put off/put back
-@TEST ERR Часть D. Найди ошибку (20)
+@TEST ERR Part D. Find the error (20)
 (A) In 2019 (B) the company (C) has opened (D) three new stores. | C | # opened
 (A) I (B) know (C) him (D) since we were children. | B | # have known
 (A) He (B) has (C) left (D) the company two years ago. | B | # left
@@ -99,9 +99,9 @@ They postponed the meeting. → They ____ the meeting. (phrasal verb) | put off/
 (A) Prices rose (B) sharply, (C) what (D) caused protests. | C | # which
 (A) I need (B) to look (C) up it (D) in the dictionary. | C | # look it up
 (A) We (B) have (C) run out (D) sugar. | C | # run out of
-@TEST CI Часть E. Правильно (C) или с ошибкой (I)? (5)
+@TEST CI Part E. Correct (C) or Incorrect (I)? (5)
 I have been waiting for you for an hour. | C
-She stopped to talk when the teacher came in. (= перестала разговаривать) | I | # stopped talking
+She stopped to talk when the teacher came in. (= stopped speaking) | I | # stopped talking
 The museum, which was built in 1850, is free. | C
 If I would have known, I would have helped. | I | # If I had known
 English is spoken all over the world. | C

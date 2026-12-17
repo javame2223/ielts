@@ -1,13 +1,13 @@
 {
   "name": "IELTS Skills Pack",
   "short_name": "IELTS Pack",
-  "description": "Тренажёр подготовки к IELTS: Reading, Listening, Writing, Speaking, Live Speaking, Grammar и словарь.",
+  "description": "Complete IELTS prep trainer: Reading, Listening, Writing, Speaking, Live Speaking, Grammar, and Vocabulary.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#2348a6",
-  "lang": "ru",
+  "lang": "en",
   "icons": [
     {
       "src": "./icon.svg",

@@ -1,68 +1,68 @@
-# 20 | Phrasal Verbs | 3 | Как устроены фразовые глаголы, разделяемые и неразделяемые, 60 самых нужных для IELTS и их формальные синонимы
-@GOAL Понимать и правильно строить фразовые глаголы (порядок слов с местоимением!), знать самые частотные для Speaking и Listening и уметь заменять их формальными синонимами в Writing.
+# 20 | Phrasal Verbs | 3 | How phrasal verbs work, separable vs inseparable, 60 essential verbs for IELTS and their formal synonyms
+@GOAL Understand and construct phrasal verbs accurately (word order with pronouns!), master high-frequency verbs for Speaking and Listening, and replace informal phrasal verbs with formal single-word synonyms in Writing.
 @PLAN
-1. Что такое фразовый глагол; буквальное и идиоматическое значение.
-2. Разделяемые (turn it off) и неразделяемые (look after her).
-3. Трёхчастные (look forward to, put up with).
-4. Значения частиц: up, down, out, off, on.
-5. Тематические группы для IELTS.
-6. Формальные замены для Writing.
-7. Практика 1–6 и тест по теме.
+1. What is a phrasal verb; literal vs idiomatic meaning.
+2. Separable (*turn it off*) vs inseparable (*look after her*).
+3. Three-part phrasal verbs (*look forward to, put up with*).
+4. Common particle meanings: up, down, out, off, on.
+5. Topic groups for IELTS.
+6. Formal equivalents for Writing.
+7. Practice 1–6 and topic test.
 @THEORY
-### 1. Порядок слов
-- **Разделяемые** (transitive separable): существительное — до или после частицы, **местоимение — только между**: *turn off the light / turn the light off / turn **it** off* (✗ *turn off it*). Так: *put off, take up, give up, set up, pick up, bring up, carry out, cut down, find out, fill in, look up, point out, throw away, turn down, work out*.
-- **Неразделяемые**: дополнение всегда после частицы: *look after **her**, deal with **it**, come across **it**, get over **it**, run into **him**, look into **the problem***.
-- **Непереходные** (без дополнения): *grow up, break down, take off (о самолёте), get up, turn up, give in, run out*.
-- **Трёхчастные**: всегда вместе: *look forward to, put up with, come up with, get on with, run out of, catch up with, cut down on, keep up with, look up to, do away with*.
+### 1. Word order
+- **Separable** (transitive): a noun can go before or after the particle, **a pronoun must go in the middle**: *turn off the light / turn the light off / turn **it** off* (✗ *turn off it*). Same for: *put off, take up, give up, set up, pick up, bring up, carry out, cut down, find out, fill in, look up, point out, throw away, turn down, work out*.
+- **Inseparable**: the object always follows the particle: *look after **her**, deal with **it**, come across **it**, get over **it**, run into **him**, look into **the problem***.
+- **Intransitive** (no object): *grow up, break down, take off (plane), get up, turn up, give in, run out*.
+- **Three-part**: stay together: *look forward to, put up with, come up with, get on with, run out of, catch up with, cut down on, keep up with, look up to, do away with*.
 ✗ Can you turn off it? → ✓ Can you turn it off?
 ✗ She looks her brother after. → ✓ She looks after her brother.
-### 2. Значения частиц (подсказки)
-| Частица | Значение | Примеры |
-| **up** | полностью, увеличение, появление | *use up, fill up, grow up, bring up (вопрос), set up, turn up* |
-| **down** | уменьшение, отказ, запись | *cut down, slow down, turn down (отказать), write down, break down* |
-| **out** | наружу, до конца, найти | *run out, find out, carry out, work out, point out, sell out* |
-| **off** | прекращение, отправление | *turn off, call off (отменить), take off, put off (отложить), set off (отправиться)* |
-| **on** | продолжение, включение | *carry on, go on, turn on, keep on, hold on* |
-### 3. Самые нужные для IELTS
-| Фразовый | Значение | Формальный синоним (Writing) |
-| bring up | воспитывать; поднимать (тему) | raise |
-| carry out | проводить (исследование) | conduct |
-| come up with | придумать | devise, propose |
-| cut down on | сократить потребление | reduce |
-| deal with | справляться, заниматься | handle, address, tackle |
-| find out | выяснить | discover, establish |
-| get rid of | избавиться | eliminate, dispose of |
-| give up | бросить | quit, abandon |
-| go up / go down | расти / падать | increase / decrease |
-| look into | расследовать, изучить | investigate, examine |
-| make up | составлять; выдумывать | constitute, account for |
-| put off | откладывать | postpone, delay |
-| put up with | терпеть | tolerate |
-| run out of | закончиться (о запасе) | exhaust, deplete |
-| set up | основать, создать | establish, found |
-| take up | начать (хобби); занимать (место, время) | start; occupy |
-| turn down | отказать | reject, decline |
-| point out | указать | note, indicate |
-| look after | заботиться | care for |
-| keep up with | не отставать | keep pace with |
-| catch up | догнать | — |
-| break down | сломаться | fail, malfunction |
-| call off | отменить | cancel |
-| figure out / work out | понять, вычислить | determine, calculate |
-| level off | выровняться (график) | stabilise |
-| pick up | подобрать; выучить без усилий; улучшиться | acquire; recover |
-| bring about | вызвать (перемены) | cause |
-| do away with | отменить, упразднить | abolish |
-| account for | составлять (долю); объяснять | constitute; explain |
-| result in / lead to | приводить к | cause |
+### 2. Particle clues
+| Particle | Typical sense | Examples |
+| **up** | completion, increase, appearing | *use up, fill up, grow up, bring up (a topic), set up, turn up* |
+| **down** | reduction, refusal, recording | *cut down, slow down, turn down (refuse), write down, break down* |
+| **out** | outward, completely, discovering | *run out, find out, carry out, work out, point out, sell out* |
+| **off** | stopping, separation, departure | *turn off, call off (cancel), take off, put off (postpone), set off (depart)* |
+| **on** | continuing, switching on | *carry on, go on, turn on, keep on, hold on* |
+### 3. Essential verbs for IELTS
+| Phrasal verb | Meaning | Formal synonym (Writing) |
+| bring up | raise a child; mention a topic | raise |
+| carry out | conduct (research/survey) | conduct |
+| come up with | think of an idea/plan | devise, propose |
+| cut down on | consume less of | reduce |
+| deal with | manage, handle | handle, address, tackle |
+| find out | learn a fact | discover, establish |
+| get rid of | remove completely | eliminate, dispose of |
+| give up | stop doing/trying | quit, abandon |
+| go up / go down | rise / fall | increase / decrease |
+| look into | investigate carefully | investigate, examine |
+| make up | form part of; invent | constitute, account for |
+| put off | delay until later | postpone, delay |
+| put up with | endure patiently | tolerate |
+| run out of | have none left | exhaust, deplete |
+| set up | start a business/system | establish, found |
+| take up | start a hobby; occupy time/space | start; occupy |
+| turn down | refuse an offer | reject, decline |
+| point out | highlight a fact | note, indicate |
+| look after | take care of | care for |
+| keep up with | stay at the same pace | keep pace with |
+| catch up | reach the same level | — |
+| break down | stop working | fail, malfunction |
+| call off | cancel an event | cancel |
+| figure out / work out | solve or calculate | determine, calculate |
+| level off | stop rising/falling (chart) | stabilise |
+| pick up | collect; learn naturally; improve | acquire; recover |
+| bring about | cause to happen | cause |
+| do away with | end completely | abolish |
+| account for | represent a share; explain | constitute; explain |
+| result in / lead to | produce an effect | cause |
 @USE
 ### Speaking
-Фразовые глаголы — признак естественной речи (Fluency and Lexical Resource): *I **took up** running last year. I **grew up** in a small town. I can't **put up with** noisy neighbours. I'd like to **set up** my own business.*
+Phrasal verbs make speech sound natural (Fluency and Lexical Resource): *I **took up** running last year. I **grew up** in a small town. I can't **put up with** noisy neighbours. I'd like to **set up** my own business.*
 ### Writing
-В эссе предпочитай однословные синонимы: ✗ *Governments should **cut down** pollution* → ✓ *Governments should **reduce** pollution*. Но академичные фразовые допустимы: ***carry out** research, **account for** 20%, **result in**, **bring about** change, **level off*** (Task 1).
+In essays, prefer single-word formal equivalents: ✗ *Governments should **cut down** pollution* → ✓ *Governments should **reduce** pollution*. Academic phrasal/prepositional verbs are welcome though: ***carry out** research, **account for** 20%, **result in**, **bring about** change, **level off*** (Task 1).
 ### Listening
-В Section 1–2 часто звучат *fill in (the form), pick up (the keys), drop off, check in/out, sign up for* — их надо узнавать на слух.
-@EX MCQ Значение
+In Sections 1–2 you frequently hear *fill in (the form), pick up (the keys), drop off, check in/out, sign up for* — train your ear to recognise them instantly.
+@EX MCQ Meaning
 Can you ____ the children while I'm at work? | A look after | B look for | C look up | A
 The meeting was ____ because the manager was ill. | A called off | B called up | C called in | A
 I've ____ smoking. I haven't had a cigarette for a year. | A given up | B given in | C given out | A
@@ -75,7 +75,7 @@ They ____ a new company in 2015. | A set off | B set up | C set out | B
 Can you ____ a better idea? | A come up with | B come across | C come into | A
 The car ____ on the motorway. | A broke up | B broke down | C broke out | B
 After rising for five years, sales ____ in 2020. | A levelled off | B levelled out of | C took off | A
-@EX MCQ Порядок слов с местоимением
+@EX MCQ Pronoun word order
 The radio is too loud. Can you ____? | A turn down it | B turn it down | B
 I don't know this word. I'll ____ in a dictionary. | A look it up | B look up it | A
 That's my sister. I've always ____. | A looked up to her | B looked her up to | A
@@ -84,7 +84,7 @@ The problem is serious. We must ____ immediately. | A deal it with | B deal with
 She dropped her keys and ____. | A picked up them | B picked them up | B
 I met Anna by chance. I ____ in the supermarket. | A ran into her | B ran her into | A
 This form is important. Please ____ carefully. | A fill in it | B fill it in | B
-@EX GAP Впиши частицу (up, down, out, off, on, over, after, into)
+@EX GAP Fill in the particle (up, down, out, off, on, over, after, into)
 Please turn ____ the lights when you leave. | off
 I need to find ____ more about the course. | out
 The plane took ____ an hour late. | off
@@ -95,7 +95,7 @@ We had to put ____ the meeting until next week. | off
 It took her months to get ____ the illness. | over
 Write ____ the new words in your notebook. | down
 Who brought you ____? — My grandparents. | up
-@EX GAP Замени фразовый глагол формальным синонимом (одно слово)
+@EX GAP Replace the phrasal verb with a formal single-word synonym
 Researchers carried out a survey. → Researchers ____ a survey. | conducted
 We must cut down pollution. → We must ____ pollution. | reduce
 The company was set up in 1990. → The company was ____ in 1990. | established/founded
@@ -104,14 +104,14 @@ The council turned down the proposal. → The council ____ the proposal. | rejec
 Women make up 40% of the workforce. → Women ____ 40% of the workforce. | constitute/represent/comprise
 We need to find out the cause. → We need to ____ the cause. | discover/establish/determine/identify
 The government must deal with this problem. → The government must ____ this problem. | address/tackle/handle
-@EX ERR Найди ошибку
+@EX ERR Find the error
 (A) I'm (B) looking forward (C) to (D) see you. | D | # to seeing you
 (A) Could you (B) pick up (C) me (D) at six? | B | # pick me up
-(A) The plane (B) took (C) up (D) at 6 am. | C | # took off — о самолёте
+(A) The plane (B) took (C) up (D) at 6 am. | C | # took off (for an aircraft)
 (A) We've (B) run out (C) petrol (D) again. | C | # run out of petrol
 (A) He (B) gave (C) up it (D) last year. | C | # gave it up
 (A) The children (B) were brought (C) up by (D) theirs grandparents. | D | # their grandparents
-@TEST MCQ Тест
+@TEST MCQ Topic test
 Researchers ____ a study on sleep and memory. | A carried out | B carried on | A
 I ____ an old friend at the station yesterday. | A ran into | B ran out | A
 The match was ____ because of heavy rain. | A called off | B put up | A
@@ -122,12 +122,12 @@ I'm sorry, I can't ____ the answer. | A work out | B work off | A
 The new law will ____ major changes. | A bring about | B bring off | A
 Older people sometimes find it hard to ____ technology. | A keep up with | B keep on with | A
 The figure ____ at around 50% after 2015. | A levelled off | B levelled down | A
-@TEST TR Тест: перепиши с фразовым глаголом из скобок
+@TEST TR Test: rewrite using the phrasal verb in brackets
 The flight was cancelled. (call off) → The flight was ____. | called off
 She stopped smoking last year. (give up) → She ____ last year. | gave up smoking
 I can't tolerate rude people. (put up with) → I can't ____ rude people. | put up with
 They established the charity in 2001. (set up) → They ____ in 2001. | set up the charity/set the charity up
-@TEST ERR Тест: найди ошибку
+@TEST ERR Test: find the error
 (A) Please (B) turn off (C) it (D) before you go. | B | # turn it off
 (A) We (B) need to (C) come up (D) a solution. | C | # come up with
 (A) She (B) looks (C) her little brother (D) after. | B | # looks after her little brother

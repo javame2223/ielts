@@ -1,6 +1,6 @@
-# S4 | Итоговый тест этапа 4 | 4
-@INTRO 100 вопросов по темам 21–27: смешанные условные, инверсия, cleft-предложения, модальные с have, причастные обороты, subjunctive, продвинутые структуры предложения. Это самый сложный тест курса: здесь проверяется уровень Band 8–9. Половина вопросов — на построение конструкций (перефразирование). Около 70 минут, без подсказок. Цель — 85+. Результат 85+ во всех четырёх итоговых тестах означает, что грамматика курса освоена полностью.
-@TEST MCQ Часть A. Выбери правильный вариант (35)
+# S4 | Stage 4 Final Test | 4
+@INTRO 100 questions on Topics 21–27: mixed conditionals, inversion, cleft sentences, advanced modals with *have*, participle clauses, subjunctive, and advanced sentence structures. This is the toughest test in the course (Band 8–9 level), with half of the items testing active sentence transformation. Allow ~70 minutes with no hints. Scoring 85+ on all four stage tests shows full mastery of the course grammar.
+@TEST MCQ Part A. Choose the correct option (35)
 If I had taken that job, I ____ in London now. | A would live | B would be living | C would have lived | B
 If he weren't so impatient, he ____ the instructions properly yesterday. | A would read | B would have read | C had read | B
 ____ I known about the traffic, I would have left earlier. | A If | B Had | C Should | B
@@ -36,7 +36,7 @@ ____ the north of the country is mountainous, the south is flat. | A Whereas | B
 The city introduced a congestion charge, ____ reducing traffic by 30%. | A whereby | B thereby | C therefore | B
 ____ hard she tried, she couldn't open the jar. | A Although | B However | C Despite | B
 The rapid ____ of tourism has transformed the island. | A grow | B growth | C growing up | B
-@TEST TR Часть B. Перепиши, сохранив смысл (35)
+@TEST TR Part B. Rewrite, keeping the same meaning (35)
 I didn't learn to swim as a child, so I can't swim now. → If I had learned to swim as a child, I ____ now. | could swim/would be able to swim
 She isn't patient, so she didn't wait for us. → If she were more patient, she ____ for us. | would have waited
 If you need anything, please let me know. → Should ____ anything, please let me know. | you need
@@ -48,7 +48,7 @@ As soon as I closed my eyes, the phone rang. → No sooner ____ my eyes than the
 I realised my mistake only later. → Only later ____ my mistake. | did I realise/did I realize
 You must not open this door under any circumstances. → Under no circumstances ____ this door. | must you open/should you open
 The noise was so loud that we couldn't sleep. → So loud ____ that we couldn't sleep. | was the noise
-My grandmother taught me to cook. (выдели my grandmother) → It was ____ taught me to cook. | my grandmother who/my grandmother that
+My grandmother taught me to cook. (emphasise my grandmother) → It was ____ taught me to cook. | my grandmother who/my grandmother that
 We need more investment. → What ____ more investment. | we need is
 The bridge opened only in 2010. → It was not until 2010 ____. | that the bridge opened/that the bridge was opened
 I'm sure she forgot. → She must ____. | have forgotten
@@ -72,8 +72,8 @@ The government cut taxes, and so it boosted spending. → The government cut tax
 The population grew rapidly. → There was a rapid ____ the population. | growth in/increase in/rise in
 They introduced a new law. This reduced crime. → The ____ of a new law reduced crime. | introduction
 Some cities have banned diesel cars, and others will soon ban them. → …, and others will soon ____. | do so
-@TEST ERR Часть C. Найди ошибку (20)
-(A) If I (B) had saved more, (C) I would have bought (D) a bigger house now. | C | # прошлое условие → сейчас: I could buy / I would be able to buy a bigger house now
+@TEST ERR Part C. Find the error (20)
+(A) If I (B) had saved more, (C) I would have bought (D) a bigger house now. | C | # past condition → present result: I could buy / I would be able to buy a bigger house now
 (A) Hadn't (B) she (C) warned us, (D) we would have been in trouble. | A | # Had she not warned us
 (A) Never (B) I have (C) seen (D) such talent. | B | # have I
 (A) Hardly (B) had I (C) arrived (D) than it started to rain. | D | # when it started
@@ -84,22 +84,22 @@ Some cities have banned diesel cars, and others will soon ban them. → …, and
 (A) She (B) must (C) have (D) went home. | D | # gone
 (A) He (B) mustn't (C) have heard (D) the news — he looked so calm. | B | # can't have heard
 (A) The meeting (B) should (C) have (D) cancelled. | D | # been cancelled
-(A) Having (B) finished (C) the work, (D) the office was closed. | D | # висящее причастие: …, we closed the office
+(A) Having (B) finished (C) the work, (D) the office was closed. | D | # dangling participle: …, we closed the office
 (A) Exhausting (B) by the long journey, (C) she (D) fell asleep. | A | # Exhausted
 (A) The committee (B) insisted (C) that he (D) apologises. | D | # apologise
 (A) I wish (B) I (C) didn't say (D) that yesterday. | C | # hadn't said
 (A) It's (B) high time (C) you (D) start looking for a job. | D | # started
 (A) Despite (B) the weather was bad, (C) the flight (D) took off. | B | # Despite the bad weather / Although the weather was bad
-(A) Although (B) the job is hard, (C) but (D) it is rewarding. | C | # без but
+(A) Although (B) the job is hard, (C) but (D) it is rewarding. | C | # omit "but"
 (A) The plan aims (B) to cut costs, (C) improve services and (D) creating jobs. | D | # create jobs
 (A) However (B) the risks, (C) the company (D) went ahead. | A | # Despite the risks
-@TEST CI Часть D. Правильно (C) или с ошибкой (I)? (10)
+@TEST CI Part D. Correct (C) or Incorrect (I)? (10)
 Were the government to raise taxes, people would protest. | C
 Not until the 1960s did most homes have a television. | C
 It was my father who taught me to swim. | C
 She can't have been at home — I saw her in town. | C
 Having been told the news, she called her mother. | C
-It is vital that he is informed immediately. (формальный subjunctive) | I | # he be informed
+It is vital that he is informed immediately. (formal subjunctive) | I | # he be informed
 If only I knew the answer! | C
 Whereas sales rose in Europe, they fell in Asia. | C
 Little I knew about the danger. | I | # Little did I know

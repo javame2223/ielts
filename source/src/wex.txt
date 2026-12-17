@@ -1,6 +1,6 @@
-## Упражнение 1. Заполни пропуски в ответе Band 9 | gapfill
-@INTRO Прочитай ответ про линейный график (продажи билетов в кино в трёх странах, 2000–2020) и вставь в каждый пропуск одно слово из списка.
-@INTRO Слова: between · Overall · stood · respectively · reaching · doubled · figure · peak · slightly · whereas
+## Exercise 1. Complete the Band 9 model answer | gapfill
+@INTRO Read the model answer about a line graph (cinema ticket sales in three countries, 2000–2020) and fill each gap with one word from the list.
+@INTRO Words: between · Overall · stood · respectively · reaching · doubled · figure · peak · slightly · whereas
 @Q GAP
 The line graph compares the number of cinema tickets sold in Spain, Poland and Sweden ____ 2000 and 2020. | between
 ____, ticket sales rose in Poland but fell in the other two countries. | Overall
@@ -13,8 +13,8 @@ The ____ for Sweden fell to 13 million by the end of the period. | figure
 Spanish sales recovered ____ to 85 million in 2020. | slightly
 Spain saw a small recovery at the end of the period, ____ Sweden did not. | whereas
 
-## Упражнение 2. Глагол ↔ существительное | flex
-@INTRO Перепиши мысль второй фразой, чтобы не повторять одну и ту же конструкцию. Впиши недостающие слова (одно или два).
+## Exercise 2. Verb ↔ noun flexibility | flex
+@INTRO Rephrase the idea using a different structure so you avoid repetition. Type the missing word(s) (one or two words).
 @Q GAP
 Sales dropped sharply in 2010. → There was a ____ in sales in 2010. | sharp drop/sharp fall/sharp decline/sharp decrease
 Prices rose slightly in May. → There was a ____ in prices in May. | slight rise/slight increase
@@ -25,8 +25,8 @@ There was a significant increase in exports in 2019. → Exports ____ in 2019. |
 Oil prices fluctuated wildly. → There were ____ in oil prices. | wild fluctuations
 The figure peaked at 40% in 2005. → The figure ____ a peak of 40% in 2005. | reached/hit
 
-## Упражнение 3. -ing обороты и with | ing
-@INTRO Выбери лучший способ соединить два предложения в одно.
+## Exercise 3. Participle (-ing) clauses and "with" | ing
+@INTRO Choose the best way to combine the two sentences into one.
 @Q MCQ
 Sales rose steadily. They reached a peak of 90,000 in 2018. | A Sales rose steadily, reaching a peak of 90,000 in 2018. | B Sales rose steadily, reached a peak of 90,000 in 2018. | C Sales rose steadily, to reaching a peak of 90,000 in 2018. | D Sales rising steadily, reached a peak of 90,000 in 2018. | A
 The number of tourists fell. It hit a low of 2 million in 2020. | A The number of tourists fell, it hit a low of 2 million in 2020. | B The number of tourists fell, hitting a low of 2 million in 2020. | C The number of tourists fell, was hitting a low of 2 million in 2020. | D The number of tourists falling, hit a low of 2 million in 2020. | B
@@ -35,8 +35,8 @@ Most students chose science. 45% studied it. | A Most students chose science, 45
 The figure remained stable. It stayed at around 30% throughout the period. | A The figure remained stable, staying at around 30% throughout the period. | B The figure remained stable, stayed at around 30% throughout the period. | C The figure remaining stable, at around 30% stayed throughout the period. | D The figure remained stable, it stayed at around 30% throughout the period. | A
 Prices increased in every city. London had the highest rise. | A Prices increased in every city, London had the highest rise. | B Prices increased in every city, with London having the highest rise. | C Prices increased in every city, with London had the highest rise. | D Prices increasing in every city, London having the highest rise. | B
 
-## Упражнение 4. Прогнозы и времена | forecast
-@INTRO Выбери правильный вариант.
+## Exercise 4. Future projections and tenses | forecast
+@INTRO Choose the correct option.
 @Q MCQ
 By 2040, the population ____ 12 million. | A is expected to reach | B is expecting to reach | C expects reaching | D will reaching | A
 It ____ that car sales will fall over the next decade. | A predicts | B is predicted | C predicted | D is predicting | B
@@ -44,16 +44,16 @@ The figure for Japan ____ to 35% by 2050. | A is projected to rise | B projected
 In 2030, the number of internet users ____ about 5 billion. | A would be | B will be | C is being | D has been | B
 Which sentence describes a past year correctly? | A In 2010, sales are expected to rise to 5 million. | B In 2010, sales have risen to 5 million. | C In 2010, sales rose to 5 million. | D In 2010, sales will rise to 5 million. | C
 
-## Упражнение 5. Выбери лучший overview | overview
-@INTRO Overview — самый важный абзац. Выбери вариант, который лучше всего подходит на эту роль.
+## Exercise 5. Choose the best overview | overview
+@INTRO The overview is the most important paragraph. Choose the option that works best as an overview.
 @Q MCQ
 Line graph: people aged 65 and over in four countries, 1960–2040. | A In 1960, Germany had 11%, the USA 9%, Japan 6% and Nigeria 3%. | B It is clear that the elderly population grew in most countries, with Japan seeing the most dramatic change. | C Japan has many old people because people there live a long time. | D The graph shows four countries and five years. | B
 Bar chart: hours teenagers spent on five activities, 2005 and 2025. | A Teenagers spent 14 hours on television in 2005 and 5 hours in 2025. | B Overall, teenagers moved from television towards social media, while sport and reading declined. | C Social media is harmful for young people. | D The chart has five activities and two years. | B
 Process: the life cycle of the salmon (six stages). | A First, eggs are laid among small stones. | B The salmon is a large fish. | C There are six stages in the cycle, which begins and ends in a river. | D The diagram is very interesting. | C
 What should an overview NOT contain? | A the main trend | B the largest and smallest categories | C specific figures | D the most significant change | C
 
-## Упражнение 6. Проверь себя: правила Task 1 | revision
-@INTRO Верно или неверно?
+## Exercise 6. Self-check: Task 1 rules | revision
+@INTRO True or False?
 @Q TF
 A Task 1 answer should usually have four paragraphs. | T
 The overview should include the most important figures. | F

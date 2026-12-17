@@ -1,46 +1,46 @@
-# 2 | Parts of Speech | 1 | Части речи и словообразование: как из economy получить economic, economical и economically
-@GOAL Узнавать части речи в предложении и уверенно выбирать нужную форму слова (word form). Ошибки в форме слова — одни из самых частых в Writing и в заданиях на заполнение пропусков в Reading и Listening.
+# 2 | Parts of Speech | 1 | Word classes and word formation: turning economy into economic, economical, and economically
+@GOAL Identify parts of speech in context and choose the right word form with confidence. Word-form errors are among the most common mistakes in IELTS Writing and in Reading and Listening gap-fill tasks.
 @PLAN
-1. Восемь частей речи и их роль в предложении.
-2. Как по месту в предложении понять, какая часть речи нужна.
-3. Суффиксы существительных, прилагательных, глаголов и наречий.
-4. Слова-«ловушки»: economic / economical, sensible / sensitive и т.д.
-5. Практика 1–4 и тест по теме.
+1. The eight parts of speech and their roles in a sentence.
+2. Using sentence position to identify the required part of speech.
+3. Common suffixes for nouns, adjectives, verbs, and adverbs.
+4. Confusing word pairs: economic / economical, sensible / sensitive, and more.
+5. Practice 1–4 and topic test.
 @THEORY
-### 1. Восемь частей речи
-| Часть речи | Что делает | Пример |
-| Noun (существительное) | предмет, человек, понятие | *pollution, government, growth* |
-| Verb (глагол) | действие или состояние | *increase, depend, seem* |
-| Adjective (прилагательное) | описывает существительное | *rapid growth, a serious problem* |
-| Adverb (наречие) | описывает глагол, прилагательное, всё предложение | *grew rapidly, extremely serious* |
-| Pronoun (местоимение) | заменяет существительное | *it, they, which* |
-| Preposition (предлог) | связывает слова | *in, on, by, of* |
-| Conjunction (союз) | связывает части предложения | *and, but, because, although* |
-| Determiner (определитель) | стоит перед существительным | *a, the, this, some, many* |
-### 2. Место подскажет часть речи
-- После **артикля / определителя / прилагательного** — существительное: *the ___ of the city* → *the **development***.
-- Перед существительным — прилагательное: *a ___ change* → *a **significant** change*.
-- После **be, seem, become, look** — прилагательное: *It seems **important***.
-- Рядом с глаголом, описывая **как** — наречие: *rose **significantly***.
-- Перед прилагательным — наречие: ***extremely** expensive*.
-- После подлежащего (и модального глагола) — глагол: *We must **reduce** costs*.
-### 3. Суффиксы
-| Существительное | Прилагательное | Глагол | Наречие |
+### 1. The Eight Parts of Speech
+| Part of Speech | What It Does | Example |
+| Noun | names a thing, person, or concept | *pollution, government, growth* |
+| Verb | expresses an action or state | *increase, depend, seem* |
+| Adjective | describes a noun | *rapid growth, a serious problem* |
+| Adverb | modifies a verb, adjective, or whole clause | *grew rapidly, extremely serious* |
+| Pronoun | replaces a noun | *it, they, which* |
+| Preposition | links words and shows relationships | *in, on, by, of* |
+| Conjunction | joins clauses or words | *and, but, because, although* |
+| Determiner | comes before a noun to specify it | *a, the, this, some, many* |
+### 2. Position Reveals the Part of Speech
+- After **an article / determiner / adjective** → noun: *the ___ of the city* → *the **development***.
+- Before a noun → adjective: *a ___ change* → *a **significant** change*.
+- After **be, seem, become, look** → adjective: *It seems **important***.
+- Next to a verb, showing **how** → adverb: *rose **significantly***.
+- Before an adjective → adverb: ***extremely** expensive*.
+- After a subject (and modal verb) → verb: *We must **reduce** costs*.
+### 3. Suffixes
+| Noun | Adjective | Verb | Adverb |
 | -tion, -ment, -ness, -ity, -ance/-ence, -er/-or, -ism | -al, -ful, -less, -ous, -ive, -able/-ible, -ic | -ise/-ize, -en, -ify, -ate | -ly |
 | *pollution, development, happiness, reality, importance* | *environmental, harmful, useless, dangerous, effective, reliable, economic* | *modernise, widen, simplify, motivate* | *rapidly, effectively* |
-### 4. Пары-ловушки
-- **economic** (экономический: *economic growth*) — **economical** (экономный: *an economical car*).
-- **historic** (исторически важный: *a historic moment*) — **historical** (относящийся к истории: *historical documents*).
-- **sensible** (разумный) — **sensitive** (чувствительный).
-- **effective** (эффективный, даёт результат) — **efficient** (экономит время и ресурсы).
-- **childish** (ребяческий, негатив) — **childlike** (детский, непосредственный, позитив).
+### 4. Confusing Word Pairs
+- **economic** (relating to the economy: *economic growth*) — **economical** (saving money or resources: *an economical car*).
+- **historic** (important in history: *a historic moment*) — **historical** (relating to history or the past: *historical documents*).
+- **sensible** (showing good judgement) — **sensitive** (easily affected or empathetic).
+- **effective** (producing the desired result) — **efficient** (working well without wasting time or resources).
+- **childish** (immature, negative) — **childlike** (innocent, positive).
 ✗ The economical situation is getting worse. → ✓ The economic situation is getting worse.
 ✗ There was a significant rise of the population growing. → ✓ There was a significant rise in population growth.
 ✗ This is a very danger situation. → ✓ This is a very dangerous situation.
 ✗ The number of tourists increased dramatical. → ✓ The number of tourists increased dramatically.
-IELTS: в Task 1 удобно чередовать глагол + наречие и прилагательное + существительное: *Sales **rose sharply*** = *There was a **sharp rise** in sales*. Это и есть «range» без сложной грамматики. В Listening и Reading форма слова в пропуске должна грамматически подходить к предложению: если перед пропуском стоит *a*, ответ — существительное в единственном числе.
-@EX MCQ Какая часть речи нужна?
-The government must take ____ action. (пропуск перед существительным) | A immediate | B immediately | C immediacy | A
+IELTS: In Task 1, alternate between verb + adverb and adjective + noun: *Sales **rose sharply*** = *There was a **sharp rise** in sales*. This demonstrates grammatical range without complex clauses. In Listening and Reading, the word in a gap must fit grammatically: if the gap is preceded by *a*, the answer must be a singular countable noun.
+@EX MCQ Which part of speech is needed?
+The government must take ____ action. (gap before a noun) | A immediate | B immediately | C immediacy | A
 Prices rose ____ in 2008. | A dramatic | B dramatically | C drama | B
 There has been a steady ____ in house prices. | A increase | B increasing | C increased | A
 Air pollution is extremely ____ to health. | A harm | B harmful | C harmfully | B
@@ -50,7 +50,7 @@ We must ____ the amount of waste we produce. | A reduction | B reduce | C reduct
 She answered the question ____. | A confident | B confidence | C confidently | C
 The ____ of the new bridge took three years. | A construct | B construction | C constructive | B
 It is ____ important to save money. | A extreme | B extremely | C extremity | B
-@EX GAP Образуй нужную форму слова
+@EX GAP Form the correct word
 The ____ of the city has caused traffic problems. (EXPAND) | expansion
 Many people are ____ about losing their jobs. (WORRY) | worried
 Tourism plays an important role in the local ____. (ECONOMIC) | economy
@@ -63,7 +63,7 @@ Public transport should be ____ for everyone. (AFFORD) | affordable
 Cars have become more ____ over the years. (RELY) | reliable
 We need to ____ the rules so that everyone understands them. (SIMPLE) | simplify
 The ____ of the museum attracted thousands of visitors. (OPEN) | opening
-@EX MCQ Пары-ловушки
+@EX MCQ Confusing word pairs
 Unemployment is the country's biggest ____ problem. | A economic | B economical | A
 A small car is more ____ than a large one. | A economic | B economical | B
 The signing of the peace treaty was a ____ event. | A historic | B historical | A
@@ -72,16 +72,16 @@ It would be ____ to save some money for the future. | A sensible | B sensitive |
 My skin is very ____ to the sun. | A sensible | B sensitive | B
 This medicine is very ____: it cures most patients. | A effective | B efficient | A
 An ____ engine uses less fuel. | A effective | B efficient | B
-@EX ERR Найди ошибку в форме слова
+@EX ERR Find the word-form error
 (A) There was (B) a sharp (C) decrease in (D) unemploy. | D | # unemployment
 (A) The economical (B) crisis (C) affected (D) many families. | A | # economic crisis
 (A) Students should (B) be (C) responsibility (D) for their own learning. | C | # responsible
 (A) The temperature (B) rose (C) gradual (D) during the day. | C | # gradually
-(A) The soup (B) my mother made (C) tastes (D) deliciously. | D | # После tastes, looks, feels, sounds нужно прилагательное: tastes delicious.
+(A) The soup (B) my mother made (C) tastes (D) deliciously. | D | # Use an adjective after tastes, looks, feels, sounds: tastes delicious.
 (A) Technology (B) has made our lives (C) more (D) convenience. | D | # more convenient
 (A) It is (B) necessary to (C) protection (D) endangered animals. | C | # to protect
 (A) The film was (B) extreme (C) popular (D) with teenagers. | B | # extremely popular
-@TEST GAP Тест: форма слова
+@TEST GAP Test: word form
 The ____ of the population is a serious problem. (GROW) | growth
 Fast food is often very ____. (HEALTH) | unhealthy
 The number of cars increased ____ between 2000 and 2010. (STEADY) | steadily
@@ -90,7 +90,7 @@ There are many ____ of living in a big city. (ADVANTAGEOUS) | advantages
 New technology has ____ changed the way we work. (COMPLETE) | completely
 The ____ of the project was a surprise to everyone. (SUCCEED) | success
 Governments should ____ people to use public transport. (COURAGE) | encourage
-@TEST MCQ Тест: выбери вариант
+@TEST MCQ Test: choose the right option
 There was a ____ fall in sales in May. | A slight | B slightly | C slightness | A
 Recycling is ____ for the environment. | A benefit | B beneficial | C beneficially | B
 The country's ____ growth has slowed. | A economic | B economical | C economy | A

@@ -390,20 +390,20 @@ mark.rhl{background:#fef08a;color:#162033;border-radius:3px;padding:0 2px;cursor
 <!--BODY-->
 <header class="top" id="top"><div class="wrap">
 <a class="brand" href="#home"><i>IELTS</i>Skills Pack</a>
-<nav class="tabs" id="navTabs" aria-label="Разделы"><a href="#home" data-tab="home">Главная</a><a href="#reading" data-tab="reading">Reading</a><a href="#listening" data-tab="listening">Listening</a><a href="#writing" data-tab="writing">Writing</a><a href="#speaking" data-tab="speaking">Speaking</a><a href="#live" data-tab="live">Live Speaking</a><a href="#grammar" data-tab="grammar">Grammar</a><a href="#words" data-tab="words">Слова</a></nav>
-<div class="search" id="searchWrap"><input id="q" type="search" placeholder="Поиск по словам, темам…" autocomplete="off" aria-label="Поиск по всем материалам"></div>
+<nav class="tabs" id="navTabs" aria-label="Sections"><a href="#home" data-tab="home">Home</a><a href="#reading" data-tab="reading">Reading</a><a href="#listening" data-tab="listening">Listening</a><a href="#writing" data-tab="writing">Writing</a><a href="#speaking" data-tab="speaking">Speaking</a><a href="#live" data-tab="live">Live Speaking</a><a href="#grammar" data-tab="grammar">Grammar</a><a href="#words" data-tab="words">Vocabulary</a></nav>
+<div class="search" id="searchWrap"><input id="q" type="search" placeholder="Search words, topics…" autocomplete="off" aria-label="Search all study materials"></div>
 <div class="top-r">
- <div class="ov" title="Общий прогресс"><span class="bar"><i id="ovBar"></i></span><span id="ovPct">0%</span></div>
- <button type="button" class="iconbtn" id="themeBtn" aria-label="Переключить тёмную тему" title="Тёмная тема">🌙</button>
- <button type="button" class="iconbtn mob-only" id="searchToggle" aria-label="Поиск" aria-expanded="false" aria-controls="searchWrap">🔍</button>
- <button type="button" class="iconbtn mob-only" id="menuToggle" aria-label="Меню разделов" aria-expanded="false" aria-controls="navTabs">☰ <span id="menuCur">Разделы</span></button>
+ <div class="ov" title="Overall progress"><span class="bar"><i id="ovBar"></i></span><span id="ovPct">0%</span></div>
+ <button type="button" class="iconbtn" id="themeBtn" aria-label="Toggle dark theme" title="Dark theme">🌙</button>
+ <button type="button" class="iconbtn mob-only" id="searchToggle" aria-label="Search" aria-expanded="false" aria-controls="searchWrap">🔍</button>
+ <button type="button" class="iconbtn mob-only" id="menuToggle" aria-label="Sections menu" aria-expanded="false" aria-controls="navTabs">☰ <span id="menuCur">Sections</span></button>
 </div>
 </div></header>
 
 <main>
 <section class="view wrap" id="v-home">
-<h1 class="vh1">Привет! Готов заниматься?</h1>
-<p class="lead">Reading — {{NR}} текстов ({{NQ}} вопросов) · Listening — {{NL}} аудиозаписей · Writing и Speaking — актуальные вопросы 2026 с образцами ответов · Live Speaking — экзамен с голосовым экзаменатором · Grammar — {{NG}} тем · тренажёр слов.</p>
+<h1 class="vh1">Ready to practise?</h1>
+<p class="lead">Reading — {{NR}} passages ({{NQ}} questions) · Listening — {{NL}} audio tracks · Writing &amp; Speaking — 2026 exam topics with Band 8–9 model answers · Live Speaking — interactive AI examiner · Grammar — {{NG}} lessons · spaced-repetition vocabulary.</p>
 <div class="hgrid">
  <div class="card cont" id="hCont"></div>
  <div class="card stats" id="hStats"></div>
@@ -413,116 +413,116 @@ mark.rhl{background:#fef08a;color:#162033;border-radius:3px;padding:0 2px;cursor
  <div class="card skill" id="hs-speaking"></div>
  <div class="card skill" id="hs-grammar"></div></div>
  <div class="card full plan" id="hPlan"></div>
- <div class="card recent"><p class="eyebrow">Последние результаты</p><div id="hRecent"></div></div>
- <div class="card cal"><p class="eyebrow">Занятия за 4 недели</p><div id="hCal"></div></div>
+ <div class="card recent"><p class="eyebrow">Recent scores</p><div id="hRecent"></div></div>
+ <div class="card cal"><p class="eyebrow">4-week study activity</p><div id="hCal"></div></div>
  <div class="card half" id="hBand"></div>
  <div class="card half" id="hWeak"></div>
  <div class="card full data-bar" id="hData">
-  <div><p class="eyebrow">Резервная копия прогресса</p><span class="src" id="sync">Прогресс сохраняется в этом браузере.</span></div>
+  <div><p class="eyebrow">Progress backup</p><span class="src" id="sync">Progress is saved in this browser.</span></div>
   <div class="acts">
-   <button type="button" id="pwaBtn" hidden>📲 Установить приложение</button>
-   <button type="button" id="expBtn">⬇ Экспорт (.json)</button>
-   <label class="btn" style="cursor:pointer">⬆ Импорт (.json)<input type="file" id="impFile" accept=".json,application/json" hidden></label>
-   <button type="button" class="btn-danger" id="rstAllBtn">Сбросить прогресс</button>
+   <button type="button" id="pwaBtn" hidden>📲 Install app</button>
+   <button type="button" id="expBtn">⬇ Export (.json)</button>
+   <label class="btn" style="cursor:pointer">⬆ Import (.json)<input type="file" id="impFile" accept=".json,application/json" hidden></label>
+   <button type="button" class="btn-danger" id="rstAllBtn">Reset progress</button>
   </div>
  </div>
- <details class="card full"><summary><b>Как пользоваться сайтом</b></summary>
+ <details class="card full"><summary><b>How to use this site</b></summary>
  <ul class="ql">
- <li><b>Reading.</b> Открой текст: слева текст и новые слова, справа вопросы. Включи таймер на 20 минут, ответь на вопросы и нажми «Проверить». Верные ответы подсветятся зелёным, ошибки красным с правильным вариантом.</li>
- <li><b>Listening.</b> Включи запись и отвечай по ходу. На экзамене запись звучит один раз, поэтому не останавливай её. Транскрипт открывай только после проверки.</li>
- <li><b>Writing и Speaking.</b> Нажми «Написать ответ» в Writing (есть таймер и счётчик слов) или проговори ответ с таймером в Speaking, затем сравни с образцом и отметь задание.</li>
- <li><b>Поиск</b> сверху ищет по всем текстам, новым словам, вопросам и карточкам.</li>
- <li><b>Прогресс сохраняется сам:</b> ответы, баллы, черновики и отметки. Сделай экспорт в JSON, если переходишь на другое устройство.</li>
- <li>Тексты и записи составлены специально для этого набора в формате IELTS. Они короче экзаменационных: на экзамене текст Reading — 700–900 слов и 13–14 вопросов, секция Listening — 5–7 минут.</li>
+ <li><b>Reading.</b> Open any passage: text and key vocabulary on the left, questions on the right. Start the 20-minute timer, answer the questions, and click Check. Correct answers turn green, and mistakes show the correct answer.</li>
+ <li><b>Listening.</b> Play the audio and answer as you listen. In Exam mode, the recording plays once without backward seeking. Check the transcript only after checking your answers.</li>
+ <li><b>Writing &amp; Speaking.</b> Click "Write answer" in Writing (includes timer, word counter, and AI review prompt) or practise with the 1+2 minute timer and voice recorder in Speaking, then compare with the model answer.</li>
+ <li><b>Search</b> at the top searches across all passages, key vocabulary, questions, grammar rules, and speaking cards.</li>
+ <li><b>Progress saves automatically:</b> answers, scores, drafts, highlights, and completed tasks. Export JSON if you move to another device.</li>
+ <li>Passages and recordings follow official IELTS task types and formats; individual passages are shorter than full exam texts (700–900 words), or use 60-minute 3-passage Mock Tests for full exam stamina.</li>
  </ul></details>
 </div>
 </section>
 
 <section class="view wrap" id="v-reading" hidden>
-<div class="lhead"><div><h1 class="vh1">Reading</h1><p class="lead">{{NR}} текстов, по 13 вопросов: True / False / Not Given, Yes / No / Not Given, multiple choice, completion, short answers, matching information, features, sentence endings и headings.</p></div><div class="stats-mini" id="rMini"></div></div>
+<div class="lhead"><div><h1 class="vh1">Reading</h1><p class="lead">{{NR}} passages, 13 questions each: True / False / Not Given, Yes / No / Not Given, multiple choice, completion, short answers, matching information, matching features, sentence endings, and headings.</p></div><div class="stats-mini" id="rMini"></div></div>
 <div class="filters" id="rFilters"></div>
 <div class="grid" id="rList"></div>
 <div class="card" style="margin-top:24px">
-<h3>Полные тесты Reading: 3 текста подряд (60 минут)</h3>
-<p class="lead">Настоящий экзамен Academic Reading — это 3 текста подряд (39–40 вопросов) за 60 минут без перерыва. Выбери комплект, чтобы пройти сразу 3 текста с единым таймером и общим расчётом Band.</p>
+<h3>Full Reading Mock Tests: 3 passages in 60 minutes</h3>
+<p class="lead">The real Academic Reading test has 3 passages (39–40 questions) in 60 minutes with no break. Pick a mock set below to complete 3 passages under one timer with an overall Band estimate.</p>
 <div class="tw"><table class="tests" id="rMocks"></table></div>
 </div>
 </section>
 
 <section class="view wrap" id="v-listening" hidden>
-<div class="lhead"><div><h1 class="vh1">Listening</h1><p class="lead">{{NL}} записей по 10 вопросов. Section 1 — бытовой диалог, Section 2 — монолог на бытовую тему, Section 3 — учебное обсуждение, Section 4 — лекция. Голоса британские и американские, мужские и женские.{{AUDIONOTE}}</p></div><div id="lMini"></div></div>
+<div class="lhead"><div><h1 class="vh1">Listening</h1><p class="lead">{{NL}} recordings, 10 questions each. Section 1 — everyday conversation, Section 2 — everyday monologue, Section 3 — academic discussion, Section 4 — lecture. Recorded with British, Australian, and American voices.{{AUDIONOTE}}</p></div><div id="lMini"></div></div>
 <div class="filters" id="lFilters"></div>
 <div id="lList"></div>
 <div class="card" style="margin-top:24px">
-<h3>Полные тесты: 4 секции подряд</h3>
-<p class="lead">Чтобы тренироваться как на экзамене, проходи 4 записи подряд без пауз (40 вопросов), потом сложи баллы. Когда все 4 секции теста пройдены, здесь появится итог и примерный балл.</p>
+<h3>Full Tests: 4 consecutive sections</h3>
+<p class="lead">To simulate real test conditions, complete 4 sections back-to-back (40 questions) to get your combined score and estimated Band.</p>
 <div class="tw"><table class="tests" id="lTests"></table></div>
-<h4>Перевод верных ответов в балл (из 40)</h4>
-<div class="tw"><table><tr><th>Верных</th><th class="num">39–40</th><th class="num">37–38</th><th class="num">35–36</th><th class="num">32–34</th><th class="num">30–31</th><th class="num">26–29</th><th class="num">23–25</th><th class="num">18–22</th><th class="num">16–17</th><th class="num">13–15</th></tr>
-<tr><td>Балл</td><td class="num">9</td><td class="num">8.5</td><td class="num">8</td><td class="num">7.5</td><td class="num">7</td><td class="num">6.5</td><td class="num">6</td><td class="num">5.5</td><td class="num">5</td><td class="num">4.5</td></tr></table></div>
-<p class="src">Таблица приблизительная: так обычно пересчитывают баллы Listening, но точная шкала немного меняется от теста к тесту. Секции здесь короче экзаменационных, поэтому балл — ориентир, а не прогноз.</p>
-<h4>Про записи Cambridge</h4>
-<p>Аудио из сборников Cambridge IELTS (в том числе 16) продаётся вместе с книгами и защищено авторским правом, поэтому его здесь нет. Записи выше озвучены синтезатором речи нейросетевыми британскими и американскими голосами в формате экзамена: вступление, 20 секунд на чтение вопросов, запись, полминуты на проверку. Настоящий экзаменационный звук бесплатно и легально есть в официальных пробных тестах British Council: <a href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/listening">takeielts.britishcouncil.org — free Listening practice tests</a>. Сами книги Cambridge IELTS с аудио продаются в книжных магазинах и на сайте Cambridge.</p>
+<h4>Listening raw score to Band guide (out of 40)</h4>
+<div class="tw"><table><tr><th>Correct</th><th class="num">39–40</th><th class="num">37–38</th><th class="num">35–36</th><th class="num">32–34</th><th class="num">30–31</th><th class="num">26–29</th><th class="num">23–25</th><th class="num">18–22</th><th class="num">16–17</th><th class="num">13–15</th></tr>
+<tr><td>Band</td><td class="num">9</td><td class="num">8.5</td><td class="num">8</td><td class="num">7.5</td><td class="num">7</td><td class="num">6.5</td><td class="num">6</td><td class="num">5.5</td><td class="num">5</td><td class="num">4.5</td></tr></table></div>
+<p class="src">This conversion table is an approximate guide: exact boundaries vary slightly between official exam versions.</p>
+<h4>About Cambridge recordings</h4>
+<p>Original Cambridge IELTS book audio is copyrighted and sold with official books. The practice tracks above are generated with neural British, Australian, and American voices following real exam timing (intro, 20 seconds to preview questions, recording, 30 seconds to check). Free official British Council sample recordings are also available at <a href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/listening">takeielts.britishcouncil.org — free Listening practice tests</a>.</p>
 </div>
 <div class="card" style="margin-top:16px">
-<h3>Настоящие подкасты для ежедневной практики</h3>
-<p class="lead">Записи на этом сайте озвучены синтезатором. Чтобы привыкать к живой речи, слушай бесплатные подкасты на их сайтах — по одному выпуску в день.</p>
+<h3>Authentic podcasts for daily listening practice</h3>
+<p class="lead">Alongside exam tracks, listen to one natural-speed episode a day from these free podcasts:</p>
 <ul class="ql">
-<li><a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english">BBC Learning English — 6 Minute English</a>: 6 минут, два ведущих, есть транскрипт и словарь. Лучший старт для уровня 5.5–6.5.</li>
-<li><a href="https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak">BBC Learning English — The English We Speak</a>: 3 минуты, разговорные выражения для Speaking.</li>
-<li><a href="https://www.bbc.co.uk/programmes/p02nq0gn">BBC World Service — Global News Podcast</a>: новости в естественном темпе, разные акценты.</li>
-<li><a href="https://www.bbc.co.uk/programmes/p016tmg1">BBC World Service — The History Hour</a> и <a href="https://www.bbc.co.uk/programmes/p002w557">Discovery</a>: история и наука — близко к Section 4.</li>
-<li><a href="https://www.bbc.co.uk/programmes/b036f7w2">BBC Radio 4 — Inside Science</a> и <a href="https://www.bbc.co.uk/programmes/b006qykl">In Our Time</a>: академические обсуждения, уровень 7+.</li>
-<li><a href="https://www.ted.com/podcasts/ted-talks-daily">TED Talks Daily</a>: лекции 10–15 минут, американский акцент.</li>
-<li><a href="https://www.abc.net.au/listen/programs/scienceshow">ABC — The Science Show</a>: австралийский акцент, который тоже встречается на экзамене.</li>
+<li><a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english">BBC Learning English — 6 Minute English</a>: 6-minute discussions with transcript and vocabulary; ideal for Band 5.5–6.5.</li>
+<li><a href="https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak">BBC Learning English — The English We Speak</a>: 3-minute natural idioms and phrases useful for Speaking.</li>
+<li><a href="https://www.bbc.co.uk/programmes/p02nq0gn">BBC World Service — Global News Podcast</a>: natural pace, diverse international accents.</li>
+<li><a href="https://www.bbc.co.uk/programmes/p016tmg1">BBC World Service — The History Hour</a> and <a href="https://www.bbc.co.uk/programmes/p002w557">Discovery</a>: history and science close to Section 4 lectures.</li>
+<li><a href="https://www.bbc.co.uk/programmes/b036f7w2">BBC Radio 4 — Inside Science</a> and <a href="https://www.bbc.co.uk/programmes/b006qykl">In Our Time</a>: academic discussions, Band 7+ level.</li>
+<li><a href="https://www.ted.com/podcasts/ted-talks-daily">TED Talks Daily</a>: 10–15 minute talks, mostly North American accents.</li>
+<li><a href="https://www.abc.net.au/listen/programs/scienceshow">ABC — The Science Show</a>: Australian accents frequently tested in IELTS Listening.</li>
 </ul>
-<p class="lead">Как слушать с пользой: первый раз без текста и запиши 5–10 ключевых фактов (цифры, имена, даты); второй раз с транскриптом; выпиши 5 новых выражений.</p>
+<p class="lead">How to study effectively: listen once without text and note 5–10 key facts (numbers, names, dates); listen a second time with the transcript; record 5 useful expressions.</p>
 </div>
 </section>
 
 <section class="view wrap" id="v-writing" hidden>
 <h1 class="vh1">Writing</h1>
-<div class="doclay"><details class="side" open><summary>Содержание</summary><div class="prog" id="wProg"></div><nav id="wToc"></nav></details>
-<div class="doc" id="wDoc"><p class="lead">Загружаю задания Writing…</p></div></div>
+<div class="doclay"><details class="side" open><summary>Contents</summary><div class="prog" id="wProg"></div><nav id="wToc"></nav></details>
+<div class="doc" id="wDoc"><p class="lead">Loading Writing tasks…</p></div></div>
 </section>
 
 <section class="view wrap" id="v-speaking" hidden>
 <h1 class="vh1">Speaking</h1>
-<div class="doclay"><details class="side" open><summary>Содержание</summary><div class="prog" id="sProg"></div><nav id="sToc"></nav></details>
-<div class="doc" id="sDoc"><p class="lead">Загружаю карточки Speaking…</p></div></div>
+<div class="doclay"><details class="side" open><summary>Contents</summary><div class="prog" id="sProg"></div><nav id="sToc"></nav></details>
+<div class="doc" id="sDoc"><p class="lead">Loading Speaking cards…</p></div></div>
 </section>
 
 <section class="view wrap" id="v-live" hidden>
-<div class="lhead"><div><h1 class="vh1">Live Speaking</h1><p class="lead">Экзамен по Speaking с виртуальным экзаменатором Emma. Она говорит голосом, ты отвечаешь в микрофон, а сайт сам понимает, когда ты закончил, и задаёт следующий вопрос. Порядок как на настоящем IELTS: знакомство, Part 1, карточка Part 2 с минутой на подготовку, Part 3.</p></div></div>
+<div class="lhead"><div><h1 class="vh1">Live Speaking</h1><p class="lead">Simulated IELTS Speaking interview with virtual examiner Emma. Listen to the voice prompt, answer into your microphone with automatic end-of-turn detection, and progress through Introduction, Part 1, Part 2 cue card (with 1-minute prep), and Part 3.</p></div></div>
 <div id="lvSetup">
  <div class="card">
-  <h3>Что тренируем</h3>
+  <h3>Select practice mode</h3>
   <div class="lvmodes" id="lvModes">
-   <button type="button" data-m="full" aria-pressed="true"><b>Полный тест</b><span>11–14 минут · Part 1 + 2 + 3</span></button>
-   <button type="button" data-m="p1" aria-pressed="false"><b>Part 1</b><span>4–5 минут · вопросы о себе</span></button>
-   <button type="button" data-m="p2" aria-pressed="false"><b>Part 2</b><span>3–4 минуты · карточка</span></button>
-   <button type="button" data-m="p23" aria-pressed="false"><b>Part 2 + 3</b><span>8–9 минут · карточка и обсуждение</span></button>
+   <button type="button" data-m="full" aria-pressed="true"><b>Full Test</b><span>11–14 mins · Part 1 + 2 + 3</span></button>
+   <button type="button" data-m="p1" aria-pressed="false"><b>Part 1</b><span>4–5 mins · personal questions</span></button>
+   <button type="button" data-m="p2" aria-pressed="false"><b>Part 2</b><span>3–4 mins · cue card</span></button>
+   <button type="button" data-m="p23" aria-pressed="false"><b>Part 2 + 3</b><span>8–9 mins · card &amp; discussion</span></button>
   </div>
   <div class="lvopts">
-   <label>Карточка Part 2: <select id="lvCardSel"><option value="">случайная</option></select></label>
-   <label>Голос экзаменатора: <select id="lvVoice"><option value="f">женский (Emma)</option><option value="m">мужской (James)</option></select></label>
-   <label><input type="checkbox" id="lvSubs" checked> Показывать текст вопросов</label>
-   <label><input type="checkbox" id="lvStrict"> Строгий режим (как на экзамене: без комментариев)</label>
-   <label><input type="checkbox" id="lvType"> Отвечать текстом (без микрофона)</label>
-   <label>Распознавание: <select id="lvLang"><option value="en-US">en-US (США — рекомендуется)</option><option value="en-GB">en-GB (Великобритания)</option></select></label>
-   <label><input type="checkbox" id="lvRec"> Записывать голос (на телефоне может мешать распознаванию)</label>
+   <label>Part 2 cue card: <select id="lvCardSel"><option value="">Random</option></select></label>
+   <label>Examiner voice: <select id="lvVoice"><option value="f">Female (Emma)</option><option value="m">Male (James)</option></select></label>
+   <label><input type="checkbox" id="lvSubs" checked> Show question subtitles</label>
+   <label><input type="checkbox" id="lvStrict"> Strict mode (exam style: no examiner comments)</label>
+   <label><input type="checkbox" id="lvType"> Type answers instead (no mic)</label>
+   <label>Speech recognition: <select id="lvLang"><option value="en-US">en-US (US — recommended)</option><option value="en-GB">en-GB (UK)</option></select></label>
+   <label><input type="checkbox" id="lvRec"> Record voice (disable on mobile if speech recognition stalls)</label>
   </div>
-  <div class="acts"><button type="button" class="btn pri" id="lvStart">Начать экзамен</button></div>
+  <div class="acts"><button type="button" class="btn pri" id="lvStart">Start test</button></div>
   <p class="src" id="lvSupport"></p>
  </div>
- <details class="card"><summary><b>Как это работает и как получить максимум</b></summary><ul class="ql">
-  <li><b>Наушники.</b> Лучше надеть их, чтобы микрофон не слышал голос экзаменатора.</li>
-  <li><b>Если расшифровка неточная:</b> говори чуть медленнее и чётче, держи телефон или микрофон ближе, убери фоновый шум. Попробуй другой вариант распознавания (США / Великобритания). На телефоне выключи «Записывать голос»: вторая запись с микрофона мешает распознаванию. Ошибки расшифровки — это особенность распознавания в браузере, а не обязательно ошибки в твоей речи.</li>
-  <li><b>Браузер.</b> Распознавание речи работает в Chrome и Edge (на компьютере и Android) и в Safari на iPhone. В других браузерах тест идёт без расшифровки, но запись голоса сохраняется.</li>
-  <li><b>Конец ответа.</b> Когда ты замолчал на 2–3 секунды (в Part 2 — дольше), экзаменатор продолжает. Можно нажать «Я закончил ответ».</li>
-  <li><b>Живой диалог:</b> экзаменатор реагирует на ответы («Great answer! Let's move on…») и задаёт уточняющие вопросы по тому, что ты сказал: на «да» — один вопрос, на «нет» — другой. На слишком короткий ответ попросит рассказать подробнее.</li>
-  <li><b>Строгий режим</b> — как настоящий IELTS: экзаменатор не комментирует ответы и только иногда спрашивает «Why?».</li>
-  <li><b>После теста</b> будет запись всего экзамена, расшифровка, темп речи, слова-паразиты и короткие ответы, а также ссылки на образцы ответов на эти же вопросы.</li>
+ <details class="card"><summary><b>How it works &amp; tips for best results</b></summary><ul class="ql">
+  <li><b>Use headphones</b> so your microphone doesn't pick up the examiner's voice.</li>
+  <li><b>If transcription misses words:</b> speak steadily and clearly, keep the mic close, and reduce background noise. Try switching recognition accent (en-US / en-GB). On mobile, uncheck "Record voice" so the mic isn't shared twice. Automatic transcript quirks are browser-level, not necessarily speaking errors.</li>
+  <li><b>Browser support:</b> live speech recognition works best in Chrome/Edge (desktop and Android) and Safari on iOS. Other browsers still save full voice recordings.</li>
+  <li><b>Turn detection:</b> pausing for 2–3 seconds (longer in Part 2) signals you're finished, or click "Finish answer" at any time.</li>
+  <li><b>Dynamic follow-ups:</b> in standard mode, the examiner reacts naturally and chooses yes/no follow-up prompts based on your answer, or asks you to elaborate if too brief.</li>
+  <li><b>Strict mode</b> mirrors the official test: zero feedback reactions, occasional brief "Why?" prompts.</li>
+  <li><b>After completion:</b> review your audio recording, transcript, speaking pace (WPM), filler count, short-answer flags, and links to sample Band 8 answers.</li>
  </ul></details>
 </div>
 <div id="lvRoom" hidden>
@@ -532,47 +532,47 @@ mark.rhl{background:#fef08a;color:#162033;border-radius:3px;padding:0 2px;cursor
   <div class="lvtime" id="lvTime"></div>
  </div>
  <div class="card lvcard" id="lvCard" hidden>
-  <p class="eyebrow">Part 2 · карточка</p><h3 id="lvCardT"></h3><p>You should say:</p><ul id="lvCardP"></ul>
-  <div id="lvPrep"><label class="src" for="lvNotes">Заметки (минута на подготовку):</label><textarea id="lvNotes" rows="4"></textarea>
-  <div class="acts"><button type="button" class="btn" id="lvPrepDone">Я готов, начать раньше</button></div></div>
+  <p class="eyebrow">Part 2 · Cue Card</p><h3 id="lvCardT"></h3><p>You should say:</p><ul id="lvCardP"></ul>
+  <div id="lvPrep"><label class="src" for="lvNotes">Notes (1 minute preparation):</label><textarea id="lvNotes" rows="4"></textarea>
+  <div class="acts"><button type="button" class="btn" id="lvPrepDone">I'm ready — start early</button></div></div>
  </div>
  <div class="card lvme">
-  <div class="lvmehd"><p class="eyebrow" id="lvState">Слушай вопрос</p><div class="lvmeter"><i id="lvLevel"></i></div></div>
+  <div class="lvmehd"><p class="eyebrow" id="lvState">Listen to the question</p><div class="lvmeter"><i id="lvLevel"></i></div></div>
   <div class="lvlive" id="lvLive"></div>
-  <div class="lvtyped" id="lvTypedBox" hidden><textarea id="lvTyped" rows="3" placeholder="Напиши ответ по-английски и нажми Enter"></textarea></div>
-  <div class="acts"><button type="button" class="btn pri" id="lvDone" disabled>Я закончил ответ</button><button type="button" class="btn" id="lvRep">Повторить вопрос</button><button type="button" class="btn" id="lvQuit">Завершить тест</button></div>
+  <div class="lvtyped" id="lvTypedBox" hidden><textarea id="lvTyped" rows="3" placeholder="Type your answer in English and press Enter"></textarea></div>
+  <div class="acts"><button type="button" class="btn pri" id="lvDone" disabled>Finish answer</button><button type="button" class="btn" id="lvRep">Repeat question</button><button type="button" class="btn" id="lvQuit">End test</button></div>
  </div>
 </div>
 <div id="lvResult" hidden></div>
 </section>
 
 <section class="view wrap" id="v-words" hidden>
-<div class="lhead"><div><h1 class="vh1">Тренажёр слов</h1><p class="lead">Карточки из новых слов всех текстов Reading и полезных выражений из образцов Writing. Каждое слово показано в предложении из текста. Слова, которые ты не вспомнил, возвращаются чаще, а выученные — всё реже: через 1, 3, 7, 14, 30 и 60 дней.</p></div><div class="stats-mini" id="vMini"></div></div>
+<div class="lhead"><div><h1 class="vh1">Vocabulary Trainer</h1><p class="lead">Flashcards built from Reading key terms and Band 9 Writing expressions, each shown in real passage/essay context. Missed words repeat sooner; mastered cards return at 1, 3, 7, 14, 30, and 60 days.</p></div><div class="stats-mini" id="vMini"></div></div>
 <div id="vHome">
  <div class="card">
-  <h3>Колода</h3>
+  <h3>Select deck</h3>
   <div class="lvmodes" id="vDecks">
    <button type="button" data-d="r" aria-pressed="true"><b>Reading</b><span id="vCntR"></span></button>
    <button type="button" data-d="w" aria-pressed="false"><b>Writing</b><span id="vCntW"></span></button>
-   <button type="button" data-d="all" aria-pressed="false"><b>Все слова</b><span id="vCntA"></span></button>
-   <button type="button" data-d="hard" aria-pressed="false"><b>Трудные слова</b><span id="vCntH"></span></button>
+   <button type="button" data-d="all" aria-pressed="false"><b>All words</b><span id="vCntA"></span></button>
+   <button type="button" data-d="hard" aria-pressed="false"><b>Difficult words</b><span id="vCntH"></span></button>
   </div>
   <div class="vstat" id="vStat"></div>
-  <div class="acts"><button type="button" class="btn pri" id="vGoCards">Карточки (20 слов)</button><button type="button" class="btn" id="vGoQuiz">Тест: выбери перевод</button><button type="button" class="btn" id="vGoSpell">⌨ Правописание</button></div>
-  <p class="src">Совет: 20 слов в день, то есть 10–15 минут. Произноси каждое слово вслух и отрабатывай точное написание.</p>
+  <div class="acts"><button type="button" class="btn pri" id="vGoCards">Flashcards (20 words)</button><button type="button" class="btn" id="vGoQuiz">Quiz: choose meaning</button><button type="button" class="btn" id="vGoSpell">⌨ Spelling</button></div>
+  <p class="src">Tip: 20 words a day takes 10–15 minutes. Say each word aloud and test exact IELTS spelling.</p>
  </div>
- <details class="card" id="vBrowseBox" style="margin-top:14px"><summary><b>Поиск и список слов в базе</b></summary>
-  <div style="margin-top:10px"><input type="search" id="vSearch" placeholder="Найти английское слово или перевод…" aria-label="Поиск по словарю" style="width:100%;max-width:380px;padding:8px 11px;border:1px solid var(--line);border-radius:9px"><div id="vBrowseList" style="margin-top:10px"></div></div>
+ <details class="card" id="vBrowseBox" style="margin-top:14px"><summary><b>Search &amp; browse full word list</b></summary>
+  <div style="margin-top:10px"><input type="search" id="vSearch" placeholder="Search word or definition…" aria-label="Search vocabulary" style="width:100%;max-width:380px;padding:8px 11px;border:1px solid var(--line);border-radius:9px"><div id="vBrowseList" style="margin-top:10px"></div></div>
  </details>
 </div>
 <div id="vSess" hidden>
  <div class="card vcard">
-  <div class="vtop"><span class="eyebrow" id="vProg"></span><button type="button" class="btn" id="vQuit">Закончить</button></div>
-  <div class="vword"><span id="vWord"></span> <button type="button" class="btn vsay" id="vSay" aria-label="Произнести">🔊</button></div>
+  <div class="vtop"><span class="eyebrow" id="vProg"></span><button type="button" class="btn" id="vQuit">Finish</button></div>
+  <div class="vword"><span id="vWord"></span> <button type="button" class="btn vsay" id="vSay" aria-label="Pronounce">🔊</button></div>
   <p class="vctx" id="vCtx"></p>
   <div id="vBack" hidden><p class="vmean" id="vMean"></p><p class="src" id="vSrc"></p></div>
   <div id="vSpellBox" hidden>
-   <div class="vspell-row"><input type="text" id="vSpellIn" autocomplete="off" spellcheck="false" placeholder="Введи слово по-английски…" aria-label="Введи слово по-английски"><button type="button" class="btn pri" id="vSpellChk">Проверить</button><button type="button" class="btn" id="vSpellHint">Подсказка</button></div>
+   <div class="vspell-row"><input type="text" id="vSpellIn" autocomplete="off" spellcheck="false" placeholder="Type the English word…" aria-label="Type the English word"><button type="button" class="btn pri" id="vSpellChk">Check</button><button type="button" class="btn" id="vSpellHint">Hint</button></div>
    <p class="src" id="vSpellFb"></p>
   </div>
   <div class="vopts" id="vOpts" hidden></div>
@@ -583,30 +583,30 @@ mark.rhl{background:#fef08a;color:#162033;border-radius:3px;padding:0 2px;cursor
 </section>
 
 <section class="view wrap" id="v-grammar" hidden>
-<div class="lhead"><div><h1 class="vh1">Grammar</h1><p class="lead">{{NG}} тем в 4 этапах: план урока, теория с типичными ошибками, практика с автопроверкой и пояснениями, тест по каждой теме и итоговый тест на 100 вопросов после каждого этапа. Тема считается освоенной, когда тест сдан на 85% и выше.</p></div><div class="stats-mini" id="gMini"></div></div>
+<div class="lhead"><div><h1 class="vh1">Grammar</h1><p class="lead">{{NG}} topics across 4 stages: lesson plan, concise rules with common exam errors, self-check practice with explanations, topic tests, and 100-question stage final tests. Topics count as mastered at 85% or higher.</p></div><div class="stats-mini" id="gMini"></div></div>
 <div id="gList"></div>
 </section>
 
 <section class="view wrap" id="v-gram" hidden></section>
 
 <section class="view wrap" id="v-search" hidden>
-<h1 class="vh1">Поиск</h1>
-<p class="lead" id="sInfo">Введи слово или тему в поле поиска сверху: например, <i>volcano</i>, <i>drought</i>, <i>museum</i>, <i>describe a person</i>.</p>
+<h1 class="vh1">Search</h1>
+<p class="lead" id="sInfo">Type a keyword or topic in the search box above — e.g. <i>volcano</i>, <i>drought</i>, <i>museum</i>, <i>describe a person</i>.</p>
 <div class="res" id="sRes"></div>
 </section>
 
 <section class="view" id="v-unit" hidden>
 <div class="ubar" id="ubar"><div class="wrap">
- <a class="btn" id="uBack" href="#reading">← Все тексты</a>
+ <a class="btn" id="uBack" href="#reading">← All passages</a>
  <div class="ttl"><h1 class="vh1 u-ttl" id="uTitle"></h1><span id="uMeta"></span></div>
- <div class="nav"><span id="uStatus"></span><button id="uTimer" type="button">Таймер 20:00</button><a class="btn" id="uPrev" href="#">← Назад</a><a class="btn" id="uNext" href="#">Дальше →</a></div>
+ <div class="nav"><span id="uStatus"></span><button id="uTimer" type="button">Timer 20:00</button><a class="btn" id="uPrev" href="#">← Prev</a><a class="btn" id="uNext" href="#">Next →</a></div>
 </div></div>
 <div class="wrap" id="units"></div>
 </section>
 </main>
 <footer class="ftr"><div class="wrap">
- <span>IELTS Skills Pack · подготовка к IELTS</span>
- <nav aria-label="Разделы в подвале"><a href="#home">Главная</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#live">Live Speaking</a><a href="#grammar">Grammar</a><a href="#words">Слова</a></nav>
+ <span>IELTS Skills Pack · IELTS Exam Preparation</span>
+ <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#live">Live Speaking</a><a href="#grammar">Grammar</a><a href="#words">Vocabulary</a></nav>
 </div></footer>
 <script type="application/json" id="mdata">{{MDATA}}</script>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -646,7 +646,7 @@ function applyTheme(dark){
   if(dark)document.documentElement.setAttribute('data-theme','dark');
   else document.documentElement.removeAttribute('data-theme');
   const b=$('#themeBtn');
-  if(b){b.textContent=dark?'☀':'🌙';b.title=dark?'Светлая тема':'Тёмная тема';b.setAttribute('aria-label',dark?'Включить светлую тему':'Включить тёмную тему');}
+  if(b){b.textContent=dark?'☀':'🌙';b.title=dark?'Light theme':'Dark theme';b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');}
 }
 try{applyTheme(localStorage.getItem(THEME_KEY)==='dark');}catch(e){applyTheme(false);}
 $('#themeBtn').addEventListener('click',()=>{
@@ -700,14 +700,14 @@ function saveLocal(){clearTimeout(lt);lt=setTimeout(saveLocalNow,300);}
 /* sync with the viewer's account (claude.ai) when available; the file also works offline */
 let ref=null,writing=false,again=false,rt=null;
 const setSync=t=>{const el=$('#sync');if(el)el.textContent=t;};
-setSync('Прогресс сохраняется в этом браузере.');
+setSync('Progress is saved in this browser.');
 async function flush(){
   if(!ref)return; if(writing){again=true;return;}
   writing=true;
-  try{await ref.set(JSON.parse(JSON.stringify(S)));setSync('Прогресс сохранён в твоём аккаунте и будет на всех твоих устройствах.');}
+  try{await ref.set(JSON.parse(JSON.stringify(S)));setSync('Progress saved to your account and synced across devices.');}
   catch(e){const c=e&&e.code;
-    if(c==='unavailable'||c==='resource_exhausted'){again=true;setSync('Нет связи с аккаунтом: прогресс пока сохранён в этом браузере.');}
-    else{ref=null;setSync('Прогресс сохраняется в этом браузере.');}}
+    if(c==='unavailable'||c==='resource_exhausted'){again=true;setSync('Account offline: progress saved in this browser for now.');}
+    else{ref=null;setSync('Progress is saved in this browser.');}}
   writing=false;
   if(again){again=false;clearTimeout(rt);rt=setTimeout(flush,6000);}
 }
@@ -720,15 +720,15 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
     const id=await user.id(); if(!id)return;
     const db=await window.claude.use('db'); if(!db)return;
     const r=db.doc('data/users/'+id+'/progress');
-    setSync('Загружаю прогресс из аккаунта…');
+    setSync('Loading progress from your account…');
     const snap=await Promise.race([r.get(),new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),10000))]);
     ref=r;
     const remote=snap.exists?normalize(snap.data()):null;
     if(remote)S=merge(S,remote);
     saveLocalNow();restoreWex();refresh();
-    setSync('Прогресс синхронизирован с твоим аккаунтом и будет на всех твоих устройствах.');
+    setSync('Progress synced with your account across devices.');
     if(!remote||JSON.stringify(S)!==JSON.stringify(remote)){clearTimeout(rt);rt=setTimeout(flush,1500);}
-  }catch(e){ref=null;setSync(e&&e.code==='timeout'?'Аккаунт сейчас не отвечает: прогресс сохраняется в этом браузере.':'Прогресс сохраняется в этом браузере.');}
+  }catch(e){ref=null;setSync(e&&e.code==='timeout'?'Account timed out: progress saved in this browser.':'Progress is saved in this browser.');}
 })();
 
 /* ---------- export / import / reset ---------- */
@@ -739,7 +739,7 @@ $('#expBtn').addEventListener('click',()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='ielts-progress-'+new Date().toISOString().slice(0,10)+'.json';
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
-  toast('Файл прогресса скачан');
+  toast('Progress file downloaded');
 });
 $('#impFile').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
@@ -752,17 +752,17 @@ $('#impFile').addEventListener('change',e=>{
       if(curView==='unit'&&curUnit)openUnit(curUnit);
       else if(curView==='gram'&&curUnit)openGram(curUnit);
       else{restoreWex();syncWritingDrafts();}
-      refresh();toast('Прогресс импортирован');
-    }catch(err){toast('Неверный формат JSON-файла');}
+      refresh();toast('Progress imported');
+    }catch(err){toast('Invalid JSON file format');}
     e.target.value='';
   };
   rd.readAsText(f);
 });
 $('#rstAllBtn').addEventListener('click',()=>{
-  if(!confirm('Сбросить весь прогресс, черновики Writing и статистику слов? Это действие нельзя отменить.'))return;
+  if(!confirm('Reset all progress, Writing drafts, and vocabulary stats? This cannot be undone.'))return;
   S=blank();saveLocalNow();
   $$('.unit').forEach(u=>{$$('.q',u).forEach(q=>{q.classList.remove('ok','bad','show');const c=q.querySelector('input,select');if(c)c.value='';});const sc=$('.score',u);if(sc)sc.textContent='';$$('.pane-text .text mark.rhl',u).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();});});
-  syncWritingDrafts();refresh();toast('Весь прогресс сброшен');
+  syncWritingDrafts();refresh();toast('All progress reset');
 });
 
 /* ---------- registry (lightweight metadata) ---------- */
@@ -770,16 +770,16 @@ const MD=JSON.parse($('#mdata').textContent);
 const R=MD.r,L=MD.l,W=MD.w,SP=MD.sp,GD=MD.g;
 const rByK=Object.fromEntries(R.map(x=>[x.k,x])),lByK=Object.fromEntries(L.map(x=>[x.k,x])),byK=Object.assign({},rByK,lByK);
 const GT=GD.topics.map(x=>x.k+'-t'),GS=GD.tests.map(x=>x.k);
-const gTitle=k=>{const m=/^(g\d+)(?:-(p\d+|t))?$/.exec(k);if(m){const x=GD.topics.find(y=>y.k===m[1]);if(x)return 'Grammar '+x.n+'. '+x.title+(m[2]==='t'?' — тест':m[2]?' — практика '+m[2].slice(1):'');}
+const gTitle=k=>{const m=/^(g\d+)(?:-(p\d+|t))?$/.exec(k);if(m){const x=GD.topics.find(y=>y.k===m[1]);if(x)return 'Grammar '+x.n+'. '+x.title+(m[2]==='t'?' — test':m[2]?' — practice '+m[2].slice(1):'');}
   const s=GD.tests.find(y=>y.k===k);return s?'Grammar: '+s.title:null;};
-const label=k=>{if(k==='live')return 'Live Speaking';if(k==='words')return 'Тренажёр слов';const g=gTitle(k);if(g)return g;const rm=/^rmock(\d+)$/.exec(k),lm=/^ltest(\d+)$/.exec(k);if(rm)return 'Reading Mock '+rm[1];if(lm)return 'Listening Test '+lm[1];const u=byK[k];return u?(k[0]==='r'?'Reading ':'Listening ')+u.n+'. '+u.title:k;};
+const label=k=>{if(k==='live')return 'Live Speaking';if(k==='words')return 'Vocabulary Trainer';const g=gTitle(k);if(g)return g;const rm=/^rmock(\d+)$/.exec(k),lm=/^ltest(\d+)$/.exec(k);if(rm)return 'Reading Mock '+rm[1];if(lm)return 'Listening Test '+lm[1];const u=byK[k];return u?(k[0]==='r'?'Reading ':'Listening ')+u.n+'. '+u.title:k;};
 
 const ctrls=u=>$$('.q',u).map(q=>q.querySelector('input,select'));
 const pct=st=>st&&st.t?Math.round(100*st.s/st.t):0;
 function status(k){const st=S.units[k];if(!st)return 'new';if(st.s!=null)return 'done';if(Array.isArray(st.a)&&st.a.some(x=>x))return 'wip';return 'new';}
 function chip(k){const s=status(k),st=S.units[k];
   if(s==='done'){const p=pct(st);return `<span class="chip ${p>=80?'good':p>=60?'mid':'low'}">${st.s} / ${st.t}</span>`;}
-  return s==='wip'?'<span class="chip wip">в процессе</span>':'<span class="chip new">не начато</span>';}
+  return s==='wip'?'<span class="chip wip">in progress</span>':'<span class="chip new">not started</span>';}
 const isDone=k=>!!(S.done[k]&&S.done[k].v);
 function setUnit(k,patch){const t=now();S.units=Object.assign({},S.units,{[k]:Object.assign({},S.units[k]||{},patch,{at:t},patch.ck?{ck:t}:{})});}
 function pushHist(h){S.hist=[...S.hist,h].slice(-400);}
@@ -831,20 +831,20 @@ let spBtnCur=null,spUtCur=false,activeSpRec=null,updateMockSummaryFn=null;
 function stopSpSample(){
   try{spAudio.pause();}catch(e){}
   spAudio.onended=spAudio.onerror=null;
-  if(spBtnCur){spBtnCur.classList.remove('on');spBtnCur.textContent=spBtnCur.dataset.lbl||'▶ Послушать';spBtnCur=null;}
+  if(spBtnCur){spBtnCur.classList.remove('on');spBtnCur.textContent=spBtnCur.dataset.lbl||'▶ Listen';spBtnCur=null;}
   if(spUtCur&&window.speechSynthesis){speechSynthesis.cancel();spUtCur=false;}
 }
 function playSpSample(b){
   if(spBtnCur===b){stopSpSample();return;}
   stopMedia();
   if(!b.dataset.lbl)b.dataset.lbl=b.textContent;
-  spBtnCur=b;b.classList.add('on');b.textContent='■ Стоп';
+  spBtnCur=b;b.classList.add('on');b.textContent='■ Stop';
   const row=b.closest('.sp-audio');
   const rateSel=row?$('.sp-rate',row):null;
   const rate=rateSel?parseFloat(rateSel.value)||1:1;
   const speakFallback=()=>{
     if(spBtnCur!==b)return;
-    if(!('speechSynthesis' in window)||!b.dataset.txt){toast('Озвучка недоступна в этом браузере');stopSpSample();return;}
+    if(!('speechSynthesis' in window)||!b.dataset.txt){toast('Speech synthesis is unavailable in this browser');stopSpSample();return;}
     spUtCur=true;speechSynthesis.cancel();
     const ut=new SpeechSynthesisUtterance(b.dataset.txt);ut.lang='en-GB';
     const v=voices()[0];if(v)ut.voice=v;ut.rate=rate;
@@ -884,17 +884,17 @@ document.addEventListener('click',e=>{
     setUnit(k,{a:ctrls(u).map(x=>x.value),s:ok,t:n,ck:1});pushHist({k,s:ok,t:n,at:now()});changed();
     if(updateMockSummaryFn)updateMockSummaryFn();
     const bnd=(k[0]==='r'||k[0]==='l')?estBand(ok,n):null;
-    toast(`Сохранено: ${ok} из ${n} (${Math.round(100*ok/n)}%)${bnd?' · ≈ Band '+bnd:''}`);
+    toast(`Saved: ${ok} of ${n} (${Math.round(100*ok/n)}%)${bnd?' · ≈ Band '+bnd:''}`);
   }else if(b.classList.contains('shw')){$$('.q',u).forEach(q=>q.classList.add('show'));}
   else if(b.classList.contains('rst')){
     clearTimeout(pend[k]);$$('.q',u).forEach(q=>{q.classList.remove('ok','bad','show');const c=q.querySelector('input,select');if(c)c.value='';});
     $('.score',u).textContent='';S.qstats=Object.assign({},S.qstats,{[k]:{q:{},at:now()}});setUnit(k,{a:[],s:null,t:null,ck:0});changed();
     if(updateMockSummaryFn)updateMockSummaryFn();
-    toast('Ответы сброшены');
+    toast('Answers cleared');
   }else if(b.classList.contains('play')){play(u);}
   else if(b.classList.contains('stop')){stopTts();}
 });
-function toggleDone(k){const on=!isDone(k);S.done=Object.assign({},S.done,{[k]:{v:on,at:now()}});if(on)pushHist({k,d:1,at:now()});changed();toast(on?'Отмечено как сделано':'Отметка снята');}
+function toggleDone(k){const on=!isDone(k);S.done=Object.assign({},S.done,{[k]:{v:on,at:now()}});if(on)pushHist({k,d:1,at:now()});changed();toast(on?'Marked as done':'Mark removed');}
 
 /* ---------- browser speech fallback (when an mp3 cannot load) ---------- */
 let token=0;
@@ -902,26 +902,26 @@ function stopTts(){token++;if(window.speechSynthesis)speechSynthesis.cancel();$$
 function voices(){const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const gb=all.filter(v=>/GB|AU/i.test(v.lang));return gb.length>=2?gb:all;}
 function play(u){
   const stat=$('.pstat',u);
-  if(!('speechSynthesis' in window)){stat.textContent='В этом браузере нет синтеза речи. Открой сайт в Chrome, Edge или Safari.';return;}
+  if(!('speechSynthesis' in window)){stat.textContent='No speech synthesis available in this browser. Open in Chrome, Edge, or Safari.';return;}
   stopTts();const my=++token;const vs=voices();
-  if(!vs.length)stat.textContent='Английский голос не найден: проверь голоса в настройках системы.';
+  if(!vs.length)stat.textContent='No English voice found: check your OS speech voices.';
   const lines=$$('.script p',u);const sp=[...new Set(lines.map(p=>p.dataset.sp))];const rate=parseFloat($('.rate',u).value)*0.95;let i=0;
-  (function next(){if(my!==token)return;if(i>=lines.length){stat.textContent='Конец записи.';return;}
+  (function next(){if(my!==token)return;if(i>=lines.length){stat.textContent='End of recording.';return;}
     const p=lines[i++];const k=sp.indexOf(p.dataset.sp);const ut=new SpeechSynthesisUtterance($('span',p).textContent);
     ut.lang='en-GB';ut.rate=rate;if(vs.length)ut.voice=vs[k%vs.length];ut.pitch=[1,.75,1.25,.9][k%4];
-    stat.textContent='Идёт запись… '+i+' / '+lines.length;ut.onend=()=>setTimeout(next,350);ut.onerror=()=>{if(my===token)setTimeout(next,200)};speechSynthesis.speak(ut);})();
+    stat.textContent='Playing line '+i+' / '+lines.length;ut.onend=()=>setTimeout(next,350);ut.onerror=()=>{if(my===token)setTimeout(next,200)};speechSynthesis.speak(ut);})();
 }
 function wireListenAudio(u,onEndMock){
   const au=$('audio',u),sel=$('.rate',u),lock=$('.exam-lock',u);if(!au||!sel)return;
   let maxT=0,locked=false,endedLock=false;
   const upd=()=>{locked=!!(lock&&lock.checked);if(lock)sel.disabled=locked;if(locked)au.playbackRate=1;};
-  if(lock)lock.addEventListener('change',()=>{upd();if(locked){maxT=au.currentTime||0;toast('Режим экзамена: запись звучит 1 раз, перемотка назад отключена');}else endedLock=false;});
-  au.addEventListener('error',()=>{au.hidden=true;const d=$('.dl',u);if(d)d.hidden=true;$('.tts',u).hidden=false;$('.pstat',u).textContent='Аудиофайл не загрузился: доступна озвучка голосом браузера.';});
+  if(lock)lock.addEventListener('change',()=>{upd();if(locked){maxT=au.currentTime||0;toast('Exam mode: audio plays once with no backward seeking');}else endedLock=false;});
+  au.addEventListener('error',()=>{au.hidden=true;const d=$('.dl',u);if(d)d.hidden=true;$('.tts',u).hidden=false;$('.pstat',u).textContent='Audio file failed to load: browser voice playback enabled.';});
   au.addEventListener('timeupdate',()=>{if(au.currentTime>maxT)maxT=au.currentTime;});
-  au.addEventListener('seeking',()=>{if(locked&&au.currentTime<maxT-0.8){au.currentTime=maxT;toast('В режиме экзамена перемотка назад отключена');}});
+  au.addEventListener('seeking',()=>{if(locked&&au.currentTime<maxT-0.8){au.currentTime=maxT;toast('Backward seeking is disabled in Exam mode');}});
   au.addEventListener('ended',()=>{if(locked)endedLock=true;if(onEndMock)onEndMock();});
   au.addEventListener('play',()=>{
-    if(locked&&endedLock){au.pause();toast('В режиме экзамена запись можно прослушать только 1 раз');return;}
+    if(locked&&endedLock){au.pause();toast('In Exam mode, each recording can be played only once');return;}
     au.playbackRate=locked?1:parseFloat(sel.value);
     $$('.listen audio').forEach(o=>{if(o!==au)o.pause();});
     stopSpSample();
@@ -945,10 +945,10 @@ window.addEventListener('resize',measure);measure();
 let tDef=1200,tLeft=1200,tRun=false,tInt=null;
 const tBtn=$('#uTimer');
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function tDraw(){const m=Math.round(tDef/60);tBtn.textContent=tLeft===0?'Время вышло':(tRun?'Осталось ':tLeft<tDef?'Продолжить ':'Таймер ')+fmt(tLeft);tBtn.title=tRun?'Поставить на паузу':`Запустить таймер на ${m} минут`;tBtn.classList.toggle('run',tRun);tBtn.classList.toggle('over',tLeft===0);}
+function tDraw(){const m=Math.round(tDef/60);tBtn.textContent=tLeft===0?'Time is up':(tRun?'Left ':tLeft<tDef?'Resume ':'Timer ')+fmt(tLeft);tBtn.title=tRun?'Pause timer':`Start ${m}-minute timer`;tBtn.classList.toggle('run',tRun);tBtn.classList.toggle('over',tLeft===0);}
 function tReset(sec=1200){clearInterval(tInt);tRun=false;tDef=sec;tLeft=sec;tDraw();}
 tBtn.addEventListener('click',()=>{if(tLeft===0){tReset(tDef);return;}tRun=!tRun;clearInterval(tInt);
-  if(tRun)tInt=setInterval(()=>{tLeft--;if(tLeft<=0){tLeft=0;clearInterval(tInt);tRun=false;toast(`${Math.round(tDef/60)} минут прошло`);}tDraw();},1000);tDraw();});
+  if(tRun)tInt=setInterval(()=>{tLeft--;if(tLeft<=0){tLeft=0;clearInterval(tInt);tRun=false;toast(`${Math.round(tDef/60)} minutes elapsed`);}tDraw();},1000);tDraw();});
 
 /* ---------- single active H1 ---------- */
 function syncH1(v){
@@ -973,7 +973,7 @@ const countWords=s=>(s.trim().match(/\S+/g)||[]).length;
 function draftLabel(k){
   const d=S.drafts&&S.drafts[k];
   const n=d&&d.txt?countWords(d.txt):0;
-  return n?`✎ Черновик (${n} сл.)`:'✎ Написать ответ';
+  return n?`✎ Draft (${n} words)`:'✎ Write answer';
 }
 function syncWritingDrafts(){
   $$('#wDoc button.wopen').forEach(b=>{
@@ -982,7 +982,7 @@ function syncWritingDrafts(){
     const box=b.closest('.wacts').nextElementSibling;
     if(box&&box.classList.contains('wwork')){
       const ta=$('textarea',box),cnt=$('.wcnt',box),goal=+box.dataset.goal;
-      if(ta){ta.value=(d&&d.txt)||'';const wc=countWords(ta.value);cnt.textContent=`${wc} сл. · цель ${goal}+`;cnt.classList.toggle('ok',wc>=goal);}
+      if(ta){ta.value=(d&&d.txt)||'';const wc=countWords(ta.value);cnt.textContent=`${wc} words · target ${goal}+`;cnt.classList.toggle('ok',wc>=goal);}
       $$('.wcheck input',box).forEach((cb,i)=>{cb.checked=!!(d&&Array.isArray(d.ck)&&d.ck[i]);});
     }
   });
@@ -999,22 +999,22 @@ function toggleWritingWork(btn){
   const goal=isT1?150:250,mins=isT1?20:40;
   const d=(S.drafts&&S.drafts[k])||{txt:'',ck:[]};
   const criteria=isT1?['Task Achievement','Coherence & Cohesion','Lexical Resource','Grammar']:['Task Response','Coherence & Cohesion','Lexical Resource','Grammar'];
-  const gHint=`<div class="gchips"><span>Полезная грамматика:</span><a href="#g13">Сравнения</a><a href="#g14">Времена</a><a href="#g17">Пассив</a><a href="#g19">Сложные предложения</a><a href="#g16">Условные</a><a href="#g22">Инверсия</a><a href="#g27">Band 8+ структуры</a></div>`;
+  const gHint=`<div class="gchips"><span>Useful grammar:</span><a href="#g13">Comparatives</a><a href="#g14">Tenses</a><a href="#g17">Passive Voice</a><a href="#g19">Relative Clauses</a><a href="#g16">Conditionals</a><a href="#g22">Inversion</a><a href="#g27">Band 8+ Structures</a></div>`;
   box=document.createElement('div');box.className='wwork';box.dataset.goal=String(goal);
-  box.innerHTML=`<div class="whead"><div class="wt-g"><button type="button" class="wtimer" data-sec="${mins*60}" data-def="${mins*60}">▶ ${mins}:00</button><button type="button" class="wtrst">Сброс</button><button type="button" class="wcopy">📋 Проверить через ИИ</button><span class="wcnt">${countWords(d.txt||'')} сл. · цель ${goal}+</span></div><label><input type="checkbox" class="wspell"> Проверка орфографии</label></div>`
-    +`<textarea rows="8" spellcheck="false" aria-label="Поле для текста ответа" placeholder="Пиши ответ здесь (${isT1?'от 150':'от 250'} слов)…"></textarea>`
+  box.innerHTML=`<div class="whead"><div class="wt-g"><button type="button" class="wtimer" data-sec="${mins*60}" data-def="${mins*60}">▶ ${mins}:00</button><button type="button" class="wtrst">Reset</button><button type="button" class="wcopy">📋 Copy for AI Review</button><span class="wcnt">${countWords(d.txt||'')} words · target ${goal}+</span></div><label><input type="checkbox" class="wspell"> Spellcheck</label></div>`
+    +`<textarea rows="8" spellcheck="false" aria-label="Essay editor" placeholder="Write your response here (${isT1?'150+':'250+'} words)…"></textarea>`
     +`<div class="wcheck">${criteria.map((c,i)=>`<label><input type="checkbox" data-ci="${i}"> ${c}</label>`).join('')}</div>${gHint}`;
   wrap.after(box);btn.setAttribute('aria-expanded','true');
   const ta=$('textarea',box),cnt=$('.wcnt',box),tm=$('.wtimer',box),rst=$('.wtrst',box),cp=$('.wcopy',box);
   if(cp)cp.addEventListener('click',()=>{
     const ans=ta.value.trim();
-    if(!ans){toast('Сначала напиши хотя бы несколько предложений ответа');ta.focus();return;}
+    if(!ans){toast('Write at least a few sentences first');ta.focus();return;}
     const host=wrap.closest('li')||wrap.closest('.card')||wrap.parentElement;
     const clone=host.cloneNode(true);$$('.wacts,.wwork,details.model,.unit.wex',clone).forEach(x=>x.remove());
     const taskTxt=clone.textContent.replace(/\s+/g,' ').trim();
     const wc=countWords(ans);
-    const prompt=`Ты — опытный экзаменатор IELTS Writing. Оцени мой ответ на ${isT1?'Writing Task 1':'Writing Task 2'} строго по 4 официальным критериям IELTS (шаг 0.5):\n1. Task ${isT1?'Achievement':'Response'}\n2. Coherence & Cohesion\n3. Lexical Resource\n4. Grammatical Range & Accuracy\n\nВыведи примерный общий Band (0.5), 3 сильные стороны, конкретные грамматические и лексические ошибки с исправлением и перепиши 3 самых слабых предложения на уровень Band 8.5–9.0. Объяснения пиши на русском, примеры и правки — на английском.\n\nЗадание:\n${taskTxt}\n\nМой ответ (${wc} слов):\n${ans}`;
-    copyText(prompt).then(()=>toast('Промпт и твоё эссе скопированы — вставь в ИИ для проверки'));
+    const prompt=`You are a senior IELTS Writing examiner. Grade my ${isT1?'Writing Task 1':'Writing Task 2'} response strictly using the 4 official IELTS criteria (0.5 band steps):\n1. Task ${isT1?'Achievement':'Response'}\n2. Coherence & Cohesion\n3. Lexical Resource\n4. Grammatical Range & Accuracy\n\nProvide an estimated Overall Band (0.5 steps), 3 strengths, exact grammar and vocabulary fixes, and rewrite the 3 weakest sentences to Band 8.5–9.0 level. Write feedback clearly in English.\n\nTask prompt:\n${taskTxt}\n\nMy response (${wc} words):\n${ans}`;
+    copyText(prompt).then(()=>toast('Prompt & essay copied — paste into ChatGPT, Claude, or Gemini'));
   });
   ta.value=d.txt||'';
   if(countWords(ta.value)>=goal)cnt.classList.add('ok');
@@ -1024,19 +1024,19 @@ function toggleWritingWork(btn){
     const ck=$$('.wcheck input',box).map(x=>x.checked);
     S.drafts=Object.assign({},S.drafts,{[k]:{txt:ta.value,ck,at:now()}});
     saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
-    const wc=countWords(ta.value);cnt.textContent=`${wc} сл. · цель ${goal}+`;cnt.classList.toggle('ok',wc>=goal);
+    const wc=countWords(ta.value);cnt.textContent=`${wc} words · target ${goal}+`;cnt.classList.toggle('ok',wc>=goal);
     btn.textContent=draftLabel(k);btn.classList.toggle('has',wc>0);
   };
-  ta.addEventListener('input',()=>{const wc=countWords(ta.value);cnt.textContent=`${wc} сл. · цель ${goal}+`;cnt.classList.toggle('ok',wc>=goal);clearTimeout(dt);dt=setTimeout(saveDraft,350);});
+  ta.addEventListener('input',()=>{const wc=countWords(ta.value);cnt.textContent=`${wc} words · target ${goal}+`;cnt.classList.toggle('ok',wc>=goal);clearTimeout(dt);dt=setTimeout(saveDraft,350);});
   box.addEventListener('change',e=>{
     if(e.target.classList.contains('wspell')){ta.spellcheck=e.target.checked;return;}
     if(e.target.dataset.ci!==undefined)saveDraft();
   });
-  const drawT=()=>{const s=+tm.dataset.sec;tm.textContent=s===0?'Время вышло':(running?'⏸ ':'▶ ')+fmt(s);tm.classList.toggle('run',running);tm.classList.toggle('over',s===0);};
+  const drawT=()=>{const s=+tm.dataset.sec;tm.textContent=s===0?'Time is up':(running?'⏸ ':'▶ ')+fmt(s);tm.classList.toggle('run',running);tm.classList.toggle('over',s===0);};
   tm.addEventListener('click',()=>{
     if(+tm.dataset.sec===0){tm.dataset.sec=tm.dataset.def;running=false;clearInterval(tInt2);drawT();return;}
     running=!running;clearInterval(tInt2);
-    if(running)tInt2=setInterval(()=>{const s=+tm.dataset.sec-1;tm.dataset.sec=String(Math.max(0,s));if(s<=0){running=false;clearInterval(tInt2);toast(`Время (${mins} мин) вышло`);}drawT();},1000);
+    if(running)tInt2=setInterval(()=>{const s=+tm.dataset.sec-1;tm.dataset.sec=String(Math.max(0,s));if(s<=0){running=false;clearInterval(tInt2);toast(`Time (${mins} min) is up`);}drawT();},1000);
     drawT();
   });
   rst.addEventListener('click',()=>{clearInterval(tInt2);running=false;tm.dataset.sec=tm.dataset.def;drawT();});
@@ -1058,8 +1058,8 @@ function toggleSpeakingWork(btn){
   if(box&&box.classList.contains('spwork')){const open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',String(open));return;}
   const cue=wrap.closest('.cue'),ck=(cue&&cue.dataset.k)||'speaking-part2';
   box=document.createElement('div');box.className='spwork';
-  box.innerHTML=`<div class="whead"><div class="wt-g"><button type="button" class="wtimer sp-prep">▶ 1:00 подготовка</button><button type="button" class="wtimer sp-talk">▶ 2:00 ответ</button><button type="button" class="wtimer sp-rec-btn">🎙 Записать голос</button><button type="button" class="wtrst">Стоп</button><span class="wcnt sp-clk">Готово к старту</span></div></div>`
-    +`<textarea rows="3" aria-label="Заметки к карточке" placeholder="Запиши ключевые слова и идеи (1 мин)…"></textarea>`
+  box.innerHTML=`<div class="whead"><div class="wt-g"><button type="button" class="wtimer sp-prep">▶ 1:00 prep</button><button type="button" class="wtimer sp-talk">▶ 2:00 talk</button><button type="button" class="wtimer sp-rec-btn">🎙 Record voice</button><button type="button" class="wtrst">Stop</button><span class="wcnt sp-clk">Ready to start</span></div></div>`
+    +`<textarea rows="3" aria-label="Cue card notes" placeholder="Jot down keywords and ideas (1 min)…"></textarea>`
     +`<div class="sp-rec-res" hidden></div>`;
   wrap.after(box);btn.setAttribute('aria-expanded','true');
   const clk=$('.sp-clk',box),prep=$('.sp-prep',box),talk=$('.sp-talk',box),recBtn=$('.sp-rec-btn',box),recRes=$('.sp-rec-res',box),rst=$('.wtrst',box);
@@ -1068,16 +1068,16 @@ function toggleSpeakingWork(btn){
   const start=(sec,lbl,nextFn)=>{
     stop();phase=lbl;let left=sec;
     (lbl==='prep'?prep:talk).classList.add('run');
-    const tick=()=>{clk.textContent=(lbl==='prep'?'Подготовка: ':'Ответ: ')+fmt(left);clk.classList.toggle('ok',lbl==='talk');};
+    const tick=()=>{clk.textContent=(lbl==='prep'?'Prep: ':'Speaking: ')+fmt(left);clk.classList.toggle('ok',lbl==='talk');};
     tick();
-    spInt=setInterval(()=>{left--;if(left<=0){stop();if(nextFn)nextFn();else{clk.textContent='2:00 завершено';toast('Время ответа (2 мин) вышло');}}else tick();},1000);
+    spInt=setInterval(()=>{left--;if(left<=0){stop();if(nextFn)nextFn();else{clk.textContent='2:00 finished';toast('Time is up (2 minutes)');}}else tick();},1000);
   };
-  prep.addEventListener('click',()=>{if(phase==='prep'){stop();clk.textContent='Пауза';}else start(60,'prep',()=>{toast('Минута прошла — время говорить 2 минуты!');start(120,'talk');});});
-  talk.addEventListener('click',()=>{if(phase==='talk'){stop();clk.textContent='Пауза';}else start(120,'talk');});
-  rst.addEventListener('click',()=>{stop();if(mr&&mr.state==='recording')try{mr.stop();}catch(e){}clk.textContent='Готово к старту';clk.classList.remove('ok');});
+  prep.addEventListener('click',()=>{if(phase==='prep'){stop();clk.textContent='Paused';}else start(60,'prep',()=>{toast('1 minute up — start speaking for 2 minutes!');start(120,'talk');});});
+  talk.addEventListener('click',()=>{if(phase==='talk'){stop();clk.textContent='Paused';}else start(120,'talk');});
+  rst.addEventListener('click',()=>{stop();if(mr&&mr.state==='recording')try{mr.stop();}catch(e){}clk.textContent='Ready to start';clk.classList.remove('ok');});
   recBtn.addEventListener('click',async()=>{
     if(mr&&mr.state==='recording'){mr.stop();return;}
-    if(!navigator.mediaDevices||!window.MediaRecorder){toast('Запись с микрофона не поддерживается в этом браузере');return;}
+    if(!navigator.mediaDevices||!window.MediaRecorder){toast('Voice recording is not supported in this browser');return;}
     stopSpSample();
     try{
       recStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
@@ -1086,19 +1086,19 @@ function toggleSpeakingWork(btn){
       mr.onstop=()=>{
         if(recStream){recStream.getTracks().forEach(t=>t.stop());recStream=null;}
         if(activeSpRec===mr)activeSpRec=null;
-        recBtn.classList.remove('run');recBtn.textContent='🎙 Записать ещё раз';
+        recBtn.classList.remove('run');recBtn.textContent='🎙 Record again';
         if(recChunks.length){
           if(recUrl)URL.revokeObjectURL(recUrl);
           const blob=new Blob(recChunks,{type:mr.mimeType||'audio/webm'});
           recUrl=URL.createObjectURL(blob);
           const ext=/mp4/.test(blob.type)?'m4a':'webm';
-          recRes.innerHTML=`<audio controls src="${recUrl}"></audio><a class="btn" download="${ck}.${ext}" href="${recUrl}">⬇ Скачать</a>`;
+          recRes.innerHTML=`<audio controls src="${recUrl}"></audio><a class="btn" download="${ck}.${ext}" href="${recUrl}">⬇ Download</a>`;
           recRes.hidden=false;
         }
       };
-      mr.start(500);recBtn.classList.add('run');recBtn.textContent='⏹ Стоп запись';
-      toast('Запись началась — говори!');
-    }catch(e){toast('Нет доступа к микрофону');}
+      mr.start(500);recBtn.classList.add('run');recBtn.textContent='⏹ Stop recording';
+      toast('Recording started — speak clearly!');
+    }catch(e){toast('Microphone permission denied');}
   });
 }
 function enhanceSpeaking(){
@@ -1107,13 +1107,13 @@ function enhanceSpeaking(){
     const wrap=document.createElement('div');wrap.className='wacts';
     b.before(wrap);wrap.appendChild(b);
     const sb=document.createElement('button');sb.type='button';sb.className='spopen';sb.setAttribute('aria-expanded','false');
-    sb.textContent='⏱ Таймер 1+2 мин';wrap.appendChild(sb);
+    sb.textContent='⏱ Timer 1+2 min';wrap.appendChild(sb);
   });
 }
 
 /* ---------- views & lazy mounting ---------- */
 const views={words:$('#v-words'),live:$('#v-live'),grammar:$('#v-grammar'),gram:$('#v-gram'),home:$('#v-home'),reading:$('#v-reading'),listening:$('#v-listening'),writing:$('#v-writing'),speaking:$('#v-speaking'),search:$('#v-search'),unit:$('#v-unit')};
-const tabTitles={home:'Главная',reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',live:'Live Speaking',grammar:'Grammar',words:'Слова',search:'Поиск'};
+const tabTitles={home:'Home',reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',live:'Live Speaking',grammar:'Grammar',words:'Vocabulary',search:'Search'};
 let curView=null,curUnit=null,pendingFn=null;
 let wMounted=false,sMounted=false,lvInit=false,vInit=false,LD=null,VD=null,VDK=null;
 const scrollMem={};
@@ -1159,7 +1159,7 @@ async function show(v,k){
   Object.entries(views).forEach(([n,el])=>{el.hidden=n!==v;});
   const tab=v==='unit'?(k[0]==='r'?'reading':'listening'):v==='gram'?'grammar':v;
   $$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
-  $('#menuCur').textContent=tabTitles[tab]||'Разделы';
+  $('#menuCur').textContent=tabTitles[tab]||'Sections';
   if(v==='search'&&matchMedia('(max-width:1040px)').matches)setSearchOpen(true);
   curView=v;curUnit=k;
   try{
@@ -1168,7 +1168,7 @@ async function show(v,k){
     else if(v==='writing')await ensureWriting();
     else if(v==='speaking')await ensureSpeaking();
     else await render(v);
-  }catch(e){toast('Не удалось загрузить раздел');}
+  }catch(e){toast('Could not load section');}
   syncH1(v);
   measure();
   const y=(v!=='unit'&&!pendingFn&&scrollMem[v])||0;
@@ -1207,7 +1207,7 @@ function applyHl(textEl,k){
   for(let i=segs.length-1;i>=0;i--){
     const [node,s,e,idx]=segs[i];
     const r=document.createRange();r.setStart(node,s);r.setEnd(node,e);
-    const m=document.createElement('mark');m.className='rhl';m.dataset.hi=String(idx);m.title='Кликни, чтобы снять выделение';
+    const m=document.createElement('mark');m.className='rhl';m.dataset.hi=String(idx);m.title='Click to remove highlight';
     try{r.surroundContents(m);}catch(err){}
   }
 }
@@ -1215,7 +1215,7 @@ function attachHighlighter(u){
   const pane=$('.pane-text',u),textEl=$('.pane-text .text',u);if(!pane||!textEl||$('.hlbar',pane))return;
   const k=u.dataset.k;
   const bar=document.createElement('div');bar.className='hlbar';
-  bar.innerHTML='<button type="button" class="btn hl-tog" aria-pressed="false">🖍 Маркер</button><span class="src">Выдели нужную фразу в тексте · клик по жёлтому убирает маркер</span><button type="button" class="btn hl-clr">Очистить</button>';
+  bar.innerHTML='<button type="button" class="btn hl-tog" aria-pressed="false">🖍 Highlighter</button><span class="src">Select any phrase to highlight · click yellow text to remove</span><button type="button" class="btn hl-clr">Clear</button>';
   pane.prepend(bar);
   const tog=$('.hl-tog',bar),clr=$('.hl-clr',bar);
   applyHl(textEl,k);
@@ -1238,7 +1238,7 @@ function attachHighlighter(u){
     const had=captureSelection();
     const on=had?true:tog.getAttribute('aria-pressed')!=='true';
     tog.setAttribute('aria-pressed',String(on));
-    toast(on?'Маркер включён: выделяй текст мышкой или пальцем':'Маркер выключен');
+    toast(on?'Highlighter ON: select text to highlight':'Highlighter OFF');
   });
   textEl.addEventListener('mouseup',()=>{if(tog.getAttribute('aria-pressed')==='true')captureSelection();});
   textEl.addEventListener('touchend',()=>{if(tog.getAttribute('aria-pressed')==='true')setTimeout(captureSelection,60);});
@@ -1251,7 +1251,7 @@ function attachHighlighter(u){
   });
   clr.addEventListener('click',()=>{
     S.hl=Object.assign({},S.hl,{[k]:{items:[],at:now()}});saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
-    applyHl(textEl,k);toast('Выделения очищены');
+    applyHl(textEl,k);toast('Highlights cleared');
   });
 }
 function restoreSingleUnit(u,k){
@@ -1261,7 +1261,7 @@ function restoreSingleUnit(u,k){
   $$('.q',u).forEach(q=>q.classList.remove('ok','bad','show'));
   cs.forEach((c,j)=>{c.value=(st&&Array.isArray(st.a)&&st.a[j])||'';});
   const sc=$('.score',u);if(sc)sc.textContent='';
-  if(st&&st.s!=null){if(st.ck&&st.ck>=st.at){mark(u);if(sc)sc.textContent=scoreText(k,st.s,st.t);}else if(sc)sc.textContent='Последний результат: '+scoreText(k,st.s,st.t);}
+  if(st&&st.s!=null){if(st.ck&&st.ck>=st.at){mark(u);if(sc)sc.textContent=scoreText(k,st.s,st.t);}else if(sc)sc.textContent='Last score: '+scoreText(k,st.s,st.t);}
 }
 async function openMock(k){
   const isR=k[0]==='r',idx=+k.slice(5);
@@ -1273,9 +1273,9 @@ async function openMock(k){
   const maxN=isR?Math.floor(R.length/3):nLTests();
   const pref=isR?'rmock':'ltest';
   const totQ=set.reduce((a,u)=>a+(isR?u.nq:10),0);
-  $('#uTitle').textContent=isR?`Reading Mock ${idx} (3 текста)`:`Listening Full Test ${idx} (4 секции)`;
-  $('#uMeta').textContent=isR?`3 текста · ${totQ} вопросов · 60 минут`:`Sections 1–4 · ${totQ} вопросов`;
-  const back=$('#uBack');back.href=isR?'#reading':'#listening';back.textContent=isR?'← Все тексты':'← Все записи';
+  $('#uTitle').textContent=isR?`Reading Mock ${idx} (3 passages)`:`Listening Full Test ${idx} (4 sections)`;
+  $('#uMeta').textContent=isR?`3 passages · ${totQ} questions · 60 minutes`:`Sections 1–4 · ${totQ} questions`;
+  const back=$('#uBack');back.href=isR?'#reading':'#listening';back.textContent=isR?'← All passages':'← All recordings';
   const pv=$('#uPrev'),nx=$('#uNext');
   if(idx>1){pv.href='#'+pref+(idx-1);pv.setAttribute('aria-disabled','false');pv.removeAttribute('tabindex');}
   else{pv.removeAttribute('href');pv.setAttribute('aria-disabled','true');pv.tabIndex=-1;}
@@ -1283,7 +1283,7 @@ async function openMock(k){
   else{nx.removeAttribute('href');nx.setAttribute('aria-disabled','true');nx.tabIndex=-1;}
   tBtn.hidden=!isR;tReset(isR?3600:1200);
   $('#units').innerHTML='<div class="mock-tabs" id="mockTabs"></div>'+set.map(u=>map[u.k]||'').join('')
-    +`<div class="card mock-sum"><div class="acts" style="margin-top:0"><button type="button" class="btn pri" id="mockChkAll">Проверить весь тест</button><button type="button" class="btn" id="mockRstAll">Сбросить весь тест</button></div><span class="score" id="mockTotal"></span></div>`;
+    +`<div class="card mock-sum"><div class="acts" style="margin-top:0"><button type="button" class="btn pri" id="mockChkAll">Check entire test</button><button type="button" class="btn" id="mockRstAll">Reset entire test</button></div><span class="score" id="mockTotal"></span></div>`;
   const subs=$$('#units .unit');let cur=0;
   const switchTab=j=>{
     cur=j;stopMedia();
@@ -1299,15 +1299,15 @@ async function openMock(k){
   const drawTabs=()=>{
     const wasAuto=$('#mockAuto')?$('#mockAuto').checked:true;
     const tHtml=set.map((u,i)=>{const st=S.units[u.k];const s=(st&&st.s!=null)?` · ${st.s}/${st.t}`:'';
-      return `<button type="button" class="btn" data-mi="${i}" aria-pressed="${i===cur}">${isR?'Текст ':'Section '}${i+1}${s}</button>`;}).join('');
-    $('#mockTabs').innerHTML=tHtml+(!isR?`<label class="exam-lbl" style="margin-left:auto"><input type="checkbox" id="mockAuto"${wasAuto?' checked':''}> Автопереход к следующей секции</label>`:'');
+      return `<button type="button" class="btn" data-mi="${i}" aria-pressed="${i===cur}">${isR?'Passage ':'Section '}${i+1}${s}</button>`;}).join('');
+    $('#mockTabs').innerHTML=tHtml+(!isR?`<label class="exam-lbl" style="margin-left:auto"><input type="checkbox" id="mockAuto"${wasAuto?' checked':''}> Auto-advance to next section</label>`:'');
   };
   updateMockSummaryFn=()=>{
     let s=0,t=0,all=true;
     set.forEach(u=>{const st=S.units[u.k];if(st&&st.s!=null){s+=st.s;t+=st.t;}else{all=false;t+=(isR?u.nq:10);}});
     const bnd=all?estBand(s,t):null;
-    $('#mockTotal').textContent=s||all?`Итог: ${s} / ${t}${bnd?' · ≈ Band '+bnd:''}`:'Пройди все части и нажми «Проверить весь тест»';
-    $('#uStatus').innerHTML=all?`<span class="chip ${s/t>=.8?'good':s/t>=.6?'mid':'low'}">${s} / ${t}${bnd?' · ≈ '+bnd:''}</span>`:'<span class="chip wip">полный тест</span>';
+    $('#mockTotal').textContent=s||all?`Total: ${s} / ${t}${bnd?' · ≈ Band '+bnd:''}`:'Complete all parts and click "Check entire test"';
+    $('#uStatus').innerHTML=all?`<span class="chip ${s/t>=.8?'good':s/t>=.6?'mid':'low'}">${s} / ${t}${bnd?' · ≈ '+bnd:''}</span>`:'<span class="chip wip">full test</span>';
     drawTabs();
   };
   $('#mockTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-mi]');if(b)switchTab(+b.dataset.mi);});
@@ -1318,12 +1318,12 @@ async function openMock(k){
       setUnit(uk,{a:ctrls(su).map(x=>x.value),s:ok,t:n,ck:1});pushHist({k:uk,s:ok,t:n,at:now()});s+=ok;t+=n;});
     changed();updateMockSummaryFn();
     const bnd=estBand(s,t);
-    toast(`Полный тест: ${s} из ${t} (${Math.round(100*s/t)}%)${bnd?' · ≈ Band '+bnd:''}`);
+    toast(`Full test: ${s} of ${t} (${Math.round(100*s/t)}%)${bnd?' · ≈ Band '+bnd:''}`);
   });
   $('#mockRstAll').addEventListener('click',()=>{
     subs.forEach(su=>{const uk=su.dataset.k;clearTimeout(pend[uk]);$$('.q',su).forEach(q=>{q.classList.remove('ok','bad','show');const c=q.querySelector('input,select');if(c)c.value='';});
       const sc=$('.score',su);if(sc)sc.textContent='';S.qstats=Object.assign({},S.qstats,{[uk]:{q:{},at:now()}});setUnit(uk,{a:[],s:null,t:null,ck:0});});
-    changed();updateMockSummaryFn();toast('Весь тест сброшен');
+    changed();updateMockSummaryFn();toast('Entire test reset');
   });
   drawTabs();switchTab(0);updateMockSummaryFn();refreshBar();
 }
@@ -1337,8 +1337,8 @@ async function openUnit(k){
   const u=$('#units .unit');if(!u)return;
   if(!isR)wireListenAudio(u);
   $('#uTitle').textContent=(isR?'Passage ':'Listening ')+meta.n+'. '+meta.title;
-  $('#uMeta').textContent=isR?`${meta.cat} · ${meta.words} слов · ${meta.nq} вопросов · текст ${i+1} из ${list.length}`:`${meta.cat} · 10 вопросов · запись ${i+1} из ${list.length}`;
-  const back=$('#uBack');back.href=isR?'#reading':'#listening';back.textContent=isR?'← Все тексты':'← Все записи';
+  $('#uMeta').textContent=isR?`${meta.cat} · ${meta.words} words · ${meta.nq} questions · passage ${i+1} of ${list.length}`:`${meta.cat} · 10 questions · track ${i+1} of ${list.length}`;
+  const back=$('#uBack');back.href=isR?'#reading':'#listening';back.textContent=isR?'← All passages':'← All recordings';
   const pv=$('#uPrev'),nx=$('#uNext');
   if(i>0){pv.href='#'+list[i-1].k;pv.setAttribute('aria-disabled','false');pv.removeAttribute('tabindex');}
   else{pv.removeAttribute('href');pv.setAttribute('aria-disabled','true');pv.tabIndex=-1;}
@@ -1366,8 +1366,8 @@ async function ensureWords(){
   const data=await loadChunk('words');
   if(vInit)return;
   VD=data;
-  VDK={r:VD.r.map(x=>({id:'r|'+x[0]+'|'+x[3],w:x[0],m:x[1],c:x[2],src:'#r'+x[3],sl:'Reading, текст '+x[3]})),
-    w:VD.w.map(x=>({id:'w|'+x[0]+'|'+x[3],w:x[0],m:x[1],c:x[2],src:'#w-'+x[3],sl:'Writing, образец '+x[3]}))};
+  VDK={r:VD.r.map(x=>({id:'r|'+x[0]+'|'+x[3],w:x[0],m:x[1],c:x[2],src:'#r'+x[3],sl:'Reading, passage '+x[3]})),
+    w:VD.w.map(x=>({id:'w|'+x[0]+'|'+x[3],w:x[0],m:x[1],c:x[2],src:'#w-'+x[3],sl:'Writing, model '+x[3]}))};
   VDK.all=VDK.r.concat(VDK.w);
   vInit=true;
 }
@@ -1376,17 +1376,17 @@ function renderVBrowse(){
   const q=fold($('#vSearch').value.trim());
   const pool=vGetDeck(vDeck==='hard'&&!vHardList().length?'all':vDeck);
   const res=q?pool.filter(c=>fold(c.w+' '+c.m).includes(q)):pool;
-  $('#vBrowseList').innerHTML=`<p class="src" style="margin:0 0 6px">Найдено: ${res.length}${res.length>40?' (показаны первые 40)':''}</p>`
+  $('#vBrowseList').innerHTML=`<p class="src" style="margin:0 0 6px">Found: ${res.length}${res.length>40?' (showing first 40)':''}</p>`
     +res.slice(0,40).map(c=>`<div class="weak-row"><span><b>${esc(c.w)}</b> — ${esc(c.m)}${c.src?` · <a href="${c.src}">${esc(c.sl)}</a>`:''}</span><button type="button" class="btn sp-play mini" data-say="${esc(c.w)}">🔊</button></div>`).join('');
 }
 async function renderWords(){
   await ensureWords();
   const hard=vHardList(),deck=vGetDeck(vDeck);
   const c=vCounts(deck);
-  $('#vCntR').textContent=VDK.r.length+' слов из текстов';$('#vCntW').textContent=VDK.w.length+' выражений из образцов';$('#vCntA').textContent=VDK.all.length+' всего';
-  if($('#vCntH'))$('#vCntH').textContent=hard.length+' с ошибками';
-  $('#vStat').innerHTML=`<div><b>${c.k}</b><span>выучено</span></div><div><b>${c.l}</b><span>в процессе</span></div><div><b>${c.d}</b><span>повторить сегодня</span></div><div><b>${c.n}</b><span>новых</span></div>`;
-  const ca=vCounts(VDK.all);$('#vMini').innerHTML=`<div><b>${ca.k}</b><span>из ${ca.all} выучено</span></div>`;
+  $('#vCntR').textContent=VDK.r.length+' passage words';$('#vCntW').textContent=VDK.w.length+' model expressions';$('#vCntA').textContent=VDK.all.length+' total';
+  if($('#vCntH'))$('#vCntH').textContent=hard.length+' missed';
+  $('#vStat').innerHTML=`<div><b>${c.k}</b><span>mastered</span></div><div><b>${c.l}</b><span>learning</span></div><div><b>${c.d}</b><span>due today</span></div><div><b>${c.n}</b><span>new</span></div>`;
+  const ca=vCounts(VDK.all);$('#vMini').innerHTML=`<div><b>${ca.k}</b><span>of ${ca.all} mastered</span></div>`;
   renderVBrowse();
 }
 $('#vDecks').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;vDeck=b.dataset.d;$$('#vDecks button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderWords();});
@@ -1396,10 +1396,10 @@ $('#vBrowseList').addEventListener('click',e=>{const b=e.target.closest('button[
 async function vStart(mode){
   await ensureWords();
   const deck=vGetDeck(vDeck),st=vSt(),t=now();
-  if(!deck.length){toast(vDeck==='hard'?'Сложных слов пока нет — сначала позанимайся в карточках':'В этой колоде пока нет слов');return;}
+  if(!deck.length){toast(vDeck==='hard'?'No difficult words yet — practise cards first':'No words in this deck yet');return;}
   const due=vShuf(deck.filter(c=>!st[c.id]||st[c.id][1]<=t)).slice(0,20);
   const q=vDeck==='hard'?vShuf(deck).slice(0,20):due;
-  if(!q.length){toast('В этой колоде на сегодня всё повторено');return;}
+  if(!q.length){toast('All due cards in this deck completed for today');return;}
   VS={mode,q,i:0,ok:0,bad:0,deck:vDeck==='hard'?VDK.all:deck,again:[]};$('#vHome').hidden=true;$('#vDone').hidden=true;$('#vSess').hidden=false;vShow();
 }
 const cleanSpell=w=>w.replace(/\s*\(.*?\)/g,'').replace(/…/g,' ').replace(/\s+/g,' ').trim();
@@ -1410,23 +1410,23 @@ function vCtx(c){if(!c.c)return '';const core=c.w.replace(/\s*\(.*?\)/g,'').spli
   return i<0?esc(c.c):esc(c.c.slice(0,i))+'<mark>'+esc(c.c.slice(i,i+len))+'</mark>'+esc(c.c.slice(i+len));}
 function vShow(){
   if(VS.i>=VS.q.length){if(VS.again.length){VS.q=VS.q.concat(vShuf(VS.again));VS.again=[];}else return vEnd();}
-  const c=VS.q[VS.i],modeLbl=VS.mode==='quiz'?'Тест':VS.mode==='spell'?'Правописание':'Карточки';
+  const c=VS.q[VS.i],modeLbl=VS.mode==='quiz'?'Quiz':VS.mode==='spell'?'Spelling':'Flashcards';
   $('#vProg').textContent=`${modeLbl} · ${Math.min(VS.i+1,VS.q.length)} / ${VS.q.length}`;
   $('#vSrc').innerHTML=c.src?`<a href="${c.src}">${esc(c.sl)}</a>`:esc(c.sl);
   const acts=$('#vActs'),opts=$('#vOpts'),sbox=$('#vSpellBox');
   if(VS.mode==='spell'){
     const tgt=cleanSpell(c.w);
-    $('#vWord').textContent='⌨ Напиши по-английски';
+    $('#vWord').textContent='⌨ Type the English word';
     $('#vCtx').innerHTML=vCtx(c).replace(/<mark>.*?<\/mark>/g,'<mark>_____</mark>');
     $('#vBack').hidden=false;$('#vMean').textContent=c.m;
     opts.hidden=true;sbox.hidden=false;
     const inp=$('#vSpellIn');inp.value='';inp.disabled=false;$('#vSpellChk').disabled=false;$('#vSpellHint').disabled=false;
-    $('#vSpellFb').textContent=`${tgt.split(' ').length>1?'Фраза':'Слово'} (${tgt.replace(/\s+/g,'').length} букв). Нажми 🔊, чтобы прослушать диктант.`;
+    $('#vSpellFb').textContent=`${tgt.split(' ').length>1?'Phrase':'Word'} (${tgt.replace(/\s+/g,'').length} letters). Click 🔊 for audio dictation.`;
     acts.innerHTML='';setTimeout(()=>inp.focus(),30);
     return;
   }
   sbox.hidden=true;$('#vWord').textContent=c.w;$('#vCtx').innerHTML=vCtx(c);$('#vBack').hidden=true;$('#vMean').textContent=c.m;
-  if(VS.mode==='cards'){opts.hidden=true;acts.innerHTML='<button type="button" class="btn pri" id="vFlip">Показать перевод</button>';}
+  if(VS.mode==='cards'){opts.hidden=true;acts.innerHTML='<button type="button" class="btn pri" id="vFlip">Show meaning</button>';}
   else{
     const pool=vShuf(VS.deck.filter(x=>x.m!==c.m)).slice(0,3).map(x=>x.m);const ch=vShuf(pool.concat(c.m));
     opts.hidden=false;opts.innerHTML=ch.map(m=>`<button type="button" data-m="${esc(m)}">${esc(m.split(' — ')[0])}</button>`).join('');acts.innerHTML='';
@@ -1439,8 +1439,8 @@ function checkSpellAnswer(){
   const ok=norm(val)===norm(tgt);
   inp.disabled=true;$('#vSpellChk').disabled=true;$('#vSpellHint').disabled=true;
   $('#vWord').textContent=c.w;$('#vCtx').innerHTML=vCtx(c);vSpeak(c.w);
-  $('#vSpellFb').innerHTML=ok?`<b style="color:var(--ok)">✓ Верно! Точное написание: ${esc(tgt)}</b>`:`<b style="color:var(--bad)">✗ Ошибка.</b> Правильно: <b>${esc(tgt)}</b>`;
-  $('#vActs').innerHTML=`<button type="button" class="btn pri" id="${ok?'vYes':'vNo'}">Дальше</button>`;
+  $('#vSpellFb').innerHTML=ok?`<b style="color:var(--ok)">✓ Correct spelling: ${esc(tgt)}</b>`:`<b style="color:var(--bad)">✗ Incorrect.</b> Correct spelling: <b>${esc(tgt)}</b>`;
+  $('#vActs').innerHTML=`<button type="button" class="btn pri" id="${ok?'vYes':'vNo'}">Next</button>`;
 }
 function vMark(known){
   const c=VS.q[VS.i],s=vSt()[c.id];const box=s?s[0]:0;
@@ -1454,16 +1454,16 @@ $('#vSess').addEventListener('click',e=>{
   if(b.id==='vSpellChk'){checkSpellAnswer();return;}
   if(b.id==='vSpellHint'){
     const tgt=cleanSpell(VS.q[VS.i].w);
-    $('#vSpellFb').textContent='Подсказка: '+tgt.split(' ').map(w=>w[0]+' · '.repeat(Math.max(0,w.length-1)).trim()).join('   ');
+    $('#vSpellFb').textContent='Hint: '+tgt.split(' ').map(w=>w[0]+' · '.repeat(Math.max(0,w.length-1)).trim()).join('   ');
     $('#vSpellIn').focus();return;
   }
-  if(b.id==='vFlip'){$('#vBack').hidden=false;vSpeak(VS.q[VS.i].w);$('#vActs').innerHTML='<button type="button" class="btn" id="vNo">Не вспомнил</button><button type="button" class="btn pri" id="vYes">Знал</button>';return;}
+  if(b.id==='vFlip'){$('#vBack').hidden=false;vSpeak(VS.q[VS.i].w);$('#vActs').innerHTML='<button type="button" class="btn" id="vNo">Missed it</button><button type="button" class="btn pri" id="vYes">Knew it</button>';return;}
   if(b.id==='vNo'){vMark(false);return;}if(b.id==='vYes'){vMark(true);return;}
   if(b.dataset.m!==undefined&&!b.disabled){
     const c=VS.q[VS.i],good=b.dataset.m===c.m;
     $$('#vOpts button').forEach(x=>{x.disabled=true;if(x.dataset.m===c.m)x.classList.add('ok');});if(!good)b.classList.add('bad');
     $('#vBack').hidden=false;vSpeak(c.w);
-    $('#vActs').innerHTML=`<button type="button" class="btn pri" id="${good?'vYes':'vNo'}">Дальше</button>`;
+    $('#vActs').innerHTML=`<button type="button" class="btn pri" id="${good?'vYes':'vNo'}">Next</button>`;
   }
 });
 $('#vSpellIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if($('#vSpellChk').disabled){const nxt=$('#vYes,#vNo');if(nxt)nxt.click();}else checkSpellAnswer();}});
@@ -1473,8 +1473,8 @@ $('#vGoSpell').addEventListener('click',()=>vStart('spell'));
 function vEnd(){
   if(!VS)return;const r=VS;VS=null;$('#vSess').hidden=true;
   if(r.ok+r.bad>0){pushHist({k:'words',at:now()});changed();}
-  $('#vDone').innerHTML=`<div class="card vcard"><p class="eyebrow">Готово</p><h2>Повторено слов: ${r.ok+r.bad}</h2><p>Знал сразу: <b>${r.ok}</b> · Не вспомнил: <b>${r.bad}</b> (эти слова вернутся сегодня ещё раз)</p>
-   <div class="acts"><button type="button" class="btn pri" id="vMore">Ещё 20 слов</button><button type="button" class="btn" id="vBackHome">К колодам</button></div></div>`;
+  $('#vDone').innerHTML=`<div class="card vcard"><p class="eyebrow">Session complete</p><h2>Cards reviewed: ${r.ok+r.bad}</h2><p>Knew immediately: <b>${r.ok}</b> · Missed: <b>${r.bad}</b> (these will return sooner for review)</p>
+   <div class="acts"><button type="button" class="btn pri" id="vMore">20 more words</button><button type="button" class="btn" id="vBackHome">Back to decks</button></div></div>`;
   $('#vDone').hidden=false;renderWords();
   $('#vMore').addEventListener('click',()=>vStart(r.mode));
   $('#vBackHome').addEventListener('click',()=>{$('#vDone').hidden=true;$('#vHome').hidden=false;});
@@ -1486,15 +1486,15 @@ function renderPlan(){
   const did=re=>hist.some(x=>re.test(x.k));
   const nextR=firstOpen(R),nextL=firstOpen(L),nextG=GD.topics.find(x=>(gStat(x.k+'-t')||0)<85);
   const items=[
-    {on:did(/^r\d+$/),href:nextR?'#'+nextR.k:'#reading',t:'Reading',s:nextR?`Текст ${nextR.n}: ${nextR.title}`:'Все тексты пройдены — повтори любой'},
-    {on:did(/^l\d+$/),href:nextL?'#'+nextL.k:'#listening',t:'Listening',s:nextL?`Запись ${nextL.n}: ${nextL.title}`:'Все записи пройдены — повтори любую'},
-    {on:did(/^g/),href:nextG?'#'+nextG.k:'#grammar',t:'Grammar',s:nextG?`Тема ${nextG.n}: ${nextG.title}`:'Все темы освоены'},
-    {on:did(/^w-/),href:'#writing',t:'Writing',s:'Одно задание Task 1 или Task 2 и сравнение с образцом'},
-    {on:did(/^live$/),href:'#live',t:'Live Speaking',s:'Экзамен с экзаменатором: Part 1 или полный тест'},
-    {on:did(/^words$/),href:'#words',t:'20 слов',s:'Карточки или тест в тренажёре слов'},
+    {on:did(/^r\d+$/),href:nextR?'#'+nextR.k:'#reading',t:'Reading',s:nextR?`Passage ${nextR.n}: ${nextR.title}`:'All passages done — review any'},
+    {on:did(/^l\d+$/),href:nextL?'#'+nextL.k:'#listening',t:'Listening',s:nextL?`Track ${nextL.n}: ${nextL.title}`:'All tracks done — review any'},
+    {on:did(/^g/),href:nextG?'#'+nextG.k:'#grammar',t:'Grammar',s:nextG?`Topic ${nextG.n}: ${nextG.title}`:'All topics mastered'},
+    {on:did(/^w-/),href:'#writing',t:'Writing',s:'Complete 1 Task 1 or Task 2 response & compare with model'},
+    {on:did(/^live$/),href:'#live',t:'Live Speaking',s:'Voice mock interview: Part 1 or full test'},
+    {on:did(/^words$/),href:'#words',t:'20 words',s:'Flashcards or spelling practice in Vocabulary'},
   ];
   const n=items.filter(x=>x.on).length;
-  $('#hPlan').innerHTML=`<div class="hd" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><p class="eyebrow">План на сегодня</p><b style="font-size:18px">${n===items.length?'Всё сделано — отличный день!':'Сделано '+n+' из '+items.length}</b></div><div class="bar" style="width:200px"><i style="width:${100*n/items.length}%"></i></div></div>
+  $('#hPlan').innerHTML=`<div class="hd" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><p class="eyebrow">Today's plan</p><b style="font-size:18px">${n===items.length?'All done — great session!':n+' of '+items.length+' completed'}</b></div><div class="bar" style="width:200px"><i style="width:${100*n/items.length}%"></i></div></div>
    <div class="items">${items.map(x=>`<a class="it${x.on?' on':''}" href="${x.href}"><span class="ck">${x.on?'✓':''}</span><span><b>${x.t}</b><span>${esc(x.s)}</span></span></a>`).join('')}</div>`;
 }
 /* ---------- live speaking ---------- */
@@ -1512,8 +1512,8 @@ async function renderLive(){
   if(lvInit)return;lvInit=true;
   $('#lvRec').checked=!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||!SRec;
   $('#lvCardSel').insertAdjacentHTML('beforeend',LD.cards.map(c=>`<option value="${c.n}">${c.n}. ${esc(c.t.replace(/^Describe /,'').replace(/\.$/,''))}</option>`).join(''));
-  $('#lvSupport').textContent=SRec?'В этом браузере есть распознавание речи: после теста будет расшифровка твоих ответов.'
-    :'В этом браузере нет распознавания речи: экзамен пройдёт с записью голоса, но без расшифровки. Для расшифровки открой сайт в Chrome или Edge.';
+  $('#lvSupport').textContent=SRec?'Speech recognition is available in this browser: you will get an automatic transcript after the test.'
+    :'Speech recognition is unavailable in this browser: audio will be recorded without live transcription (use Chrome or Edge for transcripts).';
 }
 $('#lvModes').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;lvMode=b.dataset.m;$$('#lvModes button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
 
@@ -1521,7 +1521,7 @@ function lvSay(line,part){
   lvChk();
   if(part)$('#lvPart').textContent=part;
   $('#lvQ').textContent=$('#lvSubs').checked?line[0]:'🔊';
-  $('#lvState').textContent='Слушай экзаменатора';$('#lvDone').disabled=true;$('#lvLive').innerHTML='';
+  $('#lvState').textContent='Listen to the examiner';$('#lvDone').disabled=true;$('#lvLive').innerHTML='';
   $('#lvAv').classList.add('talk');LV.last=line;
   return new Promise(res=>{
     let over=false,fell=false;
@@ -1544,7 +1544,7 @@ async function lvMic(){
     if(AC){const ac=new AC();LV.ac=ac;const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);LV.an=an;LV.buf=new Float32Array(an.fftSize);}
     if(window.MediaRecorder){try{const mr=new MediaRecorder(st);LV.chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)LV.chunks.push(e.data);};mr.start(1000);LV.mr=mr;}catch(e){}}
     return true;
-  }catch(e){toast('Нет доступа к микрофону — отвечай текстом');return false;}
+  }catch(e){toast('Microphone unavailable — answer by typing instead');return false;}
 }
 function lvLevel(){LV.an.getFloatTimeDomainData(LV.buf);let s=0;for(let i=0;i<LV.buf.length;i++)s+=LV.buf[i]*LV.buf[i];return Math.sqrt(s/LV.buf.length);}
 
@@ -1552,7 +1552,7 @@ function lvListen(o){
   lvChk();
   return new Promise(resolve=>{
     const t0=now();let fin='',inter='',spoke=false,last=now(),done=false,rec=null,floor=1,timer=null;
-    $('#lvState').textContent=LV.typed?'Напиши ответ и нажми Enter':'Говори — я слушаю';$('#lvDone').disabled=false;$('#lvLive').innerHTML='';
+    $('#lvState').textContent=LV.typed?'Type your answer and press Enter':'Speak now — listening';$('#lvDone').disabled=false;$('#lvLive').innerHTML='';
     const draw=()=>{$('#lvLive').innerHTML=esc(fin)+(inter?' <span class="int">'+esc(inter)+'</span>':'');};
     const finish=why=>{if(done)return;done=true;clearInterval(timer);LV.wake=null;LV.finish=null;LV.onTyped=null;
       if(rec){rec.onend=null;try{rec.stop();}catch(e){}}
@@ -1654,7 +1654,7 @@ async function lvRun(){
     $('#lvCardT').textContent=card.t;$('#lvCardP').innerHTML=card.pts.map(p=>`<li>${esc(p)}</li>`).join('');
     $('#lvNotes').value='';$('#lvPrep').hidden=false;$('#lvCard').hidden=false;
     await lvSay(card.ask,'Part 2');
-    $('#lvState').textContent='Минута на подготовку: подумай и запиши ключевые слова';
+    $('#lvState').textContent='1 minute preparation: plan your structure and jot keywords';
     await lvCountdown(60000);$('#lvPrep').hidden=true;
     await lvSay(LD.ph.p2start,'Part 2');
     const r=await lvListen({max:120000,silence:7000,idle:15000,show:true});lvChk();
@@ -1668,7 +1668,7 @@ async function lvRun(){
     await lvSay(LD.ph.p3intro,'Part 3 · '+card.t.replace(/^Describe /,''));
     for(let i=0;i<card.p3.length;i++)await lvAsk('Part 3',card.p3[i],{...P3,src:'c'+card.n,last:i===card.p3.length-1},'p3');
   }
-  await lvSay(LD.ph[LV.strict?'end':'end_friendly'],'Конец теста');
+  await lvSay(LD.ph[LV.strict?'end':'end_friendly'],'Test complete');
 }
 $('#lvStart').addEventListener('click',async()=>{
   await renderLive();
@@ -1706,36 +1706,36 @@ function lvResults(L,blob){
   const shortT=t=>{const n=words(t.a).length;return t.p2?((!L.typed&&t.ms<75000)||(hasText&&n<120)):/^Part 3/.test(t.part)?(hasText&&n<30):(hasText&&n<12);};
   const tips=[];
   if(hasText){
-    if(wpm!=null&&wpm<100)tips.push('Темп ниже 100 слов в минуту — это заметные паузы. Тренируй ответы по схеме «ответ + причина + пример», чтобы речь шла без остановок.');
-    if(wpm!=null&&wpm>190)tips.push('Темп очень высокий (больше 190 слов в минуту) — экзаменатору может быть трудно следить. Делай паузы между мыслями.');
-    const sh=T.filter(shortT).length;if(sh)tips.push(`Короткие ответы: ${sh}. В Part 1 отвечай 2–3 предложениями, в Part 3 — 4–6 предложениями с причиной и примером.`);
-    if(fill>5)tips.push(`Слов-паразитов (um, uh, you know, kind of…): ${fill}. Замени их естественными связками: Well, … / Let me think… / That's an interesting question.`);
-    if(rep.length)tips.push('Часто повторяются слова: '+rep.map(([w,n])=>w+' ×'+n).join(', ')+'. Подбери синонимы — это влияет на Lexical Resource.');
+    if(wpm!=null&&wpm<100)tips.push('Pace is below 100 words/min — try using the "answer + reason + example" structure to reduce pauses.');
+    if(wpm!=null&&wpm>190)tips.push('Pace is very fast (over 190 words/min) — pause slightly between clauses so the examiner can follow easily.');
+    const sh=T.filter(shortT).length;if(sh)tips.push(`Short turns flagged: ${sh}. Aim for 2–3 sentences in Part 1 and 4–6 sentences in Part 3.`);
+    if(fill>5)tips.push(`Filler words detected (um, uh, you know, kind of…): ${fill}. Replace them with natural discourse markers: Well, … / Let me think… / That's an interesting question.`);
+    if(rep.length)tips.push('Repeated words: '+rep.map(([w,n])=>w+' ×'+n).join(', ')+'. Swap in natural synonyms to boost Lexical Resource.');
   }
-  if(p2&&!L.typed&&p2.ms<90000)tips.push(`Part 2 длилась ${lvClock(Math.round(p2.ms/1000))}. Старайся говорить до конца двух минут: пройди все пункты карточки и добавь, что ты чувствуешь и почему.`);
-  if(!tips.length&&hasText)tips.push('Хорошая работа: длина ответов и темп в норме. Теперь сравни свои ответы с образцами и выпиши 5 выражений, которые можно использовать.');
+  if(p2&&!L.typed&&p2.ms<90000)tips.push(`Part 2 lasted ${lvClock(Math.round(p2.ms/1000))}. Aim close to 2 minutes by covering every bullet point plus a personal reflection.`);
+  if(!tips.length&&hasText)tips.push('Solid performance: speaking length and pace are well balanced. Compare your answers with the Band 8 samples and adopt 5 natural phrases.');
   const links=[...new Map(T.filter(t=>t.src).map(t=>[t.src,t])).values()].map(t=>{const isC=t.src[0]==='c';const name=isC?'Part 2–3: '+(L.card?L.card.t:''):'Part 1: '+t.part.replace(/^Part 1 · /,'');
     return `<li><a href="#${t.src}">${esc(name)}</a></li>`;}).join('');
   const turns=L.turns.map(t=>{const n=words(t.a).length;const fl=shortT(t)&&!/^Introduction/.test(t.part);
-    return `<div class="lvturn"><div class="mm">${esc(t.part)}</div><div class="qq">${esc(t.q)}</div>${t.fu?`<div class="mm">Уточняющий вопрос: ${esc(t.fu)}</div>`:''}
-    <div class="aa">${t.a?esc(t.a):'<i>(расшифровки нет)</i>'}</div><div class="mm">${lvClock(Math.round(t.ms/1000))} · ${n} слов${fl?'<span class="lvflag">коротко</span>':''}</div></div>`;}).join('');
-  $('#lvResult').innerHTML=`<div class="card"><p class="eyebrow">Результат</p><h2>Экзамен завершён</h2>
-   <div class="lvsum"><div><b>${L.typed?'—':lvClock(Math.round(speakMs/1000))}</b><span>ты говорил</span></div><div><b>${hasText?all.length:'—'}</b><span>слов</span></div>
-   <div><b>${wpm??'—'}</b><span>слов в минуту (норма 120–170)</span></div><div><b>${hasText?fill:'—'}</b><span>слов-паразитов</span></div>
-   <div><b>${hasText&&content.length?Math.round(100*uniq/content.length)+'%':'—'}</b><span>разнообразие лексики</span></div><div><b>${p2?lvClock(Math.round(p2.ms/1000)):'—'}</b><span>Part 2 (цель 1:40–2:00)</span></div></div>
-   ${blob?`<p><b>Запись экзамена:</b></p><audio controls src="${URL.createObjectURL(blob)}" style="width:100%"></audio><p><a class="btn" download="ielts-speaking.${/mp4/.test(blob.type)?'m4a':'webm'}" href="${URL.createObjectURL(blob)}">Скачать запись</a></p>`:''}
-   <h3>Что улучшить</h3><ul class="ql">${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-   ${links?`<h3>Образцы ответов на эти же вопросы</h3><ul class="ql">${links}</ul>`:''}
+    return `<div class="lvturn"><div class="mm">${esc(t.part)}</div><div class="qq">${esc(t.q)}</div>${t.fu?`<div class="mm">Follow-up: ${esc(t.fu)}</div>`:''}
+    <div class="aa">${t.a?esc(t.a):'<i>(no transcript captured)</i>'}</div><div class="mm">${lvClock(Math.round(t.ms/1000))} · ${n} words${fl?'<span class="lvflag">short</span>':''}</div></div>`;}).join('');
+  $('#lvResult').innerHTML=`<div class="card"><p class="eyebrow">Results</p><h2>Speaking Test Complete</h2>
+   <div class="lvsum"><div><b>${L.typed?'—':lvClock(Math.round(speakMs/1000))}</b><span>speaking time</span></div><div><b>${hasText?all.length:'—'}</b><span>words</span></div>
+   <div><b>${wpm??'—'}</b><span>words/min (target 120–170)</span></div><div><b>${hasText?fill:'—'}</b><span>filler words</span></div>
+   <div><b>${hasText&&content.length?Math.round(100*uniq/content.length)+'%':'—'}</b><span>lexical variety</span></div><div><b>${p2?lvClock(Math.round(p2.ms/1000)):'—'}</b><span>Part 2 (target 1:40–2:00)</span></div></div>
+   ${blob?`<p><b>Full exam recording:</b></p><audio controls src="${URL.createObjectURL(blob)}" style="width:100%"></audio><p><a class="btn" download="ielts-speaking.${/mp4/.test(blob.type)?'m4a':'webm'}" href="${URL.createObjectURL(blob)}">Download recording</a></p>`:''}
+   <h3>How to improve</h3><ul class="ql">${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   ${links?`<h3>Band 8 model answers for these questions</h3><ul class="ql">${links}</ul>`:''}
    <div id="lvAi"></div>
-   <div class="acts"><button type="button" class="btn pri" id="lvAgain">Пройти ещё раз</button><button type="button" class="btn" id="lvCopyAi">📋 Скопировать для проверки ИИ</button></div>
-   <p class="src">Расшифровка автоматическая: распознавание может ошибаться и обычно не записывает «um» и «uh». Произношение по тексту не оценить, поэтому послушай запись и сравни с образцами.</p></div>
-   <div class="card"><h3>Расшифровка</h3>${turns}</div>`;
+   <div class="acts"><button type="button" class="btn pri" id="lvAgain">Take test again</button><button type="button" class="btn" id="lvCopyAi">📋 Copy for AI Evaluation</button></div>
+   <p class="src">Transcripts are automatic and may omit hesitations like "um" or "uh". Listen back to your recording to judge pronunciation and compare with the Band 8 samples.</p></div>
+   <div class="card"><h3>Transcript</h3>${turns}</div>`;
   $('#lvResult').hidden=false;window.scrollTo(0,0);
   $('#lvAgain').addEventListener('click',()=>{$('#lvResult').hidden=true;$('#lvSetup').hidden=false;window.scrollTo(0,0);});
   $('#lvCopyAi').addEventListener('click',()=>{
     const tr=L.turns.map(t=>`${t.part}\nExaminer: ${t.q}\nCandidate (${Math.round(t.ms/1000)}s, ${words(t.a).length} words): ${t.a||'(no transcript)'}`).join('\n\n');
-    const prompt=`You are an experienced IELTS Speaking examiner. Below is my practice test transcript (speech-to-text, fill: ${fill} fillers, speed: ${wpm??'n/a'} WPM). Evaluate Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy (note Pronunciation cannot be judged from text), estimate overall Band (0.5 steps), list 3 strengths + 3 priorities, and rewrite 3 weak sentences to Band 8.5–9.0. Write feedback in Russian, keep English examples.\n\n${tr}`;
-    copyText(prompt).then(()=>toast('Транскрипт и промпт для ИИ скопированы'));
+    const prompt=`You are a senior IELTS Speaking examiner. Below is my practice test transcript (speech-to-text, fillers: ${fill}, pace: ${wpm??'n/a'} WPM). Evaluate Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy (note Pronunciation cannot be judged from text), estimate overall Band (0.5 steps), list 3 strengths + 3 priorities, and rewrite 3 weak sentences to Band 8.5–9.0. Write clear feedback in English.\n\n${tr}`;
+    copyText(prompt).then(()=>toast('Transcript & AI grading prompt copied'));
   });
   if(hasText)lvAi(L);
 }
@@ -1743,13 +1743,13 @@ async function lvAi(L){
   try{
     if(!window.claude||typeof window.claude.use!=='function')return;
     const sample=await window.claude.use('sample');if(!sample)return;
-    const box=$('#lvAi');box.innerHTML='<div class="note"><b>Оценка ИИ</b><p>ИИ-экзаменатор может оценить твои ответы по критериям IELTS.</p><button type="button" class="btn pri" id="lvAiGo">Получить оценку</button></div>';
+    const box=$('#lvAi');box.innerHTML='<div class="note"><b>AI Examiner Evaluation</b><p>Get detailed feedback across IELTS Speaking criteria.</p><button type="button" class="btn pri" id="lvAiGo">Get AI evaluation</button></div>';
     $('#lvAiGo').addEventListener('click',async()=>{
-      const out=document.createElement('div');out.className='lvlive';out.textContent='Оцениваю…';box.querySelector('.note').appendChild(out);$('#lvAiGo').disabled=true;
+      const out=document.createElement('div');out.className='lvlive';out.textContent='Evaluating…';box.querySelector('.note').appendChild(out);$('#lvAiGo').disabled=true;
       const tr=L.turns.map(t=>`${t.part}\nExaminer: ${t.q}\nCandidate (${Math.round(t.ms/1000)} s): ${t.a||'(no transcript)'}`).join('\n\n');
-      const prompt='You are an experienced IELTS Speaking examiner. Below is an automatic speech-to-text transcript of a practice test (fillers like um/uh are usually not transcribed, punctuation is automatic). Estimate bands for Fluency and Coherence, Lexical Resource, and Grammatical Range and Accuracy (say that Pronunciation cannot be judged from text). Give an overall band range, 3 strengths, 3 priorities, and rewrite 3 of the candidate\'s weakest sentences at band 7-8 level. Write the feedback in Russian, keep examples in English, under 350 words, plain text without markdown tables.\n\n'+tr;
+      const prompt='You are an experienced IELTS Speaking examiner. Below is an automatic speech-to-text transcript of a practice test (fillers like um/uh are usually not transcribed, punctuation is automatic). Estimate bands for Fluency and Coherence, Lexical Resource, and Grammatical Range and Accuracy (say that Pronunciation cannot be judged from text). Give an overall band range, 3 strengths, 3 priorities, and rewrite 3 of the candidate\'s weakest sentences at band 8.5-9.0 level. Write clear feedback in English, under 350 words, plain text without markdown tables.\n\n'+tr;
       try{const r=await sample(prompt,{onText:({text})=>{out.textContent=text;}});out.textContent=r.text;}
-      catch(e){out.textContent=e&&e.code==='rate_limited'?'Слишком много запросов, попробуй через минуту.':'Оценка сейчас недоступна.';$('#lvAiGo').disabled=false;}
+      catch(e){out.textContent=e&&e.code==='rate_limited'?'Too many requests — try again in a minute.':'Evaluation unavailable right now.';$('#lvAiGo').disabled=false;}
     });
   }catch(e){}
 }
@@ -1763,19 +1763,19 @@ async function openGram(k){
   const nav=$('.gnav',a);
   if(nav){const i=GD.topics.findIndex(x=>x.k===k);const pv=GD.topics[i-1],nx=GD.topics[i+1];const st=GD.topics[i].st;
     const last=!nx||nx.st!==st;
-    nav.innerHTML=(pv?`<a class="btn" href="#${pv.k}">← ${pv.n}. ${esc(pv.title)}</a>`:'')+(last&&GS.includes('gs'+st)?`<a class="btn pri" href="#gs${st}">Итоговый тест этапа ${st} →</a>`:'')+(nx?`<a class="btn" href="#${nx.k}">${nx.n}. ${esc(nx.title)} →</a>`:'');}
+    nav.innerHTML=(pv?`<a class="btn" href="#${pv.k}">← ${pv.n}. ${esc(pv.title)}</a>`:'')+(last&&GS.includes('gs'+st)?`<a class="btn pri" href="#gs${st}">Stage ${st} Final Test →</a>`:'')+(nx?`<a class="btn" href="#${nx.k}">${nx.n}. ${esc(nx.title)} →</a>`:'');}
   restoreWex($('#v-gram'));
 }
 const gStat=k=>{const st=S.units[k];return st&&st.s!=null?pct(st):null;};
-function gChip(k){const st=S.units[k];if(!st||st.s==null)return '<span class="chip new">тест не сдан</span>';const p=pct(st);
-  return p>=85?`<span class="chip master">✓ освоено · ${p}%</span>`:`<span class="chip ${p>=60?'mid':'low'}">${st.s} / ${st.t} · ${p}%</span>`;}
+function gChip(k){const st=S.units[k];if(!st||st.s==null)return '<span class="chip new">not tested</span>';const p=pct(st);
+  return p>=85?`<span class="chip master">✓ mastered · ${p}%</span>`:`<span class="chip ${p>=60?'mid':'low'}">${st.s} / ${st.t} · ${p}%</span>`;}
 function renderGrammar(){
   const mastered=GD.topics.filter(x=>(gStat(x.k+'-t')||0)>=85).length;
-  $('#gMini').innerHTML=`<div><b>${mastered}</b><span>из ${GD.topics.length} тем освоено</span></div>`;
+  $('#gMini').innerHTML=`<div><b>${mastered}</b><span>of ${GD.topics.length} mastered</span></div>`;
   $('#gList').innerHTML=[1,2,3,4].map(st=>{const ts=GD.topics.filter(x=>x.st===st);if(!ts.length)return '';const sx=GD.tests.find(y=>y.st===st);
     const rows=ts.map(x=>{const pd=Array.from({length:x.pi},(_,i)=>x.k+'-p'+(i+1)).filter(k=>gStat(k)!=null).length;
-      return `<a class="grow" href="#${x.k}"><span class="num">${x.n}</span><span class="ti"><b>${esc(x.title)}</b><span>${esc(x.desc)}</span></span><span class="pr">практика ${pd}/${x.pi}</span>${gChip(x.k+'-t')}</a>`;}).join('');
-    const tr=sx?`<a class="grow test" href="#${sx.k}"><span class="num">★</span><span class="ti"><b>${esc(sx.title)}</b><span>100 вопросов по всем темам этапа</span></span><span class="pr"></span>${gChip(sx.k)}</a>`:'';
+      return `<a class="grow" href="#${x.k}"><span class="num">${x.n}</span><span class="ti"><b>${esc(x.title)}</b><span>${esc(x.desc)}</span></span><span class="pr">practice ${pd}/${x.pi}</span>${gChip(x.k+'-t')}</a>`;}).join('');
+    const tr=sx?`<a class="grow test" href="#${sx.k}"><span class="num">★</span><span class="ti"><b>${esc(sx.title)}</b><span>100 questions covering all topics in this stage</span></span><span class="pr"></span>${gChip(sx.k)}</a>`:'';
     return `<div class="gstage"><h2>${esc(GD.stages[st])}</h2></div>${rows}${tr}`;}).join('');
 }
 
@@ -1789,7 +1789,7 @@ function counts(){
 }
 function refreshBar(){const c=counts();const p=c.total?Math.round(100*c.done/c.total):0;$('#ovBar').style.width=p+'%';$('#ovPct').textContent=p+'%';}
 function syncDoneBtns(root=document){
-  $$('button.done',root).forEach(b=>{const on=isDone(b.dataset.k);b.classList.toggle('on',on);b.textContent=on?'✓ Сделано':'Отметить как сделано';
+  $$('button.done',root).forEach(b=>{const on=isDone(b.dataset.k);b.classList.toggle('on',on);b.textContent=on?'✓ Done':'Mark as done';
     const host=b.closest('.cue,details.p1');if(host)host.classList.toggle('isdone',on);});
 }
 function refresh(){
@@ -1811,48 +1811,48 @@ function render(v){
 const firstOpen=list=>list.find(u=>status(u.k)!=='done');
 const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 function when(t){const d=new Date(t),td=new Date();const diff=Math.round((new Date(td.toDateString())-new Date(d.toDateString()))/864e5);
-  const hm=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-  return diff===0?'сегодня, '+hm:diff===1?'вчера, '+hm:d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});}
+  const hm=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  return diff===0?'today, '+hm:diff===1?'yesterday, '+hm:d.toLocaleDateString('en-US',{day:'numeric',month:'short'});}
 function renderHome(){
   const c=counts();
   const last=S.last&&byK[S.last]?S.last:null;
   const nextR=firstOpen(R),nextL=firstOpen(L);
   let h;
   if(last){const st=status(last);
-    h=`<p class="eyebrow">Продолжить с места остановки</p><h2>${esc(label(last))}</h2><div>${chip(last)} <span class="src">${S.lastAt?'открыто '+when(S.lastAt):''}</span></div>
-    <div class="acts"><a class="btn pri" href="#${last}">${st==='done'?'Открыть снова':'Продолжить'}</a>${nextR&&nextR.k!==last?`<a class="btn" href="#${nextR.k}">Следующий текст: ${nextR.n}</a>`:''}${nextL&&nextL.k!==last?`<a class="btn" href="#${nextL.k}">Следующая запись: ${nextL.n}</a>`:''}</div>`;
+    h=`<p class="eyebrow">Pick up where you left off</p><h2>${esc(label(last))}</h2><div>${chip(last)} <span class="src">${S.lastAt?'opened '+when(S.lastAt):''}</span></div>
+    <div class="acts"><a class="btn pri" href="#${last}">${st==='done'?'Review again':'Continue'}</a>${nextR&&nextR.k!==last?`<a class="btn" href="#${nextR.k}">Next passage: ${nextR.n}</a>`:''}${nextL&&nextL.k!==last?`<a class="btn" href="#${nextL.k}">Next track: ${nextL.n}</a>`:''}</div>`;
   }else{
-    h=`<p class="eyebrow">С чего начать</p><h2>Начни с первого текста Reading</h2><p class="lead">Раздел за 10 минут: текст, новые слова и 13 вопросов. Прогресс сохранится сам, и в следующий раз здесь появится кнопка «Продолжить».</p>
-    <div class="acts"><a class="btn pri" href="#r1">Открыть Reading 1</a><a class="btn" href="#l1">Listening 1</a></div>`;
+    h=`<p class="eyebrow">Where to start</p><h2>Start with Reading Passage 1</h2><p class="lead">A 10-minute session: passage, key vocabulary, and 13 questions. Your progress saves automatically so you can continue right from here.</p>
+    <div class="acts"><a class="btn pri" href="#r1">Open Reading 1</a><a class="btn" href="#l1">Listening 1</a></div>`;
   }
   $('#hCont').innerHTML=h;renderPlan();
   const days=new Set(S.hist.map(x=>day(x.at)));
   let streak=0;{const d=new Date();if(!days.has(day(d)))d.setDate(d.getDate()-1);while(days.has(day(d))){streak++;d.setDate(d.getDate()-1);}}
   const checks=S.hist.filter(x=>x.s!=null);
-  $('#hStats').innerHTML=`<p class="eyebrow">Общий прогресс</p><div class="big">${c.total?Math.round(100*c.done/c.total):0}%</div>
+  $('#hStats').innerHTML=`<p class="eyebrow">Overall progress</p><div class="big">${c.total?Math.round(100*c.done/c.total):0}%</div>
    <div class="bar" style="margin-top:10px"><i style="width:${c.total?100*c.done/c.total:0}%"></i></div>
-   <div class="statrow"><div><b>${c.done}</b><span>заданий из ${c.total}</span></div><div><b>${streak}</b><span>${streak===1?'день':'дней'} подряд</span></div><div><b>${checks.length}</b><span>проверок</span></div></div>`;
+   <div class="statrow"><div><b>${c.done}</b><span>of ${c.total} tasks</span></div><div><b>${streak}</b><span>day streak</span></div><div><b>${checks.length}</b><span>checks</span></div></div>`;
   const sk=(id,name,done,total,sub,actions)=>{$('#hs-'+id).innerHTML=`<div class="hd"><b>${name}</b><span class="chip ${done===total?'good':done?'wip':'new'}">${Math.round(100*done/total)}%</span></div>
-   <div class="nums">${done} <small>из ${total}</small></div><div class="bar"><i style="width:${100*done/total}%"></i></div><div class="sub">${sub}</div><div class="acts">${actions}</div>`;};
+   <div class="nums">${done} <small>of ${total}</small></div><div class="bar"><i style="width:${100*done/total}%"></i></div><div class="sub">${sub}</div><div class="acts">${actions}</div>`;};
   const rBand=c.ra!=null?estBand(c.ra,100):null,lBand=c.la!=null?estBand(c.la,100):null;
-  sk('reading','Reading',c.rd,R.length,c.ra==null?'Пока нет проверенных текстов.':`Верных ответов: <b>${c.ra}%</b>${rBand?' (≈ Band '+rBand+')':''}`,
-     (nextR?`<a class="btn pri" href="#${nextR.k}">Текст ${nextR.n}</a>`:'')+'<a class="btn" href="#reading">Все тексты</a>');
-  sk('listening','Listening',c.ld,L.length,c.la==null?'Пока нет проверенных записей.':`Верных ответов: <b>${c.la}%</b>${lBand?' (≈ Band '+lBand+')':''}`,
-     (nextL?`<a class="btn pri" href="#${nextL.k}">Запись ${nextL.n}</a>`:'')+'<a class="btn" href="#listening">Все записи</a>');
-  sk('writing','Writing',c.wd,W.length,'Отмечай задание, когда написал ответ и сравнил с образцом.','<a class="btn pri" href="#writing">Открыть</a>');
-  sk('speaking','Speaking',c.sd,SP.length,'Part 1 — 32 темы, Part 2 и 3 — 50 карточек.','<a class="btn pri" href="#speaking">Открыть</a>');
+  sk('reading','Reading',c.rd,R.length,c.ra==null?'No checked passages yet.':`Accuracy: <b>${c.ra}%</b>${rBand?' (≈ Band '+rBand+')':''}`,
+     (nextR?`<a class="btn pri" href="#${nextR.k}">Passage ${nextR.n}</a>`:'')+'<a class="btn" href="#reading">All passages</a>');
+  sk('listening','Listening',c.ld,L.length,c.la==null?'No checked recordings yet.':`Accuracy: <b>${c.la}%</b>${lBand?' (≈ Band '+lBand+')':''}`,
+     (nextL?`<a class="btn pri" href="#${nextL.k}">Track ${nextL.n}</a>`:'')+'<a class="btn" href="#listening">All tracks</a>');
+  sk('writing','Writing',c.wd,W.length,'Mark a task done after drafting and comparing with the Band 9 model.','<a class="btn pri" href="#writing">Open</a>');
+  sk('speaking','Speaking',c.sd,SP.length,'Part 1 — 32 topics, Parts 2 &amp; 3 — 50 cue cards with sample audio.','<a class="btn pri" href="#speaking">Open</a>');
   {const nx=GD.topics.find(x=>(gStat(x.k+'-t')||0)<85);
-   sk('grammar','Grammar',c.gd,Math.max(1,GT.length+GS.length),'Тема или этап засчитывается, когда тест сдан на 85%+.',(nx?`<a class="btn pri" href="#${nx.k}">Тема ${nx.n}</a>`:'')+'<a class="btn" href="#grammar">Все темы</a>');}
+   sk('grammar','Grammar',c.gd,Math.max(1,GT.length+GS.length),'Each topic or stage counts as mastered at 85% or higher.',(nx?`<a class="btn pri" href="#${nx.k}">Topic ${nx.n}</a>`:'')+'<a class="btn" href="#grammar">All topics</a>');}
   const rec=checks.slice(-6).reverse();
-  $('#hRecent').innerHTML=rec.length?'<ul class="rlist">'+rec.map(x=>{const p=x.t?Math.round(100*x.s/x.t):0;const b=(x.k[0]==='r'||x.k[0]==='l')?estBand(x.s,x.t):null;return `<li><a href="#${x.k}"><span>${esc(label(x.k))}</span><span class="when">${when(x.at)}</span><span class="chip ${p>=80?'good':p>=60?'mid':'low'}">${x.s} / ${x.t}${b?' · ≈ '+b:''}</span></a></li>`;}).join('')+'</ul>':'<p class="empty">Здесь появятся результаты после первой проверки ответов.</p>';
+  $('#hRecent').innerHTML=rec.length?'<ul class="rlist">'+rec.map(x=>{const p=x.t?Math.round(100*x.s/x.t):0;const b=(x.k[0]==='r'||x.k[0]==='l')?estBand(x.s,x.t):null;return `<li><a href="#${x.k}"><span>${esc(label(x.k))}</span><span class="when">${when(x.at)}</span><span class="chip ${p>=80?'good':p>=60?'mid':'low'}">${x.s} / ${x.t}${b?' · ≈ '+b:''}</span></a></li>`;}).join('')+'</ul>':'<p class="empty">Your recent quiz scores will appear here after your first check.</p>';
   const per={};S.hist.forEach(x=>{const d=day(x.at);per[d]=(per[d]||0)+1;});
   const today=new Date();today.setHours(0,0,0,0);
   const mon=new Date(today);mon.setDate(mon.getDate()-((today.getDay()+6)%7)-21);
-  let cells='';['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(w=>{cells+=`<span>${w}</span>`;});
+  let cells='';['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(w=>{cells+=`<span>${w}</span>`;});
   let active=0;
   for(let i=0;i<28;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const n=per[day(d)]||0;if(n)active++;
-    const fut=d>today;cells+=`<i class="${n>=6?'l3':n>=3?'l2':n?'l1':''}${+d===+today?' today':''}" style="${fut?'opacity:.35':''}" title="${d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}: ${n} ${n===1?'задание':'заданий'}"></i>`;}
-  $('#hCal').innerHTML=`<div class="calg">${cells}</div><p class="src" style="margin:10px 0 0">Дней с занятиями: <b>${active}</b> из 28. Чем темнее клетка, тем больше заданий в этот день.</p>`;
+    const fut=d>today;cells+=`<i class="${n>=6?'l3':n>=3?'l2':n?'l1':''}${+d===+today?' today':''}" style="${fut?'opacity:.35':''}" title="${d.toLocaleDateString('en-US',{day:'numeric',month:'short'})}: ${n} ${n===1?'task':'tasks'}"></i>`;}
+  $('#hCal').innerHTML=`<div class="calg">${cells}</div><p class="src" style="margin:10px 0 0">Active days: <b>${active}</b> of 28. Darker squares show busier study days.</p>`;
   renderBandCalc(c);renderWeakness();
 }
 const BAND_OPTS=[9,8.5,8,7.5,7,6.5,6,5.5,5,4.5,4];
@@ -1861,18 +1861,18 @@ function renderBandCalc(c){
   const el=$('#hBand');if(!el)return;
   const st=Object.assign({l:6.5,r:6.5,w:6,s:6.5,goal:7},S.calc||{});
   const sel=(id,val)=>`<select id="calc_${id}">${BAND_OPTS.map(b=>`<option value="${b}"${+val===b?' selected':''}>${b.toFixed(1)}</option>`).join('')}</select>`;
-  el.innerHTML=`<p class="eyebrow">Калькулятор Overall Band IELTS</p>
+  el.innerHTML=`<p class="eyebrow">Official IELTS Overall Band Calculator</p>
     <div class="calc-grid"><label>Listening${sel('l',st.l)}</label><label>Reading${sel('r',st.r)}</label><label>Writing${sel('w',st.w)}</label><label>Speaking${sel('s',st.s)}</label></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
-     <label style="font-size:13px;color:var(--mute)">Цель: <select id="calc_goal" style="font:600 13.5px var(--ui);padding:4px 6px;border:1px solid var(--line);border-radius:7px">${BAND_OPTS.slice(0,7).map(b=>`<option value="${b}"${+st.goal===b?' selected':''}>${b.toFixed(1)}</option>`).join('')}</select></label>
-     <button type="button" class="btn" id="calcFill" style="font-size:12.5px;padding:5px 10px">Подставить мои L / R</button>
+     <label style="font-size:13px;color:var(--mute)">Target: <select id="calc_goal" style="font:600 13.5px var(--ui);padding:4px 6px;border:1px solid var(--line);border-radius:7px">${BAND_OPTS.slice(0,7).map(b=>`<option value="${b}"${+st.goal===b?' selected':''}>${b.toFixed(1)}</option>`).join('')}</select></label>
+     <button type="button" class="btn" id="calcFill" style="font-size:12.5px;padding:5px 10px">Use my L / R</button>
     </div>
     <div class="calc-res" id="calcRes"></div>`;
   const upd=(save)=>{
     const l=+$('#calc_l').value,r=+$('#calc_r').value,w=+$('#calc_w').value,s=+$('#calc_s').value,goal=+$('#calc_goal').value;
     const avg=(l+r+w+s)/4,ov=roundIELTS(avg);
     const needMin=(goal-0.25)*4,diff=needMin-(l+r+w+s),steps=diff>0?Math.ceil(diff*2):0;
-    $('#calcRes').innerHTML=`<div><span class="src">Итоговый балл (официальное округление)</span><div class="big">${ov.toFixed(1)}</div></div><div class="src">Среднее: <b>${avg.toFixed(2)}</b><br>${steps>0?`До ${goal.toFixed(1)} нужно ещё <b>+${(steps*0.5).toFixed(1)}</b> суммарно по 4 секциям`:`<b style="color:var(--ok)">✓ Цель ${goal.toFixed(1)} достигнута</b>`}</div>`;
+    $('#calcRes').innerHTML=`<div><span class="src">Overall Band (official IELTS rounding)</span><div class="big">${ov.toFixed(1)}</div></div><div class="src">Mean: <b>${avg.toFixed(2)}</b><br>${steps>0?`Need <b>+${(steps*0.5).toFixed(1)}</b> across the 4 skills for ${goal.toFixed(1)}`:`<b style="color:var(--ok)">✓ Target ${goal.toFixed(1)} reached</b>`}</div>`;
     if(save){S.calc={l,r,w,s,goal,at:now()};saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}}
   };
   el.onchange=()=>upd(true);
@@ -1881,7 +1881,7 @@ function renderBandCalc(c){
     let changedAny=false;
     if(lb&&!isNaN(lb)){$('#calc_l').value=String(Math.max(4,lb));changedAny=true;}
     if(rb&&!isNaN(rb)){$('#calc_r').value=String(Math.max(4,rb));changedAny=true;}
-    upd(changedAny);toast(changedAny?'Оценки Listening / Reading подставлены':'Сначала пройди хотя бы один Reading или Listening');
+    upd(changedAny);toast(changedAny?'Listening & Reading scores filled in':'Check at least one Reading or Listening unit first');
   });
   upd(false);
 }
@@ -1896,33 +1896,33 @@ function renderWeakness(){
   let rows='';
   weakQt.forEach(o=>{rows+=`<div class="weak-row"><span>${esc(QT_NAME[o.qt]||o.qt)}</span><span class="chip ${o.p>=80?'good':o.p>=60?'mid':'low'}">${o.p}% (${o.ok}/${o.tot})</span></div>`;});
   weakG.forEach(o=>{rows+=`<div class="weak-row"><a href="#${o.x.k}">Grammar: ${esc(o.x.title)}</a><span class="chip ${o.p>=60?'mid':'low'}">${o.p}%</span></div>`;});
-  if(hardN)rows+=`<div class="weak-row"><a href="#words">Тренажёр: «Трудные слова»</a><span class="chip mid">${hardN} сл.</span></div>`;
-  el.innerHTML=`<p class="eyebrow">Слабые места (куда жать в первую очередь)</p>${rows||'<p class="empty">Пройди хотя бы 1 текст Reading, запись Listening или тему Grammar — здесь автоматически появятся твои самые слабые типы заданий.</p>'}`;
+  if(hardN)rows+=`<div class="weak-row"><a href="#words">Trainer: "Difficult words"</a><span class="chip mid">${hardN} words</span></div>`;
+  el.innerHTML=`<p class="eyebrow">Priority weak areas</p>${rows||'<p class="empty">Complete at least 1 Reading passage, Listening recording, or Grammar test — your weakest question types and topics will appear here automatically.</p>'}`;
 }
 const rf={st:'all',cat:'all'},lf={st:'all'};
 function stCount(list){const o={all:list.length,new:0,wip:0,done:0};list.forEach(u=>o[status(u.k)]++);return o;}
 function filterBar(el,state,list,extra){
   const c=stCount(list);
-  el.innerHTML=[['all','Все'],['new','Не начато'],['wip','В процессе'],['done','Сделано']].map(([v,t])=>`<button type="button" data-st="${v}" aria-pressed="${state.st===v}">${t} · ${c[v]}</button>`).join('')+(extra||'');
+  el.innerHTML=[['all','All'],['new','Not started'],['wip','In progress'],['done','Done']].map(([v,t])=>`<button type="button" data-st="${v}" aria-pressed="${state.st===v}">${t} · ${c[v]}</button>`).join('')+(extra||'');
 }
 function itemHTML(u){const k=u.k,s=status(k);
-  const meta=k[0]==='r'?`${esc(u.cat)} · ${u.words} слов`:testOf(u);
+  const meta=k[0]==='r'?`${esc(u.cat)} · ${u.words} words`:testOf(u);
   return `<a class="item ${s}" href="#${k}"><span class="num">${u.n}</span><span class="ti">${esc(u.title)}</span><span class="meta">${meta}</span>${chip(k)}</a>`;}
 const cats=[...new Set(R.map(u=>u.cat))];
 function testOf(u){const sec=L.filter(x=>x.cat===u.cat);const i=sec.indexOf(u);const n=Math.min(...['Section 1','Section 2','Section 3','Section 4'].map(s=>L.filter(x=>x.cat===s).length));
-  return i<n?`Test ${i+1} · 10 вопросов`:'Дополнительная · 10 вопросов';}
+  return i<n?`Test ${i+1} · 10 questions`:'Bonus · 10 questions';}
 function renderReading(){
-  filterBar($('#rFilters'),rf,R,`<select id="rCat" aria-label="Тема"><option value="all">Все темы</option>${cats.map(c=>`<option ${rf.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>`);
+  filterBar($('#rFilters'),rf,R,`<select id="rCat" aria-label="Topic"><option value="all">All topics</option>${cats.map(c=>`<option ${rf.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>`);
   const list=R.filter(u=>(rf.st==='all'||status(u.k)===rf.st)&&(rf.cat==='all'||u.cat===rf.cat));
-  $('#rList').innerHTML=list.length?list.map(itemHTML).join(''):'<p class="empty">Нет текстов с таким фильтром.</p>';
+  $('#rList').innerHTML=list.length?list.map(itemHTML).join(''):'<p class="empty">No passages match this filter.</p>';
   const nRM=Math.floor(R.length/3);
-  let rRows='<tr><th>Комплект</th><th>Текст 1</th><th>Текст 2</th><th>Текст 3</th><th>Итог</th><th></th></tr>';
+  let rRows='<tr><th>Set</th><th>Passage 1</th><th>Passage 2</th><th>Passage 3</th><th>Total</th><th></th></tr>';
   for(let i=0;i<nRM;i++){
     const set=[R[i*3],R[i*3+1],R[i*3+2]];
     const cells=set.map(u=>{const k=u.k,s=status(k),st=S.units[k];return `<td><a href="#${k}"><span class="dot ${s}"></span>${u.n}${s==='done'?` · ${st.s}/${st.t}`:''}</a></td>`;}).join('');
     const all=set.every(u=>status(u.k)==='done'),sum=set.reduce((a,u)=>a+((S.units[u.k]||{}).s||0),0),tot=set.reduce((a,u)=>a+((S.units[u.k]||{}).t||u.nq),0);
     const bnd=all?estBand(sum,tot):null;
-    rRows+=`<tr><td>Mock ${i+1}</td>${cells}<td>${all?`<b>${sum}/${tot}</b> · ≈ ${bnd}`:'—'}</td><td><a class="btn" href="#rmock${i+1}">Пройти 60 мин</a></td></tr>`;
+    rRows+=`<tr><td>Mock ${i+1}</td>${cells}<td>${all?`<b>${sum}/${tot}</b> · ≈ ${bnd}`:'—'}</td><td><a class="btn" href="#rmock${i+1}">Start 60-min test</a></td></tr>`;
   }
   $('#rMocks').innerHTML=rRows;
 }
@@ -1932,16 +1932,16 @@ function renderListening(){
   filterBar($('#lFilters'),lf,L);
   const secs=[...new Set(L.map(u=>u.cat))];
   $('#lList').innerHTML=secs.map(sec=>{const list=L.filter(u=>u.cat===sec&&(lf.st==='all'||status(u.k)===lf.st));
-    return list.length?`<div class="group"><h2>${esc(sec)}</h2><div class="grid">${list.map(itemHTML).join('')}</div></div>`:'';}).join('')||'<p class="empty">Нет записей с таким фильтром.</p>';
+    return list.length?`<div class="group"><h2>${esc(sec)}</h2><div class="grid">${list.map(itemHTML).join('')}</div></div>`:'';}).join('')||'<p class="empty">No recordings match this filter.</p>';
   const bySec=sec=>L.filter(u=>u.cat===sec);
   const S1=bySec('Section 1'),S2=bySec('Section 2'),S3=bySec('Section 3'),S4=bySec('Section 4');
   const band=n=>n>=39?9:n>=37?8.5:n>=35?8:n>=32?7.5:n>=30?7:n>=26?6.5:n>=23?6:n>=18?5.5:n>=16?5:n>=13?4.5:4;
-  let rows='<tr><th>Тест</th><th>Section 1</th><th>Section 2</th><th>Section 3</th><th>Section 4</th><th>Итог</th><th></th></tr>';
+  let rows='<tr><th>Test</th><th>Section 1</th><th>Section 2</th><th>Section 3</th><th>Section 4</th><th>Total</th><th></th></tr>';
   const nT=Math.min(S1.length,S2.length,S3.length,S4.length);
   for(let i=0;i<nT;i++){const set=[S1[i],S2[i],S3[i],S4[i]];
     const cells=set.map(u=>{const k=u.k,s=status(k),st=S.units[k];return `<td><a href="#${k}"><span class="dot ${s}"></span>${u.n}${s==='done'?` · ${st.s}/${st.t}`:''}</a></td>`;}).join('');
     const all=set.every(u=>status(u.k)==='done');const sum=set.reduce((a,u)=>a+((S.units[u.k]||{}).s||0),0);
-    rows+=`<tr><td>Test ${i+1}</td>${cells}<td>${all?`<b>${sum}/40</b> · ≈ ${band(sum)}`:'—'}</td><td><a class="btn" href="#ltest${i+1}">Пройти целиком</a></td></tr>`;}
+    rows+=`<tr><td>Test ${i+1}</td>${cells}<td>${all?`<b>${sum}/40</b> · ≈ ${band(sum)}`:'—'}</td><td><a class="btn" href="#ltest${i+1}">Take full test</a></td></tr>`;}
   $('#lTests').innerHTML=rows;
 }
 $('#lFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-st]');if(!b)return;lf.st=b.dataset.st;renderListening();});
@@ -1956,24 +1956,24 @@ function buildToc(doc,nav,sel){
 function closeSideIfNarrow(nav){if(matchMedia('(max-width:1000px)').matches)nav.closest('details').open=false;}
 function docProgress(){
   const wd=W.filter(isDone).length,sd=SP.filter(isDone).length;
-  $('#wProg').innerHTML=`Сделано ${wd} из ${W.length}<div class="bar"><i style="width:${100*wd/W.length}%"></i></div>`;
-  $('#sProg').innerHTML=`Сделано ${sd} из ${SP.length}<div class="bar"><i style="width:${100*sd/SP.length}%"></i></div>`;
+  $('#wProg').innerHTML=`Done ${wd} of ${W.length}<div class="bar"><i style="width:${100*wd/W.length}%"></i></div>`;
+  $('#sProg').innerHTML=`Done ${sd} of ${SP.length}<div class="bar"><i style="width:${100*sd/SP.length}%"></i></div>`;
 }
 
 /* ---------- search (prebuilt index) ---------- */
-const fold=s=>s.toLowerCase().replace(/ё/g,'е');
+const fold=s=>s.toLowerCase();
 let INDEX=null,lastQ='';
 function hl(t,terms){let s=esc(t);terms.forEach(x=>{if(x.length<2)return;const re=new RegExp('('+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');s=s.replace(re,'<mark>$1</mark>');});return s;}
 async function renderSearch(){
   const q=$('#q').value.trim();lastQ=q;const info=$('#sInfo'),out=$('#sRes');
-  if(q.length<2){info.hidden=false;info.textContent='Введи слово или тему в поле поиска сверху: например, volcano, drought, museum, describe a person.';out.innerHTML='';return;}
-  if(!INDEX){info.hidden=false;info.textContent='Загружаю поиск…';INDEX=await loadChunk('search');}
+  if(q.length<2){info.hidden=false;info.textContent='Type a keyword or topic in the top search box — e.g. volcano, drought, museum, describe a person.';out.innerHTML='';return;}
+  if(!INDEX){info.hidden=false;info.textContent='Loading search index…';INDEX=await loadChunk('search');}
   if($('#q').value.trim()!==q)return;
   const terms=fold(q).split(/\s+/).filter(Boolean);
   const hits=INDEX.filter(x=>terms.every(t=>x.h.includes(t))).map(x=>({x,r:(terms.every(t=>x.w.includes(t))?0:1)}));
   hits.sort((a,b)=>a.r-b.r);
-  info.hidden=false;info.textContent=hits.length?`Найдено: ${hits.length}`:'Ничего не найдено. Попробуй другое слово или форму слова (например, без окончания).';
-  const groups=['Новые слова','Reading','Listening','Writing','Speaking','Grammar'];
+  info.hidden=false;info.textContent=hits.length?`Found: ${hits.length}`:'Nothing found. Try another keyword or root form.';
+  const groups=['Vocabulary','Reading','Listening','Writing','Speaking','Grammar'];
   out.innerHTML=groups.map(g=>{const list=hits.filter(h=>h.x.g===g).slice(0,40);if(!list.length)return '';
     return `<div class="grp"><h2>${g} · ${hits.filter(h=>h.x.g===g).length}</h2>`+list.map(h=>`<a class="hit" href="${h.x.go||'#'+h.x.v}" data-i="${INDEX.indexOf(h.x)}"><b>${hl(h.x.t,terms)}</b><span>${esc(h.x.s)}</span></a>`).join('')+'</div>';}).join('');
 }
@@ -2083,26 +2083,26 @@ function initChartsAndMaps(root){
   $$('table[data-chart]',root).forEach(t=>{
     const names=['pie','stack','pyramid'].includes(t.dataset.chart)?[...t.rows[0].cells].slice(1).map(c=>c.textContent.trim()):[...t.rows].slice(1).map(r=>r.cells[0].textContent.trim());
     const d=document.createElement('div');const cv=document.createElement('canvas');cv.className='chart';cv.style.width='100%';cv.style.maxWidth='640px';cv.style.aspectRatio='640/300';
-    cv.setAttribute('role','img');cv.setAttribute('aria-label','График по данным таблицы ниже');
+    cv.setAttribute('role','img');cv.setAttribute('aria-label','Chart generated from the table below');
     const leg=document.createElement('div');leg.style.cssText='font:13px system-ui;display:flex;gap:12px;flex-wrap:wrap';
     leg.innerHTML=names.map((n,k)=>`<span><i style="display:inline-block;width:10px;height:10px;background:${COLORS[k%8]};border-radius:2px"></i> ${esc(n)}</span>`).join('');
     d.append(cv,leg);t.closest('.tw').before(d);charts.push([t,cv]);drawChart(t,cv);
   });
-  $$('canvas.map',root).forEach(cv=>{cv.setAttribute('role','img');cv.setAttribute('aria-label',(cv.dataset.title||'Карта')+': описание в таблице ниже');drawMap(cv);});
+  $$('canvas.map',root).forEach(cv=>{cv.setAttribute('role','img');cv.setAttribute('aria-label',(cv.dataset.title||'Map')+': described in the table below');drawMap(cv);});
 }
 const redrawCharts=()=>charts.forEach(([t,cv])=>{cv.getContext('2d').setTransform(1,0,0,1,0,0);cv.width=cv.width;drawChart(t,cv);});
 new MutationObserver(redrawCharts).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function restoreWex(root=document){
   $$('.unit.wex,.unit.gx',root).forEach(u=>{const st=S.units[u.dataset.k];if(!st)return;const cs=ctrls(u);
     cs.forEach((c,j)=>{c.value=(Array.isArray(st.a)&&st.a[j])||'';});
-    const sc=$('.score',u);if(st.s!=null){if(st.ck&&st.ck>=st.at){mark(u);sc.textContent=scoreText(u.dataset.k,st.s,st.t);}else sc.textContent='Последний результат: '+scoreText(u.dataset.k,st.s,st.t);}});
+    const sc=$('.score',u);if(st.s!=null){if(st.ck&&st.ck>=st.at){mark(u);sc.textContent=scoreText(u.dataset.k,st.s,st.t);}else sc.textContent='Last score: '+scoreText(u.dataset.k,st.s,st.t);}});
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 let deferredPwa=null;const pwaBtn=$('#pwaBtn');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPwa=e;if(pwaBtn)pwaBtn.hidden=false;});
-window.addEventListener('appinstalled',()=>{deferredPwa=null;if(pwaBtn)pwaBtn.hidden=true;toast('Приложение установлено');});
+window.addEventListener('appinstalled',()=>{deferredPwa=null;if(pwaBtn)pwaBtn.hidden=true;toast('App installed');});
 if(pwaBtn)pwaBtn.addEventListener('click',async()=>{if(!deferredPwa)return;deferredPwa.prompt();await deferredPwa.userChoice;deferredPwa=null;pwaBtn.hidden=true;});
 refresh();
 route();

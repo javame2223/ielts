@@ -7,14 +7,14 @@ Elephants communicate constantly. Besides trumpeting, they produce deep rumbles,
 
 Their future is uncertain. In the early twentieth century Africa may have held several million elephants; today there are about 415,000. Poaching for ivory killed vast numbers, and although the international ivory trade was banned in 1989, illegal hunting continues. An increasing problem is conflict with farmers, as expanding villages and fields leave elephants less room.
 @V
-complexity = сложность
-matriarch = матриарх, старшая самка
-roar = рёв
-calf (calves) = детёныш (слонёнок)
-rumble = гул, рокот
-companion = спутник, товарищ
-trunk = хобот
-poaching = браконьерство
+complexity = sophisticated interconnected depth
+matriarch = oldest female herd leader
+roar = deep loud warning cry
+calf (calves) = young elephant
+rumble = low-frequency vibrating sound
+companion = close partner or herd mate
+trunk = flexible long nose
+poaching = illegal hunting for ivory/parts
 @Q TFNG
 An elephant family is led by its oldest male. | F
 Older matriarchs are better at identifying dangerous lions. | T
@@ -38,14 +38,14 @@ The females come back around the time the chicks hatch and take over, and the hu
 
 Because emperors depend on stable sea ice for most of the year, they are highly exposed to a warming climate. In 2022 several colonies in one region lost almost all their chicks when the ice broke up before the young had grown waterproof feathers.
 @V
-breed = размножаться, выводить потомство
-harsh = суровый
-colony = колония
-fold = складка
-huddle = плотная группа, куча
-abundant = обильный
-stable = устойчивый
-feather = перо
+breed = raise offspring successfully
+harsh = severely cold and unforgiving
+colony = large dense breeding group
+fold = warm flap of skin over egg
+huddle = tightly packed crowd sharing heat
+abundant = plentiful in supply
+stable = unlikely to break apart suddenly
+feather = light outer coat covering birds
 @Q TFNG
 Emperor penguins raise their chicks during the Antarctic summer. | F
 The male looks after the egg while the female feeds at sea. | T
@@ -67,14 +67,14 @@ Remarkably, the Sahara was not always a desert. Rock paintings in the mountains 
 
 The Sahara affects places far beyond Africa. Each year winds lift hundreds of millions of tonnes of dust from it. Some of this crosses the Atlantic and falls on the Amazon rainforest, where the phosphorus it contains helps to fertilise the soil. On the desert's southern edge, African nations are planting a belt of trees and vegetation, the Great Green Wall, to stop farmland from turning to desert.
 @V
-dune = дюна
-bare = голый
-adapt = приспосабливаться
-grassland = степь, луга
-tilt = наклон
-axis = ось
-monsoon = муссон
-vegetation = растительность
+dune = wind-shaped hill of sand
+bare = without any plant cover
+adapt = evolve traits to survive conditions
+grassland = wide open grassy plain
+tilt = slight angle off vertical
+axis = imaginary spinning line of Earth
+monsoon = seasonal wind bringing heavy rains
+vegetation = plant life across a region
 @Q TFNG
 Most of the Sahara is covered with sand dunes. | F
 The Sahara is always hot at night. | F
@@ -96,14 +96,14 @@ Each year, rains in the Andes cause the river to rise by as much as fifteen metr
 
 The Amazon has been a highway for people for thousands of years, and ocean-going ships can travel upstream as far as the Peruvian city of Iquitos, some 3,600 kilometres from the sea. Today dams on its tributaries, gold mining that pollutes the water with mercury, and the clearing of the surrounding forest all threaten the system.
 @V
-discharge = сбрасывать (воду)
-shore = берег
-dispute = оспаривать
-source = исток, источник
-tributary = приток
-exaggerate = преувеличивать
-upstream = вверх по течению
-mercury = ртуть
+discharge = pour huge volumes into sea
+shore = bank along water edge
+dispute = challenge or disagree with
+source = starting point of a river
+tributary = smaller stream feeding main river
+exaggerate = overstate beyond real importance
+upstream = against the flow toward source
+mercury = toxic heavy liquid metal
 @Q TFNG
 The Amazon carries more water than any other river. | T
 Everyone agrees that the Amazon is longer than the Nile. | F
@@ -125,14 +125,14 @@ Antarctica has no permanent inhabitants and belongs to no country. Under the Ant
 
 Their research is of global importance. Ice drilled from deep within the sheet contains tiny bubbles of ancient air, providing a record of the atmosphere going back 800,000 years. It was in Antarctica, in 1985, that British scientists discovered the hole in the ozone layer, a finding that led to an international ban on the chemicals responsible. Today attention is fixed on the stability of the ice itself: if the West Antarctic ice sheet were to melt entirely, global sea level would rise by several metres.
 @V
-interior = внутренняя часть
-expedition = экспедиция
-permanent = постоянный
-treaty = договор
-prohibit = запрещать
-bubble = пузырёк
-ozone layer = озоновый слой
-stability = устойчивость
+interior = inland central zone far from sea
+expedition = organised scientific exploration trip
+permanent = present continuously all year round
+treaty = formal international agreement
+prohibit = legally ban an activity
+bubble = tiny pocket of trapped air
+ozone layer = upper atmospheric shield against UV
+stability = resistance against rapid change
 @Q TFNG
 Antarctica can be classified as a desert. | T
 Scott's team reached the South Pole before Amundsen's. | F
@@ -153,14 +153,14 @@ Other experiments recall a fable by the ancient Greek writer Aesop, in which a t
 
 Crows also have excellent memories for people. Researchers in Seattle who wore a particular mask while trapping crows found that the birds scolded anyone wearing that mask for years afterwards. Even crows that had not been born at the time joined in, having apparently learned from their elders whom to distrust.
 @V
-tool = орудие, инструмент
-strip = обдирать; полоска
-twig = веточка
-hook = крючок
-captive = содержащийся в неволе
-fable = басня
-pebble = камешек, галька
-scold = ругать, браниться
+tool = shaped object used to solve tasks
+strip = peel outer bark/leaves off
+twig = thin woody tree shoot
+hook = bent curved catching tip
+captive = kept in human lab care
+fable = classic moral animal tale
+pebble = small rounded stone
+scold = call out angrily at threat
 @Q TFNG
 Tool use was once believed to belong only to humans. | T
 Betty had been trained to bend wire before the experiment. | F
@@ -182,14 +182,14 @@ The most extraordinary feature is the way the songs change. All the males in one
 
 Payne's recordings were released as an album in 1970 and became an unexpected bestseller. The public response helped to bring about the international ban on commercial whaling in 1986, and humpback numbers have since recovered strongly. The whales now face a different threat: the noise of ships, which can drown out their songs.
 @V
-eerie = жуткий, таинственный
-random = случайный
-mating = спаривание
-compete = соревноваться
-keep track of = следить, отслеживать
-evolve = развиваться, меняться
-commercial = коммерческий
-drown out = заглушать
+eerie = mysterious and haunting
+random = occurring without fixed pattern
+mating = breeding to produce young
+compete = rival others for attention
+keep track of = stay aware of group whereabouts
+evolve = change gradually year by year
+commercial = large cargo/trading business
+drown out = overpower quieter underwater sounds
 @Q TFNG
 Both male and female humpbacks sing. | F
 The purpose of the songs is fully understood. | F
@@ -211,14 +211,14 @@ Its ability to cope without water depends on several other features. A camel can
 
 Camels were domesticated more than three thousand years ago, and they transformed life in dry regions. A loaded camel can walk around forty kilometres a day, and without camels the caravan trade across the Sahara and along the Silk Road would have been impossible. Today they are still valued for milk, meat and wool, and scientists are studying the unusually small antibodies in camel blood for use in medicine.
 @V
-domesticated = одомашненный
-hump = горб
-endure = выносить, выдерживать
-cope = справляться
-sweat = потеть
-kidney = почка
-nostril = ноздря
-antibody = антитело
+domesticated = tamed for human farming/transport
+hump = fat-storing mound on camel's back
+endure = survive harsh stress cleanly
+cope = manage difficult conditions successfully
+sweat = cool skin by releasing liquid
+kidney = internal organ filtering waste water
+nostril = nose opening that saves moisture
+antibody = immune protein fighting disease
 @Q TFNG
 The Bactrian camel has two humps. | T
 A camel's hump is filled with water. | F
@@ -240,14 +240,14 @@ Today about nine out of ten Icelandic homes are heated directly with geothermal 
 
 Cheap, clean electricity has attracted energy-hungry industries, particularly aluminium smelting and data centres. Not all Icelanders welcome this, since new power stations and dams change wild landscapes that are valued for their own sake and for tourism. Iceland's experience cannot simply be copied elsewhere, but its engineers now advise geothermal projects in East Africa, Asia and beyond.
 @V
-boundary = граница
-geyser = гейзер
-spout = бить струёй
-peat = торф
-pipe = подавать по трубам; труба
-renewable = возобновляемый
-greenhouse = теплица
-smelting = выплавка (металла)
+boundary = dividing edge between Earth plates
+geyser = natural fountain shooting boiling water
+spout = shoot liquid upwards strongly
+peat = decayed plant matter burned once
+pipe = send hot water through insulated tubes
+renewable = naturally replenished endlessly
+greenhouse = glass structure heated for crops
+smelting = extracting metal by intense heat
 @Q TFNG
 Iceland lies on the border between two tectonic plates. | T
 Reykjavik used to suffer from smoke pollution. | T
@@ -269,14 +269,14 @@ The results were disastrous. As the water grew saltier, the native fish died and
 
 There has been a partial recovery in the north. A dam completed by Kazakhstan in 2005, with support from the World Bank, raised the level of the small northern sea, and fish and fishermen have returned. The larger southern part is unlikely to be restored. In Uzbekistan, efforts now focus on planting hardy saxaul shrubs on the dry seabed to hold down the dust.
 @V
-fleet = флот
-irrigate = орошать
-canal = канал
-evaporate = испаряться
-rust = ржаветь
-residue = остаток
-toxic = токсичный
-shrub = кустарник
+fleet = group of working boats
+irrigate = divert water to dry farms
+canal = man-made water channel
+evaporate = turn from liquid into vapour
+rust = corrode slowly in salt
+residue = leftover chemical trace
+toxic = poisonous to living things
+shrub = hardy low desert bush
 @Q TFNG
 In 1960 the Aral Sea was the largest lake in the world. | F
 Much of the diverted water was lost before reaching the fields. | T

@@ -1,5 +1,5 @@
-## Упражнение 7. Определи тип вопроса Task 2 | t2type
-@INTRO От типа вопроса зависит шаблон эссе. Выбери тип для каждого вопроса.
+## Exercise 7. Identify the Task 2 question type | t2type
+@INTRO Your essay structure depends on the question type. Choose the type for each prompt.
 @Q MCQ
 Some people think that zoos should be closed. To what extent do you agree or disagree? | A Opinion (agree / disagree) | B Discuss both views + opinion | C Advantages / disadvantages (positive / negative) | D Causes / problems + solutions | A
 Some people believe that children should start school at the age of four, while others think they should start at seven. Discuss both views and give your own opinion. | A Opinion (agree / disagree) | B Discuss both views + opinion | C Advantages / disadvantages (positive / negative) | D Causes / problems + solutions | B
@@ -10,8 +10,8 @@ Obesity among children is increasing in many countries. Why is this happening? H
 Public libraries are no longer necessary because all information is available online. Do you agree or disagree? | A Opinion (agree / disagree) | B Discuss both views + opinion | C Advantages / disadvantages (positive / negative) | D Causes / problems + solutions | A
 Some say university education should be free for everyone, while others think students should pay. Discuss both views and give your opinion. | A Opinion (agree / disagree) | B Discuss both views + opinion | C Advantages / disadvantages (positive / negative) | D Causes / problems + solutions | B
 
-## Упражнение 8. Вступление и вывод по Simon | t2intro
-@INTRO Выбери лучший вариант. Помни правило Simon: вступление — 2 предложения (тема своими словами + твой ответ), вывод — 1 предложение.
+## Exercise 8. Introductions and conclusions (Simon's method) | t2intro
+@INTRO Choose the best option. Remember Simon's rule: 2 sentences for the introduction (paraphrase the topic + give your answer), and 1 sentence for the conclusion.
 @Q MCQ
 Question: Zoos should be closed. Agree or disagree? Which introduction is best? | A Zoos are a very interesting topic, and people have many different opinions about them, which I will discuss in this essay. | B It is true that some people want zoos to be closed. I completely disagree with this view, because I believe that zoos play an important role in protecting endangered species. | C In this essay I will first write about the advantages of zoos, then about the disadvantages, and at the end I will give my opinion. | D Zoos should be closed. Animals suffer. People should not go there. | B
 Question: Do the advantages of working from home outweigh the disadvantages? Which introduction is best? | A It is true that more people are now working from home. While I accept that this has some drawbacks, I believe that the advantages are more significant. | B Working from home has advantages and disadvantages. | C Since the beginning of time, humans have worked in many different places, and today technology is changing everything in our modern world. | D I think working from home is good and bad at the same time. | A
@@ -20,8 +20,8 @@ In an agree / disagree essay, what is wrong with a paragraph that starts "Some p
 What should a conclusion be, according to Simon? | A One sentence that repeats your answer to the question. | B A long paragraph with new ideas. | C A list of all the examples you used. | D It is not necessary. | A
 Which sentence is the best topic sentence for a paragraph about the drawbacks of online courses? | A For example, my friend did an online course last year. | B The main drawback of online university courses is that there is less direct interaction. | C There are many things to say about this. | D Online courses, which are becoming more and more popular all over the world in every country, have some problems and also some good points. | B
 
-## Упражнение 9. Фразы-шаблоны Simon | t2phrases
-@INTRO Впиши пропущенное слово из шаблонных фраз Simon.
+## Exercise 9. Simon's core essay phrases | t2phrases
+@INTRO Type the missing word to complete each of Simon's standard essay phrases.
 @Q GAP
 However, I would argue that these benefits are ____ by the drawbacks. | outweighed
 There are various reasons ____ people prefer to live alone. | why
@@ -34,8 +34,8 @@ More people are living alone nowadays. There could be several ____ for this. | r
 Some people believe that zoos should be closed. I completely ____ with this view. | disagree/agree
 In other ____, an ageing population will mean a greater tax burden for working adults. | words
 
-## Упражнение 10. Правила Simon для Task 2 | t2rules
-@INTRO Верно или неверно?
+## Exercise 10. Simon's rules for Task 2 | t2rules
+@INTRO True or False?
 @Q TF
 When the question asks for your opinion, you can use "I believe" and "in my opinion". | T
 In an agree / disagree essay, you should write one paragraph about what other people think. | F

@@ -7,14 +7,14 @@ Sending people is far more difficult than sending machines. Because of the way t
 
 Space agencies and private companies have nevertheless announced plans to send crews in the coming decades. Critics ask whether the enormous expense is justified when robots are becoming ever more capable.
 @V
-fascinate = очаровывать, увлекать
-optical illusion = оптическая иллюзия
-diameter = диаметр
-mineral = минерал
-mission = миссия, экспедиция
-radiation = радиация
-weightlessness = невесомость
-spacecraft = космический корабль
+fascinate = capture intense human curiosity
+optical illusion = misreading of visual patterns
+diameter = straight width across a sphere
+mineral = natural inorganic rock compound
+mission = scheduled scientific space flight
+radiation = high-energy cosmic rays
+weightlessness = state of floating without gravity
+spacecraft = vehicle built to fly beyond Earth
 @Q TFNG
 Lowell's canals were later shown not to exist. | T
 The atmosphere of Mars consists mainly of oxygen. | F
@@ -36,14 +36,14 @@ Even the best telescope on the ground must look through the Earth's atmosphere, 
 
 Its successor, the James Webb Space Telescope, was launched in December 2021. With a gold-coated mirror 6.5 metres across, it observes infrared light and orbits the Sun 1.5 million kilometres from Earth. It can see galaxies as they were more than thirteen billion years ago, soon after the universe began.
 @V
-naked eye = невооружённый глаз
-defect = дефект
-fringe = кайма, ореол
-mirror = зеркало
-reflector = рефлектор (зеркальный телескоп)
-blur = размывать
-successor = преемник
-infrared = инфракрасный
+naked eye = human vision without lenses
+defect = flaw distorting telescope images
+fringe = coloured edge around blurred objects
+mirror = curved reflective surface
+reflector = telescope using curved mirrors
+blur = make distant details unclear
+successor = newer model replacing an earlier one
+infrared = invisible heat-light wavelength
 @Q TFNG
 Galileo invented the telescope. | F
 Galileo observed moons orbiting Jupiter. | T
@@ -64,14 +64,14 @@ Spanish conquerors took cacao back to Europe in the 1500s. There the chilli was 
 
 Today about two thirds of the world's cocoa comes from West Africa, chiefly Ivory Coast and Ghana, where it is grown mostly on small family farms. Many farmers earn very little, and the use of child labour on some farms has been widely criticised. Certification schemes that promise farmers a fairer price have grown, though they still cover only part of the market.
 @V
-humid = влажный
-bitter = горький
-foam = пениться
-roast = обжаривать
-warrior = воин
-conqueror = завоеватель
-condensed milk = сгущённое молоко
-certification = сертификация
+humid = warm and rich in moisture
+bitter = sharp unsweetened taste
+foam = form thick frothy bubbles
+roast = toast beans with dry heat
+warrior = trained Aztec fighter
+conqueror = invading soldier taking territory
+condensed milk = sweetened thickened canned milk
+certification = official label guaranteeing ethics/quality
 @Q TFNG
 For most of its history chocolate was consumed as a drink. | T
 The Aztec chocolate drink was sweetened with sugar. | F
@@ -93,14 +93,14 @@ In the 1960s many experts predicted famine in Asia, as populations were growing 
 
 New challenges have since appeared. Flooded paddies release methane, a powerful greenhouse gas, and rice farming consumes a large share of Asia's fresh water. Researchers are testing methods in which fields are allowed to dry out periodically, which saves water and cuts emissions. Others have developed varieties that survive two weeks under water, a valuable quality in areas where floods are becoming more frequent.
 @V
-tolerate = переносить, выдерживать
-weed = сорняк
-seedling = саженец, рассада
-transplant = пересаживать
-terrace = терраса
-famine = голод
-yield = урожайность
-methane = метан
+tolerate = survive standing water cleanly
+weed = unwanted wild plant crowding crops
+seedling = young sprouted plant
+transplant = replant seedlings into flooded fields
+terrace = stepped flat plot carved on hillsides
+famine = widespread severe hunger
+yield = harvest volume per field area
+methane = potent greenhouse gas from microbes
 @Q TFNG
 Rice was first domesticated in the Philippines. | F
 Rice plants must stand in water in order to grow. | F
@@ -122,14 +122,14 @@ The breakthrough was the 'safety bicycle' of 1885, designed by the Englishman Jo
 
 The effect on society was enormous. For the first time ordinary people had an affordable means of travelling beyond walking distance, to find work or simply for pleasure. The bicycle was especially significant for women, giving them new independence and encouraging more practical clothing; the American campaigner Susan B. Anthony said it had done more to free women than anything else in the world. Cyclists' demands for smoother roads also prepared the way, ironically, for the motor car.
 @V
-ancestor = предшественник, предок
-frame = рама
-pedal = педаль
-tyre = шина
-enlarge = увеличивать
-chain = цепь
-affordable = доступный по цене
-independence = независимость
+ancestor = early machine leading to modern design
+frame = rigid metal bicycle skeleton
+pedal = foot lever driving wheels
+tyre = inflated rubber wheel band
+enlarge = make physically bigger
+chain = linked metal loop transferring power
+affordable = cheap enough for ordinary workers
+independence = freedom to travel unaided
 @Q TFNG
 The rider of von Drais's machine moved it by pushing against the ground. | T
 The 'boneshaker' was known for being comfortable. | F
@@ -151,14 +151,14 @@ In the Middle Ages the finest glass came from Venice. In 1291 the city ordered a
 
 It is hard to overstate how much modern life owes to this material. Spectacles, invented in Italy around 1290, extended the working lives of scholars and craftsmen. Lenses made possible the telescope and the microscope, and hence modern astronomy and biology; the glass test tube and thermometer were essential to chemistry. Large flat windows became possible in 1959, when the British firm Pilkington perfected a method of floating molten glass on a bath of liquid tin. Today, strands of ultra-pure glass thinner than a hair carry almost all of the world's internet traffic as pulses of light.
 @V
-transparent = прозрачный
-crystal = кристалл
-blade = лезвие
-bead = бусина
-vessel = сосуд
-craftsman = ремесленник, мастер
-spectacles = очки
-strand = нить, волокно
+transparent = clear enough for light to pass through
+crystal = naturally formed glassy rock
+blade = sharp cutting stone edge
+bead = small decorative drilled sphere
+vessel = hollow container for liquid
+craftsman = skilled traditional maker
+spectacles = framed reading eyeglasses
+strand = hair-thin glass thread
 @Q TFNG
 Glass is transparent because it does not form crystals as it cools. | T
 Glass-blowing was invented in Venice. | F
@@ -180,14 +180,14 @@ Zero as a true number, which can be added, subtracted and multiplied like any ot
 
 Europe was slow to accept the new numbers. The Italian merchant's son Leonardo of Pisa, known as Fibonacci, promoted them in a book of 1202, having learned them in North Africa. Some authorities remained suspicious; Florence banned them from official accounts in 1299, fearing that a zero could easily be altered into a six or a nine. Only with the spread of printing did they finally replace Roman numerals.
 @V
-slanted = наклонный
-notion = понятие, идея
-numeral = цифра, числительное
-subtract = вычитать
-digit = цифра
-influential = влиятельный
-cipher = шифр; ноль
-alter = изменять
+slanted = tilted sideways on a tablet
+notion = abstract mathematical idea
+numeral = written symbol representing number
+subtract = take one number away from another
+digit = single figure 0–9
+influential = widely copied and powerful
+cipher = secret code or empty zero
+alter = change form or meaning
 @Q TFNG
 The Babylonians treated zero as a number that could be used in calculations. | F
 The Maya developed a zero symbol without outside influence. | T
@@ -211,14 +211,14 @@ Culture complicates matters further. White is the colour of weddings in Western 
 
 Asked for their favourite colour, people in most countries surveyed choose blue. Researchers think the reason is simple: we tend to like colours associated with things we like, such as clear skies and clean water.
 @V
-confident = уверенный
-combat = бой, единоборство
-contest = состязание, поединок
-dominance = доминирование, превосходство
-shade = оттенок
-aggressive = агрессивный
-fortune = удача
-boundary = граница
+confident = bold and self-assured
+combat = physical fighting contest
+contest = competitive match
+dominance = sign of authority and power
+shade = subtle tint variation
+aggressive = ready to compete or attack
+fortune = success or good outcome
+boundary = dividing line between categories
 @Q YNNG
 The scientific evidence about colour and behaviour is entirely clear. | N
 Wearing red may give a small advantage in combat sports. | Y
@@ -240,14 +240,14 @@ There is still no agreed explanation of what dreams are for. One influential the
 
 Most dreams are forgotten within minutes of waking. A few people, however, experience lucid dreams, in which they are aware of dreaming and can sometimes direct what happens, an ability that researchers have confirmed in the laboratory.
 @V
-glimpse = беглый взгляд, проблеск
-interpretation = толкование
-disguised = замаскированный
-lid = веко
-paralysed = парализованный
-deprive = лишать
-rehearsal = репетиция
-lucid = осознанный, ясный
+glimpse = brief fleeting view
+interpretation = meaning assigned to symbols
+disguised = hidden in altered symbolic form
+lid = movable eyelid covering eye
+paralysed = unable to move muscles temporarily
+deprive = prevent from getting needed sleep
+rehearsal = mental practice for future threats
+lucid = clear and self-aware during dreaming
 @Q TFNG
 Freud thought dreams were messages from the gods. | F
 REM sleep was identified in the middle of the twentieth century. | T
@@ -269,14 +269,14 @@ Their revival was the work of a French aristocrat, Pierre de Coubertin, who beli
 
 The Games have grown enormously since then: more than 10,000 athletes from over 200 teams now take part in the summer event. Growth has brought problems. Coubertin's ideal of amateur competition has given way to professionalism, the Games have repeatedly been disrupted by political boycotts, and scandals over banned drugs are frequent. The cost of hosting has also soared, and fewer cities are now willing to bid.
 @V
-sprint = спринт, забег на короткую дистанцию
-wreath = венок
-sacred = священный
-truce = перемирие
-millennium = тысячелетие
-pagan = языческий
-amateur = любительский
-boycott = бойкот
+sprint = short high-speed running race
+wreath = circle of leaves given to victors
+sacred = regarded as religiously holy
+truce = agreed halt to fighting
+millennium = period of a thousand years
+pagan = non-Christian ancient religious
+amateur = unpaid non-professional athlete
+boycott = refuse attendance in political protest
 @Q TFNG
 The earliest Olympic Games consisted of one running race. | T
 Winners at the ancient Games were given gold medals. | F

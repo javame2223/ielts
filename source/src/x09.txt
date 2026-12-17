@@ -6,10 +6,10 @@ In 2006 researchers at a zoo in New York tested whether elephants recognise them
 
 Elephants also shape the landscape for other species. In dry seasons they dig into river beds with their feet and tusks to reach water, creating pools that many animals depend on. By pushing over trees they keep grassland open, and they swallow fruit whole and deposit the seeds, complete with fertiliser, many kilometres away. Some trees of the African rainforest have seeds so large that no other animal can spread them.
 @V
-keenest (keen) = острый (о чувствах)
-scent = запах
-forehead = лоб
-tusks (tusk) = бивни
+keenest (keen) = sharpest and most highly sensitive
+scent = distinctive smell left by something
+forehead = part of face above the eyes
+tusks (tusk) = long curved ivory elephant teeth
 @Q TFNG
 An elephant's trunk contains several small bones. | F
 Elephants can tell different groups of people apart by smell. | T
@@ -26,10 +26,10 @@ At sea the clumsy walker becomes a superb swimmer. Emperor penguins hunt fish, s
 
 Because the colonies lie in some of the least accessible places on Earth, nobody knew how many emperors existed until scientists turned to satellites. The birds themselves are too small to see from space, but their droppings stain the ice a reddish brown, and these patches show up clearly in photographs. A survey completed in 2012 located forty-six colonies, several of them previously unknown, and put the total at about 600,000 birds, roughly twice the earlier estimate.
 @V
-clumsy = неуклюжий
-superb = превосходный
-accessible = доступный
-stain = окрашивать, пятнать
+clumsy = awkward and slow when moving
+superb = exceptionally skilled and impressively graceful
+accessible = easy to reach or travel to
+stain = mark a surface with lasting colour
 @Q TFNG
 A chick recognises its parent by its appearance. | F
 Emperor penguins can stay under water for more than twenty minutes. | T
@@ -46,10 +46,10 @@ On the southern edge of the desert stands Timbuktu, a name that in English has c
 
 The desert holds curiosities of another kind. In the far south-west of Egypt the sand is scattered with pieces of a pale yellow natural glass, formed some 29 million years ago when a meteorite, or its explosion in the air, melted the surface. The ancient Egyptians valued it: a beetle carved from this glass forms the centrepiece of a jewel found in the tomb of Tutankhamun.
 @V
-herder = скотовод, пастух
-pasture = пастбище
-date palm = финиковая пальма
-meteorite = метеорит
+herder = person raising and guiding grazing animals
+pasture = grassland where animals feed outdoors
+date palm = desert tree bearing sweet brown fruit
+meteorite = rock falling from outer space
 @Q TFNG
 The Tuareg traditionally lived in one place throughout the year. | F
 Timbuktu was once an important centre of education. | T
@@ -66,10 +66,10 @@ Twice a day the Atlantic takes a small revenge on the river. Around the time of 
 
 The forest and the river are more closely linked than might appear. An individual large tree can draw several hundred litres of water from the soil in a day and release it through its leaves. Added together, the trees of the basin send about twenty billion tonnes of water vapour into the air daily, more than the river itself carries to the sea. Winds carry these 'flying rivers' south, where they fall as rain on the farms and cities of southern Brazil.
 @V
-tribe = племя
-causeway = насыпная дорога
-revenge = месть
-vapour = пар
+tribe = traditional community sharing common ancestry
+causeway = raised road crossing wet ground
+revenge = harm done in return for injury
+vapour = water in invisible gaseous form
 @Q MATCH
 technology that has changed opinions about an old report | D
 a sport that depends on a natural event | E
@@ -87,10 +87,10 @@ Beneath the ice lies a hidden world. Radar surveys have identified more than fou
 
 Scientists are no longer the only visitors. About 100,000 tourists now travel to Antarctica each summer, most of them by ship from the southern tip of South America. Operators follow strict rules: boots are disinfected before every landing to avoid introducing foreign seeds, no more than a hundred passengers may go ashore at one place at a time, and visitors must keep at least five metres from wildlife.
 @V
-mosses (moss) = мох
-swarm = рой, огромная стая
-krill = криль
-disinfected (disinfect) = дезинфицировать
+mosses (moss) = tiny soft green plants on rocks
+swarm = vast moving crowd of small creatures
+krill = tiny shrimp-like polar sea creatures
+disinfected (disinfect) = cleaned thoroughly to kill germs
 @Q TFNG
 The largest animal living permanently on land in Antarctica is an insect. | T
 The lakes beneath the ice sheet are frozen solid. | F
@@ -107,10 +107,10 @@ Crows gather noisily around the body of a dead companion, behaviour sometimes de
 
 Their relations with people are not always hostile. An eight-year-old American girl who had fed the crows in her garden every day began to find small objects left on the feeding tray: buttons, beads, a paper clip, a single earring, a tiny silver heart. Biologists cannot be sure that such offerings are intended as gifts, but there are many similar reports.
 @V
-treat = лакомство
-token = жетон
-self-control = самоконтроль
-tray = поднос, лоток
+treat = special tasty snack given as reward
+token = small disc exchanged later for rewards
+self-control = ability to resist an immediate temptation
+tray = flat shallow dish holding food
 @Q TFNG
 The ravens used the stone up to seventeen hours after choosing it. | T
 Crows gather around a dead crow in order to eat it. | F
@@ -127,10 +127,10 @@ The voices of the largest whales carry astonishing distances. Blue and fin whale
 
 One voice has puzzled listeners for decades. In 1989 underwater microphones belonging to the American navy picked up a whale calling at a pitch far higher than that of any known species. The same call has been followed across the North Pacific year after year, always alone. Nobody has ever seen the animal that makes it. Newspapers named it the loneliest whale in the world, although scientists point out that other whales can probably hear it perfectly well.
 @V
-ingenious = изобретательный
-shoal = косяк (рыбы)
-slaps (slap) = шлёпать, бить
-puzzled (puzzle) = озадачивать
+ingenious = cleverly invented and highly effective
+shoal = large group of fish swimming together
+slaps (slap) = strikes water hard with flat surface
+puzzled (puzzle) = confused people and resisted explanation
 @Q TFNG
 Humpbacks use bubbles to drive fish close together. | T
 Most of the notes produced by blue whales can easily be heard by humans. | F
@@ -147,10 +147,10 @@ Today the largest population of wild camels lives on a continent where they are 
 
 The truly wild camel, by contrast, is one of the rarest large mammals on Earth. Fewer than a thousand wild Bactrian camels survive in the Gobi Desert of China and Mongolia. Genetic studies have shown that they are not escaped domestic animals but a separate species, and they possess one extraordinary ability: they can drink water that is saltier than the sea.
 @V
-handler = погонщик, проводник животных
-turned loose (turn loose) = выпустить на волю
-cull = отстрел для сокращения численности
-genetic = генетический
+handler = person trained to manage working animals
+turned loose (turn loose) = released freely into the wild
+cull = planned killing to reduce animal numbers
+genetic = relating to inherited biological traits
 @Q TFNG
 The camel family originated in North America. | T
 Camels were taken to Australia to be kept in zoos. | F
@@ -167,10 +167,10 @@ Living on a volcanic island has obvious risks. In January 1973 a fissure opened 
 
 Icelandic engineers are now using their rocks in a new way. At a power station near Reykjavik, carbon dioxide is dissolved in water and injected deep into the volcanic basalt, where it reacts with minerals and turns to solid stone in less than two years. The method offers a permanent means of storing a gas that would otherwise warm the atmosphere.
 @V
-wells (well) = скважина
-fissure = трещина
-mainland = материк
-basalt = базальт
+wells (well) = deep holes drilled into hot rock
+fissure = long narrow crack opening in ground
+mainland = main large landmass of a country
+basalt = dark hard volcanic rock
 @Q TFNG
 Used geothermal water is pumped back underground. | T
 The people of Heimaey had several weeks' warning of the eruption. | F
@@ -187,10 +187,10 @@ The retreat of the water exposed another legacy of the period. An island in the 
 
 The underlying cause, the demand for irrigation water, is slowly being addressed. Uzbekistan, long one of the world's largest exporters of cotton, has reduced the area planted with the crop in favour of fruit, vegetables and wheat, which need less water and earn more. Farmers are being helped to line canals with concrete and to install drip systems, and the state no longer sets a compulsory quota for the cotton harvest.
 @V
-bewildering = ошеломляющий
-cannery = консервный завод
-legacy = наследие
-quota = квота
+bewildering = shocking and very hard to understand
+cannery = factory sealing food into metal tins
+legacy = lasting result left from past actions
+quota = officially required fixed production target
 @Q TFNG
 The cannery at Moynaq closed as soon as the sea began to retreat. | F
 The island used for weapons tests eventually became joined to the mainland. | T

@@ -6,10 +6,10 @@ Less glamorous uses may matter just as much. Doctors in many countries spend as 
 
 Experience has also shown that success in the laboratory does not guarantee success in the clinic. A program for detecting eye disease in people with diabetes, which had been more than ninety per cent accurate in tests, was tried in several clinics in Thailand in 2020. There, photographs were often taken in poor light, and the system rejected more than a fifth of them as unusable; slow internet connections caused further delays. Nurses who had hoped to save time found themselves with extra work.
 @V
-sequence = последовательность
-consultation = приём (у врача)
-draft = составлять черновик
-guarantee = гарантировать
+sequence = particular order of connected elements
+consultation = scheduled meeting with a medical doctor
+draft = write a rough first version
+guarantee = make a certain result completely sure
 @Q TFNG
 Working out the shape of a protein in the laboratory used to be very slow. | T
 Language programs never make factual mistakes. | F
@@ -26,10 +26,10 @@ The turning point is often dated to 2008, when a small Californian firm, Tesla, 
 
 Part of the appeal lies in simplicity. A petrol engine and its gearbox contain around two thousand moving parts; an electric motor and its drive system have about twenty. There is no oil to change and far less to go wrong, so servicing costs less. An electric car can also recover energy: when the driver slows down, the motor works in reverse as a generator and returns electricity to the battery instead of wasting it as heat in the brakes.
 @V
-exhaust fumes = выхлопные газы
-leased (lease) = сдавать / брать в аренду
-accelerate = ускоряться
-servicing = техобслуживание
+exhaust fumes = waste gases released by engines
+leased (lease) = rented out under a fixed contract
+accelerate = increase speed quickly
+servicing = routine maintenance and mechanical checks
 @Q TFNG
 General Motors sold the EV1 to its customers. | F
 The first Tesla sports car was cheap and sold in large numbers. | F
@@ -46,10 +46,10 @@ Builders have begun to print on a much larger scale. A robotic arm or a moving f
 
 The most ambitious research aims to print living tissue. Instead of plastic, the printer deposits a gel containing human cells, which then grow together. Patches of skin and cartilage have been produced in this way and are used for testing medicines. Printing a complete organ such as a kidney remains a distant goal, mainly because nobody has yet found a way to reproduce the dense network of tiny blood vessels that every thick tissue needs in order to stay alive.
 @V
-expiry = истечение срока
-patent = патент
-amateur = любитель, любительский
-blood vessels = кровеносные сосуды
+expiry = end of an official validity period
+patent = legal right protecting an invention
+amateur = person doing something without professional pay
+blood vessels = tiny tubes carrying blood through tissue
 @Q TFNG
 3D printers became much cheaper after a patent expired. | T
 A printed house is completely finished by the printer alone. | F
@@ -66,10 +66,10 @@ As the number of pages multiplied, finding anything became the central difficult
 
 The physical side of the internet is easily forgotten. Despite talk of 'the cloud', more than ninety-five per cent of the data passing between continents travels through cables laid on the ocean floor, each no thicker than a garden hose. And access is far from universal: about a third of the world's people, most of them in poorer countries, still do not use the internet at all.
 @V
-browser = браузер
-compiled (compile) = составлять
-ranked (rank) = ранжировать, оценивать
-universal = всеобщий
+browser = software used to view web pages
+compiled (compile) = collected and arranged into a list
+ranked (rank) = ordered according to quality or score
+universal = available to or shared by everyone
 @Q TFNG
 Mosaic could show pictures and text on the same page. | T
 Google ranked pages by counting how often a word appeared on them. | F
@@ -86,10 +86,10 @@ The entertainment industry has embraced the technology too. Sweeping shots from 
 
 All of this depends on a machine that is remarkably simple to operate. A typical small drone stays level by itself: sensors measure its tilt hundreds of times a second and a tiny computer adjusts the speed of each propeller. Satellite positioning lets it hover over one spot or return automatically to its starting point if the signal from the controller is lost. The chief limitation is the battery. Most small models can remain in the air for only about half an hour.
 @V
-herd = стадо
-patrol = патрулировать
-capsule = капсула
-hover = зависать в воздухе
+herd = large group of wild animals together
+patrol = regularly guard and watch an area
+capsule = small container holding seeds or medicine
+hover = stay suspended steadily in the air
 @Q TFNG
 Drones are used to detect poachers at night. | T
 Drone light displays are noisier than fireworks. | F
@@ -106,10 +106,10 @@ Yet the system is more fragile than most users realise. The signals arriving fro
 
 There may also be a cost to our own abilities. In experiments, people who followed spoken directions from a device remembered far less about a route than those who used a paper map, and brain scans indicate that the regions involved in finding one's way are less active when a machine does the work. Rescue teams tell of drivers who obeyed their instructions so faithfully that they ended up on mountain tracks, or in rivers.
 @V
-fault = разлом
-faint = слабый, едва заметный
-jammer = глушилка
-obeyed (obey) = подчиняться
+fault = deep crack in rocky planetary crust
+faint = very weak and hard to detect
+jammer = device that blocks radio signals
+obeyed (obey) = followed instructions or rules strictly
 @Q TFNG
 GPS receivers can measure the slow movement of continents. | T
 Powerful and expensive equipment is needed to block GPS signals. | F
@@ -126,10 +126,10 @@ Solar energy is having perhaps its greatest effect in places that have never bee
 
 Large solar farms require a great deal of space, and this has led to some inventive solutions. Panels are being floated on reservoirs, where they also reduce the loss of water through evaporation, and raised above fields so that crops can grow or sheep can graze in the partial shade beneath them. A problem for the future is disposal. The first generation of panels is now wearing out, and the industry has only begun to develop ways of recovering the glass, silicon and silver they contain.
 @V
-grid = электросеть
-kerosene = керосин
-graze = пастись
-disposal = утилизация
+grid = network supplying electricity across a region
+kerosene = liquid fuel burned in simple lamps
+graze = feed on growing grass in fields
+disposal = process of throwing away waste safely
 @Q TFNG
 Concentrated solar power stations can produce electricity after dark. | T
 Kerosene lamps are a cheap and healthy source of light. | F
@@ -146,10 +146,10 @@ The reason is a puzzle first noted by the robotics researcher Hans Moravec in th
 
 This helps to explain why the household robot promised by science fiction has failed to arrive. The one machine that has entered homes in large numbers is the robotic vacuum cleaner, tens of millions of which have been sold since 2002; it succeeds because floors are flat and the task is simple. A general-purpose domestic helper, able to tidy a room or load a dishwasher, would have to cope with an environment far less predictable than any factory.
 @V
-retailer = розничный продавец
-skilful = умелый
-bruising (bruise) = мять, повреждать
-domestic = домашний
+retailer = business selling goods directly to customers
+skilful = showing high ability and fine control
+bruising (bruise) = damaging soft fruit by pressing hard
+domestic = used in or relating to homes
 @Q TFNG
 In modern warehouses, workers walk long distances to collect items. | F
 Computers find chess easier than handling unfamiliar objects. | T
@@ -166,10 +166,10 @@ What is new is the precision and persistence of the modern version, and its effe
 
 Some of the people who built these systems have come to regret them. The designer who invented the endless feed has said publicly that he had not foreseen how much time it would consume and now campaigns for more humane technology. A former executive of a large social network has admitted that its features were deliberately engineered to exploit a weakness in human psychology.
 @V
-readership = читательская аудитория
-sensational = сенсационный
-juggled (juggle) = жонглировать, совмещать
-regret = сожалеть
+readership = all regular readers of a publication
+sensational = dramatic and shocking to attract attention
+juggled (juggle) = handled several tasks at once
+regret = feel sorry about a past action
 @Q TFNG
 Benjamin Day sold his newspaper for less than it cost to produce. | T
 People who use several media at once are quicker at switching between tasks. | F
@@ -186,10 +186,10 @@ A more surprising possibility emerged in 2016, when Japanese scientists examinin
 
 Governments, meanwhile, have turned to the law. Rwanda prohibited plastic bags as early as 2008 and searches travellers' luggage for them at the border. The European Union banned a list of throwaway items, including plastic straws, cutlery and cotton buds, in 2021. Even modest measures can be effective: after large shops in England were required to charge a small sum for each carrier bag, the number handed out by the main supermarkets fell by more than ninety per cent.
 @V
-mislead = вводить в заблуждение
-enzyme = фермент
-modified (modify) = изменять
-cutlery = столовые приборы
+mislead = give someone a false impression
+enzyme = protein speeding up chemical reactions
+modified (modify) = changed slightly to improve performance
+cutlery = knives, forks, and spoons for eating
 @Q TFNG
 Bioplastics break down quickly in the sea. | F
 The plastic-eating bacterium was created in a laboratory. | F

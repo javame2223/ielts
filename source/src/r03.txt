@@ -7,14 +7,14 @@ Supporters argue that the technology will not replace doctors but will free them
 
 There are concerns as well. It is often impossible to explain exactly why a program reached a particular conclusion, which makes errors hard to detect. If a mistake harms a patient, it is unclear who is responsible: the hospital, the doctor or the company that built the software. For now, most health authorities insist that a qualified person must make the final decision.
 @V
-striking = поразительный, заметный
-detect = обнаруживать
-accuracy = точность
-label = помечать, маркировать
-routine = рутинный
-flag = помечать, выделять
-diagnosis = диагноз
-conclusion = вывод, заключение
+striking = dramatic and clearly noticeable
+detect = identify hidden signs accurately
+accuracy = degree of exact correctness
+label = attach a category tag to
+routine = ordinary, repetitive daily task
+flag = mark for closer human attention
+diagnosis = identification of an illness
+conclusion = final judgement after study
 @Q YNNG
 Medical AI programs work by following instructions written out by programmers. | N
 The quality of an AI system is closely linked to the data it learns from. | Y
@@ -36,14 +36,14 @@ Their revival began a century later, driven by concern about air pollution and c
 
 Obstacles remain. Charging still takes longer than filling a tank, and charging points are unevenly distributed. Mining the lithium and cobalt needed for batteries can damage the environment. Moreover, an electric car is only as clean as the electricity it uses: if that comes from coal-fired power stations, the benefit to the climate is much reduced.
 @V
-vehicle = транспортное средство
-handle = рукоятка
-assembly line = конвейер, сборочная линия
-recharge = перезаряжать
-revival = возрождение
-incentive = стимул, льгота
-obstacle = препятствие
-distribute = распределять
+vehicle = wheeled form of transport
+handle = lever or grip turned by hand
+assembly line = conveyor-belt factory production
+recharge = restore electrical power to battery
+revival = renewed popularity or comeback
+incentive = financial reward motivating action
+obstacle = barrier slowing adoption
+distribute = supply across wider networks
 @Q TFNG
 Electric cars were invented after petrol cars. | F
 In 1900, most American vehicles were powered by electricity. | F
@@ -65,14 +65,14 @@ The advantages are clearest where objects are complex or needed in small numbers
 
 Three-dimensional printing is unlikely to replace factories, however. It remains slow compared with conventional methods, and for making millions of identical items, mass production is far cheaper. There are also worries about misuse, since designs for dangerous objects such as weapons can be shared online and printed at home.
 @V
-manufacturing = производство
-polish = полировать
-layer = слой
-prototype = прототип, опытный образец
-precise = точный
-implant = имплант
-spare part = запасная часть
-warehouse = склад
+manufacturing = making goods on industrial scale
+polish = smooth out a rough surface
+layer = thin sheet deposited one atop another
+prototype = first test model of a design
+precise = exact down to fine detail
+implant = medical part placed inside body
+spare part = replacement component for machines
+warehouse = large storage building
 @Q TFNG
 3D printing creates objects by cutting material away. | F
 The technology was first used for making prototypes. | T
@@ -94,14 +94,14 @@ During the 1970s other networks appeared, and they could not communicate with ea
 
 For ordinary people the turning point came later. In 1989 Tim Berners-Lee, a British scientist working at the CERN laboratory in Switzerland, proposed a system of linked pages that he named the World Wide Web. Crucially, CERN made the technology free for anyone to use. Within a decade the web had hundreds of millions of users, and the internet had moved from laboratories into homes.
 @V
-fund = финансировать
-packet = пакет (данных)
-destination = пункт назначения
-crash = давать сбой, «падать»
-adopt = принимать, внедрять
-turning point = переломный момент
-propose = предлагать
-crucially = что крайне важно
+fund = provide money for a project
+packet = small block of transmitted data
+destination = final target address
+crash = fail suddenly (network/system)
+adopt = formally take up and use
+turning point = moment triggering lasting change
+propose = put forward a design or idea
+crucially = most importantly
 @Q TFNG
 The internet was originally created for military communication between soldiers. | F
 The first message sent over ARPANET was shorter than intended. | T
@@ -123,14 +123,14 @@ Drones are also valuable where work is dangerous or access is difficult. They in
 
 The rapid spread of drones has raised problems. They can be flown over private gardens with a camera, and their noise disturbs both people and wildlife. More seriously, drones near airports have forced flights to be suspended. Most countries now require operators to register larger models, keep them within sight and stay away from crowds and runways. Whether city skies will ever be filled with drones delivering parcels, as some companies predict, depends as much on such rules as on technology.
 @V
-remote control = дистанционное управление
-propeller = пропеллер
-reveal = выявлять, показывать
-fertiliser = удобрение
-spray = опрыскивать
-inspect = осматривать, проверять
-suspend = приостанавливать
-runway = взлётно-посадочная полоса
+remote control = operation from a distance
+propeller = spinning blades lifting an aircraft
+reveal = make previously unseen details clear
+fertiliser = substance helping crops grow
+spray = scatter liquid over targeted area
+inspect = examine closely for damage
+suspend = pause operations temporarily
+runway = airport strip for takeoff/landing
 @Q TFNG
 Drones were first designed for use by armies. | T
 Drones can detect crop disease before a farmer on foot would notice it. | T
@@ -152,14 +152,14 @@ Everything depends on timing. An error of one millionth of a second would put th
 
 Originally the best signal was reserved for the military, and civilian receivers were deliberately made less accurate. That restriction ended in 2000, and accuracy improved overnight from about 100 metres to about ten. Today GPS and similar systems run by Europe, Russia and China guide aircraft, ships and tractors, and the precise time signals are used to coordinate mobile phone networks and banking transactions.
 @V
-take it for granted = принимать как должное
-orbit = вращаться по орбите
-broadcast = передавать (сигнал)
-receiver = приёмник
-convert = преобразовывать
-drift = смещаться, отклоняться
-civilian = гражданский
-deliberately = намеренно
+take it for granted = expect effortlessly without noticing
+orbit = circle around Earth in space
+broadcast = transmit signals outward
+receiver = device picking up radio signals
+convert = transform into usable measurements
+drift = slowly lose accuracy over time
+civilian = non-military public citizen
+deliberately = intentionally, on purpose
 @Q TFNG
 GPS was created by a private company. | F
 A receiver needs signals from four satellites to fix its exact position. | T
@@ -181,14 +181,14 @@ The picture has changed dramatically. Typical panels today have an efficiency of
 
 The obvious drawback is that the Sun does not always shine. Output falls on cloudy days and stops at night, often just when demand rises in the evening. The solution lies in storage. Large batteries are being installed beside solar farms, and some power stations pump water uphill during the day and release it through turbines after dark. Until storage becomes cheaper, most countries will continue to need other sources alongside solar.
 @V
-capture = улавливать, захватывать
-current = ток
-cell = элемент, ячейка
-efficiency = эффективность, КПД
-generate = вырабатывать
-output = выработка, объём производства
-demand = спрос
-install = устанавливать
+capture = trap and absorb sunlight energy
+current = flow of electric charge
+cell = single solar energy unit
+efficiency = useful output vs input ratio
+generate = produce electrical energy
+output = total energy/goods produced
+demand = need or requirement from users
+install = fit equipment ready for use
 @Q TFNG
 The photovoltaic effect was discovered in the nineteenth century. | T
 The first silicon solar cell turned about twenty per cent of light into electricity. | F
@@ -209,14 +209,14 @@ A newer generation, known as collaborative robots or 'cobots', is designed to wo
 
 Whether robots destroy jobs is a matter of debate. Studies in several countries have found that each new industrial robot replaces a number of factory workers. Yet countries with the highest numbers of robots, such as South Korea and Germany, do not have unusually high unemployment. Economists point out that automation also creates work, in programming, maintenance and new industries, although those jobs demand different skills, and workers who lose routine jobs often find it hard to move into them.
 @V
-rebel = восставать
-plant = завод
-welding = сварка
-inflexible = негибкий
-fenced off (fence off) = огораживать
-collaborative = совместный
-sensor = датчик
-maintenance = техническое обслуживание
+rebel = rise up against authority
+plant = industrial factory site
+welding = joining metal parts with heat
+inflexible = unable to adapt to changes
+fenced off (fence off) = enclosed behind safety barriers
+collaborative = designed to work safely alongside humans
+sensor = electronic detector of touch/force
+maintenance = regular servicing and repairs
 @Q TFNG
 The word 'robot' was first used in a work for the theatre. | T
 Unimate was designed to look like a human being. | F
@@ -238,14 +238,14 @@ The consequences are disputed. Some researchers link heavy use of social media t
 
 In response, phone makers have introduced tools that show how much time is spent on each app and allow users to set limits. Critics note the irony of relying on the device itself to solve the problem, and suggest a simpler remedy: leaving it in another room.
 @V
-purpose = цель
-feed = лента (новостей)
-scroll = прокручивать
-notification = уведомление
-urgency = срочность
-persistently = настойчиво, упорно
-controversial = спорный
-remedy = средство, решение
+purpose = intended aim or goal
+feed = endlessly scrolling content stream
+scroll = slide vertically through screen text
+notification = pop-up screen alert
+urgency = pressure requiring immediate reaction
+persistently = repeatedly without stopping
+controversial = causing strong disagreement
+remedy = way to fix a harmful problem
 @Q YNNG
 Free apps make their money mainly from advertising. | Y
 Notifications were designed to help users manage their time. | N
@@ -267,14 +267,14 @@ For years many rich countries dealt with the difficulty by shipping their plasti
 
 Several solutions are being explored. Chemical recycling breaks plastic down into its original building blocks, which can be made into new material of full quality, though the process uses a great deal of energy. Deposit schemes, in which customers get money back for returning bottles, achieve return rates above ninety per cent in countries such as Germany and Norway. Most experts stress, however, that the priority must be to use less plastic in the first place.
 @V
-waterproof = водонепроницаемый
-estimate = оценивать
-substance = вещество
-sort = сортировать
-batch = партия
-decline = снижаться
-divert = перенаправлять
-deposit = залог
+waterproof = blocking water completely
+estimate = calculate approximate amount
+substance = specific physical material
+sort = separate by material type
+batch = single batch processed together
+decline = turn down or decrease in quality
+divert = redirect away from landfill
+deposit = refundable fee paid on bottles
 @Q TFNG
 Most of the plastic ever produced has been recycled. | F
 Different types of plastic can be melted together without difficulty. | F

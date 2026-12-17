@@ -6,10 +6,10 @@ Cheap paper changed society once again. Daily newspapers selling for a penny, po
 
 In the 1970s, as computers entered offices, it was widely predicted that paper would soon be unnecessary. The opposite happened: with a printer on every desk, the consumption of office paper rose for the next thirty years, and has only recently begun to decline. Meanwhile the growth of online shopping has greatly increased the demand for cardboard packaging. Today well over half of the paper used in Europe is collected and recycled, although the fibres shorten each time and can be reused only a limited number of times.
 @V
-rags = тряпьё
-wasp = оса
-brittle = ломкий
-crumble = рассыпаться
+rags = old worn scraps of cloth
+wasp = stinging insect related to bees
+brittle = hard but easily broken or snapped
+crumble = break apart into tiny dry pieces
 @Q TFNG
 The idea of making paper from wood came from observing insects. | T
 Friedrich Keller was a scientist by profession. | F
@@ -26,10 +26,10 @@ For centuries the Chinese kept the method of making silk a closely guarded secre
 
 The journey was hard and often dangerous. The most feared section skirted the Taklamakan Desert in what is now western China, where travellers faced sandstorms, extremes of heat and cold, and stretches of several days without water. Caravans kept to the string of oases around its edge. Bandits were a constant threat, so merchants travelled in large groups and paid local rulers for protection.
 @V
-allies = союзники
-frontier = граница, рубеж
-cocoon = кокон
-bandit = разбойник
+allies = nations or groups giving mutual help
+frontier = outer border of a country
+cocoon = silky protective case spun by larvae
+bandit = armed robber attacking travellers
 @Q TFNG
 Zhang Qian was originally sent west in order to buy silk. | F
 The Romans understood how silk was produced. | F
@@ -46,10 +46,10 @@ Producing a page was a slow business by modern standards. A compositor picked th
 
 Not everyone welcomed the new art. Professional copyists saw their living disappear, and some scholars sneered at printed books as cheap and ugly; one Italian duke is said to have refused to allow a single one into his library. In 1492 a German abbot, Johannes Trithemius, wrote a pamphlet in praise of scribes, arguing that words written on parchment would last a thousand years while those printed on paper would soon perish. To make sure that his argument reached as many readers as possible, he had it printed.
 @V
-manuscript = рукопись
-compositor = наборщик
-sneer = насмехаться
-perish = погибать, исчезать
+manuscript = book or text written by hand
+compositor = worker arranging metal type for printing
+sneer = speak or smile with mocking contempt
+perish = decay or disappear completely
 @Q TFNG
 Gutenberg wanted his Bible to look different from handwritten books. | F
 All copies of the Gutenberg Bible were printed on parchment. | F
@@ -66,10 +66,10 @@ The pyramid was intended to protect the king's body for ever, but in this it fai
 
 The building has not yet given up all its secrets. In 2017 an international team used detectors that register muons, particles from space which pass through stone, to make a kind of X-ray of the structure. They reported a previously unknown empty space at least thirty metres long above the main internal gallery. Its purpose is unknown, and since there is no passage leading to it, nobody has yet been able to look inside.
 @V
-casing = облицовка
-coffin = гроб, саркофаг
-pit = яма
-detector = детектор
+casing = protective outer layer covering a structure
+coffin = stone or wooden box for burial
+pit = deep hole dug in the ground
+detector = device designed to sense hidden things
 @Q MATCH
 a discovery made with modern scientific equipment | G
 a description of how the pyramid's appearance has changed | E
@@ -87,10 +87,10 @@ In the nineteenth century the first tea of each new season fetched the highest p
 
 Even the tea bag has a story. Around 1908 a New York merchant, Thomas Sullivan, began sending samples of tea to customers in small silk bags instead of expensive tins. He intended them to empty the leaves into a pot, but some simply lowered the whole bag into hot water and then asked for more of the same. Britain resisted the innovation for decades; today, however, the great majority of the tea drunk there comes in bags.
 @V
-chest = ящик, сундук
-spark = искра, толчок
-fetch = приносить (цену)
-innovation = новшество
+chest = large strong wooden storage box
+spark = small event triggering major change
+fetch = sell for a particular price
+innovation = new idea, method, or invention
 @Q TFNG
 The Boston protesters objected to being taxed without having representatives in parliament. | T
 The two leading clippers in the 1866 race arrived several days apart. | F
@@ -107,10 +107,10 @@ Greater precision still came from the atom. The first reliable atomic clock, bui
 
 This precision has created a curious problem. The Earth does not turn at a perfectly constant speed, so time measured by atoms and time measured by the Sun slowly drift apart. Since 1972 an extra 'leap second' has occasionally been added to keep them together, twenty-seven so far. Because these adjustments can upset computer systems, international authorities voted in 2022 to stop making them by 2035.
 @V
-quartz = кварц
-vibrate = вибрировать, колебаться
-precision = точность
-adjustment = корректировка, поправка
+quartz = hard crystal used in accurate clocks
+vibrate = move rapidly back and forth
+precision = high level of exactness and accuracy
+adjustment = small change made to stay accurate
 @Q TFNG
 The first quartz clocks were small enough to be worn on the wrist. | F
 The Swiss watch industry suffered because of quartz watches. | T
@@ -127,10 +127,10 @@ Roads brought problems that sound surprisingly modern. By the first century BC t
 
 Travellers planned their journeys with the help of written lists that named each stopping place and the distance to the next. A remarkable picture of the whole network survives in the so-called Peutinger Table, a medieval copy of a Roman map drawn on a strip of parchment nearly seven metres long but only thirty-four centimetres high. Shapes are wildly distorted, since the mapmaker cared only about the order of towns along each road, much as a modern diagram of an underground railway ignores true distances.
 @V
-plot = намечать, прокладывать (линию)
-pedestrian = пешеход
-rumble = грохот
-distorted = искажённый
+plot = mark out a route or line
+pedestrian = person travelling on foot
+rumble = deep continuous rolling sound
+distorted = twisted out of true shape
 @Q MATCH
 a comparison with a present-day transport map | F
 a restriction on traffic in the capital | E
@@ -148,10 +148,10 @@ Maps have always been instruments of power as well as of knowledge. Portuguese a
 
 Maps can also preserve mistakes. In 1798 an English mapmaker drew a great range of mountains, the Mountains of Kong, running across West Africa, on the strength of a single explorer's report. Other publishers copied it, and the range went on appearing in atlases for almost a century, until a French officer travelled through the region and found that it did not exist. Some modern publishers add small errors on purpose, such as an invented street, so that they can prove it when a rival copies their work.
 @V
-survey = съёмка местности
-chart = морская карта
-border = граница
-rival = конкурент, соперник
+survey = careful measurement and mapping of land
+chart = detailed sea or navigation map
+border = official dividing line between countries
+rival = person or company competing against another
 @Q TFNG
 The French national survey was completed within a few years. | F
 All the borders drawn at the Berlin conference have since been changed. | F
@@ -168,10 +168,10 @@ The most famous salt mine in the world is at Wieliczka in southern Poland, where
 
 The importance of salt has left its mark on language and custom. One of the oldest roads leading into Rome was the Via Salaria, the Salt Road, along which the mineral was carried from the coast. The words 'salad', 'sauce' and 'sausage' all go back to the Latin word for salt, since each originally meant something salted. In many countries spilling salt is still thought to bring bad luck, a belief reflected in Leonardo da Vinci's painting of the Last Supper, in which Judas has knocked over the salt.
 @V
-firewood = дрова
-chapel = часовня
-custom = обычай
-spilling (spill) = просыпать, проливать
+firewood = wood cut to burn as fuel
+chapel = small room or building for prayer
+custom = traditional social habit or practice
+spilling (spill) = accidentally letting a substance fall
 @Q TFNG
 Boiling salty water required large amounts of wood. | T
 Mining at Wieliczka came to an end in the thirteenth century. | F
@@ -188,10 +188,10 @@ Among the greatest feats of lighthouse building was the tower on the Bell Rock, 
 
 Duty on such rocks demanded strong nerves. In 1801 one of the two keepers of the Smalls lighthouse, off the coast of Wales, died during a long storm. His companion, fearing that he would be accused of murder if the body disappeared, kept it lashed to the outside of the tower for weeks until a relief boat could land. He is said never to have recovered from the experience. From then on, British rock lighthouses were always manned by three keepers.
 @V
-reef = риф
-feat = подвиг, достижение
-descendant = потомок
-accuse = обвинять
+reef = ridge of rock near sea surface
+feat = remarkable act of skill or courage
+descendant = person coming from an earlier ancestor
+accuse = blame someone for committing a crime
 @Q TFNG
 Every lighthouse showed the same pattern of light. | F
 Work on the Bell Rock was possible for only part of each day. | T

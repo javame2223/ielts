@@ -1,4 +1,4 @@
-const CACHE = 'ielts-pack-795da50f93';
+const CACHE = 'ielts-pack-9faf67903a';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

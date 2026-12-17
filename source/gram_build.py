@@ -2,13 +2,13 @@
 import glob, html, os, re
 
 E = html.escape
-STAGES = {1: "Этап 1 — база", 2: "Этап 2 — основные конструкции", 3: "Этап 3 — средний уровень", 4: "Этап 4 — продвинутый уровень"}
+STAGES = {1: "Stage 1 — Foundations", 2: "Stage 2 — Core Structures", 3: "Stage 3 — Intermediate", 4: "Stage 4 — Advanced"}
 GI = {
-    "MCQ": "Выбери правильный вариант.",
-    "GAP": "Впиши правильную форму или слово. Подсказка — в скобках.",
-    "TR": "Перепиши предложение так, чтобы смысл не изменился. Впиши только недостающую часть.",
-    "ERR": "Найди ошибку: выбери букву части, в которой она есть.",
-    "CI": "Предложение правильное (C) или с ошибкой (I)?",
+    "MCQ": "Choose the correct option.",
+    "GAP": "Complete the gap with the correct word or form. See hints in brackets.",
+    "TR": "Rewrite the sentence keeping the same meaning. Type only the missing part.",
+    "ERR": "Find the error: choose the letter of the underlined part that contains a mistake.",
+    "CI": "Is the sentence correct (C) or incorrect (I)?",
 }
 
 
@@ -69,7 +69,7 @@ def gq(kind, items, errors, where):
             letters = [o[0] for o in opts]
             if len(opts) < 2 or ans not in letters or any(len(o) < 3 or o[1] != " " for o in opts):
                 errors.append(f"{where}: bad MCQ: {it[:70]}")
-            sel = f"<select aria-label='Вопрос {n}'><option value=''>—</option>" + "".join(f"<option>{l}</option>" for l in letters) + "</select>"
+            sel = f"<select aria-label='Question {n}'><option value=''>—</option>" + "".join(f"<option>{l}</option>" for l in letters) + "</select>"
             shown = next((o for o in opts if o[0] == ans), ans)
             q = f"{inline(body)} {sel}<ul class='opts'>" + "".join(f"<li>{inline(o)}</li>" for o in opts) + "</ul>"
         elif kind in ("ERR", "CI"):
@@ -78,7 +78,7 @@ def gq(kind, items, errors, where):
                 errors.append(f"{where}: bad {kind} answer: {it[:70]}")
             if kind == "ERR" and not all(f"({l})" in body for l in "ABCD"):
                 errors.append(f"{where}: ERR needs (A)-(D): {it[:70]}")
-            sel = f"<select aria-label='Вопрос {n}'><option value=''>—</option>" + "".join(f"<option>{l}</option>" for l in letters) + "</select>"
+            sel = f"<select aria-label='Question {n}'><option value=''>—</option>" + "".join(f"<option>{l}</option>" for l in letters) + "</select>"
             b = inline(body)
             if kind == "ERR":
                 b = re.sub(r"\(([ABCD])\)", r"<sup class='el'>\1</sup>", b)
@@ -89,7 +89,7 @@ def gq(kind, items, errors, where):
             if "____" not in body:
                 errors.append(f"{where}: gap marker missing: {it[:70]}")
             cls = " class='wide'" if kind == "TR" else ""
-            q = inline(body).replace("____", f"<input type='text' autocomplete='off' spellcheck='false' aria-label='Вопрос {n}'{cls}>", 1)
+            q = inline(body).replace("____", f"<input type='text' autocomplete='off' spellcheck='false' aria-label='Question {n}'{cls}>", 1)
             shown = ans.split("/")[0]
         else:
             errors.append(f"{where}: unknown kind {kind}"); continue
@@ -100,8 +100,8 @@ def gq(kind, items, errors, where):
     return out
 
 
-BTNS = ("<div class='btns'><button class='chk'>Проверить</button><button class='shw'>Показать ответы</button>"
-        "<button class='rst'>Сбросить</button><span class='score'></span></div>")
+BTNS = ("<div class='btns'><button class='chk'>Check</button><button class='shw'>Show answers</button>"
+        "<button class='rst'>Reset</button><span class='score'></span></div>")
 
 
 def parse(path, errors):
@@ -163,11 +163,11 @@ def build_grammar(errors):
                 parts.append((f"<h4>{E(b['title'])}</h4>" if b["title"] else "") + g); n += c
             if n != 100:
                 errors.append(f"{name}: stage test has {n} questions, expected 100")
-            body = renumber(unit(f"gs{st}", f"Итоговый тест: {STAGES[st]}", "", parts))
+            body = renumber(unit(f"gs{st}", f"Final Test: {STAGES[st]}", "", parts))
             intro = "".join(f"<p>{inline(x)}</p>" for x in sec.get("INTRO", []))
-            tests.append(dict(k=f"gs{st}", st=st, n=n, title=f"Итоговый тест этапа {st}", html=(
-                f"<article class='gtopic' id='gs{st}' hidden data-st='{st}'><div class='ghead'><a class='btn' href='#grammar'>← Все темы</a>"
-                f"<p class='eyebrow'>{E(STAGES[st])} · 100 вопросов</p><h1 class='vh1'>Итоговый тест этапа {st}</h1>{intro}</div>{body}</article>"), text=""))
+            tests.append(dict(k=f"gs{st}", st=st, n=n, title=f"Stage {st} Final Test", html=(
+                f"<article class='gtopic' id='gs{st}' hidden data-st='{st}'><div class='ghead'><a class='btn' href='#grammar'>← All topics</a>"
+                f"<p class='eyebrow'>{E(STAGES[st])} · 100 questions</p><h1 class='vh1'>Stage {st} Final Test</h1>{intro}</div>{body}</article>"), text=""))
             continue
         num, title, st, desc = int(meta[0]), meta[1], int(meta[2]), (meta[3] if len(meta) > 3 else "")
         k = f"g{num}"
@@ -179,21 +179,21 @@ def build_grammar(errors):
                 tparts.append((f"<h4>{E(b['title'])}</h4>" if b["title"] else "") + g); nt += c
             else:
                 pi += 1; np += c
-                prac.append(unit(f"{k}-p{pi}", f"Практика {pi}. {b['title']}", "", [g]))
+                prac.append(unit(f"{k}-p{pi}", f"Practice {pi}. {b['title']}", "", [g]))
         if not tparts:
             errors.append(f"{name}: no topic test")
-        plan = "".join(f"<li>{inline(re.sub(r'Практика 1–\d+', f'Практика 1–{pi}', x.lstrip('0123456789. ')))}</li>" for x in sec.get("PLAN", []))
+        plan = "".join(f"<li>{inline(re.sub(r'Practice 1–\d+', f'Practice 1–{pi}', x.lstrip('0123456789. ')))}</li>" for x in sec.get("PLAN", []))
         theory = theory_html(sec.get("THEORY", []))
         use = theory_html(sec.get("USE", [])) if sec.get("USE") else ""
-        testu = renumber(unit(f"{k}-t", f"Тест по теме: {title}", f"{nt} вопросов. Тема освоена, если результат 85% и выше.", tparts, True))
+        testu = renumber(unit(f"{k}-t", f"Topic test: {title}", f"{nt} questions. Topic is mastered at 85% or higher.", tparts, True))
         html_ = (f"<article class='gtopic' id='{k}' hidden data-st='{st}' data-n='{num}' data-title=\"{E(title)}\">"
-                 f"<div class='ghead'><a class='btn' href='#grammar'>← Все темы</a><p class='eyebrow'>{E(STAGES[st])} · тема {num}</p>"
+                 f"<div class='ghead'><a class='btn' href='#grammar'>← All topics</a><p class='eyebrow'>{E(STAGES[st])} · topic {num}</p>"
                  f"<h1 class='vh1'>{num}. {E(title)}</h1>" + (f"<p class='lead'>{inline(desc)}</p>" if desc else "") +
                  f"<div class='gnav'></div></div>"
-                 f"<div class='card'><h3>План урока</h3>" + (f"<p><b>Цель:</b> {inline(' '.join(sec.get('GOAL', [])))}</p>" if sec.get("GOAL") else "") +
-                 f"<ol class='ql'>{plan}</ol><p class='src'>Практика: {np} заданий в {pi} блоках · тест: {nt} вопросов</p></div>"
-                 f"<div class='card gth'><h3>Теория</h3>{theory}</div>"
-                 + (f"<div class='card gth'><h3>Как это использовать на IELTS</h3>{use}</div>" if use else "")
+                 f"<div class='card'><h3>Lesson Plan</h3>" + (f"<p><b>Goal:</b> {inline(' '.join(sec.get('GOAL', [])))}</p>" if sec.get("GOAL") else "") +
+                 f"<ol class='ql'>{plan}</ol><p class='src'>Practice: {np} items in {pi} blocks · test: {nt} questions</p></div>"
+                 f"<div class='card gth'><h3>Theory</h3>{theory}</div>"
+                 + (f"<div class='card gth'><h3>How to Use This in IELTS</h3>{use}</div>" if use else "")
                  + "".join(prac) + testu + "</article>")
         text = " ".join(sec.get("THEORY", []))
         topics.append(dict(k=k, n=num, st=st, title=title, desc=desc, np=np, nt=nt, pi=pi, html=html_, text=re.sub(r"[*#>|]", " ", text)[:4000]))
