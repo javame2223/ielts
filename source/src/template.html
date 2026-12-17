@@ -1,21 +1,25 @@
 <title>IELTS Skills Pack</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
 /* Layout: sticky app bar (tabs, search, overall progress) over hash-routed views; wide 1360px shell; reading units split text|questions like the computer-delivered exam. */
-:root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#162033;--mute:#5a6880;--line:#d8dfe9;--soft:#e9eff7;
+:root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#162033;--mute:#475569;--line:#d8dfe9;--soft:#e9eff7;
 --acc:#2348a6;--on-acc:#ffffff;--word:#0b6e66;--mark:#b4530a;--ok:#177245;--warn:#9a5a00;--bad:#b3322a;
 --ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--read:"Source Serif 4",Georgia,"Times New Roman",serif;
 --top:58px;--ub:56px}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f141c;--card:#171e29;--ink:#e8edf5;--mute:#9fb0c7;--line:#2b3648;--soft:#1f2a3a;
+--acc:#7ca7ff;--on-acc:#0d1422;--word:#5fd0c3;--mark:#f0a860;--ok:#62d39b;--warn:#f0b45a;--bad:#ff8f86}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:calc(var(--top) + 16px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);min-height:100dvh;display:flex;flex-direction:column}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--card)}
 a{color:var(--acc)}
+input,select,textarea{color:var(--ink);background:var(--card)}
+::placeholder{color:var(--mute);opacity:.85}
 .wrap{max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3,h4{text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:30px;line-height:1.15;margin:22px 0 6px}
+h1,h2,h3,h4,.vh1{text-wrap:balance;letter-spacing:-.01em}
+h1,.vh1{font-size:30px;line-height:1.15;margin:22px 0 6px;font-weight:800}
+.vh1.u-ttl{font-size:16.5px;line-height:1.25;margin:0;font-weight:700}
 h2{font-size:22px;margin:30px 0 10px}
 h3{font-size:19px;margin:0 0 10px;line-height:1.3}
 h4{font-size:16px;margin:22px 0 6px}
@@ -24,30 +28,46 @@ button{font:600 14px var(--ui);padding:7px 14px;border-radius:8px;border:1px sol
 button:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
 .btn{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--ui);padding:8px 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;white-space:nowrap}
 .btn.pri,button.chk,button.play{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
-.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.btn[aria-disabled="true"],button:disabled{opacity:.45;pointer-events:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* app bar */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding-block:8px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
-.brand i{height:30px;padding:0 7px;border-radius:8px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font:800 12px var(--ui);font-style:normal;letter-spacing:.02em}
+.top .wrap{display:flex;align-items:center;gap:8px 10px;flex-wrap:nowrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16.5px;color:var(--ink);text-decoration:none;white-space:nowrap;flex:none}
+.brand i{height:28px;padding:0 7px;border-radius:8px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font:800 11.5px var(--ui);font-style:normal;letter-spacing:.02em}
 .tabs{display:flex;gap:2px;overflow-x:auto;flex:1 1 auto;min-width:0;scrollbar-width:none}
-.tabs a{padding:7px 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
+.tabs a{padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;white-space:nowrap}
 .tabs a:hover{background:var(--soft)}
 .tabs a.on{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
-.search{flex:0 1 300px;min-width:150px}
-.search input{width:100%;font:15px var(--ui);padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
-.ov{display:flex;align-items:center;gap:8px;font:700 13px var(--ui);color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.search{flex:0 1 200px;min-width:130px}
+.search input{width:100%;font:14.5px var(--ui);padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.top-r{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.iconbtn{height:34px;min-width:34px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:9px;font-size:14px;line-height:1}
+.iconbtn[aria-expanded="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc)}
+.mob-only{display:none}
+.ov{display:flex;align-items:center;gap:7px;font:700 13px var(--ui);color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;min-width:60px}
 .bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:inherit;transition:width .3s}
-.ov .bar{width:90px}
-@media(max-width:860px){.tabs{order:3;flex-basis:100%}.search{order:2;flex:1 1 150px}.ov .bar{display:none}}
+.ov .bar{width:64px}
+@media(max-width:1040px){
+ .top .wrap{flex-wrap:wrap}
+ .mob-only{display:inline-flex}
+ .ov .bar{display:none}
+ .search{display:none;order:2;flex:1 1 100%;max-width:none}
+ .search.open{display:block}
+ .tabs{display:none;order:3;flex-basis:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-top:4px;overflow:visible}
+ .tabs.open{display:grid}
+ .tabs a{text-align:center;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+ .tabs a.on{border-color:var(--acc)}
+}
+@media(max-width:460px){#menuCur{display:none}.brand{font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 
-main{padding-bottom:56px}
-.view{padding-top:6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+main{flex:1 0 auto;padding-bottom:56px}
+.view{padding-top:6px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0;max-width:100%}
 .stack>*+*{margin-top:16px}
 
 /* chips & status */
@@ -91,7 +111,7 @@ main{padding-bottom:56px}
 .lvmodes button span{font-size:13px;color:var(--mute);font-weight:400}
 .lvmodes button[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
 .lvopts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0 4px;font-size:14.5px}
-.lvopts select{max-width:320px}
+.lvopts select{max-width:100%;text-overflow:ellipsis}
 .lvstage{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center}
 .lvav{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--on-acc);font:800 26px var(--ui);transition:box-shadow .2s}
 .lvav.talk{animation:lvpulse 1.1s ease-in-out infinite}
@@ -249,10 +269,25 @@ sup.el{font:700 11px var(--ui);color:var(--acc);margin:0 2px 0 4px}
 .doc .unit.wex h4{margin:0 0 6px;font-size:17px}
 .doc .unit.wex>p{margin:4px 0;color:var(--mute);font-size:14.5px}
 .doc .unit.wex .qs{margin-top:8px}
-button.done{font-size:13px;padding:5px 11px;margin:8px 0 2px;display:inline-flex;align-items:center;gap:6px}
+button.done{font-size:13px;padding:5px 11px;display:inline-flex;align-items:center;gap:6px}
 button.done.on{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
-ol.ql li>button.done{display:flex}
-details.model{margin-top:8px}
+.wacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+button.wopen{font-size:13px;padding:5px 11px}
+button.wopen.has{border-color:var(--acc);color:var(--acc)}
+.wwork{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0 12px}
+.whead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13.5px}
+.whead .wt-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wcnt{font:700 13px var(--ui);padding:3px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.wcnt.ok{color:var(--ok);border-color:var(--ok)}
+.wtimer{font-variant-numeric:tabular-nums;font-weight:700;padding:4px 10px;font-size:13px}
+.wtimer.run{border-color:var(--acc);color:var(--acc)}.wtimer.over{border-color:var(--bad);color:var(--bad)}
+.wwork textarea{width:100%;min-height:190px;resize:vertical;font:15.5px/1.6 var(--read);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.wcheck{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:13px;color:var(--mute)}
+.wcheck label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.spwork{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 6px}
+.spwork textarea{width:100%;min-height:76px;resize:vertical;font:14.5px/1.5 var(--ui);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:8px}
+.note{min-width:0;max-width:100%}
+details.model{margin-top:8px;min-width:0;max-width:100%}
 details.model.p1{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--card)}
 details.model.p1 summary{font-weight:400}
 details.model.p1 summary .t{font-weight:700}
@@ -275,14 +310,15 @@ ol.flow.cycle>li:last-child::after{content:'\21BA  back to stage 1';position:sta
 @media(max-width:560px){ol.flow{flex-direction:column;gap:24px}ol.flow>li{max-width:none}
 ol.flow>li:not(:last-child)::after{content:'\2193';right:auto;left:50%;top:auto;bottom:-25px;transform:translateX(-50%)}}
 .maps{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
-.maps canvas{flex:1 1 300px;max-width:470px;width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.maps canvas{flex:1 1 280px;max-width:470px;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 ol.ql li details.model{font-size:15.5px}
 ol.p3 li{margin:8px 0}ol.p3 p{margin:4px 0 0}
 table{border-collapse:collapse;margin:10px 0;font-size:14.5px;width:100%}
 th,td{border:1px solid var(--line);padding:5px 9px;text-align:left}
 th{background:var(--soft)}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.tw{overflow-x:auto}
+.tw{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart{display:block;margin:8px 0;max-width:100%;height:auto}
 .task{background:var(--soft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-family:var(--read);font-size:17px}
 .src{font-size:13px;color:var(--mute)}
 ol.ql li,ul.ql li{margin:6px 0}
@@ -290,7 +326,6 @@ ol.ql li,ul.ql li{margin:6px 0}
 .cue.isdone{border-left-color:var(--ok)}
 .cue b.new{font:700 11px var(--ui);color:var(--on-acc);background:var(--acc);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;letter-spacing:.04em}
 .cue ul{margin:4px 0}
-.chart{margin:8px 0;max-width:100%}
 .flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}}
@@ -305,22 +340,34 @@ ol.ql li,ul.ql li{margin:6px 0}
 .hit mark{background:color-mix(in srgb,var(--warn) 30%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14.5px;z-index:40;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.ftr{border-top:1px solid var(--line);background:var(--card);padding:18px 0 calc(18px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--mute)}
+.ftr .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.ftr nav{display:flex;flex-wrap:wrap;gap:8px 14px}
+.ftr nav a{color:var(--mute);text-decoration:none}.ftr nav a:hover{color:var(--acc)}
+.data-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.data-bar .acts{margin-top:0}
+.btn-danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
 @media(max-width:700px){.ubar{position:static;margin-bottom:12px}.ubar .ttl{flex-basis:100%}.ubar .btn,#uTimer{padding:5px 10px;font-size:13px}#uTimer{min-width:0}
  .player{top:calc(env(safe-area-inset-top,0px) + var(--top))}}
-@media(max-width:600px){.q input{width:130px}.vocab ul{columns:1}h1{font-size:25px}.card,.pane,.unit.listen{padding:14px}.text,details.model p{font-size:16.5px}.statrow b{font-size:19px}}
+@media(max-width:600px){.q input{width:130px}.vocab ul{columns:1}h1,.vh1{font-size:25px}.vh1.u-ttl{font-size:16px}.card,.pane,.unit.listen{padding:14px}.text,details.model p{font-size:16.5px}.statrow b{font-size:19px}}
 </style>
 <!--BODY-->
 <header class="top" id="top"><div class="wrap">
 <a class="brand" href="#home"><i>IELTS</i>Skills Pack</a>
-<nav class="tabs" aria-label="Разделы"><a href="#home" data-tab="home">Главная</a><a href="#reading" data-tab="reading">Reading</a><a href="#listening" data-tab="listening">Listening</a><a href="#writing" data-tab="writing">Writing</a><a href="#speaking" data-tab="speaking">Speaking</a><a href="#live" data-tab="live">Live Speaking</a><a href="#grammar" data-tab="grammar">Grammar</a><a href="#words" data-tab="words">Слова</a></nav>
-<div class="search"><input id="q" type="search" placeholder="Поиск по словам, темам, вопросам" autocomplete="off" aria-label="Поиск по всем материалам"></div>
-<div class="ov" title="Общий прогресс"><span class="bar"><i id="ovBar"></i></span><span id="ovPct">0%</span></div>
+<nav class="tabs" id="navTabs" aria-label="Разделы"><a href="#home" data-tab="home">Главная</a><a href="#reading" data-tab="reading">Reading</a><a href="#listening" data-tab="listening">Listening</a><a href="#writing" data-tab="writing">Writing</a><a href="#speaking" data-tab="speaking">Speaking</a><a href="#live" data-tab="live">Live Speaking</a><a href="#grammar" data-tab="grammar">Grammar</a><a href="#words" data-tab="words">Слова</a></nav>
+<div class="search" id="searchWrap"><input id="q" type="search" placeholder="Поиск по словам, темам…" autocomplete="off" aria-label="Поиск по всем материалам"></div>
+<div class="top-r">
+ <div class="ov" title="Общий прогресс"><span class="bar"><i id="ovBar"></i></span><span id="ovPct">0%</span></div>
+ <button type="button" class="iconbtn" id="themeBtn" aria-label="Переключить тёмную тему" title="Тёмная тема">🌙</button>
+ <button type="button" class="iconbtn mob-only" id="searchToggle" aria-label="Поиск" aria-expanded="false" aria-controls="searchWrap">🔍</button>
+ <button type="button" class="iconbtn mob-only" id="menuToggle" aria-label="Меню разделов" aria-expanded="false" aria-controls="navTabs">☰ <span id="menuCur">Разделы</span></button>
+</div>
 </div></header>
 
 <main>
 <section class="view wrap" id="v-home">
-<h1>Привет! Готов заниматься?</h1>
-<p class="lead">Reading — {{NR}} текстов ({{NQ}} вопросов) · Listening — {{NL}} аудиозаписей · Writing и Speaking — актуальные вопросы 2026 с образцами ответов · Live Speaking — экзамен с голосовым экзаменатором · Grammar — 27 тем · тренажёр слов.</p>
+<h1 class="vh1">Привет! Готов заниматься?</h1>
+<p class="lead">Reading — {{NR}} текстов ({{NQ}} вопросов) · Listening — {{NL}} аудиозаписей · Writing и Speaking — актуальные вопросы 2026 с образцами ответов · Live Speaking — экзамен с голосовым экзаменатором · Grammar — {{NG}} тем · тренажёр слов.</p>
 <div class="hgrid">
  <div class="card cont" id="hCont"></div>
  <div class="card stats" id="hStats"></div>
@@ -330,29 +377,36 @@ ol.ql li,ul.ql li{margin:6px 0}
  <div class="card skill" id="hs-speaking"></div>
  <div class="card skill" id="hs-grammar"></div></div>
  <div class="card full plan" id="hPlan"></div>
- <div class="card recent"><p class="eyebrow">Последние результаты</p><ul class="rlist" id="hRecent"></ul></div>
+ <div class="card recent"><p class="eyebrow">Последние результаты</p><div id="hRecent"></div></div>
  <div class="card cal"><p class="eyebrow">Занятия за 4 недели</p><div id="hCal"></div></div>
+ <div class="card full data-bar" id="hData">
+  <div><p class="eyebrow">Резервная копия прогресса</p><span class="src" id="sync">Прогресс сохраняется в этом браузере.</span></div>
+  <div class="acts">
+   <button type="button" id="expBtn">⬇ Экспорт (.json)</button>
+   <label class="btn" style="cursor:pointer">⬆ Импорт (.json)<input type="file" id="impFile" accept=".json,application/json" hidden></label>
+   <button type="button" class="btn-danger" id="rstAllBtn">Сбросить прогресс</button>
+  </div>
+ </div>
  <details class="card full"><summary><b>Как пользоваться сайтом</b></summary>
  <ul class="ql">
  <li><b>Reading.</b> Открой текст: слева текст и новые слова, справа вопросы. Включи таймер на 20 минут, ответь на вопросы и нажми «Проверить». Верные ответы подсветятся зелёным, ошибки красным с правильным вариантом.</li>
  <li><b>Listening.</b> Включи запись и отвечай по ходу. На экзамене запись звучит один раз, поэтому не останавливай её. Транскрипт открывай только после проверки.</li>
- <li><b>Writing и Speaking.</b> Сначала напиши или проговори ответ сам, потом открой образец и разбор. После задания нажми «Отметить как сделано».</li>
+ <li><b>Writing и Speaking.</b> Нажми «Написать ответ» в Writing (есть таймер и счётчик слов) или проговори ответ с таймером в Speaking, затем сравни с образцом и отметь задание.</li>
  <li><b>Поиск</b> сверху ищет по всем текстам, новым словам, вопросам и карточкам.</li>
- <li><b>Прогресс сохраняется сам:</b> ответы, баллы и отметки. Можно закрыть сайт и продолжить с того же места.</li>
+ <li><b>Прогресс сохраняется сам:</b> ответы, баллы, черновики и отметки. Сделай экспорт в JSON, если переходишь на другое устройство.</li>
  <li>Тексты и записи составлены специально для этого набора в формате IELTS. Они короче экзаменационных: на экзамене текст Reading — 700–900 слов и 13–14 вопросов, секция Listening — 5–7 минут.</li>
  </ul></details>
 </div>
-<p class="sync" id="sync"></p>
 </section>
 
 <section class="view wrap" id="v-reading" hidden>
-<div class="lhead"><div><h1>Reading</h1><p class="lead">{{NR}} текстов, по 13 вопросов: True / False / Not Given, Yes / No / Not Given, multiple choice, completion, short answers, matching information и headings.</p></div><div class="stats-mini" id="rMini"></div></div>
+<div class="lhead"><div><h1 class="vh1">Reading</h1><p class="lead">{{NR}} текстов, по 13 вопросов: True / False / Not Given, Yes / No / Not Given, multiple choice, completion, short answers, matching information и headings.</p></div><div class="stats-mini" id="rMini"></div></div>
 <div class="filters" id="rFilters"></div>
 <div class="grid" id="rList"></div>
 </section>
 
 <section class="view wrap" id="v-listening" hidden>
-<div class="lhead"><div><h1>Listening</h1><p class="lead">{{NL}} записей по 10 вопросов. Section 1 — бытовой диалог, Section 2 — монолог на бытовую тему, Section 3 — учебное обсуждение, Section 4 — лекция. Голоса британские и американские, мужские и женские.{{AUDIONOTE}}</p></div><div id="lMini"></div></div>
+<div class="lhead"><div><h1 class="vh1">Listening</h1><p class="lead">{{NL}} записей по 10 вопросов. Section 1 — бытовой диалог, Section 2 — монолог на бытовую тему, Section 3 — учебное обсуждение, Section 4 — лекция. Голоса британские и американские, мужские и женские.{{AUDIONOTE}}</p></div><div id="lMini"></div></div>
 <div class="filters" id="lFilters"></div>
 <div id="lList"></div>
 <div class="card" style="margin-top:24px">
@@ -383,23 +437,19 @@ ol.ql li,ul.ql li{margin:6px 0}
 </section>
 
 <section class="view wrap" id="v-writing" hidden>
-<h1>Writing</h1>
+<h1 class="vh1">Writing</h1>
 <div class="doclay"><details class="side" open><summary>Содержание</summary><div class="prog" id="wProg"></div><nav id="wToc"></nav></details>
-<div class="doc" id="wDoc">
-{{WRITING}}
-</div></div>
+<div class="doc" id="wDoc"><p class="lead">Загружаю задания Writing…</p></div></div>
 </section>
 
 <section class="view wrap" id="v-speaking" hidden>
-<h1>Speaking</h1>
+<h1 class="vh1">Speaking</h1>
 <div class="doclay"><details class="side" open><summary>Содержание</summary><div class="prog" id="sProg"></div><nav id="sToc"></nav></details>
-<div class="doc" id="sDoc">
-{{SPEAKING}}
-</div></div>
+<div class="doc" id="sDoc"><p class="lead">Загружаю карточки Speaking…</p></div></div>
 </section>
 
 <section class="view wrap" id="v-live" hidden>
-<div class="lhead"><div><h1>Live Speaking</h1><p class="lead">Экзамен по Speaking с виртуальным экзаменатором Emma. Она говорит голосом, ты отвечаешь в микрофон, а сайт сам понимает, когда ты закончил, и задаёт следующий вопрос. Порядок как на настоящем IELTS: знакомство, Part 1, карточка Part 2 с минутой на подготовку, Part 3.</p></div></div>
+<div class="lhead"><div><h1 class="vh1">Live Speaking</h1><p class="lead">Экзамен по Speaking с виртуальным экзаменатором Emma. Она говорит голосом, ты отвечаешь в микрофон, а сайт сам понимает, когда ты закончил, и задаёт следующий вопрос. Порядок как на настоящем IELTS: знакомство, Part 1, карточка Part 2 с минутой на подготовку, Part 3.</p></div></div>
 <div id="lvSetup">
  <div class="card">
   <h3>Что тренируем</h3>
@@ -415,7 +465,7 @@ ol.ql li,ul.ql li{margin:6px 0}
    <label><input type="checkbox" id="lvSubs" checked> Показывать текст вопросов</label>
    <label><input type="checkbox" id="lvStrict"> Строгий режим (как на экзамене: без комментариев)</label>
    <label><input type="checkbox" id="lvType"> Отвечать текстом (без микрофона)</label>
-   <label>Распознавание: <select id="lvLang"><option value="en-US">английский, США (точнее для большинства акцентов)</option><option value="en-GB">английский, Великобритания</option></select></label>
+   <label>Распознавание: <select id="lvLang"><option value="en-US">en-US (США — рекомендуется)</option><option value="en-GB">en-GB (Великобритания)</option></select></label>
    <label><input type="checkbox" id="lvRec"> Записывать голос (на телефоне может мешать распознаванию)</label>
   </div>
   <div class="acts"><button type="button" class="btn pri" id="lvStart">Начать экзамен</button></div>
@@ -451,10 +501,9 @@ ol.ql li,ul.ql li{margin:6px 0}
 </div>
 <div id="lvResult" hidden></div>
 </section>
-<script type="application/json" id="ldata">{{LDATA}}</script>
 
 <section class="view wrap" id="v-words" hidden>
-<div class="lhead"><div><h1>Тренажёр слов</h1><p class="lead">Карточки из новых слов всех текстов Reading и полезных выражений из образцов Writing. Каждое слово показано в предложении из текста. Слова, которые ты не вспомнил, возвращаются чаще, а выученные — всё реже: через 1, 3, 7, 14, 30 и 60 дней.</p></div><div class="stats-mini" id="vMini"></div></div>
+<div class="lhead"><div><h1 class="vh1">Тренажёр слов</h1><p class="lead">Карточки из новых слов всех текстов Reading и полезных выражений из образцов Writing. Каждое слово показано в предложении из текста. Слова, которые ты не вспомнил, возвращаются чаще, а выученные — всё реже: через 1, 3, 7, 14, 30 и 60 дней.</p></div><div class="stats-mini" id="vMini"></div></div>
 <div id="vHome">
  <div class="card">
   <h3>Колода</h3>
@@ -480,20 +529,16 @@ ol.ql li,ul.ql li{margin:6px 0}
 </div>
 <div id="vDone" hidden></div>
 </section>
-<script type="application/json" id="vdata">{{VDATA}}</script>
 
 <section class="view wrap" id="v-grammar" hidden>
-<div class="lhead"><div><h1>Grammar</h1><p class="lead">{{NG}} тем в 4 этапах: план урока, теория с типичными ошибками, практика с автопроверкой и пояснениями, тест по каждой теме и итоговый тест на 100 вопросов после каждого этапа. Тема считается освоенной, когда тест сдан на 85% и выше.</p></div><div class="stats-mini" id="gMini"></div></div>
+<div class="lhead"><div><h1 class="vh1">Grammar</h1><p class="lead">{{NG}} тем в 4 этапах: план урока, теория с типичными ошибками, практика с автопроверкой и пояснениями, тест по каждой теме и итоговый тест на 100 вопросов после каждого этапа. Тема считается освоенной, когда тест сдан на 85% и выше.</p></div><div class="stats-mini" id="gMini"></div></div>
 <div id="gList"></div>
 </section>
 
-<section class="view wrap" id="v-gram" hidden>
-{{GRAMMAR}}
-</section>
-<script type="application/json" id="gdata">{{GDATA}}</script>
+<section class="view wrap" id="v-gram" hidden></section>
 
 <section class="view wrap" id="v-search" hidden>
-<h1>Поиск</h1>
+<h1 class="vh1">Поиск</h1>
 <p class="lead" id="sInfo">Введи слово или тему в поле поиска сверху: например, <i>volcano</i>, <i>drought</i>, <i>museum</i>, <i>describe a person</i>.</p>
 <div class="res" id="sRes"></div>
 </section>
@@ -501,32 +546,79 @@ ol.ql li,ul.ql li{margin:6px 0}
 <section class="view" id="v-unit" hidden>
 <div class="ubar" id="ubar"><div class="wrap">
  <a class="btn" id="uBack" href="#reading">← Все тексты</a>
- <div class="ttl"><b id="uTitle"></b><span id="uMeta"></span></div>
+ <div class="ttl"><h1 class="vh1 u-ttl" id="uTitle"></h1><span id="uMeta"></span></div>
  <div class="nav"><span id="uStatus"></span><button id="uTimer" type="button">Таймер 20:00</button><a class="btn" id="uPrev" href="#">← Назад</a><a class="btn" id="uNext" href="#">Дальше →</a></div>
 </div></div>
-<div class="wrap" id="units">
-{{READING}}
-{{LISTENING}}
-</div>
+<div class="wrap" id="units"></div>
 </section>
 </main>
+<footer class="ftr"><div class="wrap">
+ <span>IELTS Skills Pack · подготовка к IELTS</span>
+ <nav aria-label="Разделы в подвале"><a href="#home">Главная</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#live">Live Speaking</a><a href="#grammar">Grammar</a><a href="#words">Слова</a></nav>
+</div></footer>
+<script type="application/json" id="mdata">{{MDATA}}</script>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 (function(){
 'use strict';
+window.__CHUNKS=window.__CHUNKS||{};
+window.__IELTS_CHUNK=function(n,d){window.__CHUNKS[n]=d;};
+const chunkWait={};
+function loadChunk(name){
+  if(window.__CHUNKS[name])return Promise.resolve(window.__CHUNKS[name]);
+  if(chunkWait[name])return chunkWait[name];
+  return chunkWait[name]=new Promise((res,rej)=>{
+    const s=document.createElement('script');s.src='data/'+name+'.js';
+    s.onload=()=>{if(window.__CHUNKS[name])res(window.__CHUNKS[name]);else{delete chunkWait[name];rej(new Error('empty'));}};
+    s.onerror=()=>{delete chunkWait[name];rej(new Error('load'));};
+    document.head.appendChild(s);
+  });
+}
+
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CONTR=[[/\bwon't\b/g,'will not'],[/\bcan't\b/g,'cannot'],[/\bshan't\b/g,'shall not'],[/n't\b/g,' not'],[/'re\b/g,' are'],[/'ve\b/g,' have'],[/'ll\b/g,' will'],[/\bi'm\b/g,'i am'],[/\b(he|she|it|that|there|what|who)'s\b/g,'$1 is']];
 const norm=s=>{s=s.toLowerCase().replace(/[’‘`]/g,"'");CONTR.forEach(([a,b])=>{s=s.replace(a,b);});return s.replace(/\bcan not\b/g,'cannot').replace(/[.,;:!?'"%$£€]/g,'').replace(/\s+/g,' ').trim();};
 const now=()=>Date.now();
+const BAND_TBL=[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4]];
+function estBand(ok,t){
+  if(!t||ok<=0)return null;
+  const s=Math.round(40*ok/t);
+  for(const [m,b] of BAND_TBL)if(s>=m)return String(b);
+  return '< 4.0';
+}
+
+/* ---------- theme (light default, opt-in dark) ---------- */
+const THEME_KEY='ielts-theme';
+function applyTheme(dark){
+  if(dark)document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+  const b=$('#themeBtn');
+  if(b){b.textContent=dark?'☀':'🌙';b.title=dark?'Светлая тема':'Тёмная тема';b.setAttribute('aria-label',dark?'Включить светлую тему':'Включить тёмную тему');}
+}
+try{applyTheme(localStorage.getItem(THEME_KEY)==='dark');}catch(e){applyTheme(false);}
+$('#themeBtn').addEventListener('click',()=>{
+  const dark=document.documentElement.getAttribute('data-theme')!=='dark';
+  applyTheme(dark);
+  try{localStorage.setItem(THEME_KEY,dark?'dark':'light');}catch(e){}
+});
+
+/* ---------- mobile nav & search toggles ---------- */
+const navTabs=$('#navTabs'),menuToggle=$('#menuToggle'),searchWrap=$('#searchWrap'),searchToggle=$('#searchToggle');
+function setMenu(open){navTabs.classList.toggle('open',open);menuToggle.setAttribute('aria-expanded',String(open));measure();}
+function setSearchOpen(open){searchWrap.classList.toggle('open',open);searchToggle.setAttribute('aria-expanded',String(open));measure();}
+menuToggle.addEventListener('click',()=>{const o=!navTabs.classList.contains('open');if(o)setSearchOpen(false);setMenu(o);});
+searchToggle.addEventListener('click',()=>{const o=!searchWrap.classList.contains('open');if(o)setMenu(false);setSearchOpen(o);if(o)$('#q').focus();});
+navTabs.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
 
 /* ---------- progress state ---------- */
 const KEY='ielts-pack-progress-v1';
-const blank=()=>({v:1,units:{},done:{},last:null,lastAt:0,hist:[]});
+const blank=()=>({v:1,units:{},done:{},drafts:{},last:null,lastAt:0,hist:[]});
 function normalize(x){
   const s=blank(); if(!x||typeof x!=='object')return s;
   if(x.units&&typeof x.units==='object')s.units=Object.assign({},x.units);
   if(x.done&&typeof x.done==='object')s.done=Object.assign({},x.done);
+  if(x.drafts&&typeof x.drafts==='object')s.drafts=Object.assign({},x.drafts);
   if(typeof x.last==='string')s.last=x.last; s.lastAt=+x.lastAt||0;
   if(Array.isArray(x.hist))s.hist=x.hist.filter(h=>h&&typeof h.k==='string'&&+h.at).slice(-400);
   return s;
@@ -535,6 +627,7 @@ function merge(a,b){
   const s=blank();
   new Set([...Object.keys(a.units),...Object.keys(b.units)]).forEach(k=>{const x=a.units[k],y=b.units[k];s.units[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.done),...Object.keys(b.done)]).forEach(k=>{const x=a.done[k],y=b.done[k];s.done[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
+  new Set([...Object.keys(a.drafts),...Object.keys(b.drafts)]).forEach(k=>{const x=a.drafts[k],y=b.drafts[k];s.drafts[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   if(a.lastAt>=b.lastAt){s.last=a.last;s.lastAt=a.lastAt}else{s.last=b.last;s.lastAt=b.lastAt}
   const seen=new Set();
   s.hist=[...a.hist,...b.hist].filter(h=>{const id=h.k+'@'+h.at;if(seen.has(id))return false;seen.add(id);return true}).sort((p,q)=>p.at-q.at).slice(-400);
@@ -580,18 +673,48 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
   }catch(e){ref=null;setSync(e&&e.code==='timeout'?'Аккаунт сейчас не отвечает: прогресс сохраняется в этом браузере.':'Прогресс сохраняется в этом браузере.');}
 })();
 
-/* ---------- registry ---------- */
-const units=$$('#units .unit');
-const R=units.filter(u=>u.classList.contains('reading')), L=units.filter(u=>u.classList.contains('listen'));
-const byK={};units.forEach(u=>{byK[u.dataset.k]=u;});
-const doneBtns=$$('button.done');
-const W=[...new Set(doneBtns.filter(b=>b.dataset.k.startsWith('w-')).map(b=>b.dataset.k))];
-const SP=[...new Set(doneBtns.filter(b=>/^[cp]\d+$/.test(b.dataset.k)).map(b=>b.dataset.k))];
-const GD=JSON.parse($('#gdata').textContent);
+/* ---------- export / import / reset ---------- */
+$('#expBtn').addEventListener('click',()=>{
+  saveLocalNow();
+  const payload=JSON.stringify(Object.assign({},S,{exportedAt:new Date().toISOString()}),null,2);
+  const blob=new Blob([payload],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='ielts-progress-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  toast('Файл прогресса скачан');
+});
+$('#impFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const obj=JSON.parse(rd.result);
+      if(!obj||typeof obj!=='object'||(!obj.units&&!obj.done&&!obj.drafts))throw new Error('bad');
+      S=merge(S,normalize(obj));saveLocalNow();
+      if(curView==='unit'&&curUnit)openUnit(curUnit);
+      else if(curView==='gram'&&curUnit)openGram(curUnit);
+      else{restoreWex();syncWritingDrafts();}
+      refresh();toast('Прогресс импортирован');
+    }catch(err){toast('Неверный формат JSON-файла');}
+    e.target.value='';
+  };
+  rd.readAsText(f);
+});
+$('#rstAllBtn').addEventListener('click',()=>{
+  if(!confirm('Сбросить весь прогресс, черновики Writing и статистику слов? Это действие нельзя отменить.'))return;
+  S=blank();saveLocalNow();
+  $$('.unit').forEach(u=>{$$('.q',u).forEach(q=>{q.classList.remove('ok','bad','show');const c=q.querySelector('input,select');if(c)c.value='';});const sc=$('.score',u);if(sc)sc.textContent='';});
+  syncWritingDrafts();refresh();toast('Весь прогресс сброшен');
+});
+
+/* ---------- registry (lightweight metadata) ---------- */
+const MD=JSON.parse($('#mdata').textContent);
+const R=MD.r,L=MD.l,W=MD.w,SP=MD.sp,GD=MD.g;
+const rByK=Object.fromEntries(R.map(x=>[x.k,x])),lByK=Object.fromEntries(L.map(x=>[x.k,x])),byK=Object.assign({},rByK,lByK);
 const GT=GD.topics.map(x=>x.k+'-t'),GS=GD.tests.map(x=>x.k);
 const gTitle=k=>{const m=/^(g\d+)(?:-(p\d+|t))?$/.exec(k);if(m){const x=GD.topics.find(y=>y.k===m[1]);if(x)return 'Grammar '+x.n+'. '+x.title+(m[2]==='t'?' — тест':m[2]?' — практика '+m[2].slice(1):'');}
   const s=GD.tests.find(y=>y.k===k);return s?'Grammar: '+s.title:null;};
-const label=k=>{if(k==='live')return 'Live Speaking';if(k==='words')return 'Тренажёр слов';const g=gTitle(k);if(g)return g;const u=byK[k];return u?(k[0]==='r'?'Reading ':'Listening ')+u.dataset.n+'. '+u.dataset.title:k;};
+const label=k=>{if(k==='live')return 'Live Speaking';if(k==='words')return 'Тренажёр слов';const g=gTitle(k);if(g)return g;const u=byK[k];return u?(k[0]==='r'?'Reading ':'Listening ')+u.n+'. '+u.title:k;};
 
 const ctrls=u=>$$('.q',u).map(q=>q.querySelector('input,select'));
 const pct=st=>st&&st.t?Math.round(100*st.s/st.t):0;
@@ -610,6 +733,11 @@ function mark(u){
     q.classList.remove('ok','bad','show');q.classList.add(hit?'ok':'bad');if(hit)ok++;});
   return [ok,qs.length];
 }
+function scoreText(k,ok,n){
+  const p=n?Math.round(100*ok/n):0;
+  const b=(k[0]==='r'||k[0]==='l')?estBand(ok,n):null;
+  return `${ok} / ${n} (${p}%)${b?' · ≈ Band '+b:''}`;
+}
 let toastT=null;
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2600);}
 const pend={};
@@ -623,13 +751,16 @@ document.addEventListener('change',e=>{if(e.target.matches('.q select'))e.target
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('done')){toggleDone(b.dataset.k);return;}
+  if(b.classList.contains('wopen')){toggleWritingWork(b);return;}
+  if(b.classList.contains('spopen')){toggleSpeakingWork(b);return;}
   const u=b.closest('.unit');if(!u)return;
   const k=u.dataset.k;
   if(b.classList.contains('chk')){
     clearTimeout(pend[k]);const [ok,n]=mark(u);
-    $('.score',u).textContent=ok+' / '+n;
+    $('.score',u).textContent=scoreText(k,ok,n);
     setUnit(k,{a:ctrls(u).map(x=>x.value),s:ok,t:n,ck:1});pushHist({k,s:ok,t:n,at:now()});changed();
-    toast(`Сохранено: ${ok} из ${n} (${Math.round(100*ok/n)}%)`);
+    const bnd=(k[0]==='r'||k[0]==='l')?estBand(ok,n):null;
+    toast(`Сохранено: ${ok} из ${n} (${Math.round(100*ok/n)}%)${bnd?' · ≈ Band '+bnd:''}`);
   }else if(b.classList.contains('shw')){$$('.q',u).forEach(q=>q.classList.add('show'));}
   else if(b.classList.contains('rst')){
     clearTimeout(pend[k]);$$('.q',u).forEach(q=>{q.classList.remove('ok','bad','show');const c=q.querySelector('input,select');if(c)c.value='';});
@@ -654,12 +785,12 @@ function play(u){
     ut.lang='en-GB';ut.rate=rate;if(vs.length)ut.voice=vs[k%vs.length];ut.pitch=[1,.75,1.25,.9][k%4];
     stat.textContent='Идёт запись… '+i+' / '+lines.length;ut.onend=()=>setTimeout(next,350);ut.onerror=()=>{if(my===token)setTimeout(next,200)};speechSynthesis.speak(ut);})();
 }
-$$('.listen audio').forEach(au=>{
-  const u=au.closest('.unit'),sel=$('.rate',u);
+function wireListenAudio(u){
+  const au=$('audio',u),sel=$('.rate',u);if(!au||!sel)return;
   au.addEventListener('error',()=>{au.hidden=true;const d=$('.dl',u);if(d)d.hidden=true;$('.tts',u).hidden=false;$('.pstat',u).textContent='Аудиофайл не загрузился: доступна озвучка голосом браузера.';});
   au.addEventListener('play',()=>{au.playbackRate=parseFloat(sel.value);$$('.listen audio').forEach(o=>{if(o!==au)o.pause();});});
   sel.addEventListener('change',()=>{au.playbackRate=parseFloat(sel.value);});
-});
+}
 function stopMedia(){$$('.listen audio').forEach(a=>{if(!a.paused)a.pause();});stopTts();}
 if('speechSynthesis' in window){speechSynthesis.getVoices();}
 
@@ -678,54 +809,218 @@ function tReset(){clearInterval(tInt);tRun=false;tLeft=1200;tDraw();}
 tBtn.addEventListener('click',()=>{if(tLeft===0){tReset();return;}tRun=!tRun;clearInterval(tInt);
   if(tRun)tInt=setInterval(()=>{tLeft--;if(tLeft<=0){tLeft=0;clearInterval(tInt);tRun=false;toast('20 минут прошло');}tDraw();},1000);tDraw();});
 
-/* ---------- views ---------- */
+/* ---------- single active H1 ---------- */
+function syncH1(v){
+  const activeHost=views[v];
+  $$('.vh1').forEach(el=>{
+    const isActive=activeHost&&activeHost.contains(el);
+    const want=isActive?'H1':'DIV';
+    if(el.tagName===want){
+      if(isActive)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden','true');
+      return;
+    }
+    const rep=document.createElement(want.toLowerCase());
+    rep.className=el.className;if(el.id)rep.id=el.id;
+    rep.innerHTML=el.innerHTML;
+    if(!isActive)rep.setAttribute('aria-hidden','true');
+    el.replaceWith(rep);
+  });
+}
+
+/* ---------- writing workspace & speaking timer ---------- */
+const countWords=s=>(s.trim().match(/\S+/g)||[]).length;
+function draftLabel(k){
+  const d=S.drafts&&S.drafts[k];
+  const n=d&&d.txt?countWords(d.txt):0;
+  return n?`✎ Черновик (${n} сл.)`:'✎ Написать ответ';
+}
+function syncWritingDrafts(){
+  $$('#wDoc button.wopen').forEach(b=>{
+    const k=b.dataset.wk,d=S.drafts&&S.drafts[k],n=d&&d.txt?countWords(d.txt):0;
+    b.textContent=draftLabel(k);b.classList.toggle('has',n>0);
+    const box=b.closest('.wacts').nextElementSibling;
+    if(box&&box.classList.contains('wwork')){
+      const ta=$('textarea',box),cnt=$('.wcnt',box),goal=+box.dataset.goal;
+      if(ta){ta.value=(d&&d.txt)||'';const wc=countWords(ta.value);cnt.textContent=`${wc} сл. · цель ${goal}+`;cnt.classList.toggle('ok',wc>=goal);}
+      $$('.wcheck input',box).forEach((cb,i)=>{cb.checked=!!(d&&Array.isArray(d.ck)&&d.ck[i]);});
+    }
+  });
+}
+function toggleWritingWork(btn){
+  const k=btn.dataset.wk,wrap=btn.closest('.wacts');
+  let box=wrap.nextElementSibling;
+  if(box&&box.classList.contains('wwork')){
+    const open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+    if(open)$('textarea',box).focus();
+    return;
+  }
+  const isT1=/^w-(t\d+|g\d+)/.test(k);
+  const goal=isT1?150:250,mins=isT1?20:40;
+  const d=(S.drafts&&S.drafts[k])||{txt:'',ck:[]};
+  const criteria=isT1?['Task Achievement','Coherence & Cohesion','Lexical Resource','Grammar']:['Task Response','Coherence & Cohesion','Lexical Resource','Grammar'];
+  box=document.createElement('div');box.className='wwork';box.dataset.goal=String(goal);
+  box.innerHTML=`<div class="whead"><div class="wt-g"><button type="button" class="wtimer" data-sec="${mins*60}" data-def="${mins*60}">▶ ${mins}:00</button><button type="button" class="wtrst">Сброс</button><span class="wcnt">${countWords(d.txt||'')} сл. · цель ${goal}+</span></div><label><input type="checkbox" class="wspell"> Проверка орфографии</label></div>`
+    +`<textarea rows="8" spellcheck="false" aria-label="Поле для текста ответа" placeholder="Пиши ответ здесь (${isT1?'от 150':'от 250'} слов)…"></textarea>`
+    +`<div class="wcheck">${criteria.map((c,i)=>`<label><input type="checkbox" data-ci="${i}"> ${c}</label>`).join('')}</div>`;
+  wrap.after(box);btn.setAttribute('aria-expanded','true');
+  const ta=$('textarea',box),cnt=$('.wcnt',box),tm=$('.wtimer',box),rst=$('.wtrst',box);
+  ta.value=d.txt||'';
+  if(countWords(ta.value)>=goal)cnt.classList.add('ok');
+  $$('.wcheck input',box).forEach((cb,i)=>{cb.checked=!!(Array.isArray(d.ck)&&d.ck[i]);});
+  let dt=null,tInt2=null,running=false;
+  const saveDraft=()=>{
+    const ck=$$('.wcheck input',box).map(x=>x.checked);
+    S.drafts=Object.assign({},S.drafts,{[k]:{txt:ta.value,ck,at:now()}});
+    saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
+    const wc=countWords(ta.value);cnt.textContent=`${wc} сл. · цель ${goal}+`;cnt.classList.toggle('ok',wc>=goal);
+    btn.textContent=draftLabel(k);btn.classList.toggle('has',wc>0);
+  };
+  ta.addEventListener('input',()=>{const wc=countWords(ta.value);cnt.textContent=`${wc} сл. · цель ${goal}+`;cnt.classList.toggle('ok',wc>=goal);clearTimeout(dt);dt=setTimeout(saveDraft,350);});
+  box.addEventListener('change',e=>{
+    if(e.target.classList.contains('wspell')){ta.spellcheck=e.target.checked;return;}
+    if(e.target.dataset.ci!==undefined)saveDraft();
+  });
+  const drawT=()=>{const s=+tm.dataset.sec;tm.textContent=s===0?'Время вышло':(running?'⏸ ':'▶ ')+fmt(s);tm.classList.toggle('run',running);tm.classList.toggle('over',s===0);};
+  tm.addEventListener('click',()=>{
+    if(+tm.dataset.sec===0){tm.dataset.sec=tm.dataset.def;running=false;clearInterval(tInt2);drawT();return;}
+    running=!running;clearInterval(tInt2);
+    if(running)tInt2=setInterval(()=>{const s=+tm.dataset.sec-1;tm.dataset.sec=String(Math.max(0,s));if(s<=0){running=false;clearInterval(tInt2);toast(`Время (${mins} мин) вышло`);}drawT();},1000);
+    drawT();
+  });
+  rst.addEventListener('click',()=>{clearInterval(tInt2);running=false;tm.dataset.sec=tm.dataset.def;drawT();});
+  ta.focus();
+}
+function enhanceWriting(){
+  $$('#wDoc button.done[data-k^="w-"]').forEach(b=>{
+    if(b.parentElement.classList.contains('wacts'))return;
+    const wrap=document.createElement('div');wrap.className='wacts';
+    b.before(wrap);wrap.appendChild(b);
+    const wb=document.createElement('button');wb.type='button';wb.className='wopen';wb.dataset.wk=b.dataset.k;
+    wb.setAttribute('aria-expanded','false');wb.textContent=draftLabel(b.dataset.k);
+    if((S.drafts&&S.drafts[b.dataset.k]&&countWords(S.drafts[b.dataset.k].txt||''))>0)wb.classList.add('has');
+    wrap.appendChild(wb);
+  });
+}
+function toggleSpeakingWork(btn){
+  const wrap=btn.closest('.wacts');let box=wrap.nextElementSibling;
+  if(box&&box.classList.contains('spwork')){const open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',String(open));return;}
+  box=document.createElement('div');box.className='spwork';
+  box.innerHTML=`<div class="whead"><div class="wt-g"><button type="button" class="wtimer sp-prep">▶ 1:00 подготовка</button><button type="button" class="wtimer sp-talk">▶ 2:00 ответ</button><button type="button" class="wtrst">Стоп</button><span class="wcnt sp-clk">Готово к старту</span></div></div>`
+    +`<textarea rows="3" aria-label="Заметки к карточке" placeholder="Запиши ключевые слова и идеи (1 мин)…"></textarea>`;
+  wrap.after(box);btn.setAttribute('aria-expanded','true');
+  const clk=$('.sp-clk',box),prep=$('.sp-prep',box),talk=$('.sp-talk',box),rst=$('.wtrst',box);
+  let spInt=null,phase='';
+  const stop=()=>{clearInterval(spInt);phase='';prep.classList.remove('run');talk.classList.remove('run');};
+  const start=(sec,lbl,nextFn)=>{
+    stop();phase=lbl;let left=sec;
+    (lbl==='prep'?prep:talk).classList.add('run');
+    const tick=()=>{clk.textContent=(lbl==='prep'?'Подготовка: ':'Ответ: ')+fmt(left);clk.classList.toggle('ok',lbl==='talk');};
+    tick();
+    spInt=setInterval(()=>{left--;if(left<=0){stop();if(nextFn)nextFn();else{clk.textContent='2:00 завершено';toast('Время ответа (2 мин) вышло');}}else tick();},1000);
+  };
+  prep.addEventListener('click',()=>{if(phase==='prep'){stop();clk.textContent='Пауза';}else start(60,'prep',()=>{toast('Минута прошла — время говорить 2 минуты!');start(120,'talk');});});
+  talk.addEventListener('click',()=>{if(phase==='talk'){stop();clk.textContent='Пауза';}else start(120,'talk');});
+  rst.addEventListener('click',()=>{stop();clk.textContent='Готово к старту';clk.classList.remove('ok');});
+}
+function enhanceSpeaking(){
+  $$('#sDoc .cue').forEach(c=>{
+    const b=$('button.done',c);if(!b||b.parentElement.classList.contains('wacts'))return;
+    const wrap=document.createElement('div');wrap.className='wacts';
+    b.before(wrap);wrap.appendChild(b);
+    const sb=document.createElement('button');sb.type='button';sb.className='spopen';sb.setAttribute('aria-expanded','false');
+    sb.textContent='⏱ Таймер 1+2 мин';wrap.appendChild(sb);
+  });
+}
+
+/* ---------- views & lazy mounting ---------- */
 const views={words:$('#v-words'),live:$('#v-live'),grammar:$('#v-grammar'),gram:$('#v-gram'),home:$('#v-home'),reading:$('#v-reading'),listening:$('#v-listening'),writing:$('#v-writing'),speaking:$('#v-speaking'),search:$('#v-search'),unit:$('#v-unit')};
-let curView=null,curUnit=null,pendingEl=null;
+const tabTitles={home:'Главная',reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',live:'Live Speaking',grammar:'Grammar',words:'Слова',search:'Поиск'};
+let curView=null,curUnit=null,pendingFn=null;
+let wMounted=false,sMounted=false,lvInit=false,vInit=false,LD=null,VD=null,VDK=null;
 const scrollMem={};
+
+async function ensureWriting(){
+  if(wMounted)return;
+  const html=await loadChunk('writing');
+  if(wMounted)return;
+  $('#wDoc').innerHTML=html;wMounted=true;
+  enhanceWriting();initChartsAndMaps($('#wDoc'));buildToc($('#wDoc'),$('#wToc'),'h3');
+  if(matchMedia('(max-width:1000px)').matches)$$('#v-writing .side').forEach(d=>{d.open=false;});
+  restoreWex($('#wDoc'));syncDoneBtns($('#wDoc'));docProgress();
+}
+async function ensureSpeaking(){
+  if(sMounted)return;
+  const html=await loadChunk('speaking');
+  if(sMounted)return;
+  $('#sDoc').innerHTML=html;sMounted=true;
+  enhanceSpeaking();buildToc($('#sDoc'),$('#sToc'),'h3,h4');
+  if(matchMedia('(max-width:1000px)').matches)$$('#v-speaking .side').forEach(d=>{d.open=false;});
+  syncDoneBtns($('#sDoc'));docProgress();
+}
+
 function route(){
   const h=decodeURIComponent((location.hash||'').slice(1))||'home';
   if(/^[rl]\d+$/.test(h)&&byK[h])show('unit',h);
-  else if(/^gs?\d+$/.test(h)&&document.getElementById(h)&&document.getElementById(h).closest('#v-gram'))show('gram',h);
+  else if(/^gs?\d+$/.test(h)&&GD.topics.concat(GD.tests).some(x=>x.k===h))show('gram',h);
   else if(views[h])show(h,null);
-  else{const el=document.getElementById(h);const host=el&&el.closest('#v-writing,#v-speaking');if(host){pendingEl=el;show(host.id.slice(2),null);}else show('home',null);}
+  else if(/^[cp]\d+$/.test(h))goTo('speaking',()=>document.getElementById(h));
+  else if(/^(w-|wx-|wDoc-)/.test(h))goTo('writing',()=>document.getElementById(h)||(($(`#wDoc button.done[data-k="${h}"]`)||{}).closest&&$(`#wDoc button.done[data-k="${h}"]`).closest('li,.card')));
+  else if(/^sDoc-/.test(h))goTo('speaking',()=>document.getElementById(h));
+  else show('home',null);
 }
-function show(v,k){
+async function show(v,k){
   if(curView&&curView!=='unit')scrollMem[curView]=window.scrollY;
   stopMedia();if(v!=='live'&&typeof lvAbort==='function')lvAbort();
+  if(v!=='unit')$('#units').innerHTML='';
+  if(v!=='gram')$('#v-gram').innerHTML='';
   Object.entries(views).forEach(([n,el])=>{el.hidden=n!==v;});
   const tab=v==='unit'?(k[0]==='r'?'reading':'listening'):v==='gram'?'grammar':v;
   $$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
+  $('#menuCur').textContent=tabTitles[tab]||'Разделы';
+  if(v==='search'&&matchMedia('(max-width:1040px)').matches)setSearchOpen(true);
   curView=v;curUnit=k;
-  if(v==='unit')openUnit(k);else if(v==='gram')openGram(k);else render(v);
+  try{
+    if(v==='unit')await openUnit(k);
+    else if(v==='gram')await openGram(k);
+    else if(v==='writing')await ensureWriting();
+    else if(v==='speaking')await ensureSpeaking();
+    else await render(v);
+  }catch(e){toast('Не удалось загрузить раздел');}
+  syncH1(v);
   measure();
-  const y=(v!=='unit'&&!pendingEl&&scrollMem[v])||0;
+  const y=(v!=='unit'&&!pendingFn&&scrollMem[v])||0;
   window.scrollTo(0,y);
-  if(pendingEl){const el=pendingEl;pendingEl=null;requestAnimationFrame(()=>reveal(el));}
+  if(pendingFn){const fn=pendingFn;pendingFn=null;requestAnimationFrame(()=>{const el=fn();if(el)reveal(el);});}
 }
 function reveal(el){
   let p=el;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}
   el.scrollIntoView({block:'start'});
   el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
 }
-function goTo(view,el){pendingEl=el;if(location.hash==='#'+view)show(view,null);else location.hash='#'+view;}
+function goTo(view,fn){pendingFn=fn;if(location.hash==='#'+view)show(view,null);else location.hash='#'+view;}
 window.addEventListener('hashchange',route);
 
-function openUnit(k){
-  const u=byK[k];const isR=k[0]==='r';const list=isR?R:L;const i=list.indexOf(u);
-  units.forEach(x=>x.classList.toggle('active',x===u));
-  $('#uTitle').textContent=(isR?'Passage ':'Listening ')+u.dataset.n+'. '+u.dataset.title;
-  $('#uMeta').textContent=isR?`${u.dataset.cat} · ${u.dataset.words} слов · ${$$('.q',u).length} вопросов · текст ${i+1} из ${list.length}`:`${u.dataset.cat} · 10 вопросов · запись ${i+1} из ${list.length}`;
+async function openUnit(k){
+  const isR=k[0]==='r';const list=isR?R:L;const meta=byK[k];const i=list.indexOf(meta);
+  const map=await loadChunk(isR?'reading':'listening');
+  if(curView!=='unit'||curUnit!==k)return;
+  $('#units').innerHTML=map[k]||'';
+  const u=$('#units .unit');if(!u)return;
+  if(!isR)wireListenAudio(u);
+  $('#uTitle').textContent=(isR?'Passage ':'Listening ')+meta.n+'. '+meta.title;
+  $('#uMeta').textContent=isR?`${meta.cat} · ${meta.words} слов · ${meta.nq} вопросов · текст ${i+1} из ${list.length}`:`${meta.cat} · 10 вопросов · запись ${i+1} из ${list.length}`;
   const back=$('#uBack');back.href=isR?'#reading':'#listening';back.textContent=isR?'← Все тексты':'← Все записи';
   const pv=$('#uPrev'),nx=$('#uNext');
-  pv.href=i>0?'#'+list[i-1].dataset.k:'#'+k;pv.setAttribute('aria-disabled',i>0?'false':'true');
-  nx.href=i<list.length-1?'#'+list[i+1].dataset.k:'#'+k;nx.setAttribute('aria-disabled',i<list.length-1?'false':'true');
+  if(i>0){pv.href='#'+list[i-1].k;pv.setAttribute('aria-disabled','false');pv.removeAttribute('tabindex');}
+  else{pv.removeAttribute('href');pv.setAttribute('aria-disabled','true');pv.tabIndex=-1;}
+  if(i<list.length-1){nx.href='#'+list[i+1].k;nx.setAttribute('aria-disabled','false');nx.removeAttribute('tabindex');}
+  else{nx.removeAttribute('href');nx.setAttribute('aria-disabled','true');nx.tabIndex=-1;}
   tBtn.hidden=!isR;tReset();
-  // restore answers
   const st=S.units[k];const cs=ctrls(u);
   $$('.q',u).forEach(q=>q.classList.remove('ok','bad','show'));
   cs.forEach((c,j)=>{c.value=(st&&Array.isArray(st.a)&&st.a[j])||'';});
   const sc=$('.score',u);sc.textContent='';
-  if(st&&st.s!=null){if(st.ck&&st.ck>=st.at){mark(u);sc.textContent=st.s+' / '+st.t;}else sc.textContent='Последний результат: '+st.s+' / '+st.t;}
+  if(st&&st.s!=null){if(st.ck&&st.ck>=st.at){mark(u);sc.textContent=scoreText(k,st.s,st.t);}else sc.textContent='Последний результат: '+scoreText(k,st.s,st.t);}
   $('#uStatus').innerHTML=chip(k);
   $$('.pane',u).forEach(p=>{p.scrollTop=0;});
   S.last=k;S.lastAt=now();saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,4000);}
@@ -733,24 +1028,32 @@ function openUnit(k){
 }
 
 /* ---------- vocabulary trainer ---------- */
-const VD=JSON.parse($('#vdata').textContent);
-const VDK={r:VD.r.map(x=>({id:'r|'+x[0]+'|'+x[3],w:x[0],m:x[1],c:x[2],src:'#r'+x[3],sl:'Reading, текст '+x[3]})),
-  w:VD.w.map(x=>({id:'w|'+x[0]+'|'+x[3],w:x[0],m:x[1],c:x[2],src:null,sl:'Writing, образец '+x[3]}))};
-VDK.all=VDK.r.concat(VDK.w);
 const VIV=[0,1,3,7,14,30,60],DAY=864e5;
 let vDeck='r',VS=null;
 const vShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function vSt(){const u=S.units.vocab;return u&&u.w&&typeof u.w==='object'?u.w:{};}
 function vPut(id,box){const w=Object.assign({},vSt());w[id]=[box,now()+(box?VIV[Math.min(box,6)]*DAY:10*60*1000)];S.units=Object.assign({},S.units,{vocab:{w,at:now()}});saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,3000);}}
 function vCounts(list){const st=vSt(),t=now();let n=0,l=0,k=0,d=0;list.forEach(c=>{const s=st[c.id];if(!s)n++;else{if(s[0]>=3)k++;else l++;if(s[1]<=t)d++;}});return {n,l,k,d,all:list.length};}
-function renderWords(){
+async function ensureWords(){
+  if(vInit)return;
+  const data=await loadChunk('words');
+  if(vInit)return;
+  VD=data;
+  VDK={r:VD.r.map(x=>({id:'r|'+x[0]+'|'+x[3],w:x[0],m:x[1],c:x[2],src:'#r'+x[3],sl:'Reading, текст '+x[3]})),
+    w:VD.w.map(x=>({id:'w|'+x[0]+'|'+x[3],w:x[0],m:x[1],c:x[2],src:null,sl:'Writing, образец '+x[3]}))};
+  VDK.all=VDK.r.concat(VDK.w);
+  vInit=true;
+}
+async function renderWords(){
+  await ensureWords();
   const c=vCounts(VDK[vDeck]);
   $('#vCntR').textContent=VDK.r.length+' слов из текстов';$('#vCntW').textContent=VDK.w.length+' выражений из образцов';$('#vCntA').textContent=VDK.all.length+' всего';
   $('#vStat').innerHTML=`<div><b>${c.k}</b><span>выучено</span></div><div><b>${c.l}</b><span>в процессе</span></div><div><b>${c.d}</b><span>повторить сегодня</span></div><div><b>${c.n}</b><span>новых</span></div>`;
   const ca=vCounts(VDK.all);$('#vMini').innerHTML=`<div><b>${ca.k}</b><span>из ${ca.all} выучено</span></div>`;
 }
 $('#vDecks').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;vDeck=b.dataset.d;$$('#vDecks button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderWords();});
-function vStart(mode){
+async function vStart(mode){
+  await ensureWords();
   const deck=VDK[vDeck],st=vSt(),t=now();
   const due=vShuf(deck.filter(c=>st[c.id]&&st[c.id][1]<=t)).slice(0,20);
   const fresh=deck.filter(c=>!st[c.id]).slice(0,20-due.length);
@@ -812,8 +1115,8 @@ function renderPlan(){
   const did=re=>hist.some(x=>re.test(x.k));
   const nextR=firstOpen(R),nextL=firstOpen(L),nextG=GD.topics.find(x=>(gStat(x.k+'-t')||0)<85);
   const items=[
-    {on:did(/^r\d+$/),href:nextR?'#'+nextR.dataset.k:'#reading',t:'Reading',s:nextR?`Текст ${nextR.dataset.n}: ${nextR.dataset.title}`:'Все тексты пройдены — повтори любой'},
-    {on:did(/^l\d+$/),href:nextL?'#'+nextL.dataset.k:'#listening',t:'Listening',s:nextL?`Запись ${nextL.dataset.n}: ${nextL.dataset.title}`:'Все записи пройдены — повтори любую'},
+    {on:did(/^r\d+$/),href:nextR?'#'+nextR.k:'#reading',t:'Reading',s:nextR?`Текст ${nextR.n}: ${nextR.title}`:'Все тексты пройдены — повтори любой'},
+    {on:did(/^l\d+$/),href:nextL?'#'+nextL.k:'#listening',t:'Listening',s:nextL?`Запись ${nextL.n}: ${nextL.title}`:'Все записи пройдены — повтори любую'},
     {on:did(/^g/),href:nextG?'#'+nextG.k:'#grammar',t:'Grammar',s:nextG?`Тема ${nextG.n}: ${nextG.title}`:'Все темы освоены'},
     {on:did(/^w-/),href:'#writing',t:'Writing',s:'Одно задание Task 1 или Task 2 и сравнение с образцом'},
     {on:did(/^live$/),href:'#live',t:'Live Speaking',s:'Экзамен с экзаменатором: Part 1 или полный тест'},
@@ -824,16 +1127,17 @@ function renderPlan(){
    <div class="items">${items.map(x=>`<a class="it${x.on?' on':''}" href="${x.href}"><span class="ck">${x.on?'✓':''}</span><span><b>${x.t}</b><span>${esc(x.s)}</span></span></a>`).join('')}</div>`;
 }
 /* ---------- live speaking ---------- */
-const LD=JSON.parse($('#ldata').textContent);
 const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
-let lvMode='full',LV=null,lvInit=false;
+let lvMode='full',LV=null;
 const lvAudio=new Audio();lvAudio.preload='auto';
 const lvPick=a=>a[Math.floor(Math.random()*a.length)];
 const lvShuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const lvClock=s=>String(Math.floor(s/60))+':'+String(s%60).padStart(2,'0');
 function lvAbort(){if(!LV||LV.abort)return;LV.abort=true;try{lvAudio.pause();}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();if(LV.wake)LV.wake();}
 function lvChk(){if(!LV||LV.abort)throw new Error('abort');}
-function renderLive(){
+async function renderLive(){
+  const data=await loadChunk('live');
+  if(!LD)LD=data;
   if(lvInit)return;lvInit=true;
   $('#lvRec').checked=!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||!SRec;
   $('#lvCardSel').insertAdjacentHTML('beforeend',LD.cards.map(c=>`<option value="${c.n}">${c.n}. ${esc(c.t.replace(/^Describe /,'').replace(/\.$/,''))}</option>`).join(''));
@@ -996,7 +1300,7 @@ async function lvRun(){
   await lvSay(LD.ph[LV.strict?'end':'end_friendly'],'Конец теста');
 }
 $('#lvStart').addEventListener('click',async()=>{
-  // unlock audio playback inside the click (needed on iPhone)
+  await renderLive();
   lvAudio.muted=true;lvAudio.src='audio/sp/'+$('#lvVoice').value+'/'+LD.ph.thanks[1]+'.mp3';const u=lvAudio.play();if(u&&u.then)u.then(()=>{lvAudio.pause();lvAudio.muted=false;}).catch(()=>{lvAudio.muted=false;});else lvAudio.muted=false;
   LV={abort:false,turns:[],topics:[],typed:$('#lvType').checked,start:now(),mode:lvMode,voice:$('#lvVoice').value,strict:$('#lvStrict').checked,fuP1:3,fuP3:2,lastReact:''};
   $('#lvAv').textContent=LV.voice==='m'?'J':'E';
@@ -1074,12 +1378,17 @@ async function lvAi(L){
   }catch(e){}
 }
 
-function openGram(k){
-  $$('#v-gram .gtopic').forEach(a=>{a.hidden=a.id!==k;});
-  const a=document.getElementById(k);const nav=$('.gnav',a);
+async function openGram(k){
+  const map=await loadChunk('grammar');
+  if(curView!=='gram'||curUnit!==k)return;
+  $('#v-gram').innerHTML=map[k]||'';
+  const a=document.getElementById(k);if(!a)return;
+  a.hidden=false;
+  const nav=$('.gnav',a);
   if(nav){const i=GD.topics.findIndex(x=>x.k===k);const pv=GD.topics[i-1],nx=GD.topics[i+1];const st=GD.topics[i].st;
     const last=!nx||nx.st!==st;
     nav.innerHTML=(pv?`<a class="btn" href="#${pv.k}">← ${pv.n}. ${esc(pv.title)}</a>`:'')+(last&&GS.includes('gs'+st)?`<a class="btn pri" href="#gs${st}">Итоговый тест этапа ${st} →</a>`:'')+(nx?`<a class="btn" href="#${nx.k}">${nx.n}. ${esc(nx.title)} →</a>`:'');}
+  restoreWex($('#v-gram'));
 }
 const gStat=k=>{const st=S.units[k];return st&&st.s!=null?pct(st):null;};
 function gChip(k){const st=S.units[k];if(!st||st.s==null)return '<span class="chip new">тест не сдан</span>';const p=pct(st);
@@ -1096,25 +1405,34 @@ function renderGrammar(){
 
 /* ---------- rendering ---------- */
 function counts(){
-  const rd=R.filter(u=>status(u.dataset.k)==='done').length,ld=L.filter(u=>status(u.dataset.k)==='done').length;
+  const rd=R.filter(u=>status(u.k)==='done').length,ld=L.filter(u=>status(u.k)==='done').length;
   const wd=W.filter(isDone).length,sd=SP.filter(isDone).length;
-  const acc=list=>{let s=0,t=0;list.forEach(u=>{const st=S.units[u.dataset.k];if(st&&st.s!=null){s+=st.s;t+=st.t;}});return t?Math.round(100*s/t):null;};
+  const acc=list=>{let s=0,t=0;list.forEach(u=>{const st=S.units[u.k];if(st&&st.s!=null){s+=st.s;t+=st.t;}});return t?Math.round(100*s/t):null;};
   const gd=GT.filter(k=>(gStat(k)||0)>=85).length+GS.filter(k=>(gStat(k)||0)>=85).length;
   return {rd,ld,wd,sd,gd,ra:acc(R),la:acc(L),total:R.length+L.length+W.length+SP.length+GT.length+GS.length,done:rd+ld+wd+sd+gd};
 }
 function refreshBar(){const c=counts();const p=c.total?Math.round(100*c.done/c.total):0;$('#ovBar').style.width=p+'%';$('#ovPct').textContent=p+'%';}
+function syncDoneBtns(root=document){
+  $$('button.done',root).forEach(b=>{const on=isDone(b.dataset.k);b.classList.toggle('on',on);b.textContent=on?'✓ Сделано':'Отметить как сделано';
+    const host=b.closest('.cue,details.p1');if(host)host.classList.toggle('isdone',on);});
+}
 function refresh(){
   refreshBar();
-  doneBtns.forEach(b=>{const on=isDone(b.dataset.k);b.classList.toggle('on',on);b.textContent=on?'✓ Сделано':'Отметить как сделано';
-    const host=b.closest('.cue,details.p1');if(host)host.classList.toggle('isdone',on);});
-  if(curView&&curView!=='unit')render(curView);
+  syncDoneBtns();
+  if(curView&&curView!=='unit'&&curView!=='writing'&&curView!=='speaking'&&curView!=='gram')render(curView);
   if(curView==='unit'&&curUnit)$('#uStatus').innerHTML=chip(curUnit);
   docProgress();
 }
 function render(v){
-  if(v==='words')renderWords();else if(v==='live')renderLive();else if(v==='grammar')renderGrammar();else if(v==='home')renderHome();else if(v==='reading')renderReading();else if(v==='listening')renderListening();else if(v==='search')renderSearch();
+  if(v==='words')return renderWords();
+  if(v==='live')return renderLive();
+  if(v==='grammar')return renderGrammar();
+  if(v==='home')return renderHome();
+  if(v==='reading')return renderReading();
+  if(v==='listening')return renderListening();
+  if(v==='search')return renderSearch();
 }
-const firstOpen=list=>list.find(u=>status(u.dataset.k)!=='done');
+const firstOpen=list=>list.find(u=>status(u.k)!=='done');
 const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 function when(t){const d=new Date(t),td=new Date();const diff=Math.round((new Date(td.toDateString())-new Date(d.toDateString()))/864e5);
   const hm=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
@@ -1126,7 +1444,7 @@ function renderHome(){
   let h;
   if(last){const st=status(last);
     h=`<p class="eyebrow">Продолжить с места остановки</p><h2>${esc(label(last))}</h2><div>${chip(last)} <span class="src">${S.lastAt?'открыто '+when(S.lastAt):''}</span></div>
-    <div class="acts"><a class="btn pri" href="#${last}">${st==='done'?'Открыть снова':'Продолжить'}</a>${nextR&&nextR.dataset.k!==last?`<a class="btn" href="#${nextR.dataset.k}">Следующий текст: ${nextR.dataset.n}</a>`:''}${nextL&&nextL.dataset.k!==last?`<a class="btn" href="#${nextL.dataset.k}">Следующая запись: ${nextL.dataset.n}</a>`:''}</div>`;
+    <div class="acts"><a class="btn pri" href="#${last}">${st==='done'?'Открыть снова':'Продолжить'}</a>${nextR&&nextR.k!==last?`<a class="btn" href="#${nextR.k}">Следующий текст: ${nextR.n}</a>`:''}${nextL&&nextL.k!==last?`<a class="btn" href="#${nextL.k}">Следующая запись: ${nextL.n}</a>`:''}</div>`;
   }else{
     h=`<p class="eyebrow">С чего начать</p><h2>Начни с первого текста Reading</h2><p class="lead">Раздел за 10 минут: текст, новые слова и 13 вопросов. Прогресс сохранится сам, и в следующий раз здесь появится кнопка «Продолжить».</p>
     <div class="acts"><a class="btn pri" href="#r1">Открыть Reading 1</a><a class="btn" href="#l1">Listening 1</a></div>`;
@@ -1140,19 +1458,19 @@ function renderHome(){
    <div class="statrow"><div><b>${c.done}</b><span>заданий из ${c.total}</span></div><div><b>${streak}</b><span>${streak===1?'день':'дней'} подряд</span></div><div><b>${checks.length}</b><span>проверок</span></div></div>`;
   const sk=(id,name,done,total,sub,actions)=>{$('#hs-'+id).innerHTML=`<div class="hd"><b>${name}</b><span class="chip ${done===total?'good':done?'wip':'new'}">${Math.round(100*done/total)}%</span></div>
    <div class="nums">${done} <small>из ${total}</small></div><div class="bar"><i style="width:${100*done/total}%"></i></div><div class="sub">${sub}</div><div class="acts">${actions}</div>`;};
-  sk('reading','Reading',c.rd,R.length,c.ra==null?'Пока нет проверенных текстов.':`Верных ответов: <b>${c.ra}%</b>`,
-     (nextR?`<a class="btn pri" href="#${nextR.dataset.k}">Текст ${nextR.dataset.n}</a>`:'')+'<a class="btn" href="#reading">Все тексты</a>');
-  sk('listening','Listening',c.ld,L.length,c.la==null?'Пока нет проверенных записей.':`Верных ответов: <b>${c.la}%</b>`,
-     (nextL?`<a class="btn pri" href="#${nextL.dataset.k}">Запись ${nextL.dataset.n}</a>`:'')+'<a class="btn" href="#listening">Все записи</a>');
+  const rBand=c.ra!=null?estBand(c.ra,100):null,lBand=c.la!=null?estBand(c.la,100):null;
+  sk('reading','Reading',c.rd,R.length,c.ra==null?'Пока нет проверенных текстов.':`Верных ответов: <b>${c.ra}%</b>${rBand?' (≈ Band '+rBand+')':''}`,
+     (nextR?`<a class="btn pri" href="#${nextR.k}">Текст ${nextR.n}</a>`:'')+'<a class="btn" href="#reading">Все тексты</a>');
+  sk('listening','Listening',c.ld,L.length,c.la==null?'Пока нет проверенных записей.':`Верных ответов: <b>${c.la}%</b>${lBand?' (≈ Band '+lBand+')':''}`,
+     (nextL?`<a class="btn pri" href="#${nextL.k}">Запись ${nextL.n}</a>`:'')+'<a class="btn" href="#listening">Все записи</a>');
   sk('writing','Writing',c.wd,W.length,'Отмечай задание, когда написал ответ и сравнил с образцом.','<a class="btn pri" href="#writing">Открыть</a>');
   sk('speaking','Speaking',c.sd,SP.length,'Part 1 — 32 темы, Part 2 и 3 — 50 карточек.','<a class="btn pri" href="#speaking">Открыть</a>');
   {const nx=GD.topics.find(x=>(gStat(x.k+'-t')||0)<85);
    sk('grammar','Grammar',c.gd,Math.max(1,GT.length+GS.length),'Тема или этап засчитывается, когда тест сдан на 85%+.',(nx?`<a class="btn pri" href="#${nx.k}">Тема ${nx.n}</a>`:'')+'<a class="btn" href="#grammar">Все темы</a>');}
   const rec=checks.slice(-6).reverse();
-  $('#hRecent').innerHTML=rec.length?rec.map(x=>{const p=x.t?Math.round(100*x.s/x.t):0;return `<li><a href="#${x.k}"><span>${esc(label(x.k))}</span><span class="when">${when(x.at)}</span><span class="chip ${p>=80?'good':p>=60?'mid':'low'}">${x.s} / ${x.t}</span></a></li>`;}).join(''):'<li class="empty">Здесь появятся результаты после первой проверки ответов.</li>';
+  $('#hRecent').innerHTML=rec.length?'<ul class="rlist">'+rec.map(x=>{const p=x.t?Math.round(100*x.s/x.t):0;const b=(x.k[0]==='r'||x.k[0]==='l')?estBand(x.s,x.t):null;return `<li><a href="#${x.k}"><span>${esc(label(x.k))}</span><span class="when">${when(x.at)}</span><span class="chip ${p>=80?'good':p>=60?'mid':'low'}">${x.s} / ${x.t}${b?' · ≈ '+b:''}</span></a></li>`;}).join('')+'</ul>':'<p class="empty">Здесь появятся результаты после первой проверки ответов.</p>';
   const per={};S.hist.forEach(x=>{const d=day(x.at);per[d]=(per[d]||0)+1;});
   const today=new Date();today.setHours(0,0,0,0);
-  // 4 full weeks (Monday first) ending with the current week
   const mon=new Date(today);mon.setDate(mon.getDate()-((today.getDay()+6)%7)-21);
   let cells='';['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(w=>{cells+=`<span>${w}</span>`;});
   let active=0;
@@ -1161,37 +1479,37 @@ function renderHome(){
   $('#hCal').innerHTML=`<div class="calg">${cells}</div><p class="src" style="margin:10px 0 0">Дней с занятиями: <b>${active}</b> из 28. Чем темнее клетка, тем больше заданий в этот день.</p>`;
 }
 const rf={st:'all',cat:'all'},lf={st:'all'};
-function stCount(list){const o={all:list.length,new:0,wip:0,done:0};list.forEach(u=>o[status(u.dataset.k)]++);return o;}
+function stCount(list){const o={all:list.length,new:0,wip:0,done:0};list.forEach(u=>o[status(u.k)]++);return o;}
 function filterBar(el,state,list,extra){
   const c=stCount(list);
   el.innerHTML=[['all','Все'],['new','Не начато'],['wip','В процессе'],['done','Сделано']].map(([v,t])=>`<button type="button" data-st="${v}" aria-pressed="${state.st===v}">${t} · ${c[v]}</button>`).join('')+(extra||'');
 }
-function itemHTML(u){const k=u.dataset.k,s=status(k);
-  const meta=k[0]==='r'?`${esc(u.dataset.cat)} · ${u.dataset.words} слов`:testOf(u);
-  return `<a class="item ${s}" href="#${k}"><span class="num">${u.dataset.n}</span><span class="ti">${esc(u.dataset.title)}</span><span class="meta">${meta}</span>${chip(k)}</a>`;}
-const cats=[...new Set(R.map(u=>u.dataset.cat))];
-function testOf(u){const sec=L.filter(x=>x.dataset.cat===u.dataset.cat);const i=sec.indexOf(u);const n=Math.min(...['Section 1','Section 2','Section 3','Section 4'].map(s=>L.filter(x=>x.dataset.cat===s).length));
+function itemHTML(u){const k=u.k,s=status(k);
+  const meta=k[0]==='r'?`${esc(u.cat)} · ${u.words} слов`:testOf(u);
+  return `<a class="item ${s}" href="#${k}"><span class="num">${u.n}</span><span class="ti">${esc(u.title)}</span><span class="meta">${meta}</span>${chip(k)}</a>`;}
+const cats=[...new Set(R.map(u=>u.cat))];
+function testOf(u){const sec=L.filter(x=>x.cat===u.cat);const i=sec.indexOf(u);const n=Math.min(...['Section 1','Section 2','Section 3','Section 4'].map(s=>L.filter(x=>x.cat===s).length));
   return i<n?`Test ${i+1} · 10 вопросов`:'Дополнительная · 10 вопросов';}
 function renderReading(){
   filterBar($('#rFilters'),rf,R,`<select id="rCat" aria-label="Тема"><option value="all">Все темы</option>${cats.map(c=>`<option ${rf.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>`);
-  const list=R.filter(u=>(rf.st==='all'||status(u.dataset.k)===rf.st)&&(rf.cat==='all'||u.dataset.cat===rf.cat));
+  const list=R.filter(u=>(rf.st==='all'||status(u.k)===rf.st)&&(rf.cat==='all'||u.cat===rf.cat));
   $('#rList').innerHTML=list.length?list.map(itemHTML).join(''):'<p class="empty">Нет текстов с таким фильтром.</p>';
 }
 $('#rFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-st]');if(!b)return;rf.st=b.dataset.st;renderReading();});
 $('#rFilters').addEventListener('change',e=>{if(e.target.id==='rCat'){rf.cat=e.target.value;renderReading();}});
 function renderListening(){
   filterBar($('#lFilters'),lf,L);
-  const secs=[...new Set(L.map(u=>u.dataset.cat))];
-  $('#lList').innerHTML=secs.map(sec=>{const list=L.filter(u=>u.dataset.cat===sec&&(lf.st==='all'||status(u.dataset.k)===lf.st));
+  const secs=[...new Set(L.map(u=>u.cat))];
+  $('#lList').innerHTML=secs.map(sec=>{const list=L.filter(u=>u.cat===sec&&(lf.st==='all'||status(u.k)===lf.st));
     return list.length?`<div class="group"><h2>${esc(sec)}</h2><div class="grid">${list.map(itemHTML).join('')}</div></div>`:'';}).join('')||'<p class="empty">Нет записей с таким фильтром.</p>';
-  const bySec=sec=>L.filter(u=>u.dataset.cat===sec);
+  const bySec=sec=>L.filter(u=>u.cat===sec);
   const S1=bySec('Section 1'),S2=bySec('Section 2'),S3=bySec('Section 3'),S4=bySec('Section 4');
   const band=n=>n>=39?9:n>=37?8.5:n>=35?8:n>=32?7.5:n>=30?7:n>=26?6.5:n>=23?6:n>=18?5.5:n>=16?5:n>=13?4.5:4;
   let rows='<tr><th>Тест</th><th>Section 1</th><th>Section 2</th><th>Section 3</th><th>Section 4</th><th>Итог</th></tr>';
   const nT=Math.min(S1.length,S2.length,S3.length,S4.length);
   for(let i=0;i<nT;i++){const set=[S1[i],S2[i],S3[i],S4[i]];
-    const cells=set.map(u=>{const k=u.dataset.k,s=status(k),st=S.units[k];return `<td><a href="#${k}"><span class="dot ${s}"></span>${u.dataset.n}${s==='done'?` · ${st.s}/${st.t}`:''}</a></td>`;}).join('');
-    const all=set.every(u=>status(u.dataset.k)==='done');const sum=set.reduce((a,u)=>a+((S.units[u.dataset.k]||{}).s||0),0);
+    const cells=set.map(u=>{const k=u.k,s=status(k),st=S.units[k];return `<td><a href="#${k}"><span class="dot ${s}"></span>${u.n}${s==='done'?` · ${st.s}/${st.t}`:''}</a></td>`;}).join('');
+    const all=set.every(u=>status(u.k)==='done');const sum=set.reduce((a,u)=>a+((S.units[u.k]||{}).s||0),0);
     rows+=`<tr><td>Test ${i+1}</td>${cells}<td>${all?`<b>${sum}/40</b> · ≈ ${band(sum)}`:'—'}</td></tr>`;}
   $('#lTests').innerHTML=rows;
 }
@@ -1205,48 +1523,35 @@ function buildToc(doc,nav,sel){
     a.addEventListener('click',e=>{e.preventDefault();reveal(h);closeSideIfNarrow(nav);});nav.appendChild(a);});
 }
 function closeSideIfNarrow(nav){if(matchMedia('(max-width:1000px)').matches)nav.closest('details').open=false;}
-buildToc($('#wDoc'),$('#wToc'),'h3');
-buildToc($('#sDoc'),$('#sToc'),'h3,h4');
-if(matchMedia('(max-width:1000px)').matches)$$('.side').forEach(d=>{d.open=false;});
 function docProgress(){
   const wd=W.filter(isDone).length,sd=SP.filter(isDone).length;
   $('#wProg').innerHTML=`Сделано ${wd} из ${W.length}<div class="bar"><i style="width:${100*wd/W.length}%"></i></div>`;
   $('#sProg').innerHTML=`Сделано ${sd} из ${SP.length}<div class="bar"><i style="width:${100*sd/SP.length}%"></i></div>`;
 }
 
-/* ---------- search ---------- */
+/* ---------- search (prebuilt index) ---------- */
 const fold=s=>s.toLowerCase().replace(/ё/g,'е');
-let INDEX=null;
-function buildIndex(){
-  const ix=[];const txt=el=>el.textContent.replace(/\s+/g,' ').trim();
-  R.forEach(u=>{ix.push({g:'Reading',t:`Passage ${u.dataset.n}. ${u.dataset.title}`,s:u.dataset.cat,h:fold(u.dataset.title+' '+u.dataset.cat+' '+u.dataset.vocab+' '+txt($('.text',u))),go:'#'+u.dataset.k,w:fold(u.dataset.title)});
-    $$('.vocab li',u).forEach(li=>{ix.push({g:'Новые слова',t:txt(li),s:`Passage ${u.dataset.n}. ${u.dataset.title}`,h:fold(txt(li)),go:'#'+u.dataset.k,w:fold(txt(li))});});});
-  L.forEach(u=>{ix.push({g:'Listening',t:`Listening ${u.dataset.n}. ${u.dataset.title}`,s:u.dataset.cat,h:fold(u.dataset.title+' '+txt($('.ctx',u))+' '+txt($('.script',u))),go:'#'+u.dataset.k,w:fold(u.dataset.title)});});
-  $$('#wDoc button.done').forEach(b=>{const host=b.closest('li')||b.closest('.card');if(!host)return;
-    let q;if(host.tagName==='LI'){const c=host.cloneNode(true);c.querySelectorAll('button,details').forEach(n=>n.remove());q=c.textContent;}
-    else q=($('h3',host)?txt($('h3',host)):'')+': '+($('.task',host)?txt($('.task',host)):'');
-    const t=q.replace(/\s+/g,' ').trim();ix.push({g:'Writing',t:t.slice(0,160)+(t.length>160?'…':''),s:'Writing',h:fold(t+' '+txt(host)),el:host,v:'writing',w:fold(t)});});
-  $$('#v-gram .gtopic').forEach(a=>{const g=GD.topics.find(x=>x.k===a.id)||GD.tests.find(x=>x.k===a.id);if(!g)return;const ti=g.n&&!a.id.startsWith('gs')?g.n+'. '+g.title:g.title;
-    ix.push({g:'Grammar',t:ti,s:g.desc||'Grammar',h:fold(ti+' '+$$('.gth',a).map(txt).join(' ')),go:'#'+a.id,w:fold(ti)});});
-  $$('#sDoc .cue').forEach(c=>{ix.push({g:'Speaking',t:c.dataset.title,s:'Part 2 · карточка '+c.id.slice(1),h:fold(txt(c)),el:c,v:'speaking',w:fold(c.dataset.title)});});
-  $$('#sDoc details.p1').forEach(d=>{ix.push({g:'Speaking',t:d.dataset.title,s:'Part 1',h:fold(txt(d)),el:d,v:'speaking',w:fold(d.dataset.title)});});
-  return ix;
-}
-let lastQ='';
+let INDEX=null,lastQ='';
 function hl(t,terms){let s=esc(t);terms.forEach(x=>{if(x.length<2)return;const re=new RegExp('('+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');s=s.replace(re,'<mark>$1</mark>');});return s;}
-function renderSearch(){
+async function renderSearch(){
   const q=$('#q').value.trim();lastQ=q;const info=$('#sInfo'),out=$('#sRes');
-  if(q.length<2){info.hidden=false;out.innerHTML='';return;}
-  if(!INDEX)INDEX=buildIndex();
+  if(q.length<2){info.hidden=false;info.textContent='Введи слово или тему в поле поиска сверху: например, volcano, drought, museum, describe a person.';out.innerHTML='';return;}
+  if(!INDEX){info.hidden=false;info.textContent='Загружаю поиск…';INDEX=await loadChunk('search');}
+  if($('#q').value.trim()!==q)return;
   const terms=fold(q).split(/\s+/).filter(Boolean);
   const hits=INDEX.filter(x=>terms.every(t=>x.h.includes(t))).map(x=>({x,r:(terms.every(t=>x.w.includes(t))?0:1)}));
   hits.sort((a,b)=>a.r-b.r);
   info.hidden=false;info.textContent=hits.length?`Найдено: ${hits.length}`:'Ничего не найдено. Попробуй другое слово или форму слова (например, без окончания).';
   const groups=['Новые слова','Reading','Listening','Writing','Speaking','Grammar'];
   out.innerHTML=groups.map(g=>{const list=hits.filter(h=>h.x.g===g).slice(0,40);if(!list.length)return '';
-    return `<div class="grp"><h2>${g} · ${hits.filter(h=>h.x.g===g).length}</h2>`+list.map((h,i)=>`<a class="hit" href="${h.x.go||'#'+h.x.v}" data-i="${INDEX.indexOf(h.x)}"><b>${hl(h.x.t,terms)}</b><span>${esc(h.x.s)}</span></a>`).join('')+'</div>';}).join('');
+    return `<div class="grp"><h2>${g} · ${hits.filter(h=>h.x.g===g).length}</h2>`+list.map(h=>`<a class="hit" href="${h.x.go||'#'+h.x.v}" data-i="${INDEX.indexOf(h.x)}"><b>${hl(h.x.t,terms)}</b><span>${esc(h.x.s)}</span></a>`).join('')+'</div>';}).join('');
 }
-$('#sRes').addEventListener('click',e=>{const a=e.target.closest('a.hit');if(!a)return;const x=INDEX[+a.dataset.i];if(x&&x.el){e.preventDefault();goTo(x.v,x.el);}});
+$('#sRes').addEventListener('click',e=>{
+  const a=e.target.closest('a.hit');if(!a||!INDEX)return;
+  const x=INDEX[+a.dataset.i];
+  if(x&&x.v==='writing'&&x.wk){e.preventDefault();goTo('writing',()=>{const b=$(`#wDoc button.done[data-k="${x.wk}"]`);return b?b.closest('li,.card'):null;});}
+  else if(x&&x.v==='speaking'&&x.sid){e.preventDefault();goTo('speaking',()=>document.getElementById(x.sid));}
+});
 let sT=null;
 $('#q').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(()=>{if(curView!=='search'){location.hash='#search';}else renderSearch();},180);});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(sT);if(curView!=='search')location.hash='#search';else renderSearch();}});
@@ -1309,15 +1614,6 @@ function drawChart(t,cv){
   else{const bw=gw*.8/ser.length;ser.forEach((se,k)=>{g.fillStyle=COLORS[k%8];se.v.forEach((v,i)=>{g.fillRect(L+gw*i+gw*.1+bw*k,y(v),bw-1,H-B-y(v));});});}
 }
 const charts=[];
-$$('table[data-chart]').forEach(t=>{
-  const names=['pie','stack','pyramid'].includes(t.dataset.chart)?[...t.rows[0].cells].slice(1).map(c=>c.textContent.trim()):[...t.rows].slice(1).map(r=>r.cells[0].textContent.trim());
-  const d=document.createElement('div');const cv=document.createElement('canvas');cv.className='chart';cv.style.width='100%';cv.style.maxWidth='640px';cv.style.aspectRatio='640/300';
-  cv.setAttribute('role','img');cv.setAttribute('aria-label','График по данным таблицы ниже');
-  const leg=document.createElement('div');leg.style.cssText='font:13px system-ui;display:flex;gap:12px;flex-wrap:wrap';
-  leg.innerHTML=names.map((n,k)=>`<span><i style="display:inline-block;width:10px;height:10px;background:${COLORS[k%8]};border-radius:2px"></i> ${esc(n)}</span>`).join('');
-  d.append(cv,leg);t.closest('.tw').before(d);charts.push([t,cv]);drawChart(t,cv);
-});
-// maps drawn from a tiny description: r x y w h style label; l x1 y1 x2 y2 width style label; c x y r style label; t x y label
 const MAPF={land:'#eef3e2',field:'#f1e6b0',wood:'#8fc489',park:'#c3e6ae',water:'#9fcbee',build:'#dcd5c8',car:'#cfd3d8',sport:'#b8dfa0',hall:'#f7f3ea',room:'#e9e1d2',shop:'#f2d4b5',cafe:'#f5c9c0',school:'#e3d3ee',grass:'#d6ecc4'};
 function drawMap(cv){
   const U=+(cv.dataset.w||100),V=+(cv.dataset.h||70),px=470,k=px/U,ph=V*k,top=24;
@@ -1352,16 +1648,24 @@ function drawMap(cv){
   if(cv.dataset.n!=='0'){const x=px-18,y=10;g.fillStyle='#1d2633';g.beginPath();g.moveTo(x,y);g.lineTo(x-6,y+16);g.lineTo(x,y+12);g.lineTo(x+6,y+16);g.closePath();g.fill();
     g.font='700 11px Inter, system-ui, sans-serif';g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=3;g.strokeText('N',x,y+26);g.fillText('N',x,y+26);}
 }
-const maps=$$('canvas.map');maps.forEach(cv=>{cv.setAttribute('role','img');cv.setAttribute('aria-label',(cv.dataset.title||'Карта')+': описание в таблице ниже');drawMap(cv);});
-const redrawCharts=()=>charts.forEach(([t,cv])=>{cv.getContext('2d').setTransform(1,0,0,1,0,0);cv.width=cv.width;drawChart(t,cv);});
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawCharts);}catch(e){}
-new MutationObserver(redrawCharts).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-function restoreWex(){
-  $$('.unit.wex,.unit.gx').forEach(u=>{const st=S.units[u.dataset.k];if(!st)return;const cs=ctrls(u);
-    cs.forEach((c,j)=>{c.value=(Array.isArray(st.a)&&st.a[j])||'';});
-    const sc=$('.score',u);if(st.s!=null){if(st.ck&&st.ck>=st.at){mark(u);sc.textContent=st.s+' / '+st.t;}else sc.textContent='Последний результат: '+st.s+' / '+st.t;}});
+function initChartsAndMaps(root){
+  $$('table[data-chart]',root).forEach(t=>{
+    const names=['pie','stack','pyramid'].includes(t.dataset.chart)?[...t.rows[0].cells].slice(1).map(c=>c.textContent.trim()):[...t.rows].slice(1).map(r=>r.cells[0].textContent.trim());
+    const d=document.createElement('div');const cv=document.createElement('canvas');cv.className='chart';cv.style.width='100%';cv.style.maxWidth='640px';cv.style.aspectRatio='640/300';
+    cv.setAttribute('role','img');cv.setAttribute('aria-label','График по данным таблицы ниже');
+    const leg=document.createElement('div');leg.style.cssText='font:13px system-ui;display:flex;gap:12px;flex-wrap:wrap';
+    leg.innerHTML=names.map((n,k)=>`<span><i style="display:inline-block;width:10px;height:10px;background:${COLORS[k%8]};border-radius:2px"></i> ${esc(n)}</span>`).join('');
+    d.append(cv,leg);t.closest('.tw').before(d);charts.push([t,cv]);drawChart(t,cv);
+  });
+  $$('canvas.map',root).forEach(cv=>{cv.setAttribute('role','img');cv.setAttribute('aria-label',(cv.dataset.title||'Карта')+': описание в таблице ниже');drawMap(cv);});
 }
-restoreWex();
+const redrawCharts=()=>charts.forEach(([t,cv])=>{cv.getContext('2d').setTransform(1,0,0,1,0,0);cv.width=cv.width;drawChart(t,cv);});
+new MutationObserver(redrawCharts).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function restoreWex(root=document){
+  $$('.unit.wex,.unit.gx',root).forEach(u=>{const st=S.units[u.dataset.k];if(!st)return;const cs=ctrls(u);
+    cs.forEach((c,j)=>{c.value=(Array.isArray(st.a)&&st.a[j])||'';});
+    const sc=$('.score',u);if(st.s!=null){if(st.ck&&st.ck>=st.at){mark(u);sc.textContent=scoreText(u.dataset.k,st.s,st.t);}else sc.textContent='Последний результат: '+scoreText(u.dataset.k,st.s,st.t);}});
+}
 refresh();
 route();
 })();

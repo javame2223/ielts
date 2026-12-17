@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Builds ielts/IELTS_4_Skills.html from the source files in ielts/src."""
+"""Builds ielts/IELTS_4_Skills.html and the modular web site from source/src."""
 import glob, html, json, os, re, shutil
+from html.parser import HTMLParser
 from gram_build import build_grammar, STAGES
 from live_build import script as live_script
 
@@ -26,8 +27,9 @@ INSTR = {
 FULL = {"T": "TRUE", "F": "FALSE", "NG": "NOT GIVEN", "Y": "YES", "N": "NO"}
 
 
-def select(opts):
-    return "<select><option value=''>—</option>" + "".join(
+def select(opts, aria=""):
+    ar = f" aria-label='{E(aria)}'" if aria else ""
+    return f"<select{ar}><option value=''>—</option>" + "".join(
         f"<option>{E(o)}</option>" for o in opts) + "</select>"
 
 
@@ -51,32 +53,33 @@ def render_questions(groups, nparas, errors, where):
                 errors.append(f"{where}: question {n} has no answer: {it}")
                 continue
             ctrl, shown = "", ans
+            aria = f"Вопрос {n}"
             if kind in ("TFNG", "YNNG", "TF"):
                 opts = {"TFNG": ["TRUE", "FALSE", "NOT GIVEN"], "YNNG": ["YES", "NO", "NOT GIVEN"], "TF": ["TRUE", "FALSE"]}[kind]
                 if FULL.get(ans) not in opts:
                     errors.append(f"{where}: q{n} bad answer {ans}")
                 shown = FULL.get(ans, ans)
-                ctrl = select(opts)
+                ctrl = select(opts, aria)
                 q = f"{E(body)} {ctrl}"
             elif kind in ("MCQ", "LMCQ"):
                 opts = parts[1:-1]
                 letters = [o[0] for o in opts]
                 if ans not in letters:
                     errors.append(f"{where}: q{n} MCQ answer {ans} not in options")
-                q = (f"{E(body)} {select(letters)}<ul class='opts'>" +
+                q = (f"{E(body)} {select(letters, aria)}<ul class='opts'>" +
                      "".join(f"<li>{E(o)}</li>" for o in opts) + "</ul>")
             elif kind == "MATCH":
                 letters = [chr(65 + i) for i in range(nparas)]
                 if ans not in letters:
                     errors.append(f"{where}: q{n} MATCH answer {ans} out of range")
-                q = f"{E(body)} {select(letters)}"
+                q = f"{E(body)} {select(letters, aria)}"
             elif kind == "HEAD":
                 nums = [h.split(".")[0].strip() for h in heads]
                 if ans not in nums:
                     errors.append(f"{where}: q{n} HEAD answer {ans} not in list")
-                q = f"{E(body)} {select(nums)}"
+                q = f"{E(body)} {select(nums, aria)}"
             else:  # gap / short
-                inp = "<input type='text' autocomplete='off'>"
+                inp = f"<input type='text' autocomplete='off' aria-label='{E(aria)}'>"
                 if "____" in body:
                     q = E(body).replace("____", inp, 1)
                 else:
@@ -180,8 +183,12 @@ def context(paras, phrase):
     return ""
 
 
+def fold(s):
+    return re.sub(r"\s+", " ", s).strip().lower().replace("ё", "е")
+
+
 def build_reading(errors):
-    secs, toc, cats, total_q = [], [], {}, 0
+    units, meta, search, total_q = {}, [], [], 0
     num = 0
     exts = load_extensions(errors)
     used = set()
@@ -220,11 +227,17 @@ def build_reading(errors):
             vhtml = "".join(f"<li><b>{E(a.strip())}</b> — {E(b.strip())}</li>" for a, b in vocab)
             for a, b in vocab:
                 VOCAB["r"].append([a.strip(), b.strip(), context(paras, a.strip()), num])
-            cats.setdefault(cat, []).append(num)
-            toc.append(f"<a href='#r{num}' title='{E(name)}'>{num}</a>")
-            secs.append(
-                f"<section class='unit reading' id='r{num}' data-k='r{num}' data-n='{num}' data-title=\"{E(name)}\" "
-                f"data-cat=\"{E(cat)}\" data-words='{words}' data-vocab=\"{E(' | '.join(a.strip() for a, _ in vocab))}\">"
+                vtxt = f"{a.strip()} — {b.strip()}"
+                search.append({"g": "Новые слова", "t": vtxt, "s": f"Passage {num}. {name}",
+                               "h": fold(vtxt), "go": f"#r{num}", "w": fold(vtxt)})
+            k = f"r{num}"
+            v_joined = " | ".join(a.strip() for a, _ in vocab)
+            meta.append({"k": k, "n": num, "title": name, "cat": cat, "words": words, "nq": nq})
+            search.append({"g": "Reading", "t": f"Passage {num}. {name}", "s": cat,
+                           "h": fold(f"{name} {cat} {v_joined} {' '.join(paras)}"), "go": f"#{k}", "w": fold(name)})
+            units[k] = (
+                f"<section class='unit reading active' id='{k}' data-k='{k}' data-n='{num}' data-title=\"{E(name)}\" "
+                f"data-cat=\"{E(cat)}\" data-words='{words}'>"
                 f"<div class='panes'><div class='pane pane-text'>"
                 f"<details class='vocab' open><summary>Новые слова ({len(vocab)})</summary><ul>{vhtml}</ul></details>"
                 f"<div class='text'>{''.join(ptxt)}</div></div>"
@@ -232,7 +245,7 @@ def build_reading(errors):
     for t in exts:
         if t not in used:
             errors.append(f"extension '{t}' matches no passage")
-    return num, total_q, "".join(toc), "\n".join(secs)
+    return num, total_q, units, meta, search
 
 
 def listening_units():
@@ -254,8 +267,9 @@ def listening_units():
 
 
 def build_listening(errors):
-    secs, toc = [], []
+    units_map, meta, search = {}, [], []
     units = listening_units()
+    parent = os.path.dirname(ROOT)
     for num, u in enumerate(units, 1):
         name, cat = u["name"], u["cat"]
         where = f"Listening {num} ({name})"
@@ -265,18 +279,22 @@ def build_listening(errors):
                 break
         script = [f"<p data-sp=\"{E(sp)}\"><b>{E(sp)}{':' if sp else ''}</b> <span>{E(tx)}</span></p>"
                   for sp, tx in u["lines"]]
+        script_txt = " ".join(f"{sp}: {tx}" for sp, tx in u["lines"])
         qhtml, nq = render_questions(u["groups"], 0, errors, where)
         if nq != 10:
             errors.append(f"{where}: {nq} questions (expected 10)")
         audio = f"audio/listening-{num:02d}.mp3"
-        if not os.path.exists(os.path.join(ROOT, audio)):
+        if not (os.path.exists(os.path.join(ROOT, audio)) or os.path.exists(os.path.join(parent, audio))):
             errors.append(f"{where}: missing {audio}")
-        toc.append(f"<a href='#l{num}' title='{E(name)}'>{num}</a>")
-        secs.append(
-            f"<section class='unit listen' id='l{num}' data-k='l{num}' data-n='{num}' data-title=\"{E(name)}\" "
+        k = f"l{num}"
+        meta.append({"k": k, "n": num, "title": name, "cat": cat})
+        search.append({"g": "Listening", "t": f"Listening {num}. {name}", "s": cat,
+                       "h": fold(f"{name} {u['ctx']} {script_txt}"), "go": f"#{k}", "w": fold(name)})
+        units_map[k] = (
+            f"<section class='unit listen active' id='{k}' data-k='{k}' data-n='{num}' data-title=\"{E(name)}\" "
             f"data-cat=\"{E(cat)}\"><p class='ctx'>{E(u['ctx'])}</p>"
-            f"<div class='player'><audio controls preload='none' src='{audio}'></audio>"
-            f"<label>Скорость <select class='rate'><option value='0.85'>0.85×</option>"
+            f"<div class='player'><audio controls preload='metadata' src='{audio}'></audio>"
+            f"<label>Скорость <select class='rate' aria-label='Скорость воспроизведения'><option value='0.85'>0.85×</option>"
             f"<option value='1' selected>1×</option><option value='1.15'>1.15×</option></select></label>"
             f"<a class='dl' href='{audio}' download>mp3</a>"
             f"<span class='tts' hidden><button class='play'>▶ Озвучить браузером</button>"
@@ -284,7 +302,7 @@ def build_listening(errors):
             f"<div class='qs'>{qhtml}</div>"
             f"<details class='script'><summary>Транскрипт (открывай только после проверки)</summary>"
             f"{''.join(script)}</details></section>")
-    return len(units), "".join(toc), "\n".join(secs)
+    return len(units), units_map, meta, search
 
 
 def vocab_html(line):
@@ -505,7 +523,7 @@ def build_writing(errors):
         return (f"<button class='done' data-k='w-{key}'>Отметить как сделано</button>"
                 f"<details class='model'><summary>Образец (Band {8 if letter else 9}), {words} слов — план, лексика, разбор</summary>"
                 f"<div class='note'><b>План:</b> {E(md['P'])}</div><div class='essay'>{paras}</div>"
-                f"<div class='note'><b>Полезная лексика из образца</b> (выделена в тексте)<table class='vt'>{rows}</table></div>"
+                f"<div class='note'><b>Полезная лексика из образца</b> (выделена в тексте)<div class='tw'><table class='vt'>{rows}</table></div></div>"
                 f"<div class='note'><b>Разбор:</b> {E(re.sub(r'^\d+ слов\w*\. ', '', md['N']))}</div></details>")
 
     page = re.sub(r"\{\{E:([A-Za-z0-9]+)\}\}", render, page)
@@ -523,53 +541,201 @@ def build_writing(errors):
     return page
 
 
+class _Node:
+    __slots__ = ("tag", "attrs", "cls", "children", "text", "parent")
+    def __init__(self, tag, attrs, parent=None):
+        self.tag = tag
+        self.attrs = attrs
+        self.cls = set((attrs.get("class") or "").split())
+        self.children = []
+        self.text = []
+        self.parent = parent
+
+    def plain(self, skip=()):
+        if self.tag in skip:
+            return ""
+        parts = list(self.text)
+        for ch in self.children:
+            parts.append(ch.plain(skip))
+        return " ".join(p for p in parts if p)
+
+
+class _TreeParser(HTMLParser):
+    VOID = {"br", "hr", "img", "input", "meta", "link"}
+    def __init__(self):
+        super().__init__()
+        self.root = _Node("root", {})
+        self.cur = self.root
+
+    def handle_starttag(self, tag, attrs):
+        ad = dict(attrs)
+        node = _Node(tag, ad, self.cur)
+        self.cur.children.append(node)
+        if tag not in self.VOID:
+            self.cur = node
+
+    def handle_endtag(self, tag):
+        p = self.cur
+        while p is not self.root and p.tag != tag:
+            p = p.parent
+        if p is not self.root:
+            self.cur = p.parent
+
+    def handle_data(self, data):
+        if data.strip():
+            self.cur.text.append(data.strip())
+
+
+def _walk(node):
+    yield node
+    for ch in node.children:
+        yield from _walk(ch)
+
+
+def _closest(node, pred):
+    p = node.parent
+    while p:
+        if pred(p):
+            return p
+        p = p.parent
+    return None
+
+
+def _find_first(node, pred):
+    for n in _walk(node):
+        if n is not node and pred(n):
+            return n
+    return None
+
+
+def extract_doc_meta(writing_html, speaking_html):
+    w_parser = _TreeParser(); w_parser.feed(writing_html)
+    w_keys, w_search = [], []
+    seen_w = set()
+    for n in _walk(w_parser.root):
+        if n.tag == "button" and "done" in n.cls:
+            k = n.attrs.get("data-k", "")
+            if k.startswith("w-") and k not in seen_w:
+                seen_w.add(k)
+                w_keys.append(k)
+            host = _closest(n, lambda p: p.tag == "li" or "card" in p.cls)
+            if not host:
+                continue
+            if host.tag == "li":
+                q = host.plain(skip=("button", "details"))
+            else:
+                h3 = _find_first(host, lambda p: p.tag == "h3")
+                tsk = _find_first(host, lambda p: "task" in p.cls)
+                q = (h3.plain() if h3 else "") + ": " + (tsk.plain() if tsk else "")
+            t = re.sub(r"\s+", " ", q).strip()
+            ti = t[:160] + ("…" if len(t) > 160 else "")
+            w_search.append({"g": "Writing", "t": ti, "s": "Writing",
+                             "h": fold(t + " " + host.plain()), "v": "writing", "wk": k, "w": fold(ti)})
+
+    s_parser = _TreeParser(); s_parser.feed(speaking_html)
+    sp_keys, sp_search = [], []
+    seen_sp = set()
+    for n in _walk(s_parser.root):
+        if n.tag == "button" and "done" in n.cls:
+            k = n.attrs.get("data-k", "")
+            if re.match(r"^[cp]\d+$", k) and k not in seen_sp:
+                seen_sp.add(k)
+                sp_keys.append(k)
+        if "cue" in n.cls:
+            ti = n.attrs.get("data-title", "")
+            cid = n.attrs.get("id", "")
+            sp_search.append({"g": "Speaking", "t": ti, "s": f"Part 2 · карточка {cid[1:]}",
+                              "h": fold(n.plain()), "v": "speaking", "sid": cid, "w": fold(ti)})
+        elif n.tag == "details" and "p1" in n.cls:
+            ti = n.attrs.get("data-title", "")
+            pid = n.attrs.get("id", "")
+            sp_search.append({"g": "Speaking", "t": ti, "s": "Part 1",
+                              "h": fold(n.plain()), "v": "speaking", "sid": pid, "w": fold(ti)})
+    return w_keys, w_search, sp_keys, sp_search
+
+
+def dump_js(obj):
+    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+
+
 def main():
     errors = []
     os.makedirs(os.path.join(ROOT, "web"), exist_ok=True)
-    nr, nq, rtoc, reading = build_reading(errors)
-    nl, ltoc, listening = build_listening(errors)
+    nr, nq, r_units, r_meta, r_search = build_reading(errors)
+    nl, l_units, l_meta, l_search = build_listening(errors)
     rd = lambda n: open(os.path.join(SRC, n), encoding="utf-8").read()
     page = rd("template.html")
     gt, gs = build_grammar(errors)
     gdata = {"stages": STAGES, "topics": [{k: x[k] for k in ("k", "n", "st", "title", "desc", "np", "nt", "pi")} for x in gt],
              "tests": [{k: x[k] for k in ("k", "st", "n", "title")} for x in gs]}
-    page = page.replace("{{GRAMMAR}}", "\n".join(x["html"] for x in gt + gs)).replace(
-        "{{GDATA}}", json.dumps(gdata, ensure_ascii=False).replace("</", "<\\/")).replace(
-        "{{NG}}", str(len(gt))).replace(
-        "{{LDATA}}", json.dumps(live_script(), ensure_ascii=False).replace("</", "<\\/"))
-    for k, v in {
-        "{{READING}}": reading, "{{RTOC}}": rtoc, "{{NR}}": str(nr), "{{NQ}}": str(nq),
-        "{{LISTENING}}": listening, "{{LTOC}}": ltoc, "{{NL}}": str(nl),
-        "{{WRITING}}": build_writing(errors), "{{SPEAKING}}": rd("speaking.html").replace("{{CARDS}}", build_cards(errors)[0]).replace("{{PART1}}", build_part1(errors)),
-    }.items():
-        page = page.replace(k, v)
-    page = page.replace("{{VDATA}}", json.dumps(VOCAB, ensure_ascii=False).replace("</", "<\\/"))
+    g_units = {x["k"]: x["html"] for x in gt + gs}
+    g_search = []
+    for x in gt + gs:
+        ti = f"{x['n']}. {x['title']}" if not x["k"].startswith("gs") else x["title"]
+        g_search.append({"g": "Grammar", "t": ti, "s": x.get("desc") or "Grammar",
+                         "h": fold(ti + " " + x.get("text", "")), "go": f"#{x['k']}", "w": fold(ti)})
+
+    writing_html = build_writing(errors)
+    speaking_html = rd("speaking.html").replace("{{CARDS}}", build_cards(errors)[0]).replace("{{PART1}}", build_part1(errors))
+    w_keys, w_search, sp_keys, sp_search = extract_doc_meta(writing_html, speaking_html)
+    ldata = live_script()
+    search_index = r_search + l_search + w_search + g_search + sp_search
+    mdata = {"r": r_meta, "l": l_meta, "w": w_keys, "sp": sp_keys, "g": gdata}
+
+    page = page.replace("{{NG}}", str(len(gt))).replace("{{NR}}", str(nr)).replace("{{NQ}}", str(nq)).replace("{{NL}}", str(nl))
+    page = page.replace("{{MDATA}}", dump_js(mdata))
     head, body = page.split("<!--BODY-->")
+    head_meta = (
+        "<meta name=\"description\" content=\"Бесплатный тренажёр для подготовки к IELTS: 100 текстов Reading, 50 записей Listening, Writing с образцами Band 9, Speaking, Live Speaking с голосовым экзаменатором, 27 тем Grammar и 2 215 слов.\">\n"
+        "<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232348a6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='20'%3EIELTS%3C/text%3E%3C/svg%3E\">\n"
+    )
+
+    chunks = {
+        "reading": r_units,
+        "listening": l_units,
+        "grammar": g_units,
+        "writing": writing_html,
+        "speaking": speaking_html,
+        "live": ldata,
+        "words": VOCAB,
+        "search": search_index,
+    }
+    inline_chunks = "<script>\nwindow.__CHUNKS = " + dump_js(chunks) + ";\n</script>\n"
     note = " Аудиофайлы лежат в папке <b>audio</b> — она должна находиться рядом с этим файлом."
-    # 1) standalone file: a full HTML document that plays audio from ./audio
+
+    # 1) standalone single-file HTML (works directly from ./audio without extra data files)
     open(OUT, "w", encoding="utf-8").write(
         "<!doctype html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n"
-        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-        + head + "</head>\n<body>\n" + body.replace("{{AUDIONOTE}}", note) + "</body>\n</html>\n")
-    # 2) page body for publishing as an artifact (the host adds the document skeleton;
-    #    download links do nothing there, so they are dropped)
-    web = re.sub(r"<a class='dl'[^>]*>mp3</a>", "", head + body.replace("{{AUDIONOTE}}", ""))
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light\">\n"
+        + head_meta + head + "</head>\n<body>\n" + inline_chunks + body.replace("{{AUDIONOTE}}", note) + "</body>\n</html>\n")
+
+    # 2) artifact web body
+    web = re.sub(r"<a class='dl'[^>]*>mp3</a>", "", head_meta + head + inline_chunks + body.replace("{{AUDIONOTE}}", ""))
     open(os.path.join(ROOT, "web", "index.html"), "w", encoding="utf-8").write(web)
-    # 3) public website (GitHub Pages serves the repository's docs/ folder)
-    site = os.path.join(os.path.dirname(ROOT), "docs")
-    os.makedirs(os.path.join(site, "audio"), exist_ok=True)
+
+    # 3) modular public website (GitHub Pages: repo root when audio/ lives there, else docs/)
+    parent = os.path.dirname(ROOT)
+    site = parent if os.path.exists(os.path.join(parent, "audio")) else os.path.join(parent, "docs")
+    data_dir = os.path.join(site, "data")
+    os.makedirs(data_dir, exist_ok=True)
+    for cname, cdata in chunks.items():
+        open(os.path.join(data_dir, f"{cname}.js"), "w", encoding="utf-8").write(
+            f"window.__IELTS_CHUNK({json.dumps(cname)},{dump_js(cdata)});\n")
     open(os.path.join(site, "index.html"), "w", encoding="utf-8").write(
         "<!doctype html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light\">\n"
-        + head + "</head>\n<body>\n" + body.replace("{{AUDIONOTE}}", "") + "</body>\n</html>\n")
+        + head_meta + head + "</head>\n<body>\n" + body.replace("{{AUDIONOTE}}", "") + "</body>\n</html>\n")
     open(os.path.join(site, ".nojekyll"), "w").close()
-    for f in glob.glob(os.path.join(ROOT, "audio", "*.mp3")) + glob.glob(os.path.join(ROOT, "audio", "sp", "*", "*.mp3")):
-        dst = os.path.join(site, "audio", os.path.relpath(f, os.path.join(ROOT, "audio")))
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(f):
-            shutil.copyfile(f, dst)
+    if site != parent:
+        os.makedirs(os.path.join(site, "audio"), exist_ok=True)
+        for f in glob.glob(os.path.join(ROOT, "audio", "*.mp3")) + glob.glob(os.path.join(ROOT, "audio", "sp", "*", "*.mp3")):
+            dst = os.path.join(site, "audio", os.path.relpath(f, os.path.join(ROOT, "audio")))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(f):
+                shutil.copyfile(f, dst)
     print(f"reading passages: {nr}, reading questions: {nq}, listening: {nl}")
-    print(f"output: {OUT} ({os.path.getsize(OUT)//1024} KB)")
+    print(f"site index: {os.path.join(site, 'index.html')} ({os.path.getsize(os.path.join(site, 'index.html'))//1024} KB)")
+    print(f"data chunks: {sum(os.path.getsize(os.path.join(data_dir, f)) for f in os.listdir(data_dir))//1024} KB total")
     for e in errors:
         print("ERROR:", e)
     return 1 if errors else 0

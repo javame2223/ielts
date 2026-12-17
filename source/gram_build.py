@@ -69,7 +69,7 @@ def gq(kind, items, errors, where):
             letters = [o[0] for o in opts]
             if len(opts) < 2 or ans not in letters or any(len(o) < 3 or o[1] != " " for o in opts):
                 errors.append(f"{where}: bad MCQ: {it[:70]}")
-            sel = "<select><option value=''>—</option>" + "".join(f"<option>{l}</option>" for l in letters) + "</select>"
+            sel = f"<select aria-label='Вопрос {n}'><option value=''>—</option>" + "".join(f"<option>{l}</option>" for l in letters) + "</select>"
             shown = next((o for o in opts if o[0] == ans), ans)
             q = f"{inline(body)} {sel}<ul class='opts'>" + "".join(f"<li>{inline(o)}</li>" for o in opts) + "</ul>"
         elif kind in ("ERR", "CI"):
@@ -78,7 +78,7 @@ def gq(kind, items, errors, where):
                 errors.append(f"{where}: bad {kind} answer: {it[:70]}")
             if kind == "ERR" and not all(f"({l})" in body for l in "ABCD"):
                 errors.append(f"{where}: ERR needs (A)-(D): {it[:70]}")
-            sel = "<select><option value=''>—</option>" + "".join(f"<option>{l}</option>" for l in letters) + "</select>"
+            sel = f"<select aria-label='Вопрос {n}'><option value=''>—</option>" + "".join(f"<option>{l}</option>" for l in letters) + "</select>"
             b = inline(body)
             if kind == "ERR":
                 b = re.sub(r"\(([ABCD])\)", r"<sup class='el'>\1</sup>", b)
@@ -89,7 +89,7 @@ def gq(kind, items, errors, where):
             if "____" not in body:
                 errors.append(f"{where}: gap marker missing: {it[:70]}")
             cls = " class='wide'" if kind == "TR" else ""
-            q = inline(body).replace("____", f"<input type='text' autocomplete='off' spellcheck='false'{cls}>", 1)
+            q = inline(body).replace("____", f"<input type='text' autocomplete='off' spellcheck='false' aria-label='Вопрос {n}'{cls}>", 1)
             shown = ans.split("/")[0]
         else:
             errors.append(f"{where}: unknown kind {kind}"); continue
@@ -167,7 +167,7 @@ def build_grammar(errors):
             intro = "".join(f"<p>{inline(x)}</p>" for x in sec.get("INTRO", []))
             tests.append(dict(k=f"gs{st}", st=st, n=n, title=f"Итоговый тест этапа {st}", html=(
                 f"<article class='gtopic' id='gs{st}' hidden data-st='{st}'><div class='ghead'><a class='btn' href='#grammar'>← Все темы</a>"
-                f"<p class='eyebrow'>{E(STAGES[st])} · 100 вопросов</p><h1>Итоговый тест этапа {st}</h1>{intro}</div>{body}</article>"), text=""))
+                f"<p class='eyebrow'>{E(STAGES[st])} · 100 вопросов</p><h1 class='vh1'>Итоговый тест этапа {st}</h1>{intro}</div>{body}</article>"), text=""))
             continue
         num, title, st, desc = int(meta[0]), meta[1], int(meta[2]), (meta[3] if len(meta) > 3 else "")
         k = f"g{num}"
@@ -188,7 +188,7 @@ def build_grammar(errors):
         testu = renumber(unit(f"{k}-t", f"Тест по теме: {title}", f"{nt} вопросов. Тема освоена, если результат 85% и выше.", tparts, True))
         html_ = (f"<article class='gtopic' id='{k}' hidden data-st='{st}' data-n='{num}' data-title=\"{E(title)}\">"
                  f"<div class='ghead'><a class='btn' href='#grammar'>← Все темы</a><p class='eyebrow'>{E(STAGES[st])} · тема {num}</p>"
-                 f"<h1>{num}. {E(title)}</h1>" + (f"<p class='lead'>{inline(desc)}</p>" if desc else "") +
+                 f"<h1 class='vh1'>{num}. {E(title)}</h1>" + (f"<p class='lead'>{inline(desc)}</p>" if desc else "") +
                  f"<div class='gnav'></div></div>"
                  f"<div class='card'><h3>План урока</h3>" + (f"<p><b>Цель:</b> {inline(' '.join(sec.get('GOAL', [])))}</p>" if sec.get("GOAL") else "") +
                  f"<ol class='ql'>{plan}</ol><p class='src'>Практика: {np} заданий в {pi} блоках · тест: {nt} вопросов</p></div>"
