@@ -380,16 +380,18 @@ def build_cards(errors):
             wc = len(a["A"].split())
             if not 140 <= wc <= 230:
                 errors.append(f"Speaking card {n}: model answer is {wc} words")
-            model = (f"<details class='model'><summary>Model answer (Band 8), examiner notes &amp; Part 3</summary>"
+            model = (f"<details class='model'><summary class='sp-m-sum'>Model answer (Band 8), examiner notes &amp; Part 3</summary>"
+                     f"<div class='sp-p2-only'>"
                      f"<div class='sp-audio'><button type='button' class='sp-play' data-src='audio/sample/c-{n}.mp3' data-txt=\"{E(a['A'])}\">▶ Listen to sample</button>"
                      f"<select class='sp-rate' aria-label='Sample playback speed'><option value='0.85'>0.85×</option><option value='1' selected>1×</option><option value='1.15'>1.15×</option></select></div>"
                      f"<p>{E(a['A'])}</p><div class='note'><b>Словарь:</b> {vocab_html(a['V'])}</div>"
-                     f"<div class='note'><b>Examiner breakdown:</b> {E(a['G'])}</div><div class='note'><b>Part 3 — sample answers</b></div><ol class='p3'>"
-                     + "".join(f"<li><i>{E(q)}</i><p>{E(x)}</p></li>" for q, x in zip(qs, a["3"])) + "</ol></details>")
+                     f"<div class='note'><b>Examiner breakdown:</b> {E(a['G'])}</div></div>"
+                     f"<div class='sp-p3-only'><div class='note'><b>Part 3 — sample answers</b></div><ol class='p3'>"
+                     + "".join(f"<li><i>{E(q)}</i><p>{E(x)}</p></li>" for q, x in zip(qs, a["3"])) + "</ol></div></details>")
         out.append(
             f"<div class='cue' id='c{n}' data-k='c{n}' data-title=\"{E(topic)}\"><b>{n}. {E(topic)}</b>{'<b class=new>NEW</b>' if new else ''}"
-            "<div>You should say:</div><ul>" + "".join(f"<li>{E(b.strip())}</li>" for b in bullets.split(";")) +
-            "</ul><div><i>Part 3:</i></div><ul>" + "".join(f"<li>{E(q)}</li>" for q in qs) + "</ul>" + model
+            "<div class='sp-p2-only'><div>You should say:</div><ul>" + "".join(f"<li>{E(b.strip())}</li>" for b in bullets.split(";")) +
+            "</ul></div><div class='sp-p3-only'><div><i>Part 3:</i></div><ul>" + "".join(f"<li>{E(q)}</li>" for q in qs) + "</ul></div>" + model
             + f"<button class='done' data-k='c{n}'>Mark as done</button></div>")
     return "\n".join(out), n
 
@@ -722,7 +724,7 @@ def main():
     head, body = page.split("<!--BODY-->")
     head_meta = (
         f"<meta name=\"description\" content=\"Free complete IELTS preparation trainer: {nr} Academic Reading passages, {nl} Listening recordings, Band 9 Writing models, Speaking audio answers, Live Speaking AI examiner, {len(gt)} Grammar topics, and {len(VOCAB['r']) + len(VOCAB['w'])} vocabulary items.\">\n"
-        "<meta name=\"theme-color\" content=\"#101114\">\n"
+        "<meta name=\"theme-color\" content=\"#EBF2FE\">\n"
         "<link rel=\"manifest\" href=\"manifest.webmanifest\">\n"
         "<link rel=\"icon\" type=\"image/svg+xml\" href=\"icon.svg\">\n"
     )
@@ -743,7 +745,7 @@ def main():
     # 1) standalone single-file HTML (works directly from ./audio without extra data files)
     open(OUT, "w", encoding="utf-8").write(
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"dark light\">\n"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light dark\">\n"
         + head_meta + head + "</head>\n<body>\n" + inline_chunks + body.replace("{{AUDIONOTE}}", note) + "</body>\n</html>\n")
 
     # 2) artifact web body
@@ -763,7 +765,7 @@ def main():
         chunk_files.append(f"./data/{cname}.js")
     idx_html = (
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"dark light\">\n"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light dark\">\n"
         + head_meta + head + "</head>\n<body>\n" + body.replace("{{AUDIONOTE}}", "") + "</body>\n</html>\n")
     open(os.path.join(site, "index.html"), "w", encoding="utf-8").write(idx_html)
     ver = hashlib.sha1(idx_html.encode("utf-8")).hexdigest()[:10]
