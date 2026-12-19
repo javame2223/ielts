@@ -881,6 +881,9 @@ function loadChunk(name){
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeHref=u=>{const s=String(u||'').trim();if(!s)return '#home';if(/^#[A-Za-z0-9_=%.\-+:&/]*$/.test(s))return s;if(/^https?:\/\//i.test(s))return s;return '#home';};
+const cleanObj=o=>{const out={};if(!o||typeof o!=='object'||Array.isArray(o))return out;for(const k of Object.keys(o)){if(k==='__proto__'||k==='constructor'||k==='prototype')continue;out[k]=o[k];}return out;};
+const safeDecode=s=>{try{return decodeURIComponent(s);}catch(e){return s;}};
 const CONTR=[[/\bwon't\b/g,'will not'],[/\bcan't\b/g,'cannot'],[/\bshan't\b/g,'shall not'],[/n't\b/g,' not'],[/'re\b/g,' are'],[/'ve\b/g,' have'],[/'ll\b/g,' will'],[/\bi'm\b/g,'i am'],[/\b(he|she|it|that|there|what|who)'s\b/g,'$1 is']];
 const norm=s=>{s=s.toLowerCase().replace(/[’‘`]/g,"'");CONTR.forEach(([a,b])=>{s=s.replace(a,b);});return s.replace(/\bcan not\b/g,'cannot').replace(/[.,;:!?'"%$£€]/g,'').replace(/\s+/g,' ').trim();};
 const now=()=>Date.now();
@@ -939,17 +942,17 @@ navTabs.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
 const KEY='ielts-pack-progress-v1';
 const blank=()=>({v:1,units:{},done:{},drafts:{},qstats:{},hl:{},hlNotes:{},customWords:[],examHistory:[],calc:{l:6.5,r:6.5,w:6.0,s:6.5,goal:7.0},last:null,lastAt:0,hist:[]});
 function normalize(x){
-  const s=blank(); if(!x||typeof x!=='object')return s;
-  if(x.units&&typeof x.units==='object')s.units=Object.assign({},x.units);
-  if(x.done&&typeof x.done==='object')s.done=Object.assign({},x.done);
-  if(x.drafts&&typeof x.drafts==='object')s.drafts=Object.assign({},x.drafts);
-  if(x.qstats&&typeof x.qstats==='object')s.qstats=Object.assign({},x.qstats);
-  if(x.hl&&typeof x.hl==='object')s.hl=Object.assign({},x.hl);
-  if(x.hlNotes&&typeof x.hlNotes==='object')s.hlNotes=Object.assign({},x.hlNotes);
-  if(Array.isArray(x.customWords))s.customWords=x.customWords.filter(w=>w&&typeof w.w==='string').slice(0,500);
-  if(Array.isArray(x.examHistory))s.examHistory=x.examHistory.filter(e=>e&&typeof e.k==='string'&&+e.at).slice(-25);
-  if(x.calc&&typeof x.calc==='object')s.calc=Object.assign(s.calc,x.calc);
-  if(typeof x.last==='string')s.last=x.last; s.lastAt=+x.lastAt||0;
+  const s=blank(); if(!x||typeof x!=='object'||Array.isArray(x))return s;
+  s.units=cleanObj(x.units);
+  s.done=cleanObj(x.done);
+  s.drafts=cleanObj(x.drafts);
+  s.qstats=cleanObj(x.qstats);
+  s.hl=cleanObj(x.hl);
+  s.hlNotes=cleanObj(x.hlNotes);
+  if(Array.isArray(x.customWords))s.customWords=x.customWords.filter(w=>w&&typeof w.w==='string').slice(0,500).map(w=>({id:typeof w.id==='string'?w.id:'saved|'+w.w.toLowerCase(),w:w.w.slice(0,120),m:String(w.m||'').slice(0,400),c:String(w.c||'').slice(0,400),src:safeHref(w.src||'#reading'),sl:String(w.sl||'Saved').slice(0,120),at:+w.at||0}));
+  if(Array.isArray(x.examHistory))s.examHistory=x.examHistory.filter(e=>e&&typeof e.k==='string'&&+e.at).slice(-25).map(e=>({k:e.k.slice(0,32),title:String(e.title||'').slice(0,140),task:e.task==='t1'?'t1':'t2',subType:String(e.subType||'').slice(0,24),wc:+e.wc||0,overall:String(e.overall||''),tr:String(e.tr||''),cc:String(e.cc||''),lr:String(e.lr||''),gr:String(e.gr||''),at:+e.at||0}));
+  if(x.calc&&typeof x.calc==='object'&&!Array.isArray(x.calc)){['l','r','w','s','goal'].forEach(k=>{const v=+x.calc[k];if(Number.isFinite(v)&&v>=4&&v<=9)s.calc[k]=v;});if(+x.calc.at)s.calc.at=+x.calc.at;}
+  if(typeof x.last==='string')s.last=x.last.slice(0,32); s.lastAt=+x.lastAt||0;
   if(Array.isArray(x.hist))s.hist=x.hist.filter(h=>h&&typeof h.k==='string'&&+h.at).slice(-400);
   return s;
 }
@@ -1024,6 +1027,7 @@ $('#expBtn').addEventListener('click',()=>{
 });
 $('#impFile').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(f.size>2*1024*1024){toast('Backup file is too large (max 2 MB)');e.target.value='';return;}
   const rd=new FileReader();
   rd.onload=()=>{
     try{
@@ -1154,7 +1158,7 @@ document.addEventListener('click',e=>{
   if(b.classList.contains('sp-play')){playSpSample(b);return;}
   if(b.classList.contains('vid-play')){
     const card=b.closest('.vid-card');if(!card||$('.vid-frame',card))return;
-    const id=b.dataset.vid||card.dataset.vid;if(!id)return;
+    const id=b.dataset.vid||card.dataset.vid;if(!id||!/^[A-Za-z0-9_-]{6,20}$/.test(id))return;
     const fr=document.createElement('div');fr.className='vid-frame';
     fr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="${esc(($('b',card)||{}).textContent||'IELTS Video')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
     card.appendChild(fr);b.remove();return;
@@ -1464,8 +1468,9 @@ function renderWsReportHTML(rep,isSp){
   const items=isSp?[['Fluency',rep.fl],['Lexical',rep.lr],['Grammar',rep.gr],['Pronunciation',rep.pr]]
     :[['Task',rep.tr],['Coherence',rep.cc],['Lexical',rep.lr],['Grammar',rep.gr]];
   const bars=items.map(([n,v])=>{
-    const pctW=v?Math.min(100,Math.round((+v/9)*100)):0;
-    return `<div class="ws-bar-it"><span>${n}</span><b>${v!=null&&v!==''?v:'—'}</b><div class="bar"><i style="width:${pctW}%;background:var(--w-col)"></i></div></div>`;
+    const num=Number(v),okNum=v!=null&&v!==''&&Number.isFinite(num);
+    const pctW=okNum?Math.max(0,Math.min(100,Math.round((num/9)*100))):0;
+    return `<div class="ws-bar-it"><span>${n}</span><b>${okNum?esc(String(v)):'—'}</b><div class="bar"><i style="width:${pctW}%;background:var(--w-col)"></i></div></div>`;
   }).join('');
   const chips=(arr,cls,lbl)=>Array.isArray(arr)&&arr.length?`<div class="note"><b>${lbl}:</b> ${arr.map(x=>`<span class="sp-badge ${cls}">${esc(x)}</span>`).join(' ')}</div>`:'';
   const fixes=Array.isArray(rep.fixes)&&rep.fixes.length?`<div class="ws-report"><b>Priority Fixes</b>${rep.fixes.map((fx,i)=>`<div class="ws-fix"><div><span class="chip wip">#${i+1} ${esc(fx.tag||'Fix')}</span></div>${fx.bad?`<div class="ws-bad">${esc(fx.bad)}</div>`:''}${fx.good?`<div class="ws-good">${esc(fx.good)}</div>`:''}${fx.why?`<span class="src">${esc(fx.why)}</span>`:''}</div>`).join('')}</div>`:'';
@@ -2051,7 +2056,7 @@ async function ensureSpeaking(){
 
 const nLTests=()=>Math.min(...['Section 1','Section 2','Section 3','Section 4'].map(s=>L.filter(x=>x.cat===s).length));
 function route(){
-  const h=decodeURIComponent((location.hash||'').slice(1))||'home';
+  const h=safeDecode((location.hash||'').slice(1))||'home';
   const rmm=/^rmock(\d+)$/.exec(h),ltm=/^ltest(\d+)$/.exec(h);
   if(/^[rl]\d+$/.test(h)&&byK[h])show('unit',h);
   else if(rmm&&+rmm[1]>=1&&+rmm[1]<=Math.floor(R.length/3))show('unit','rmock'+rmm[1]);
@@ -2067,7 +2072,7 @@ function route(){
   else if(h==='speaking-p2'){setSPart('p2');show('speaking',null);}
   else if(h==='speaking-p3'){setSPart('p3');show('speaking',null);}
   else if(h==='speaking-idioms'||h==='idioms'){setSPart('idioms');show('speaking',null).then(()=>initIdiomsView());}
-  else if(h.startsWith('video=')){const q=decodeURIComponent(h.slice(6));setSPart('idioms');show('speaking',null).then(()=>initIdiomsView(q));}
+  else if(h.startsWith('video=')){const q=h.slice(6).slice(0,120);setSPart('idioms');show('speaking',null).then(()=>initIdiomsView(q));}
   else if(h==='speaking-guide'){setSPart('guide');show('speaking',null);}
   else if(views[h])show(h,null);
   else if(/^[cp]\d+$/.test(h))goTo('speaking',()=>document.getElementById(h));
@@ -2451,7 +2456,7 @@ function renderVBrowse(){
   const pool=vGetDeck(vDeck==='hard'&&!vHardList().length?'all':vDeck);
   const res=q?pool.filter(c=>fold(c.w+' '+c.m).includes(q)):pool;
   $('#vBrowseList').innerHTML=`<p class="src" style="margin:0 0 6px">Найдено: ${res.length}${res.length>40?' (показаны первые 40)':''}</p>`
-    +res.slice(0,40).map(c=>`<div class="weak-row"><span><b>${esc(c.w)}</b> — ${esc(c.m)}${c.src?` · <a href="${c.src}">${esc(c.sl)}</a>`:''}</span><span style="display:inline-flex;gap:6px;align-items:center"><button type="button" class="btn sp-play mini" data-say="${esc(c.w)}">🔊</button><a class="btn mini" href="#video=${encodeURIComponent(cleanSpell(c.w))}" title="Найти в видео">🎬</a>${c.id.startsWith('saved|')?`<button type="button" class="btn mini" data-del="${esc(c.w)}" title="Удалить слово">✕</button>`:''}</span></div>`).join('');
+    +res.slice(0,40).map(c=>`<div class="weak-row"><span><b>${esc(c.w)}</b> — ${esc(c.m)}${c.src?` · <a href="${esc(safeHref(c.src))}">${esc(c.sl)}</a>`:''}</span><span style="display:inline-flex;gap:6px;align-items:center"><button type="button" class="btn sp-play mini" data-say="${esc(c.w)}">🔊</button><a class="btn mini" href="#video=${encodeURIComponent(cleanSpell(c.w))}" title="Найти в видео">🎬</a>${c.id.startsWith('saved|')?`<button type="button" class="btn mini" data-del="${esc(c.w)}" title="Удалить слово">✕</button>`:''}</span></div>`).join('');
 }
 async function renderWords(){
   await ensureWords();
@@ -2493,7 +2498,7 @@ function vShow(){
   if(VS.i>=VS.q.length){if(VS.again.length){VS.q=VS.q.concat(vShuf(VS.again));VS.again=[];}else return vEnd();}
   const c=VS.q[VS.i],modeLbl=VS.mode==='quiz'?'Тест':VS.mode==='spell'?'Написание':'Карточки';
   $('#vProg').textContent=`${modeLbl} · ${Math.min(VS.i+1,VS.q.length)} / ${VS.q.length}`;
-  $('#vSrc').innerHTML=c.src?`<a href="${c.src}">${esc(c.sl)}</a>`:esc(c.sl);
+  $('#vSrc').innerHTML=c.src?`<a href="${esc(safeHref(c.src))}">${esc(c.sl)}</a>`:esc(c.sl);
   const acts=$('#vActs'),opts=$('#vOpts'),sbox=$('#vSpellBox');
   if(VS.mode==='spell'){
     const tgt=cleanSpell(c.w);
@@ -3304,9 +3309,9 @@ async function renderSearch(){
   const hits=INDEX.filter(x=>terms.every(t=>x.h.includes(t))).map(x=>({x,r:(terms.every(t=>x.w.includes(t))?0:1)}));
   hits.sort((a,b)=>a.r-b.r);
   info.hidden=false;info.textContent=hits.length?`Found: ${hits.length}`:'Nothing found. Try another keyword or root form.';
-  const groups=['Vocabulary','Reading','Listening','Writing','Speaking','Grammar'];
+  const groups=['Idioms','Vocabulary','Reading','Listening','Writing','Speaking','Grammar'];
   out.innerHTML=groups.map(g=>{const list=hits.filter(h=>h.x.g===g).slice(0,40);if(!list.length)return '';
-    return `<div class="grp"><h2>${g} · ${hits.filter(h=>h.x.g===g).length}</h2>`+list.map(h=>`<a class="hit" href="${h.x.go||'#'+h.x.v}" data-i="${INDEX.indexOf(h.x)}"><b>${hl(h.x.t,terms)}</b><span>${esc(h.x.s)}</span></a>`).join('')+'</div>';}).join('');
+    return `<div class="grp"><h2>${g} · ${hits.filter(h=>h.x.g===g).length}</h2>`+list.map(h=>`<a class="hit" href="${esc(safeHref(h.x.go||'#'+h.x.v))}" data-i="${INDEX.indexOf(h.x)}"><b>${hl(h.x.t,terms)}</b><span>${esc(h.x.s)}</span></a>`).join('')+'</div>';}).join('');
 }
 $('#sRes').addEventListener('click',e=>{
   const a=e.target.closest('a.hit');if(!a||!INDEX)return;

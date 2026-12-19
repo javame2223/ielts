@@ -1,4 +1,4 @@
-const CACHE = 'ielts-pack-048030e7cd';
+const CACHE = 'ielts-pack-f8000fa948';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => fetch(u, { cache: 'no-cache' }).then(r => r && r.ok ? c.put(u, r) : null)))).then(() => self.skipWaiting()));

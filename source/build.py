@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds ielts/IELTS_4_Skills.html and the modular web site from source/src."""
 import glob, hashlib, html, json, os, re, shutil
+from urllib.parse import quote
 from html.parser import HTMLParser
 from gram_build import build_grammar, STAGES
 from live_build import script as live_script
@@ -754,7 +755,7 @@ def main():
     i_search = [
         {"g": "Idioms", "t": f"{x[0]} — {x[1]}", "s": idioms_data["topics"][x[4]],
          "h": fold(f"{x[0]} {x[1]} {x[2]} {x[3]} {idioms_data['topics'][x[4]]}"),
-         "go": f"#video={x[0]}", "w": fold(x[0])}
+         "go": f"#video={quote(x[0], safe='')}", "w": fold(x[0])}
         for x in idioms_data["items"]
     ]
     ldata = live_script()
@@ -765,7 +766,9 @@ def main():
     page = page.replace("{{MDATA}}", dump_js(mdata))
     head, body = page.split("<!--BODY-->")
     head_meta = (
-        f"<meta name=\"description\" content=\"Free complete IELTS preparation trainer: {nr} Academic Reading passages, {nl} Listening recordings, Band 9 Writing models, Speaking audio answers, Live Speaking AI examiner, {len(gt)} Grammar topics, and {len(VOCAB['r']) + len(VOCAB['w'])} vocabulary items.\">\n"
+        f"<meta name=\"description\" content=\"Free complete IELTS preparation trainer: {nr} Academic Reading passages, {nl} Listening recordings, Band 9 Writing models, Speaking audio answers, {len(idioms_data['items'])} Speaking idioms, Live Speaking AI examiner, {len(gt)} Grammar topics, and {len(VOCAB['r']) + len(VOCAB['w'])} vocabulary items.\">\n"
+        "<meta name=\"referrer\" content=\"strict-origin-when-cross-origin\">\n"
+        "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'unsafe-inline' https://youglish.com https://*.youglish.com https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com; object-src 'none'; base-uri 'self'; form-action 'none'\">\n"
         "<meta name=\"theme-color\" content=\"#EBF2FE\">\n"
         "<link rel=\"manifest\" href=\"manifest.webmanifest\">\n"
         "<link rel=\"icon\" type=\"image/svg+xml\" href=\"icon.svg\">\n"
