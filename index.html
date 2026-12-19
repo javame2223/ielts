@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Free complete IELTS preparation trainer: 102 Academic Reading passages, 52 Listening recordings, Band 9 Writing models, Speaking audio answers, 540 Speaking idioms, Live Speaking AI examiner, 27 Grammar topics, and 2311 vocabulary items.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://youglish.com https://*.youglish.com https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zzxYeQ3rcEhYSTWEHpzsS/uzIusGzApr+/bnjgHWp98=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#EBF2FE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -753,7 +753,8 @@ ol.ql li,ul.ql li{margin:6px 0}
  <button type="button" role="tab" data-part="guide" aria-selected="false">Guide &amp; Videos</button>
 </div>
 <div class="doclay"><details class="side" open><summary>Contents</summary><div class="prog" id="sProg"></div><nav id="sToc"></nav></details>
-<div class="doc" id="sDoc"><p class="lead">Loading Speaking cards…</p></div></div>
+<div class="doc" id="sDoc"><p class="lead">Loading Speaking cards…</p></div>
+<div class="doc" id="spIdiomsRoot" hidden><p class="lead">Loading Speaking idioms…</p></div></div>
 </section>
 
 <section class="view wrap" id="v-live" hidden>
@@ -887,7 +888,13 @@ function loadChunk(name){
   if(chunkWait[name])return chunkWait[name];
   return chunkWait[name]=new Promise((res,rej)=>{
     const s=document.createElement('script');s.src='data/'+name+'.js';
-    s.onload=()=>{if(window.__CHUNKS[name])res(window.__CHUNKS[name]);else{delete chunkWait[name];rej(new Error('empty'));}};
+    const sw=location.protocol!=='file:'&&navigator.serviceWorker;
+    const firstVisit=sw&&!sw.controller;
+    s.onload=()=>{
+      if(!window.__CHUNKS[name]){delete chunkWait[name];rej(new Error('empty'));return;}
+      res(window.__CHUNKS[name]);
+      if(firstVisit)sw.ready.then(r=>r.active?.postMessage({loadedLesson:'./data/'+name+'.js'})).catch(()=>{});
+    };
     s.onerror=()=>{delete chunkWait[name];rej(new Error('load'));};
     document.head.appendChild(s);
   });
@@ -992,12 +999,22 @@ function merge(a,b){
 let S=blank();
 try{const raw=localStorage.getItem(KEY);if(raw)S=normalize(JSON.parse(raw));}catch(e){}
 let lt=null;
-function saveLocalNow(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let storageFailed=false;
+function saveLocalNow(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(S));
+    if(storageFailed){storageFailed=false;setSync('Progress saved in this browser.');}
+  }catch(e){
+    if(!storageFailed)toast('Could not save progress in this browser. Export a backup before leaving.');
+    storageFailed=true;
+    setSync('');
+  }
+}
 function saveLocal(){clearTimeout(lt);lt=setTimeout(saveLocalNow,300);}
 
 /* sync with the viewer's account (claude.ai) when available; the file also works offline */
 let ref=null,writing=false,again=false,rt=null;
-const setSync=t=>{const el=$('#sync');if(el)el.textContent=t;};
+const setSync=t=>{const el=$('#sync');if(el)el.textContent=storageFailed?'Browser storage unavailable. Export your progress before leaving.':t;};
 setSync('Progress is saved in this browser.');
 async function flush(){
   if(!ref)return; if(writing){again=true;return;}
@@ -1051,7 +1068,7 @@ $('#impFile').addEventListener('change',e=>{
       if(curView==='unit'&&curUnit)openUnit(curUnit);
       else if(curView==='gram'&&curUnit)openGram(curUnit);
       else{restoreWex();syncWritingDrafts();}
-      refresh();toast('Progress imported');
+      refresh();toast(storageFailed?'Progress imported for this session only. Export a backup before leaving.':'Progress imported');
     }catch(err){toast('Invalid JSON file format');}
     e.target.value='';
   };
@@ -1128,7 +1145,7 @@ function copyText(txt){
   return Promise.resolve(fallbackCopy(txt));
 }
 const spAudio=new Audio();spAudio.preload='none';
-let spBtnCur=null,spUtCur=false,activeSpRec=null,updateMockSummaryFn=null;
+let spBtnCur=null,spUtCur=false,spSession=null,updateMockSummaryFn=null;
 function stopSpSample(){
   try{spAudio.pause();}catch(e){}
   spAudio.onended=spAudio.onerror=null;
@@ -1233,7 +1250,7 @@ function wireListenAudio(u,onEndMock){
 function stopMedia(){
   $$('.listen audio').forEach(a=>{if(!a.paused)a.pause();});
   stopTts();stopSpSample();
-  if(activeSpRec&&activeSpRec.state==='recording'){try{activeSpRec.stop();}catch(e){}}
+  stopCueRecording();
 }
 if('speechSynthesis' in window){speechSynthesis.getVoices();}
 
@@ -1492,6 +1509,7 @@ function renderWsReportHTML(rep,isSp){
   const rawFallback=rep.raw&&!fixes?`<div class="note" style="white-space:pre-wrap">${esc(rep.raw)}</div>`:'';
   return `<div class="ws-report"><div class="ws-top"><div class="ws-ring"><b>${esc(rep.overall||'—')}</b><span>Band</span></div><div class="ws-bars">${bars}</div></div>${chips(rep.well,'ok','Working well')}${chips(rep.back,'warn','Holding you back')}${fixes}${nexts}${rawFallback}</div>`;
 }
+let closeFocus=null;
 function openFocusWrite(box,ta,goal,promptTxt,drawTimer,toggleTimer,saveDraft){
   if($('.w-focus-ov'))return;
   const SKIN_KEY='ielts-focus-skin-v2',SKINS=['ice','craft','graphite','serika'],LABELS={ice:'Light Blue',craft:'Paper White',graphite:'Graphite',serika:'Serika #323437'};
@@ -1517,7 +1535,8 @@ function openFocusWrite(box,ta,goal,promptTxt,drawTimer,toggleTimer,saveDraft){
   });
   const undim=()=>{ov.classList.remove('typing');clearTimeout(dimT);};
   ov.addEventListener('mousemove',undim);
-  const close=()=>{clearInterval(syncTicker);clearTimeout(dimT);document.removeEventListener('keydown',onKey);ov.remove();saveDraft();syncFocusChrome();ta.focus();};
+  const close=()=>{closeFocus=null;clearInterval(syncTicker);clearTimeout(dimT);document.removeEventListener('keydown',onKey);ov.remove();saveDraft();syncFocusChrome();ta.focus();};
+  closeFocus=close;
   const cycleTheme=()=>{sIdx=(sIdx+1)%SKINS.length;const sk=SKINS[sIdx];ov.dataset.fskin=sk;$('.wf-theme',ov).textContent='Theme: '+LABELS[sk];try{localStorage.setItem(SKIN_KEY,sk);}catch(e){}};
   const onKey=e=>{
     if(e.key==='Escape'){e.preventDefault();close();}
@@ -1649,9 +1668,21 @@ function enhanceWriting(){
     wrap.appendChild(wb);
   });
 }
+function stopCueRecording(){
+  const session=spSession;
+  if(!session)return;
+  spSession=null;
+  session.button.disabled=false;
+  session.button.classList.remove('run');
+  session.button.textContent='🎙 Record voice';
+  if(session.recorder?.state==='recording'){
+    try{session.recorder.stop();}catch(e){}
+  }
+  session.stream?.getTracks().forEach(t=>t.stop());
+}
 function toggleSpeakingWork(btn){
   const wrap=btn.closest('.wacts');let box=wrap.nextElementSibling;
-  if(box&&box.classList.contains('spwork')){const open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',String(open));return;}
+  if(box&&box.classList.contains('spwork')){const open=box.hidden;if(!open&&spSession?.box===box)stopCueRecording();box.hidden=!open;btn.setAttribute('aria-expanded',String(open));return;}
   const cue=wrap.closest('.cue'),ck=(cue&&cue.dataset.k)||'speaking-part2';
   box=document.createElement('div');box.className='spwork';
   box.innerHTML=`<div class="whead"><div class="wt-g"><button type="button" class="wtimer sp-prep">▶ 1:00 prep</button><button type="button" class="wtimer sp-talk">▶ 2:00 talk</button><button type="button" class="wtimer sp-rec-btn">🎙 Record voice</button><button type="button" class="wtrst">Stop</button><span class="wcnt sp-clk">Ready to start</span></div></div>`
@@ -1659,7 +1690,7 @@ function toggleSpeakingWork(btn){
     +`<div class="sp-rec-res" hidden></div>`;
   wrap.after(box);btn.setAttribute('aria-expanded','true');
   const clk=$('.sp-clk',box),prep=$('.sp-prep',box),talk=$('.sp-talk',box),recBtn=$('.sp-rec-btn',box),recRes=$('.sp-rec-res',box),rst=$('.wtrst',box);
-  let spInt=null,phase='',mr=null,recChunks=[],recStream=null,recUrl=null;
+  let spInt=null,phase='',recUrl=null;
   const stop=()=>{clearInterval(spInt);phase='';prep.classList.remove('run');talk.classList.remove('run');};
   const start=(sec,lbl,nextFn)=>{
     stop();phase=lbl;let left=sec;
@@ -1670,19 +1701,21 @@ function toggleSpeakingWork(btn){
   };
   prep.addEventListener('click',()=>{if(phase==='prep'){stop();clk.textContent='Paused';}else start(60,'prep',()=>{toast('1 minute up — start speaking for 2 minutes!');start(120,'talk');});});
   talk.addEventListener('click',()=>{if(phase==='talk'){stop();clk.textContent='Paused';}else start(120,'talk');});
-  rst.addEventListener('click',()=>{stop();if(mr&&mr.state==='recording')try{mr.stop();}catch(e){}clk.textContent='Ready to start';clk.classList.remove('ok');});
+  rst.addEventListener('click',()=>{stop();if(spSession?.box===box)stopCueRecording();clk.textContent='Ready to start';clk.classList.remove('ok');});
   recBtn.addEventListener('click',async()=>{
-    if(mr&&mr.state==='recording'){mr.stop();return;}
+    if(spSession?.box===box){stopCueRecording();return;}
     if(!navigator.mediaDevices||!window.MediaRecorder){toast('Voice recording is not supported in this browser');return;}
-    stopSpSample();
+    stopSpSample();stopCueRecording();
+    const session=spSession={box,button:recBtn};
+    recBtn.disabled=true;
     try{
-      recStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
-      recChunks=[];mr=new MediaRecorder(recStream);activeSpRec=mr;
+      const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+      if(spSession!==session){stream.getTracks().forEach(t=>t.stop());return;}
+      session.stream=stream;
+      const recChunks=[],mr=session.recorder=new MediaRecorder(stream);
       mr.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data);};
       mr.onstop=()=>{
-        if(recStream){recStream.getTracks().forEach(t=>t.stop());recStream=null;}
-        if(activeSpRec===mr)activeSpRec=null;
-        recBtn.classList.remove('run');recBtn.textContent='🎙 Record again';
+        if(spSession===session)stopCueRecording();
         if(recChunks.length){
           if(recUrl)URL.revokeObjectURL(recUrl);
           const blob=new Blob(recChunks,{type:mr.mimeType||'audio/webm'});
@@ -1692,9 +1725,11 @@ function toggleSpeakingWork(btn){
           recRes.hidden=false;
         }
       };
-      mr.start(500);recBtn.classList.add('run');recBtn.textContent='⏹ Stop recording';
+      mr.start(500);recBtn.disabled=false;recBtn.classList.add('run');recBtn.textContent='⏹ Stop recording';
       toast('Recording started — speak clearly!');
-    }catch(e){toast('Microphone permission denied');}
+    }catch(e){
+      if(spSession===session){stopCueRecording();toast('Could not start voice recording');}
+    }
   });
 }
 function enhanceSpeaking(){
@@ -1724,9 +1759,13 @@ function setWPart(p){
   docProgress();
 }
 function setSPart(p){
+  if(p!==sPart)stopCueRecording();
   sPart=['p1','p2','p3','idioms','guide'].includes(p)?p:'p1';
   $$('#sPartTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.part===sPart)));
   const lay=$('#v-speaking .doclay');if(lay)lay.classList.toggle('full-idioms',sPart==='idioms');
+  $('#sDoc').hidden=sPart==='idioms';
+  $('#spIdiomsRoot').hidden=sPart!=='idioms';
+  if(sPart==='idioms'){docProgress();return;}
   if(!sMounted)return;
   const domP=sPart==='p3'?'p2':sPart;
   $$('#sDoc .sp-part').forEach(el=>el.classList.toggle('active',el.dataset.part===domP));
@@ -1735,7 +1774,6 @@ function setSPart(p){
   sdoc.classList.toggle('sp-mode-p3',sPart==='p3');
   const sumTxt=sPart==='p3'?'Part 3 — sample answers (Band 8)':'Model answer (Band 8) & examiner notes';
   $$('#sDoc .sp-m-sum').forEach(s=>{s.textContent=sumTxt;});
-  if(sPart==='idioms'){initIdiomsView();docProgress();return;}
   const part=$('#sDoc .sp-part.active');
   buildToc($('#sDoc'),$('#sToc'),'h3,h4',h=>{
     if(part&&!part.contains(h))return false;
@@ -1890,7 +1928,11 @@ async function initIdiomsView(initialQuery){
   }
 }
 if($('#wPartTabs'))$('#wPartTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-part]');if(b)setWPart(b.dataset.part);});
-if($('#sPartTabs'))$('#sPartTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-part]');if(b)setSPart(b.dataset.part);});
+if($('#sPartTabs'))$('#sPartTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-part]');if(!b)return;
+  setSPart(b.dataset.part);
+  if(sPart==='idioms')initIdiomsView();
+  else if(!sMounted)ensureSpeaking().catch(()=>toast('Could not load Speaking cards'));
+});
 const scrollMem={};
 
 /* ---------- Writing Mock Exam Simulator (Random Prompt + Timer + Writing9 Grader) ---------- */
@@ -2085,17 +2127,17 @@ function route(){
   else if(h==='speaking-p1'){setSPart('p1');show('speaking',null);}
   else if(h==='speaking-p2'){setSPart('p2');show('speaking',null);}
   else if(h==='speaking-p3'){setSPart('p3');show('speaking',null);}
-  else if(h==='speaking-idioms'||h==='idioms'){setSPart('idioms');show('speaking',null).then(()=>initIdiomsView());}
-  else if(h.startsWith('video=')){const q=h.slice(6).slice(0,120);setSPart('idioms');show('speaking',null).then(()=>initIdiomsView(q));}
+  else if(h==='speaking-idioms'||h==='idioms'){setSPart('idioms');show('speaking',null);}
+  else if(h.startsWith('video=')){const q=h.slice(6).slice(0,120);setSPart('idioms');show('speaking',null).then(()=>{if(curView==='speaking'&&sPart==='idioms'&&idMounted)initIdiomsView(q);});}
   else if(h==='speaking-guide'){setSPart('guide');show('speaking',null);}
-  else if(views[h])show(h,null);
+  else if(Object.hasOwn(views,h))show(h,null);
   else if(/^[cp]\d+$/.test(h))goTo('speaking',()=>document.getElementById(h));
-  else if(/^(w-|wx-|wDoc-)/.test(h))goTo('writing',()=>{const el=document.getElementById(h);if(el)return el;const b=$(`#wDoc button.done[data-k="${h}"]`);return b?(b.closest('li,.card')||b.previousElementSibling||b):null;});
+  else if(/^(w-|wx-|wDoc-)/.test(h))goTo('writing',()=>{const el=document.getElementById(h);if(el)return el;const b=$$('#wDoc button.done').find(btn=>btn.dataset.k===h);return b?(b.closest('li,.card')||b.previousElementSibling||b):null;});
   else if(/^sDoc-/.test(h))goTo('speaking',()=>document.getElementById(h));
   else show('home',null);
 }
 async function show(v,k){
-  closeRwPop();const fov=$('.w-focus-ov');if(fov)fov.remove();
+  closeRwPop();if(closeFocus)closeFocus();
   if(curView&&curView!=='unit')scrollMem[curView]=window.scrollY;
   stopMedia();if(v!=='writing'){stopExamTimer();const wt=$('#wExamBox .wtimer');if(wt){wt.classList.remove('run');if(+wt.dataset.sec>0)wt.textContent='▶ '+fmt(+wt.dataset.sec);}}
   if(v!=='live'&&typeof lvAbort==='function')lvAbort();
@@ -2112,7 +2154,7 @@ async function show(v,k){
     if(v==='unit')await openUnit(k);
     else if(v==='gram')await openGram(k);
     else if(v==='writing'){if(!wMounted)await ensureWriting();}
-    else if(v==='speaking'){if(!sMounted)await ensureSpeaking();}
+    else if(v==='speaking'){if(sPart==='idioms'&&!pendingFn)await initIdiomsView();else if(!sMounted)await ensureSpeaking();}
     else await render(v);
   }catch(e){toast('Could not load section');}
   syncH1(v);
@@ -2378,7 +2420,7 @@ async function openMock(k){
   subs.forEach((su,i)=>{
     const uk=su.dataset.k;
     restoreSingleUnit(su,uk);
-    if(!isR)wireListenAudio(su,()=>{if(i<subs.length-1&&$('#mockAuto')&&$('#mockAuto').checked){switchTab(i+1);const na=$('audio',subs[i+1]);if(na)setTimeout(()=>{na.play().catch(()=>{});},1200);}});
+    if(!isR)wireListenAudio(su,()=>{if(i<subs.length-1&&$('#mockAuto')&&$('#mockAuto').checked){switchTab(i+1);const na=$('audio',subs[i+1]);if(na)setTimeout(()=>{if(na.isConnected&&curView==='unit'&&curUnit===k&&cur===i+1)na.play().catch(()=>{});},1200);}});
   });
   const drawTabs=()=>{
     const wasAuto=$('#mockAuto')?$('#mockAuto').checked:true;
@@ -2606,7 +2648,13 @@ const lvAudio=new Audio();lvAudio.preload='auto';
 const lvPick=a=>a[Math.floor(Math.random()*a.length)];
 const lvShuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const lvClock=s=>String(Math.floor(s/60))+':'+String(s%60).padStart(2,'0');
-function lvAbort(){if(!LV||LV.abort)return;LV.abort=true;try{lvAudio.pause();}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();if(LV.wake)LV.wake();}
+function releaseMic(session){
+  session.stream?.getTracks().forEach(track=>track.stop());
+  session.stream=null;
+  if(session.ac){session.ac.close().catch(()=>{});session.ac=null;}
+}
+window.addEventListener('pagehide',()=>{stopCueRecording();lvAbort();});
+function lvAbort(){if(!LV||LV.abort)return;LV.abort=true;releaseMic(LV);try{lvAudio.pause();}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();if(LV.wake)LV.wake();}
 function lvChk(){if(!LV||LV.abort)throw new Error('abort');}
 async function renderLive(){
   const data=await loadChunk('live');
@@ -2637,16 +2685,21 @@ function lvSay(line,part){
   }).then(()=>{lvChk();return new Promise(r=>setTimeout(r,250));});
 }
 
-async function lvMic(){
-  if(LV.typed)return false;
-  if(SRec&&!$('#lvRec').checked)return true;   // recognition only: Chrome opens the microphone itself
+async function lvMic(session){
+  if(session.typed)return false;
+  if(!$('#lvRec').checked)return !!SRec;   // Recognition alone does not require a separate recording.
   try{
     const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    if(session!==LV||session.abort){st.getTracks().forEach(t=>t.stop());return false;}
     LV.stream=st;const AC=window.AudioContext||window.webkitAudioContext;
     if(AC){const ac=new AC();LV.ac=ac;const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);LV.an=an;LV.buf=new Float32Array(an.fftSize);}
-    if(window.MediaRecorder){try{const mr=new MediaRecorder(st);LV.chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)LV.chunks.push(e.data);};mr.start(1000);LV.mr=mr;}catch(e){}}
+    if(window.MediaRecorder){try{const mr=new MediaRecorder(st);LV.chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)session.chunks.push(e.data);};mr.start(1000);LV.mr=mr;}catch(e){}}
     return true;
-  }catch(e){toast('Microphone unavailable — answer by typing instead');return false;}
+  }catch(e){
+    releaseMic(session);
+    if(!session.abort)toast('Microphone unavailable — answer by typing instead');
+    return false;
+  }
 }
 function lvLevel(){LV.an.getFloatTimeDomainData(LV.buf);let s=0;for(let i=0;i<LV.buf.length;i++)s+=LV.buf[i]*LV.buf[i];return Math.sqrt(s/LV.buf.length);}
 
@@ -2774,12 +2827,17 @@ async function lvRun(){
 }
 $('#lvStart').addEventListener('click',async()=>{
   await renderLive();
+  if(curView!=='live'||(LV&&!LV.ended))return;
   lvAudio.muted=true;lvAudio.src='audio/sp/'+$('#lvVoice').value+'/'+LD.ph.thanks[1]+'.mp3';const u=lvAudio.play();if(u&&u.then)u.then(()=>{lvAudio.pause();lvAudio.muted=false;}).catch(()=>{lvAudio.muted=false;});else lvAudio.muted=false;
   LV={abort:false,turns:[],topics:[],typed:$('#lvType').checked,start:now(),mode:lvMode,voice:$('#lvVoice').value,strict:$('#lvStrict').checked,fuP1:3,fuP3:2,lastReact:''};
   $('#lvAv').textContent=LV.voice==='m'?'J':'E';
   $('#lvSetup').hidden=true;$('#lvResult').hidden=true;$('#lvRoom').hidden=false;$('#lvCard').hidden=true;$('#lvTypedBox').hidden=true;$('#lvQ').textContent='';
   syncFocusChrome();
-  const mic=await lvMic();if(!mic)LV.typed=true;lvAudio.muted=false;
+  const session=LV,mic=await lvMic(session);
+  if(LV!==session)return;
+  lvAudio.muted=false;
+  if(session.abort){lvFinish();return;}
+  if(!mic)LV.typed=true;
   try{await lvRun();}catch(e){}
   lvFinish();
 });
@@ -2788,7 +2846,7 @@ const LV_STOP=new Set('the a an and or but so to of in on at for with is are was
 function lvFinish(){
   const L=LV;if(!L||L.ended)return;L.ended=true;L.abort=true;
   const done=()=>{
-    if(L.stream)L.stream.getTracks().forEach(t=>t.stop());if(L.ac)try{L.ac.close();}catch(e){}
+    releaseMic(L);
     $('#lvRoom').hidden=true;syncFocusChrome();
     if(!L.turns.length){$('#lvSetup').hidden=false;return;}
     const blob=L.chunks&&L.chunks.length?new Blob(L.chunks,{type:(L.mr&&L.mr.mimeType)||'audio/webm'}):null;

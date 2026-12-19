@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds ielts/IELTS_4_Skills.html and the modular web site from source/src."""
-import glob, hashlib, html, json, os, re, shutil
+import base64, glob, hashlib, html, json, os, re, shutil
 from urllib.parse import quote
 from html.parser import HTMLParser
 from gram_build import build_grammar, STAGES
@@ -323,7 +323,7 @@ def build_listening(errors):
         units_map[k] = (
             f"<section class='unit listen active' id='{k}' data-k='{k}' data-n='{num}' data-title=\"{E(name)}\" "
             f"data-cat=\"{E(cat)}\"><p class='ctx'>{E(u['ctx'])}</p>"
-            f"<div class='player'><audio controls preload='metadata' src='{audio}'></audio>"
+            f"<div class='player'><audio controls preload='none' src='{audio}'></audio>"
             f"<label>Speed <select class='rate' aria-label='Playback speed'><option value='0.85'>0.85×</option>"
             f"<option value='1' selected>1×</option><option value='1.15'>1.15×</option></select></label>"
             f"<label class='exam-lbl'><input type='checkbox' class='exam-lock'> Exam mode (play once)</label>"
@@ -731,6 +731,18 @@ def build_idioms(errors):
     return {"topics": topics, "items": items}
 
 
+def with_script_policy(document):
+    # Browsers normalise line endings before matching inline script hashes.
+    scripts = re.findall(r"<script>(.*?)</script>", document, re.S)
+    if not scripts:
+        raise ValueError("Expected application script")
+    hashes = []
+    for script in scripts:
+        digest = hashlib.sha256(script.replace("\r\n", "\n").encode("utf-8")).digest()
+        hashes.append("'sha256-" + base64.b64encode(digest).decode("ascii") + "'")
+    return document.replace("{{SCRIPT_HASHES}}", " ".join(hashes), 1)
+
+
 def main():
     errors = []
     os.makedirs(os.path.join(ROOT, "web"), exist_ok=True)
@@ -768,7 +780,7 @@ def main():
     head_meta = (
         f"<meta name=\"description\" content=\"Free complete IELTS preparation trainer: {nr} Academic Reading passages, {nl} Listening recordings, Band 9 Writing models, Speaking audio answers, {len(idioms_data['items'])} Speaking idioms, Live Speaking AI examiner, {len(gt)} Grammar topics, and {len(VOCAB['r']) + len(VOCAB['w'])} vocabulary items.\">\n"
         "<meta name=\"referrer\" content=\"strict-origin-when-cross-origin\">\n"
-        "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'unsafe-inline' https://youglish.com https://*.youglish.com https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com; object-src 'none'; base-uri 'self'; form-action 'none'\">\n"
+        "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' {{SCRIPT_HASHES}} https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com; object-src 'none'; base-uri 'none'; form-action 'none'\">\n"
         "<meta name=\"theme-color\" content=\"#EBF2FE\">\n"
         "<link rel=\"manifest\" href=\"manifest.webmanifest\">\n"
         "<link rel=\"icon\" type=\"image/svg+xml\" href=\"icon.svg\">\n"
@@ -789,14 +801,14 @@ def main():
     note = " Audio files live in the <b>audio</b> folder next to this file."
 
     # 1) standalone single-file HTML (works directly from ./audio without extra data files)
-    open(OUT, "w", encoding="utf-8").write(
+    open(OUT, "w", encoding="utf-8").write(with_script_policy(
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light dark\">\n"
-        + head_meta + head + "</head>\n<body>\n" + inline_chunks + body.replace("{{AUDIONOTE}}", note) + "</body>\n</html>\n")
+        + head_meta + head + "</head>\n<body>\n" + inline_chunks + body.replace("{{AUDIONOTE}}", note) + "</body>\n</html>\n"))
 
     # 2) artifact web body
     web = re.sub(r"<a class='dl'[^>]*>mp3</a>", "", head_meta + head + inline_chunks + body.replace("{{AUDIONOTE}}", ""))
-    open(os.path.join(ROOT, "web", "index.html"), "w", encoding="utf-8").write(web)
+    open(os.path.join(ROOT, "web", "index.html"), "w", encoding="utf-8").write(with_script_policy(web))
 
     # 3) modular public website (GitHub Pages: repo root when audio/ lives there, else docs/)
     parent = os.path.dirname(ROOT)
@@ -813,42 +825,14 @@ def main():
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light dark\">\n"
         + head_meta + head + "</head>\n<body>\n" + body.replace("{{AUDIONOTE}}", "") + "</body>\n</html>\n")
+    idx_html = with_script_policy(idx_html)
     open(os.path.join(site, "index.html"), "w", encoding="utf-8").write(idx_html)
-    ver = hashlib.sha1(idx_html.encode("utf-8")).hexdigest()[:10]
-    sw_js = f"""const CACHE = 'ielts-pack-{ver}';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
-self.addEventListener('install', e => {{
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => fetch(u, {{ cache: 'no-cache' }}).then(r => r && r.ok ? c.put(u, r) : null)))).then(() => self.skipWaiting()));
-}});
-self.addEventListener('activate', e => {{
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('ielts-pack-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
-}});
-self.addEventListener('fetch', e => {{
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
-  if (url.pathname.includes('/audio/')) {{
-    if (req.headers.get('range')) return;
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {{
-      if (res && res.status === 200) {{
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy));
-      }}
-      return res;
-    }})));
-    return;
-  }}
-  const freshReq = (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html') || url.pathname.endsWith('.js')) ? new Request(url.href, {{ cache: 'no-cache' }}) : req;
-  e.respondWith(fetch(freshReq).then(res => {{
-    if (res && res.status === 200) {{
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy));
-    }}
-    return res;
-  }}).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined))));
-}});
-"""
+    sw_template = rd("sw.js").replace("{{CHUNKS}}", json.dumps(chunk_files))
+    version = hashlib.sha256((idx_html + sw_template).encode("utf-8"))
+    for path in chunk_files:
+        with open(os.path.join(site, path), encoding="utf-8") as chunk:
+            version.update(chunk.read().encode("utf-8"))
+    sw_js = sw_template.replace("{{VERSION}}", version.hexdigest()[:16])
     open(os.path.join(site, "sw.js"), "w", encoding="utf-8").write(sw_js)
     open(os.path.join(site, ".nojekyll"), "w").close()
     if site != parent:

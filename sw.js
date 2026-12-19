@@ -1,33 +1,68 @@
-const CACHE = 'ielts-pack-f8000fa948';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => fetch(u, { cache: 'no-cache' }).then(r => r && r.ok ? c.put(u, r) : null)))).then(() => self.skipWaiting()));
+const ROOT = new URL(self.registration.scope);
+const PREFIX = 'ielts-pack:' + ROOT.pathname + ':';
+const CACHE = PREFIX + '67a3dc8bcfce14fe';
+const CORE = ['./', './manifest.webmanifest', './icon.svg'];
+const DATA = new Set(["./data/reading.js", "./data/listening.js", "./data/grammar.js", "./data/writing.js", "./data/speaking.js", "./data/idioms.js", "./data/live.js", "./data/words.js", "./data/search.js"]);
+const absolute = path => new URL(path, ROOT).href;
+const files = new Set([...CORE, ...DATA].map(absolute));
+const entry = absolute('./');
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(CORE.map(path => new Request(absolute(path), {cache: self.registration.active ? 'no-cache' : 'default'})));
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('ielts-pack-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k !== CACHE && (k.startsWith(PREFIX) ||
+      (ROOT.pathname === '/ielts/' && /^ielts-pack-[a-f0-9]{10}$/.test(k)))).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
+
+// The first page can load a lesson before its service worker takes control.
+self.addEventListener('message', event => {
+  const path = event.data && event.data.loadedLesson;
+  if (!DATA.has(path)) return;
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    const url = absolute(path);
+    if (!await cache.match(url)) await cache.add(new Request(url, {cache: 'force-cache'}));
+  })().catch(() => {}));
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
-  if (url.pathname.includes('/audio/')) {
-    if (req.headers.get('range')) return;
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
-      if (res && res.status === 200) {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy));
-      }
-      return res;
-    })));
-    return;
-  }
-  const freshReq = (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html') || url.pathname.endsWith('.js')) ? new Request(url.href, { cache: 'no-cache' }) : req;
-  e.respondWith(fetch(freshReq).then(res => {
-    if (res && res.status === 200) {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy));
+  url.hash = '';
+  if (url.origin !== ROOT.origin || !url.pathname.startsWith(ROOT.pathname)) return;
+  const audio = url.pathname.startsWith(ROOT.pathname + 'audio/') && url.pathname.endsWith('.mp3');
+  const key = url.href === absolute('index.html') ? entry : url.href;
+  if (url.search || (!files.has(key) && !audio)) return;
+  const cached = () => caches.match(key, {cacheName: CACHE}).catch(() => undefined);
+  const result = (async () => {
+    if (audio) {
+      const hit = await cached();
+      if (hit) return {response: hit};
     }
-    return res;
-  }).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined))));
+    try {
+      const response = await fetch(req, {cache: audio ? 'default' : 'no-cache'});
+      if (response.status === 200 && !response.redirected) {
+        const copy = response.clone();
+        const saved = caches.open(CACHE).then(cache => cache.put(key, copy)).catch(() => {});
+        return {response, saved};
+      }
+      if (response.status >= 500) return {response: await cached() || response};
+      return {response};
+    } catch {
+      return {response: await cached() || Response.error()};
+    }
+  })();
+  event.waitUntil(result.then(out => out.saved));
+  event.respondWith(result.then(out => out.response));
 });
