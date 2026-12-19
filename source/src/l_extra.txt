@@ -1,53 +1,68 @@
 ## Riverside Community Sports Centre | Section 2
 @CTX You will hear a facility coordinator welcoming new members to the Riverside Community Sports Centre and explaining a site map.
 @VOICES Guide=f
-@MAP Riverside Sports Centre | 100 | 72 | grass | l 0 58 100 58 8 road Main Road; r 36 52 28 7 car Entrance; r 8 6 24 22 build Main Hall; r 38 6 24 18 water A; r 68 6 24 20 sport B; r 8 34 22 18 room C; r 38 30 24 18 cafe D; r 68 32 24 18 shop E; r 70 53 22 6 park F; t 14 48 West; t 86 48 East
+@MAP Riverside Sports Centre | 100 | 76 | grass | l 0 68 100 68 7 road Main Road; r 35 59 19 6 car Entrance; r 4 6 23 15 build Main Hall; r 33 6 23 15 hall A; r 61 6 20 15 park B; r 4 25 23 15 hall C; r 33 25 23 15 hall D; r 61 25 20 15 hall E; r 4 44 23 13 park F; r 33 44 23 12 hall G; r 61 44 20 13 park H; l 85 4 85 63 2 path; l 92 0 92 64 6 water; t 92 48 River; t 15 61 West; t 71 61 East
 @S
-Guide: Welcome everyone to our induction tour of the newly expanded Riverside Community Sports Centre. Before we walk around, let's look at the map on your handout so you can get your bearings.
-Guide: You came in through the main entrance at the bottom, right off Main Road. Directly in front of you, slightly to the right of the entrance path, is the Reception Lounge, marked with the letter D on your map. You can pick up locker wristbands and meet your trainers there.
-Guide: On the far left side, in the north-west corner behind the Main Hall, actually no—let's keep that clear: the large building in the top-left is the Main Hall for indoor basketball and badminton. Directly below the Main Hall, in the lower-left zone labelled C, we have our Yoga and Mobility Studio. It overlooks the quiet lawn on the west side.
-Guide: Now look along the top row to the right of the Main Hall. In the top-middle section, marked A, is our twenty-five-metre Swimming Pool. Just be aware that lane swimming runs from six to nine every morning.
-Guide: To the right of the pool, in the north-east corner at letter B, are the outdoor Tennis Courts, which are floodlit until ten p.m.
-Guide: Below the Tennis Courts, at letter E on the eastern side, you'll find our Bike Workshop and Equipment Hire desk—very handy if you'd like to cycle along the river path. Finally, just to the right of the entrance gate near Main Road is F, our outdoor Picnic Garden.
-Guide: Membership covers unlimited access to the Main Hall, the Swimming Pool, and all group fitness classes. Please note that towel hire costs two pounds per visit unless you have the Gold package.
-Guide: For safety, outdoor shoes are not allowed inside the Yoga Studio or Main Hall—please bring clean trainers with non-marking soles. Lockers operate with a digital wristband rather than coins, and lost bands cost five pounds to replace.
-Guide: Our peak hours are between five and eight p.m. on weekdays, when you should book courts forty-eight hours in advance via the mobile app. Weekend classes open for booking every Wednesday morning.
-@Q LMAP A; B; C; D; E; F
+Guide: Welcome everyone to our induction tour of the newly expanded Riverside Community Sports Centre. Before we walk the grounds together, let's unfold the campus map on your welcome sheet so you can orient yourselves properly.
+Guide: You arrived from Main Road at the southern edge and came straight through the entrance gate at the bottom centre. Now, look at the glazed block standing immediately inside that gateway, marked with the letter G. Many newcomers walk straight through its doors expecting to check in, because our original desk used to sit there. In fact, last month we converted block G into our grab-and-go café. To find the Reception Lounge—where you collect digital wristbands and book inductions—keep walking north along the covered walkway right into the central atrium, labelled D on your plan.
+Guide: From Reception at D, let's look towards the western side of the site. Down in the south-west corner at letter F, an early development sketch proposed timber decking for outdoor stretching; we dropped that idea due to noise from Main Road and turned F into a sheltered picnic lawn instead. If you walk directly north of that lawn—or step straight out below the Main Hall on the western edge—you'll see block C. That quiet, garden-facing building is our Yoga and Mobility Studio.
+Guide: Continuing north brings us past the Main Hall, which sits in the top-left corner and hosts indoor basketball and badminton. Directly east of the Main Hall, occupying the top-middle building marked A, is our twenty-five-metre Swimming Pool. Incidentally, don't let the old welcome leaflet confuse you—we did consider adding a small outdoor plunge pool near the river, yet the entire aquatic facility remains indoors here at A, with morning lane swimming running from six until nine.
+Guide: Moving further along the northern boundary into the north-east corner, you'll reach letter B. These are our floodlit outdoor Tennis Courts, overlooking the footpath by the river. Returning members sometimes wander towards the south-west lawn at F looking for a solo practice wall that stood there last summer, though that wall was dismantled when the lawn was reseeded.
+Guide: Finally, head south down the eastern footpath that runs beside the river. On older site maps, our Bike Workshop and Equipment Hire desk sat down at the south-east corner at H, right beside Main Road. That corner at H is now solely a covered cycle-parking compound and bike-wash bay, while the staffed workshop and hire counter moved one plot north into building E, halfway between the cycle racks at H and the tennis courts at B.
+Guide: Now for a few practical rules before we set off. Standard membership already covers unlimited entry to the Main Hall, the Swimming Pool, and all group studio classes—including weekend bookings. However, please note a couple of common misconceptions. First, off-peak pass holders—who use the centre before four p.m. on weekdays—still get full early-morning pool access at no extra cost. Second, clean towels are never included in standard plans; hiring one costs two pounds per visit unless you upgrade to the Gold package.
+Guide: Inside the Yoga Studio and the Main Hall, outdoor shoes are strictly banned, and trainers must have non-marking soles. Members sometimes assume this is an insurance rule against ankle slips, whereas it's purely to protect our newly laid sprung timber floors from outdoor grit and dark rubber scuffs.
+Guide: Lockers no longer accept pound coins or personal padlocks. Every visitor taps a waterproof digital wristband at the sensor—though keep yours safe, because replacing a lost band incurs a five-pound charge at reception, compared with three pounds for guest parking.
+Guide: Lastly, reservation windows trip plenty of newcomers up. During weekday peak hours between five and eight p.m., you must book courts forty-eight hours beforehand through the mobile app. Weekend classes follow a different rhythm: they open for booking every Wednesday at eight a.m. Don't wait until Friday expecting fresh spaces—Friday's app update shows only rare late cancellations. And bear in mind that cancelling under four hours before any session triggers a penalty fee, whether peak or off-peak.
+@Q LMAP A; B; C; D; E; F; G; H
+Reception Lounge | D
+Yoga and Mobility Studio | C
 Swimming Pool | A
 Tennis Courts | B
-Yoga and Mobility Studio | C
-Reception Lounge | D
 Bike Workshop and Equipment Hire | E
+@Q LMCQ
+What does the coordinator clarify about membership entitlements? | A Off-peak members pay a surcharge for early-morning lane swimming. | B Complimentary towels are available only with the highest membership tier. | C Weekend access to the Main Hall requires upgrading from a standard pass. | B
+Why must members wear non-marking trainers in the Main Hall and Yoga Studio? | A to prevent surface damage to recently installed wooden flooring | B to satisfy insurance rules on indoor ankle injuries | C to improve player grip during fast badminton matches | A
+Which rule applies to reserving courts and fitness classes? | A Weekend classes first become available for booking on Fridays. | B Penalties for late cancellation apply only during weekday evenings. | C Peak weekday courts must be reserved two days ahead on the app. | C
 @Q LGAP
-Towel hire costs ____ pounds for standard members. | 2/two
-Trainers worn inside the Main Hall must have ____ soles. | non-marking
-Replacing a lost digital wristband costs ____ pounds. | 5/five
-During weekday peak hours, courts should be booked ____ hours ahead. | 48/forty-eight
-Weekend classes become open for booking every ____ morning. | Wednesday
+Fee charged to replace a mislaid locker band: £ ____ | 5/five
+Day on which Saturday and Sunday studio bookings open: ____ | Wednesday
 
 ## Campus Sustainability Audit | Section 3
 @CTX You will hear two students, Maya and Liam, discussing feedback from their tutor on five campus sustainability projects.
 @VOICES Maya=f Liam=m
 @S
-Maya: Hi Liam, did you read Dr Patel's comments on the five student audit proposals?
-Liam: Yes, I just went through them. Honestly, her feedback was super specific. Look at the Library Lighting Sensor project first—she loved how realistic the budget was, especially since LED fittings were already half-installed, though she warned the installation team shouldn't disrupt exam week.
-Maya: Right, so for Library Lighting, the main takeaway was keeping the schedule clear during exams? Actually wait—she specifically wrote that its payback time was the fastest of all five proposals. Let's note that down.
-Liam: Fair enough. What about the Cafeteria Composting project? I thought she'd praise the cost savings, yet she was mostly concerned about where the bins would sit behind the kitchen. She said space is too tight and pests could become a problem if collections aren't daily.
-Maya: True—practical storage and hygiene was her biggest worry there. Then look at Cycle-Share Expansion. Both of us assumed bikes were too expensive, but Dr Patel pointed out that local council grants could cover seventy per cent of the fleet if we submit a joint application.
-Liam: Oh, that's encouraging! And for Dormitory Water Savers, she mentioned students actually resisted low-flow showerheads in last year's pilot because water pressure dropped too much. So she recommended testing two different nozzle brands first before ordering in bulk.
-Maya: Good catch—testing user comfort before full rollout. Finally, the Paperless Exam Archive: she was enthusiastic about long-term savings, though she reminded us that older departmental forms still need legal signatures on paper for another two years.
-Liam: So we can't go completely digital overnight. What should our next step be?
-Maya: Dr Patel suggested we run a two-week survey outside the student union before presenting to the finance committee next Tuesday. Oh, and she wants us to include clear carbon-reduction estimates in tonnes rather than percentages so the board can compare projects easily.
-Liam: Let's divide the work: I'll draft the survey questions tonight, and you can verify the carbon figures with the estates office tomorrow afternoon.
-@Q LMATCH A needs external grant funding; B faces legal barriers to full digital shift; C offers the shortest financial payback; D requires prior testing for student comfort; E raises hygiene and space concerns; F lacks student volunteers; G depends on solar panel prices
-Library Lighting Sensors | C
+Maya: Liam, have you read Doctor Patel's notes on our five campus sustainability audit proposals?
+Liam: Just finished them—and a couple caught me off guard. Take Library Lighting Sensors first. I figured she'd hammer the upfront equipment cost or obsess over keeping electricians out of reading rooms during exam week.
+Maya: Hang on—she did warn contractors must avoid exam week, yes, yet check the summary box at the bottom. Because half the library ceilings already hold LED-compatible housings, she wrote that its payback period was actually the shortest of all five bids.
+Liam: Right, quickest cost recovery—I skimmed past that bottom line. Now, what about Cafeteria Composting? I assumed she'd praise our food-waste tonnage projections, yet she flagged a staffing problem instead, didn't she?
+Maya: Actually, no—look beside the kitchen diagram. Her objection isn't staffing; it's physical layout. The service alley behind the kitchen is far too narrow for extra skips, meaning infrequent collections would draw pests and create serious hygiene headaches.
+Liam: Oh, confined bins and pest risk—that makes much more sense. Moving on to Cycle-Share Expansion, both of us assumed buying fifty commuter bikes was impossible on university funds alone.
+Maya: Well, not quite—Doctor Patel attached a municipal travel scheme. If we submit a joint bid with the city council before term ends, local grants could cover seventy per cent of the fleet.
+Liam: Wait—seventy per cent? Doesn't that fifty per cent limit from last year's docking-station grant cap what we claim?
+Maya: No, that fifty per cent cap applied strictly to concrete stands, while sixty per cent applies only to cargo bikes—ordinary commuter bicycles still qualify for seventy per cent.
+Liam: Brilliant. What puzzled me was Dormitory Water Savers—she seemed hesitant, despite cheap low-flow valves. Did estates plumbers fit faulty washers in last year's pilot?
+Maya: Worse—students unscrewed the heads themselves because water pressure dropped so sharply that rinsing took twice as long. That's why she insists we test two rival nozzle models along a single hallway first, gauging whether residents feel satisfied before placing any bulk order.
+Liam: Smart—no point rolling out hardware everyone sabotages. And finally, Paperless Exam Archive: I thought scanning scripts would end paper filing overnight.
+Maya: She likes the five-year projection, yet reminded us university legal rules still require handwritten ink signatures on older departmental forms for another two years. So an instant full shift is blocked for now.
+Liam: Okay, so that leaves our pitch to decision-makers. Look, for the carbon table, I drafted reductions as percentages—forty per cent off lighting sounds huge on a slide.
+Maya: Hang on, Liam—Doctor Patel crossed out percentages in the margin! Showing forty per cent on a small corridor flatters minor tweaks while hiding much larger absolute cuts from heating or transport. She wants every project benchmarked strictly in metric tonnes of carbon saved.
+Liam: Mmm... comparing tonnes directly does stop tiny schemes from looking artificially big. What about student opinion? I thought we'd grab two hundred quick responses outside the sports centre on Friday morning.
+Maya: Wait—at nine a.m. outside the sports centre you'll catch keen cyclists and athletes, skewing the sample away from humanities students and postgraduates. Let's run a two-week booth outside the student union instead across varied hours.
+Liam: Good point, and let's simplify the form—earlier I added a five-way ranking grid, yet respondents quit halfway through fiddly tables. Two crisp preference items plus one comment box will yield cleaner replies.
+Maya: Wait—if we need a two-week union survey, how can we pitch to the finance committee next Tuesday?
+Liam: Check the updated calendar! Tuesday isn't the full committee—that's just an informal scoping chat with the bursar. Our formal finance pitch moved to the first Tuesday of next month, leaving a full fortnight for fieldwork.
+Maya: Thank goodness. Look, could you visit the estates office tomorrow afternoon to verify baseline electricity and gas bills while I write the survey draft?
+Liam: Wait—tomorrow afternoon? Actually, I've got a three-hour hydrology lab from two until five, clashing with estates' open hours. Let's swap—I'll finalise the union questionnaire tonight if you meet estates tomorrow.
+Maya: Deal—send me the link once you've cut that ranking table, and I'll head over after lunch.
+@Q LMATCH A requires a limited comparative trial to assess user comfort; B hinges on obtaining municipal co-financing alongside a partner bid; C faces statutory barriers requiring physical records to be kept; D delivers the quickest financial return on initial expenditure; E prompts practical concerns over cramped storage and sanitation; F lacks sufficient technical supervision from campus engineers; G relies on uncertain forecasts for renewable electricity tariffs
+Library Lighting Sensors | D
 Cafeteria Composting | E
-Cycle-Share Expansion | A
-Dormitory Water Savers | D
-Paperless Exam Archive | B
+Cycle-Share Expansion | B
+Dormitory Water Savers | A
+Paperless Exam Archive | C
 @Q LMCQ
-What did Dr Patel warn about regarding Library Lighting installation? | A LED bulbs are out of stock. | B Work must avoid disrupting exam week. | C Electricians need special university permits. | B
-What percentage of Cycle-Share costs could council grants cover? | A 50% | B 60% | C 70% | C
-How should carbon savings be presented to the finance committee? | A in percentage terms only | B in tonnes of carbon reduced | C as estimated cost per student | B
-When will Maya and Liam present to the finance committee? | A this Friday | B next Tuesday | C in two weeks | B
-Who will check the carbon figures with the estates office? | A Maya | B Liam | C Dr Patel | A
+Why do Maya and Liam decide to express carbon reductions in metric tonnes? | A Percentages exaggerate minor gains from small-scale projects. | B Finance board members lack baseline percentage figures for older buildings. | C Estates utility spreadsheets record emissions solely in metric tonnes. | A
+Why does Maya oppose surveying students outside the sports centre? | A Peak Friday morning classes leave visitors with too little time to stop. | B Active sports users would under-represent wider campus demographics. | C Previous sustainability stalls already polled students at that entrance. | B
+Why does Liam simplify the draft survey before launching it? | A Complex ranking tables cause respondents to quit before finishing. | B Doctor Patel requested fewer open-ended comment boxes. | C Union rules restrict student polls to three multiple-choice items. | A
+What do the students clarify about next Tuesday's meeting? | A It is a preliminary discussion rather than the formal committee pitch. | B The bursar requested moving the finance vote to Friday afternoon. | C Only projects approved by the student union can be presented then. | A
+Why do Maya and Liam reverse their final task allocation? | A Maya already knows the estates staff handling utility records. | B Liam prefers editing the digital survey form with Doctor Patel. | C Liam has an afternoon laboratory class clashing with estates opening hours. | C

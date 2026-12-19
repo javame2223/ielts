@@ -2,186 +2,226 @@
 @CTX You will hear a telephone conversation between a receptionist at a sports centre and a man who wants to become a member.
 @VOICES Woman=f Man=m
 @S
-Woman: Good morning, Riverside Sports Centre. How can I help you?
-Man: Hello. I've just moved to the area and I'd like to ask about membership.
-Woman: Of course. We have two main types. Full membership is forty-five pounds a month and lets you use everything, any time. Off-peak membership is twenty-eight pounds, but you can only come before four in the afternoon on weekdays.
-Man: I work in the mornings, so I think the full one would suit me better. Is there a joining fee?
-Woman: Normally there's a fee of thirty pounds, but this month it's reduced to fifteen.
-Man: Great. What facilities do you have?
-Woman: There's a twenty-five metre swimming pool, a gym, four squash courts and a climbing wall. The climbing wall is new. It opened in March.
-Man: I'd love to try that. Do I need to book?
-Woman: Yes, beginners have to take an introduction class first. They're on Thursday evenings at seven thirty.
-Man: Fine. Can I register now?
-Woman: Certainly. Can I take your name?
-Man: It's Daniel Hartley. That's H, A, R, T, L, E, Y.
-Woman: Thank you. And your address?
-Man: Flat six, nineteen Marlow Road.
-Woman: And a contact number?
-Man: It's oh seven seven double five, nine one three, six two eight.
-Woman: Thanks. Do you have any health problems we should know about?
-Man: Nothing serious. I injured my knee last year playing football, but it's fine now.
-Woman: I'll make a note of that. When you come for the first time, please bring a photograph for your membership card and some proof of address, like a bank statement.
-Man: OK. Is there parking?
-Woman: Yes, it's free for members for up to three hours. And one more thing, we have a café on the first floor, and members get a ten per cent discount.
-Man: Perfect. I'll come in on Saturday.
+Woman: Good morning, Riverside Sports Centre, Claire speaking. How can I help?
+Man: Hi Claire. I've just moved near the canal and want a gym and swim membership.
+Woman: Welcome! We have three tiers. Platinum is fifty-four pounds a month with towels and the thermal spa. Peak Standard is forty-five pounds for full gym, pool, and squash access. Off-Peak Starter is twenty-eight pounds, ending at four p.m. on weekdays.
+Man: Off-peak won't suit my new shifts — since Monday I work until five thirty. I don't need towels or the spa either, so Peak Standard looks right... Wait — do local residents still pay forty pounds fifty?
+Woman: That ten per cent subsidy ended on March thirty-first, so it's forty-five pounds unless your employer is a corporate partner. Who are you with?
+Man: Meridian Logistics — probably not listed?
+Woman: Checking now... no, sorry, so forty-five pounds a month it is.
+Man: Okay. Is there a joining fee?
+Woman: Normally thirty-five pounds for admin and induction. Wait — let me check April's promo sheet... Yes! Until Sunday, instead of thirty-five — or last month's twenty-two pound rate — new joiners pay eighteen pounds if they start today.
+Man: Eighteen pounds works. Does that include the new climbing wall?
+Woman: Yes, the bouldering studio opened in March, though beginners need a forty-five-minute safety orientation first. Normally that runs Thursday nights at seven thirty... Hang on, let me check this week's rota. Actually, our coach is away this Thursday, so we shifted the starter group to Tuesday at seven fifteen. There's a Saturday nine a.m. slot too?
+Man: No, I coach youth rugby Saturday mornings, so Tuesday evening suits me best.
+Woman: Tuesday it is. Your full name, please?
+Man: Daniel Steland — people always spell it wrong! S, T, E, double L, A, N, D... Wait — why did I say double L? Sorry, that's my wife's maiden name! Mine's one L: S, T, E, L, A, N, D.
+Woman: Got it — S, T, E, L, A, N, D. Address and postcode?
+Man: Flat Four, Twenty-Seven Wharf Lane. Postcode... R, V, six, four, T, B? Hang on, let me check my tenancy email... Good thing I looked! Four, T, B was the letting agent's office. Mine ends in P for Peter: R, V, six, four, T, P.
+Woman: R, V, six, four, T, P, great. Any medical conditions, allergies, or access needs?
+Man: My knee healed after last autumn's football knock. However, I carry an EpiPen — I'm severely allergic to peanuts. Dairy and gluten are fine — does your café use nuts?
+Woman: I'll log that. Our smoothie bar is nut-free, though we can't rule out sesame traces.
+Man: Sesame's fine. Also, my dad uses a walking frame when visiting — is everything step-free?
+Woman: Mostly: automatic doors, a pool hoist, and a lift to the first-floor café. Just the mezzanine hydrotherapy spa is awkward right now — its platform lift broke on Monday, so anyone unable to manage eight steep stairs can't use it until Thursday.
+Man: Good to know. For proof of address, can I show an electricity bill PDF on my phone?
+Woman: We dropped the paper-only rule last month, so screens work now. The catch for recent movers is that gas and electricity accounts take weeks to update names, so we reject energy bills — bring a bank statement instead, as those update straight away.
+Man: Right. How does parking work?
+Woman: Three hours free if you register your plate inside. Just avoid the twelve bays outside the glass doors — faded signs trick members, when they're strictly reserved for disabled badge holders and emergency access. Member bays sit round the back, and street match-day signs only affect the stadium next door.
+Man: Can I drop in tomorrow morning before work to show my ID?
+Woman: Tomorrow's Friday — the gym opens at six thirty, though the membership desk isn't staffed until nine a.m.
+Man: My train leaves at eight twenty, so no chance! Email me the registration link to finish tonight, and I'll verify my ID right before climbing Tuesday.
+Woman: Done — sending it now. See you Tuesday, Daniel!
 @Q LGAP
-Cost of full membership: £ ____ per month | 45/forty-five
-Off-peak members must come before ____ pm on weekdays | 4/four
-Joining fee this month: £ ____ | 15/fifteen
-Newest facility: the ____ | climbing wall
-Introduction class: ____ evenings at 7.30 | Thursday
-Surname: ____ | Hartley
-Address: Flat 6, 19 ____ Road | Marlow
-Previous injury: ____ | knee/his knee
-Bring: a photograph and proof of ____ | address
-Members' discount in the café: ____ per cent | 10/ten
+Monthly fee for the chosen membership: £ ____ | 45/forty-five/forty five
+Initial registration charge (with spring promotion): £ ____ | 18/eighteen
+Mandatory starter session booked for: ____ evening | Tuesday
+Applicant's surname: ____ | Steland
+Current postcode: ____ | RV6 4TP/RV64TP
+Food ingredient the new member cannot tolerate: ____ | peanuts
+@Q LMCQ
+Why should the man bring a bank statement rather than a gas or electricity bill? | A The centre refuses to accept documents shown on a phone. | B Energy suppliers can be slow to change customer details. | C Staff require a paper document to keep on file. | B
+What restriction applies to the car park for members? | A Spaces near the entrance are reserved for specific users. | B Parking is limited on weekend football match days. | C Drivers must display a printed permit on their dashboard. | A
+Which facility is currently unavailable to visitors with mobility impairments? | A the first-floor café | B the main swimming pool | C the hydrotherapy spa | C
+What does the man decide to do before attending his first session? | A Show his identification on Friday morning | B Submit the registration link from home tonight | C Call back later with his bank card details | B
 
 ## Booking a Holiday Cottage | Section 1
-@CTX You will hear a woman phoning a holiday company to book a cottage.
+@CTX You will hear a woman phoning a holiday agency to book a cottage in the Lake District.
 @VOICES Man=m Woman=f
 @S
-Man: Lakeland Holiday Cottages, Peter speaking.
-Woman: Hi, I saw a cottage on your website called Rose Cottage and I'd like to check a few things before I book.
-Man: Sure. Rose Cottage is in the village of Fenwick, about two miles from the lake.
-Woman: How many people does it sleep?
-Man: It has three bedrooms, so six people comfortably.
-Woman: Good, there are five of us. We'd like to come in August, from the twelfth for a week.
-Man: Let me see. I'm afraid the twelfth is taken, but it's free from the nineteenth.
-Woman: That should be all right. How much is it?
-Man: In August it's six hundred and eighty pounds for the week. We ask for a deposit of twenty per cent when you book, and the rest four weeks before you arrive.
-Woman: Does the price include everything?
-Man: It includes electricity and bed linen. You'll need to bring your own towels.
-Woman: OK. We're bringing our dog. Is that a problem?
-Man: Not at all, but there's an extra charge of twenty-five pounds for pets.
-Woman: Fine. What's in the kitchen? Is there a dishwasher?
-Man: Yes, a dishwasher and a microwave, but there isn't a washing machine. There's a laundry in the village, though.
-Woman: And what is there to do nearby?
-Man: You can hire boats on the lake, and there's a lovely walk from the cottage up to an old castle. The village has a shop and a pub, and the nearest supermarket is in Kendal, about fifteen minutes by car.
-Woman: Lovely. How do we get the keys?
-Man: They're kept by a neighbour, Mrs Dawson. That's D, A, W, S, O, N. She lives at number four, next door. You can arrive any time after three o'clock.
-Woman: Great. I'd like to go ahead and book, please.
+Man: Lakeland Holiday Cottages, Peter speaking. How can I help?
+Woman: Hi Peter. I'd like to check a few things about Rose Cottage before booking.
+Man: Sure! Just watch your sat-nav on arrival — drivers constantly type Keswick by mistake, forty minutes north, and our office is in Hawkshead. The cottage sits outside Fenwick — F, E, N, W, I, C, K.
+Woman: Thanks. There are five of us: three adults, two kids. Is it free for a week from Saturday the twelfth of August?
+Man: With three bedrooms, it sleeps six easily. Let me check August... Ah, the twelfth is blocked out while builders repoint the chimney. How about the week after? Saturday the nineteenth is free for seven nights — or we could fit a short break from Monday the twenty-first?
+Woman: Monday cuts our holiday too short, so let's take Saturday the nineteenth. Your search page listed six hundred and eighty pounds — is that still right?
+Man: Aha, six eighty is the early-June preview rate. Mid-August school holidays normally jump to seven hundred and sixty pounds... Wait — let me check if the owner added a seasonal note. Oh, yes! Because chimney works finish just beforehand, there's a thirty-five pound late-release reduction, bringing the total from seven sixty down to seven hundred and twenty-five pounds.
+Woman: Seven twenty-five still fits our budget. What's the payment schedule?
+Man: Normally we take a twenty per cent deposit, though peak August owners require twenty-five per cent upfront today, with the balance due four weeks before arrival — wait, yes, four weeks, though free cancellation closes at six weeks.
+Woman: Got it. My elderly mother's joining us — she rarely uses a wheelchair indoors, just occasionally, and cannot manage steep stairs. Will she cope?
+Man: There's a bright en-suite double bedroom on the ground floor, so no stairs needed. However, being a seventeenth-century barn conversion, the interior doorways are only seventy centimetres wide — standard wheelchairs simply won't get through them, though walking sticks are fine.
+Woman: She uses a stick most days anyway, so downstairs works well. Where do we get the keys?
+Man: From next door at number four, Mrs Aldridge. People keep adding a T like Cartwright, so note it's A, L, D, R, I, D, G, E... Wait — let me check she's home that weekend. Yes, it was her sister away in July; Mrs Aldridge is around.
+Woman: Great. What's provided — do we bring bedding or towels?
+Man: Electricity, woodburner logs, and cotton bed linen are all included. Since changing laundry suppliers in January, we still leave bath mats and kitchen tea towels, though guests now have to bring their own bath towels.
+Woman: Fine. We'd also like to bring Barnaby, our golden retriever — is that allowed?
+Man: One dog is welcome for a thirty-pound weekly surcharge, any breed. Just keep him downstairs off the sofas, and on a lead in the garden unless the back gate's bolted, because sheep graze beyond the wall. Oh, and since a terrier scratched the rattan chairs last spring, pets aren't allowed in the conservatory either.
+Woman: Fair enough. What about the kitchen and food shopping? My niece is coeliac, so she needs strict gluten-free options.
+Man: You have a dishwasher, hob, and microwave — no washing machine inside, though there's a coin laundry behind the Fenwick pub two minutes away. Fenwick's bakery and small farm shop open daily, yet they only stock ordinary wheat bread and basic veg. Stop at the big supermarket in Kendal fifteen minutes before you turn off, as it has a full free-from aisle.
+Woman: Useful tip! Finally, we'll probably reach the area around two thirty — can we check in early?
+Man: Standard entry is four o'clock rather than three, giving cleaners time between changeovers. Mrs Aldridge won't release keys early, though you can park on the cottage drive from two o'clock and leave chilled groceries in her cool porch.
+Woman: We'll bring a cool box, so no need to trouble her — parking on the drive at two thirty and walking up to the old castle ruins while we wait sounds ideal!
+Man: Lovely. Ready to pay the deposit?
 @Q LGAP
-Name of village: ____ | Fenwick
-Number of bedrooms: ____ | 3/three
-Arrival date: ____ August | 19/19th/nineteenth/the nineteenth
-Price for the week: £ ____ | 680/six hundred and eighty
-Deposit: ____ per cent | 20/twenty
-Guests must bring their own ____ | towels
-Extra charge for the dog: £ ____ | 25/twenty-five
-The kitchen has no ____ | washing machine
-There is a walk to an old ____ | castle
-Keys are kept by Mrs ____ | Dawson
+Cottage sits just outside the village of ____ | Fenwick
+Confirmed arrival date: ____ August | 19/19th/nineteenth
+Weekly rental after seasonal adjustment: £ ____ | 725/seven hundred and twenty-five
+Booking confirmation requires an advance payment of ____ per cent | 25/twenty-five
+Standard wheelchairs cannot pass through the old ____ | doorways
+Neighbour holding the cottage keys: Mrs ____ | Aldridge
+@Q LMCQ
+What must guests supply for their own stay? | A bath towels | B logs for the stove | C kitchen tea towels | A
+What policy applies to bringing pets to Rose Cottage? | A Only small breeds are accepted at the property. | B Pets are completely barred from the back garden. | C Dogs are prohibited from certain parts of the cottage. | C
+Why will the family need to stop in Kendal on the way? | A The cottage lacks laundry equipment. | B A relative requires specialist food products. | C The local village shop has closed for refurbishment. | B
+What does the woman decide to do if the family arrives at 2.30 p.m.? | A Collect the keys early from the neighbour. | B Store their shopping in the neighbour's porch. | C Leave the car at the cottage and go walking. | C
 
 ## Lost Property at the Station | Section 1
-@CTX You will hear a man reporting a lost bag at a railway station office.
+@CTX You will hear a man phoning a railway station's lost property office to report a missing bag.
 @VOICES Woman=f Man=m
 @S
-Woman: Lost property office. Can I help you?
-Man: I hope so. I left a bag on a train this morning.
-Woman: I'll need some details. Which train were you on?
-Man: The eight fifteen from Oxford to London Paddington.
-Woman: And where were you sitting?
-Man: In coach D, near the door. I put the bag on the luggage rack above my seat.
-Woman: Can you describe it?
-Man: It's a dark green backpack, medium sized, with a leather handle. One of the side pockets is torn.
-Woman: What was inside?
-Man: My laptop, which is the main thing. Also a blue folder with some documents for a meeting, my glasses and an umbrella.
-Woman: Any cash or bank cards?
-Man: No, luckily my wallet was in my jacket.
-Woman: Good. Is your name anywhere on the bag?
-Man: There's a small label inside with my business card.
-Woman: Can I take your name, please?
-Man: Martin Kowalski. K, O, W, A, L, S, K, I.
-Woman: And a phone number?
-Man: Oh two oh, seven nine four six, oh one five three.
-Woman: Thank you. Bags left on trains are usually brought here by the cleaning staff at the end of the day, so we may have it by this evening. We're open until eight.
-Man: Should I call back?
-Woman: We'll send you a text message if it arrives. If you collect it, you'll need to bring identification, such as a passport, and there's a handling fee of five pounds.
-Man: That's fine. And if it doesn't appear?
-Woman: Items are kept for three months. After that, they're given to charity. I'll give you a reference number. It's L P, four seven two nine.
-Man: L P, four seven two nine. Thank you very much.
+Woman: London Paddington Lost Property Office. How can I help?
+Man: Hi — I've had a frantic morning and left my backpack on a train from Oxford.
+Woman: Don't worry, let's log the details. Which service were you on?
+Man: Normally I catch the seven fifty-five express, only that was cancelled due to a signal failure, so staff put us on the eight twenty... Wait — let me check my app ticket! Actually, it was the eight twenty-five stopping train. We pulled out late at eight thirty-two, though the timetable says eight twenty-five.
+Woman: Right, eight twenty-five from Oxford. Where were you sitting?
+Man: My booked seat was Coach D, except Coach D was locked out with broken air conditioning, so the guard moved us forward into Coach F. I put my bag on the overhead rack near the door.
+Woman: Coach F, noted. Can you describe the bag?
+Man: It's a dark olive-green canvas rucksack with a brown leather handle. You'll spot it easily because one side pocket has a big tear... Wait — no, sorry, that's my old gym bag! This bag's pockets are fine, and the zip just sticks a bit; what's actually snapped in half is the plastic buckle on the waist strap.
+Woman: Broken waist-strap buckle. Anything valuable inside?
+Man: My wallet and phone stayed in my coat, luckily. Inside there's a navy presentation folder, a folding umbrella, and my work laptop. Actually, the laptop's encrypted and backed up online, so I can survive without it today — what I desperately need before this afternoon's client workshop is my prescription glasses, because I can't read slides without them!
+Woman: Let's hope it turns up! Is your name on it?
+Man: On a card inside the front pocket. It's Martin Michalski — people often guess a K or drop the C, so let me spell it: M, I, C, H, A, L, S, K, Y... Wait — no, my cousin uses a Y! Mine ends with an I: M, I, C, H, A, L, S, K, I.
+Woman: Thank you, Mr Michalski. If we ever need to courier it tomorrow rather than you collecting, what postcode should we use?
+Man: My home in Oxford is O, X, four, one, D, B, though I'm staying near Paddington tonight. Wait — don't send it to my client's office at W, two, six, J, B, as reception shuts at five! Use my hotel nearby: W, two, six, H, N — H for Harry, N for November.
+Woman: W, two, six, H, N noted. Regarding fees: umbrellas or gloves cost five pounds, while laptops usually carry a fifteen-pound handling charge. Wait — let me check our tariff... yes, since you reported it the same day rather than waiting forty-eight hours, it drops to twelve pounds.
+Man: Twelve pounds is fine. When do cleaners hand in bags, and will I get a text?
+Woman: Crews bring items from Oxford around six fifteen, and Wednesdays we stay open until eight p.m. Usually an automated SMS alerts you once a bag is scanned, except our text server has been down since lunchtime! Ring our direct extension after six thirty first.
+Man: Glad you warned me! If dinner runs late, can my colleague fetch it with a photo of my passport?
+Woman: Sorry, no — once a laptop is listed, security rules bar releasing it to a third party, even with signed consent. Come yourself with physical photo ID, like a passport or driving licence; phone screenshots aren't accepted. Also, our main corridor has three steps, so ring the Praed Street intercom for the step-free counter.
+Man: Got it. How long do you store unclaimed bags?
+Woman: Everyday bags stay three months before charity donation. Laptops differ for data-protection reasons: we store those for six weeks, then IT wipes the drives and auctions them for railway charities. Your reference is L, P, four, nine, three, eight.
+Man: L, P, four, nine, three, eight. Thanks!
 @Q LGAP
-Train left at: ____ | 8.15/8:15/eight fifteen
-Coach: ____ | D
-Colour of backpack: dark ____ | green
-The handle is made of ____ | leather
-Most important item inside: ____ | laptop/a laptop/his laptop
-Colour of the folder: ____ | blue
-Surname: ____ | Kowalski
-The office closes at ____ pm | 8/eight
-Handling fee: £ ____ | 5/five
-Items are kept for ____ months | 3/three
+Timetabled departure of the train the man caught: ____ | 8.25/8:25/eight twenty-five
+Carriage where the bag was left: Coach ____ | F
+Identifying damage on the bag: a broken ____ | buckle
+Item the caller most urgently needs recovered: ____ | glasses/prescription glasses
+Passenger's surname: ____ | Michalski
+Backup courier postcode: ____ | W2 6HN/W26HN
+Charge for reclaiming a laptop bag: £ ____ | 12/twelve
+@Q LMCQ
+What problem could delay the man's collection tonight? | A The office closes earlier than usual on Wednesdays. | B Cleaning staff will not check the train until after eight. | C The automated notification service is temporarily out of order. | C
+Which rule applies when picking up lost property in person? | A The owner must attend personally with physical identification. | B A colleague may collect the bag with written permission. | C A digital image of a passport is acceptable identification. | A
+What happens to unclaimed laptops after the storage period expires? | A They are kept for three months before going to charity shops. | B They are held for six weeks and then sold after data removal. | C They are returned immediately to the train manufacturer. | B
 
 ## A Tour of the City Museum | Section 2
-@CTX You will hear a guide welcoming visitors to a city museum.
+@CTX You will hear a museum curator giving an introductory talk to visitors at the City Museum.
 @VOICES Guide=f
+@MAP City Museum — Ground Floor | 100 | 72 | hall | l 4 4 90 4 2 wall; l 4 4 4 58 2 wall; l 90 4 90 58 2 wall; l 4 58 42 58 2 wall; l 58 58 90 58 2 wall; r 42 54 16 6 hall Entrance; r 6 6 18 14 room A; r 6 23 18 14 room B; r 6 40 18 15 room C; r 28 6 18 12 room D; r 49 6 16 12 build Main Stairs; r 69 6 19 12 room E; r 69 21 19 15 room F; r 69 39 19 16 room G; r 34 21 28 22 grass; c 48 34 3.5 water; t 48 25 Atrium; r 27 47 13 8 shop Ticket Desk; r 59 47 7 8 room H; l 0 66 100 66 5 road; t 18 66 Harbour Street
 @S
-Guide: Good afternoon, everyone, and welcome to the City Museum. Before you start exploring, I'd like to tell you a little about the building and what you can see today.
-Guide: The museum opened in eighteen ninety-two. The building was originally a wool warehouse, which explains the large windows and high ceilings. It was converted into a museum after a local businessman left his private collection to the city.
-Guide: We're now standing in the entrance hall on the ground floor. To your left is the Local History gallery, which tells the story of the town from Roman times to the present. The most popular exhibit there is a model of the old harbour as it looked three hundred years ago.
-Guide: On the first floor you'll find the Natural World gallery. Children love the dinosaur skeleton, which is over nine metres long. Next to it is our temporary exhibition. This month it's about the history of photography, and it finishes on the thirtieth of June.
-Guide: The second floor has the art collection, mainly paintings of the sea and the coast by local artists. Please note that photography is allowed everywhere in the museum except in the art gallery.
-Guide: If you're hungry, the café is in the basement and it serves hot food until half past two. The gift shop is beside the main exit.
-Guide: We have two free talks today. At two o'clock there's a talk about Roman coins in the Local History gallery, and at three thirty a member of staff will show how old clocks are repaired. For the second one you need a ticket from the information desk, because there are only twenty places.
-Guide: Finally, the museum closes at five thirty, and the last entry to the galleries is at five. Lockers for bags are next to the stairs. You'll need a one pound coin, which you get back afterwards. Enjoy your visit.
+Guide: Good afternoon, everyone, and welcome to the City Museum. Before you explore our three floors, let me cover the building's history, today's schedule, and your ground-floor plan.
+Guide: Visitors often notice our towering cast-iron columns and huge arched windows. Despite what old postcards claim, this was never a railway depot — it opened in eighteen sixty as a wool warehouse. When textile manufacturing slumped in the eighteen-eighties, the council couldn't afford to buy a public collection. Instead, a wealthy local merchant bequeathed his private antiquities on condition the city converted the empty warehouse into a free museum, which opened in eighteen ninety-two.
+Guide: Please note our camera rules before setting off. Flash-free photography is welcome on the ground floor and in the first-floor Natural World hall, home to our nine-metre dinosaur skeleton. Upstairs on the second floor, however, cameras are strictly forbidden throughout the Art Collection. That isn't due to copyright on modern pieces, though we own a few — it's because bright light gradually fades our nineteenth-century coastal oils, so even flash-off phone photos aren't allowed there.
+Guide: We also have two free demonstrations today. At two o'clock, our archaeologist gives a drop-in talk on Roman coin minting — no booking needed. Ignore the outdated chalkboard outside regarding the three-thirty clock-repair demonstration, though! Because we're handling fragile antique mainsprings, space is capped at twenty people, so you will have to reserve a complimentary timed pass at reception before three.
+Guide: While you're on the first floor beside the dinosaur skeleton, visit our temporary exhibition on early photography. It was due to close on the thirtieth of June, though huge demand means we've extended it until mid-July, pushing our ceramics showcase back to August.
+Guide: Keep an eye on the clock late afternoon too. The café stops hot lunches at two thirty, serving cakes until four. The main street doors lock at five thirty, with last entry to the exhibition galleries half an hour earlier at five o'clock.
+Guide: Now let's look at your ground-floor map. You entered off Harbour Street at the bottom, with the Ticket Desk immediately on your left and the Atrium straight ahead.
+Guide: Turn left past the Ticket Desk into the west wing first. In the south-west corner at C — where our temporary textile archive lived until moving upstairs last winter — you'll now find the Roman Coins Gallery. Don't confuse it with the middle room north of it at B, currently closed for plaster repairs.
+Guide: Glance back towards the entrance lobby. Directly opposite the Ticket Desk on the eastern side of the foyer, at H, are the Cloakroom and Lockers. We moved them there from beside the Main Stairs in the north wing last year; bring a refundable one-pound coin.
+Guide: Follow the west corridor past closed room B right to the north-west corner at A. That houses our Local Maritime Model of the old harbour three centuries ago. Make sure you turn west of the corridor, not into the top-row room to the east at D, which is our Schools Seminar Room.
+Guide: Crossing to the east wing, repeat visitors often walk into the south-east corner at G expecting coffee, as two-year-old leaflets still print it there! Actually, G became the Museum Gift Shop after the extension, and our Riverside Café shifted one room north to F overlooking the Atrium fountain.
+Guide: Finally, walk east past the Main Stairs to the north-east corner at E, directly above the café. People think that's a storeroom, yet storage sits in the basement; E was the old Director's Office and is now our enlarged Accessible Washrooms and Baby-Changing suite. Enjoy your visit!
 @Q LMCQ
-The museum building was originally | A a private house. | B a warehouse. | C a town hall. | B
-The most popular exhibit in the Local History gallery is | A a model of the harbour. | B a collection of Roman coins. | C an old fishing boat. | A
-Photography is not permitted | A anywhere in the museum. | B in the temporary exhibition. | C in the art gallery. | C
+Why did the city acquire the original museum building in 1892? | A The local council bought a disused railway depot. | B A resident donated a collection provided the warehouse was repurposed. | C Textile merchants funded a new building for public lectures. | B
+What rule applies to taking photographs inside the museum? | A Flash-free photography is permitted on every floor. | B Modern paintings are protected by copyright restrictions. | C Visitors may photograph the dinosaur skeleton without flash. | C
+What does the guide say about today's two free demonstrations? | A Only pass holders may attend the clock demonstration. | B The two o'clock talk requires advance booking. | C The afternoon timetable printed at reception is accurate. | A
 @Q LGAP
-The museum opened in ____ | 1892/eighteen ninety-two
-The dinosaur skeleton is over ____ metres long | 9/nine
-The temporary exhibition is about the history of ____ | photography
-The café is in the ____ | basement
-The 3.30 demonstration is about repairing old ____ | clocks
-Number of places at the second talk: ____ | 20/twenty
-Last entry to the galleries is at ____ | 5/five/5.00/5 pm/five o'clock
+Subject of this month's temporary exhibition upstairs: early ____ | photography
+Museum galleries stop admitting visitors at ____ p.m. | 5/five/5.00
+@Q LMAP A; B; C; D; E; F; G; H
+Roman Coins Gallery | C
+Cloakroom and Lockers | H
+Local Maritime Model | A
+Riverside Café | F
+Accessible Washrooms | E
 
 ## Volunteering at the Summer Festival | Section 2
-@CTX You will hear an organiser giving information to people who want to work as volunteers at a town festival.
+@CTX You will hear an organiser briefing new volunteers about the layout and roles for the Greenfield Summer Festival.
 @VOICES Organiser=f
+@MAP Victoria Park — Festival Site | 100 | 72 | park | l 0 9 88 9 4 water; t 45 5 River; r 4 15 16 11 wood Woodland; r 23 15 11 11 hall A; r 37 15 24 11 sport Main Stage; r 65 15 18 11 hall B; r 6 29 16 11 field C; r 28 29 17 11 cafe D; r 55 29 17 11 shop E; r 76 29 14 11 grass F; l 50 58 50 26 0 path; l 6 43 88 43 0 path; r 8 46 20 11 car G; r 43 58 14 6 build Main Gate; r 64 46 22 11 land H; l 0 67 100 67 5 road; t 22 67 Mill Lane
 @S
-Organiser: Thanks for coming this evening. I'm Helen, and I coordinate the volunteers for the Greenfield Summer Festival.
-Organiser: As most of you know, the festival takes place in Victoria Park over three days, from Friday the eighth of July to Sunday the tenth. Last year we had around twelve thousand visitors, and this year we're expecting even more, so we need about eighty volunteers.
-Organiser: There are three main jobs. The first is working at the entrance gates, checking tickets and giving out maps. The second is helping in the children's area, where there'll be face painting, games and a small theatre. For that job we must check your background, so please complete the form tonight. The third job is the green team, which looks after recycling. It's not glamorous, but last year we recycled seventy per cent of all the waste, and we want to do better.
-Organiser: Each shift lasts five hours, and we ask everybody to do at least two shifts over the weekend. In return you get a free T-shirt, a meal for each shift and a free ticket for one of the days when you're not working.
-Organiser: There's a training session for all volunteers on Saturday the second of July at ten in the morning. It's in the community centre, not in the park, and it takes about two hours. Please wear comfortable shoes on the day, because you'll be standing a lot, and bring a waterproof jacket. You know what the weather is like here.
-Organiser: If you're driving, you can't park at the main entrance. Use the car park in Mill Lane, which is reserved for staff. Show your volunteer badge.
-Organiser: If you have any problems during the festival, the volunteer office will be in the white tent beside the main stage. My mobile number is on the information sheet. Now, are there any questions?
-@Q LGAP
-The festival lasts ____ days | 3/three
-Number of visitors last year: about ____ | 12000/12,000/twelve thousand
-Volunteers needed: about ____ | 80/eighty
-Proportion of waste recycled last year: ____ per cent | 70/seventy
-Length of each shift: ____ hours | 5/five
-Training takes place in the ____ | community centre
-Volunteers should bring a waterproof ____ | jacket
-Staff car park is in ____ Lane | Mill
-@Q LMCQ
-Volunteers in the children's area must | A have experience as teachers. | B complete a background form. | C be over twenty-one. | B
-The volunteer office is in a tent | A by the main stage. | B at the entrance gates. | C in the children's area. | A
+Organiser: Thanks for coming tonight, everyone. I'm Helen, coordinating volunteers for this year's Greenfield Summer Festival in Victoria Park from Friday the eighth to Sunday the tenth of July. After last year's twelve thousand visitors, we're expecting bigger crowds, so our eighty volunteers will be crucial.
+Organiser: Let's trace your site map first, starting along Mill Lane at the bottom.
+Organiser: If you're driving in early, ignore older town maps showing overflow parking to the right of the Main Gate at H. Crew vans parked there two summers ago before the council banned vehicles on the east lawn. Instead, keep left before the gate and pull into G, between Mill Lane and the cross-path on the western side.
+Organiser: Walk through the Main Gate up the central footpath towards the Main Stage by the river. Returning helpers often head straight to the marquee on the right of the stage at B, where Volunteer Headquarters stood last summer. This year, B is fenced off exclusively for performers and sound gear, so Volunteer Headquarters moved across to A on the opposite side of the Main Stage, right beside the Woodland. Check in and grab meal vouchers there.
+Organiser: Now look south to where the central path meets the east-west cross-path. Slightly north-west and north-east sit two marquees facing each other across the path — D on the left and E on the right. Our First-Aid Post occupies D on the western side, rather than E opposite, giving ambulances fast access from the western car park.
+Organiser: Head west along the cross-path from First Aid, staying on the northern side. People sometimes expect the Children's Activity Zone over on the eastern edge at F where fairground rides used to be, yet F is now a quiet shaded picnic meadow. Instead, the Children's Activity Zone sits at C, just south of the Woodland and west of First Aid.
+Organiser: Finally, where does the Green Team take sorted waste? Remember that big grass plot right of the Main Gate at H where parking was banned? That stays vehicle-free as a public deckchair lawn. Walk back to the crossroads and turn into E, directly opposite the First-Aid Post — that enclosure is our Recycling and Waste Compound.
+Organiser: Before covering each team, note one change: our two-hour training briefing on Saturday the second of July at ten a.m. takes place in the Community Centre next door, not in the park.
+Organiser: First, Entrance Gate Marshals welcome guests and issue wristbands. Eighteen-plus is fine for age, and a solid timber canopy keeps you dry in rain. What's essential is confidence with our new handheld contactless scanners, since every day-pass uses mobile QR codes now.
+Organiser: Second, Children's Area Assistants run craft tables and puppet shows. You don't need teaching experience or to be over twenty-one — any reliable helper can join, provided you complete the mandatory vetting and police-check declaration tonight before leaving.
+Organiser: Third, Green Team Collectors. Last year we recycled seventy per cent of waste and we're targeting eighty-five this time. You won't haul heavy skips — electric buggies do the lifting — and shifts stay five hours. The drawback is that routes cross completely exposed parkland with no covered canopies, so pack waterproofs and boots.
+Organiser: Fourth, Stage Reset Crew. Contrary to online rumours, no heavy-lifting or rigging certificates are needed, as paid roadies handle amps and lights. Instead, you sweep cables, reset seating, and tidy backstage overnight from midnight until five a.m. after bands finish.
+Organiser: Finally, Box-Office Floaters cover busy queues and lunch breaks across kiosks. Because you're constantly on foot without a seat, management trimmed those rotations from five hours down to four hours. Everyone still receives a T-shirt, free shift meals, and a complimentary day ticket!
+@Q LMAP A; B; C; D; E; F; G; H
+Staff Car Park | G
+Volunteer Headquarters | A
+First-Aid Post | D
+Children's Activity Zone | C
+Recycling and Waste Compound | E
+@Q LMATCH A requires an official background clearance; B is limited to volunteers aged twenty-one or over; C involves lifting heavy equipment; D demands familiarity with contactless scanners; E has been shortened to four-hour shifts; F operates through the night after performances end; G offers no shelter during bad weather
+Entrance Gate Marshals | D
+Children's Area Assistants | A
+Green Team Collectors | G
+Stage Reset Crew | F
+Box-Office Floaters | E
 
 ## Changes to the Public Library | Section 2
-@CTX You will hear a radio announcement about changes at a town library.
+@CTX You will hear a local radio presenter interviewing the manager of Kingsbridge Public Library about recent renovations and new services.
 @VOICES Presenter=m Manager=f
 @S
-Presenter: And now some local news. Listeners who use Kingsbridge Library will be pleased to hear that it reopens next Monday after being closed for four months for rebuilding. The library's manager, Sarah Collins, is here to tell us what's new.
-Manager: Thank you. Yes, we're very excited. The biggest change is that the library is now on two floors instead of one. Downstairs is the children's library, which is twice as big as before, with a special corner for story time. The adult books have moved upstairs, and there's a lift for anybody who can't use the stairs.
-Manager: We've also created a quiet study room with thirty desks. Students asked for this for years. Each desk has a lamp and a socket for a laptop. You can reserve a desk online for up to three hours at a time.
-Manager: The old computer room has become a café. It's run by a local bakery, and you're welcome to take your drinks to the reading area, but not into the study room, please.
-Manager: Our opening hours are longer. We'll be open from nine in the morning to eight in the evening from Monday to Friday, and from ten to four on Saturdays. We're still closed on Sundays.
-Manager: Borrowing is easier too. You can now take out twelve books instead of eight, and keep them for four weeks. There are no more fines for children's books returned late.
-Manager: To celebrate, we're holding an open day on Saturday the fourteenth. A well-known crime writer, James Porter, will be reading from his new novel at eleven o'clock, and in the afternoon there's a workshop on tracing your family history. Both are free, but please book by phone, because space is limited.
-Presenter: Sarah, thank you. That's Kingsbridge Library, reopening on Monday.
-@Q LGAP
-The library was closed for ____ months | 4/four
-The children's library is now ____ as big as before | twice
-The study room has ____ desks | 30/thirty
-A desk can be reserved for up to ____ hours | 3/three
-The café is run by a local ____ | bakery
-Closing time on weekdays: ____ pm | 8/eight
-Maximum number of books: ____ | 12/twelve
+Presenter: Welcome back, listeners. Kingsbridge Public Library reopens next Monday after a major refit, and manager Sarah Collins is here to explain what's changed. Sarah, welcome.
+Manager: Thanks, David. We're thrilled to finally reopen our doors.
+Presenter: Let's start with the layout. Did you move the children's books upstairs for peace and quiet downstairs?
+Manager: Actually, the opposite! Keeping pushchairs near the street made sense, so the Children's Library stayed on the ground floor beside the garden doors. Better still, we knocked through into an old storeroom, making the children's zone twice as roomy as before and adding a cushioned story-time corner.
+Presenter: So what moved upstairs onto the new mezzanine?
+Manager: All Adult Fiction, travel, and biography collections are upstairs now, reached either by stairs or a brand-new glass passenger lift beside the lobby.
+Presenter: Students told me they'd campaigned for a silent study room for years. Did that happen?
+Manager: Yes — our Quiet Study Suite holds thirty individual desks with reading lamps and power sockets. Unlike downstairs reading tables, though, you can't just walk in and sit down: every three-hour slot must be reserved ahead of time via our web portal. Incidentally, the local history archive next door stays closed until autumn while humidity controls settle, whereas the study suite opens Monday.
+Presenter: And coffee lovers have something new too?
+Manager: Right! In the west corner — where twenty noisy desktop PCs used to sit — Miller's Bakery now runs a bright public café. Fast Wi-Fi and loan laptops work everywhere, so swapping out that old IT suite didn't cost anyone internet access.
+Presenter: Can readers carry espresso cups upstairs among the shelves?
+Manager: We're more flexible than before: lidded takeaway cups from the café are welcome in the downstairs general reading lounge. However, open mugs and pastries stay inside the café, and hot beverages and snacks are barred from the Quiet Study Suite or upstairs rare-book corner. Wait — plain bottled water with a sealed cap is fine inside the study suite!
+Presenter: Good to know. What about borrowing allowances and late fines?
+Manager: Previously readers borrowed eight items for three weeks, which felt tight. From Monday, the limit rises to twelve books — Wait, let me check junior cards too: yes, twelve items on adult and children's cards alike, kept for four full weeks instead of three. Even better, we've abolished overdue fines on children's titles, though adult loans still incur a small daily fee after a seven-day grace period.
+Presenter: You're hosting an open day on Saturday the fourteenth too. Need a library card or ticket?
+Manager: Everything is free, and non-members are welcome. Usually Saturday talks are drop-in, aren't they? This time, fire-safety rules on the new mezzanine limit capacity to forty-five seats, so anyone wanting a place must phone reception ahead to join the door list.
+Presenter: Remind us what's on — is crime author James Porter teaching a creative-writing class?
+Manager: Listeners keep mixing up the morning and afternoon! At eleven a.m., James is reading from his new detective novel and answering questions rather than teaching a workshop. Then at two thirty, our senior archivist runs a practical session on tracing family history using census records and parish registers.
+Presenter: Any Sunday opening hours at last?
+Manager: Sadly, council budgets keep us shut on Sundays, and Saturdays stay ten to four. Weekday readers win big, though: instead of closing at five thirty, Monday to Friday runs nine till eight in the evening. We initially considered six p.m. on Fridays, yet public feedback pushed us to keep eight o'clock every single weekday.
+Presenter: And how long were the doors shut altogether — the four months originally planned?
+Manager: Four months was the target, yes, until contractors found damp timber under the ground-floor boards, pushing reopening from March into April — five months of closure in total.
+Presenter: Sarah Collins, thank you! Kingsbridge Library reopens this Monday.
+@Q LMATCH A had its floor space doubled; B can only be booked in advance online; C was financed by a local charity grant; D moved to the upper floor with lift access; E replaced a former computer room; F remains closed until the autumn; G was enlarged to host weekend cinema nights
+Children's Library | A
+Adult Fiction | D
+Quiet Study Suite | B
+Bakery Café | E
 @Q LMCQ
-Drinks from the café may not be taken into | A the reading area. | B the study room. | C the children's library. | B
-On the open day, James Porter will | A sign copies of his book. | B run a writing workshop. | C read from his new novel. | C
-The afternoon workshop is about | A family history. | B crime writing. | C using computers. | A
+What restriction applies to food and drink inside the library? | A Café drinks are banned outside the café area. | B Plain bottled water is forbidden in the study room. | C Hot drinks may not enter the quiet study space. | C
+How have the library's borrowing terms changed? | A All library users are exempt from overdue fines. | B Members can keep borrowed books for longer than before. | C Adult cards allow more items than children's cards. | B
+Why should listeners contact the library before attending Saturday's launch events? | A Audience numbers are restricted for safety reasons. | B Only registered library members are eligible to attend. | C A small entrance fee is payable on arrival. | A
+@Q LGAP
+Topic of the afternoon workshop on Saturday: ____ | family history
+New closing time from Monday to Friday: ____ p.m. | 8/eight/8.00
+Total time the library remained closed for building work: ____ months | 5/five

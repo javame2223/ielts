@@ -602,7 +602,7 @@ ol.ql li,ul.ql li{margin:6px 0}
 <tr><td>Band</td><td class="num">9</td><td class="num">8.5</td><td class="num">8</td><td class="num">7.5</td><td class="num">7</td><td class="num">6.5</td><td class="num">6</td><td class="num">5.5</td><td class="num">5</td><td class="num">4.5</td></tr></table></div>
 <p class="src">This conversion table is an approximate guide: exact boundaries vary slightly between official exam versions.</p>
 <h4>About Cambridge recordings</h4>
-<p>Original Cambridge IELTS book audio is copyrighted and sold with official books. The practice tracks above are generated with neural British, Australian, and American voices following real exam timing (intro, 20 seconds to preview questions, recording, 30 seconds to check). Free official British Council sample recordings are also available at <a href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/listening">takeielts.britishcouncil.org — free Listening practice tests</a>.</p>
+<p>Original Cambridge IELTS book audio is copyrighted and sold with official books. Every track above is newly rendered with neural British, Irish, Australian, New Zealand, and Canadian voices featuring dynamic Cambridge-style pacing, natural pauses, mid-section breaks, and high-difficulty distractors. Free official British Council sample recordings are also available at <a href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/listening">takeielts.britishcouncil.org — free Listening practice tests</a>.</p>
 </div>
 <div class="card" style="margin-top:16px">
 <h3>Authentic podcasts for daily listening practice</h3>
@@ -622,9 +622,9 @@ ol.ql li,ul.ql li{margin:6px 0}
 
 <section class="view wrap" id="v-writing" hidden>
 <h1 class="vh1">Writing</h1>
-<div class="part-tabs" id="wPartTabs" role="tablist" aria-label="Writing parts">
- <button type="button" role="tab" data-part="p1" aria-selected="true">Part 1 · Task 1 <span class="pt-cnt" id="wCntP1">0</span></button>
- <button type="button" role="tab" data-part="p2" aria-selected="false">Part 2 · Task 2 <span class="pt-cnt" id="wCntP2">0</span></button>
+<div class="part-tabs" id="wPartTabs" role="tablist" aria-label="Writing tasks">
+ <button type="button" role="tab" data-part="p1" aria-selected="true">Task 1 · Graphs &amp; Letters <span class="pt-cnt" id="wCntP1">0</span></button>
+ <button type="button" role="tab" data-part="p2" aria-selected="false">Task 2 · Essays &amp; Plans <span class="pt-cnt" id="wCntP2">0</span></button>
  <button type="button" role="tab" data-part="guide" aria-selected="false">Guide &amp; Videos</button>
 </div>
 <div class="doclay"><details class="side" open><summary>Contents</summary><div class="prog" id="wProg"></div><nav id="wToc"></nav></details>
@@ -1520,6 +1520,13 @@ function route(){
   else if(rmm&&+rmm[1]>=1&&+rmm[1]<=Math.floor(R.length/3))show('unit','rmock'+rmm[1]);
   else if(ltm&&+ltm[1]>=1&&+ltm[1]<=nLTests())show('unit','ltest'+ltm[1]);
   else if(/^gs?\d+$/.test(h)&&GD.topics.concat(GD.tests).some(x=>x.k===h))show('gram',h);
+  else if(h==='writing-t1'){setWPart('p1');show('writing',null);}
+  else if(h==='writing-t2'){setWPart('p2');show('writing',null);}
+  else if(h==='writing-guide'){setWPart('guide');show('writing',null);}
+  else if(h==='speaking-p1'){setSPart('p1');show('speaking',null);}
+  else if(h==='speaking-p2'){setSPart('p2');show('speaking',null);}
+  else if(h==='speaking-p3'){setSPart('p3');show('speaking',null);}
+  else if(h==='speaking-guide'){setSPart('guide');show('speaking',null);}
   else if(views[h])show(h,null);
   else if(/^[cp]\d+$/.test(h))goTo('speaking',()=>document.getElementById(h));
   else if(/^(w-|wx-|wDoc-)/.test(h))goTo('writing',()=>{const el=document.getElementById(h);if(el)return el;const b=$(`#wDoc button.done[data-k="${h}"]`);return b?(b.closest('li,.card')||b.previousElementSibling||b):null;});
@@ -2016,8 +2023,9 @@ function renderPlan(){
     {on:did(/^r\d+$/),href:nextR?'#'+nextR.k:'#reading',t:'Reading',s:nextR?`Passage ${nextR.n}: ${nextR.title}`:'All passages done — review any'},
     {on:did(/^l\d+$/),href:nextL?'#'+nextL.k:'#listening',t:'Listening',s:nextL?`Track ${nextL.n}: ${nextL.title}`:'All tracks done — review any'},
     {on:did(/^g/),href:nextG?'#'+nextG.k:'#grammar',t:'Grammar',s:nextG?`Topic ${nextG.n}: ${nextG.title}`:'All topics mastered'},
-    {on:did(/^w-/),href:'#writing',t:'Writing',s:'Complete 1 Task 1 or Task 2 response & compare with model'},
-    {on:did(/^live$/),href:'#live',t:'Live Speaking',s:'Voice mock interview: Part 1 or full test'},
+    {on:did(/^w-[tg]\d+$/),href:'#writing-t1',t:'Writing · Task 1',s:'Report a chart, map, process, or write a formal/informal letter'},
+    {on:did(/^w-(?![tg]\d+$)/),href:'#writing-t2',t:'Writing · Task 2',s:'Write a Band 9 structured essay & inspect with Hemingway/AI'},
+    {on:did(/^live$/),href:'#speaking-p2',t:'Speaking · Part 2 / Live',s:'2-min cue card monologue or interactive Emma / James mock interview'},
     {on:did(/^words$/),href:'#words',t:'20 words',s:'Flashcards or spelling practice in Vocabulary (RU)'},
   ];
   const n=items.filter(x=>x.on).length;
@@ -2403,8 +2411,22 @@ function renderHome(){
   const rBand=c.ra!=null?estBand(c.ra,100):null,lBand=c.la!=null?estBand(c.la,100):null;
   sk('reading','r','Reading',R.length+' texts',c.rd,R.length,c.ra==null?'Split passage + Readwise highlight &amp; glossary.':`Accuracy: <b>${c.ra}%</b>${rBand?' (≈ Band '+rBand+')':''}`,nextR?'#'+nextR.k:'#reading',nextR?'Passage '+nextR.n+' →':'Open →','#reading','var(--r-col)');
   sk('listening','l','Listening',L.length+' tracks',c.ld,L.length,c.la==null?'Sections 1–4, maps &amp; Exam Mode.':`Accuracy: <b>${c.la}%</b>${lBand?' (≈ Band '+lBand+')':''}`,nextL?'#'+nextL.k:'#listening',nextL?'Track '+nextL.n+' →':'Open →','#listening','var(--l-col)');
-  sk('writing','w','Writing','Focus + AI',c.wd,W.length,'Monkeytype focus, Hemingway check &amp; WritSpeak report.','#writing','Practise →','#writing','var(--w-col)');
-  sk('speaking','s','Speaking','Native MP3',c.sd,SP.length,'Part 1–3 cards, Band 8 audio &amp; voice recorder.','#speaking','Practise →','#speaking','var(--s-col)');
+  {
+    const wp1=W.filter(isWT1),wp2=W.filter(k=>!isWT1(k)),wp1d=wp1.filter(isDone).length,wp2d=wp2.filter(isDone).length;
+    $('#hs-writing').innerHTML=`<div class="skill-top"><div class="skill-ico">${SKILL_SVG.w}</div><span class="tag">Task 1 · Task 2</span></div>
+     <div class="hd"><b>Writing</b></div>
+     <div class="nums">${c.wd} <small>of ${W.length}</small></div><div class="bar"><i style="width:${100*c.wd/Math.max(1,W.length)}%;background:var(--w-col)"></i></div>
+     <div class="sub">Task 1: <b>${wp1d}/${wp1.length}</b> · Task 2: <b>${wp2d}/${wp2.length}</b> · Focus &amp; WritSpeak AI</div>
+     <div class="acts"><a class="btn-skill w" href="#writing-t1">Task 1 →</a><a class="btn-skill w" href="#writing-t2">Task 2 →</a><a class="src" href="#writing-guide" style="text-decoration:none">Guide</a></div>`;
+  }
+  {
+    const sp1=SP.filter(k=>k[0]==='p'),sp2=SP.filter(k=>k[0]==='c'),sp1d=sp1.filter(isDone).length,sp2d=sp2.filter(isDone).length;
+    $('#hs-speaking').innerHTML=`<div class="skill-top"><div class="skill-ico">${SKILL_SVG.s}</div><span class="tag">Part 1 · 2 · 3</span></div>
+     <div class="hd"><b>Speaking</b></div>
+     <div class="nums">${c.sd} <small>of ${SP.length}</small></div><div class="bar"><i style="width:${100*c.sd/Math.max(1,SP.length)}%;background:var(--s-col)"></i></div>
+     <div class="sub">Part 1: <b>${sp1d}/${sp1.length}</b> · Part 2 &amp; 3: <b>${sp2d}/${sp2.length}</b> · Band 8 audio &amp; mic</div>
+     <div class="acts"><a class="btn-skill s" href="#speaking-p1">Part 1 →</a><a class="btn" style="padding:7px 11px;font-size:13px" href="#speaking-p2">Part 2</a><a class="btn" style="padding:7px 11px;font-size:13px" href="#speaking-p3">Part 3</a></div>`;
+  }
   const nxG=GD.topics.find(x=>(gStat(x.k+'-t')||0)<85);
   const customN=(S.customWords||[]).length;
   $('#hDock').innerHTML=`<a class="card dock-it" href="#live"><div><b>Live Speaking Room</b><span>Interactive Emma / James mock interview</span></div><span class="chip good">Open →</span></a>

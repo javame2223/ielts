@@ -1,348 +1,386 @@
 ## A Psychology Experiment on Sleep | Section 3
-@CTX You will hear two psychology students, Emma and Jack, discussing an experiment they are designing.
+@CTX You will hear two psychology students, Emma and Jack, discussing the design and methodology of an experiment on memory consolidation.
 @VOICES Emma=f Jack=m
 @S
-Emma: Jack, we need to finalise the design of our experiment today. The proposal is due on Monday.
-Jack: I know. So we're testing whether a short sleep after learning improves memory, right?
-Emma: Yes. I think we should keep it simple. Two groups. Everyone learns a list of word pairs, then one group has a nap and the other stays awake.
-Jack: How long should the nap be?
-Emma: The studies I read used ninety minutes, but that's too long for volunteers to give up. I'd say twenty minutes.
-Jack: Would that be enough to show an effect?
-Emma: One paper found an improvement after only six minutes, so I think so.
-Jack: OK. And what does the other group do during that time?
-Emma: That's the tricky part. If they use their phones, they'll be learning new things, which might interfere. I suggest they watch a nature film with no speech.
-Jack: Good idea. How many participants do we need?
-Emma: Doctor Lewis said at least forty, so twenty in each group.
-Jack: We should put them in groups at random, not let them choose. Otherwise all the tired people will choose the nap.
-Emma: Exactly. We could toss a coin for each person.
-Jack: Where can people sleep, though? The psychology lab is so noisy.
-Emma: I asked about that. We can use the quiet room in the library, as long as we book it a week ahead.
-Jack: Great. And what time of day?
-Emma: Early afternoon, about two o'clock. That's when people naturally feel sleepy.
-Jack: Should we test them straight after the nap?
-Emma: I'd wait ten minutes, so they're properly awake. People are often confused just after waking.
-Jack: Fine. What about the ethics form?
-Emma: We must tell participants not to drive straight afterwards, in case they still feel sleepy. And nobody under eighteen can take part.
-Jack: I'll write the method section if you do the introduction.
-Emma: Deal. Send me your part by Saturday.
+Emma: Jack, did you read Doctor Lewis's notes on our sleep-memory proposal yet? The revised draft is due Monday morning.
+Jack: Yeah, I skimmed them on the train. Still, I reckon we should stick with the ninety-minute nap from the Munich study. Anything shorter barely touches slow-wave or REM stages.
+Emma: Well, hold on—initially I worried volunteers wouldn't surrender two hours of their afternoon either.
+Jack: Participation credits fix recruitment easily enough.
+Emma: Actually, wait—recruitment isn't the real obstacle anymore. Last term another pair tried a six-minute micro-nap and got completely flat recall scores. Worse, the ethics handbook states anything exceeding thirty minutes counts as deep-sleep observation, needing a qualified clinician on site. Neither of us holds that clearance, and Doctor Lewis won't sit in a lab all afternoon.
+Jack: Mmm... fair enough. Twenty minutes keeps us inside light stage-two sleep without breaking supervision rules.
+Emma: Right. Now, what does the awake control group do? Reading notes creates new verbal memory that blurs the word pairs. Let's play a silent nature film from our department archive.
+Jack: Hang on—even muted wildlife footage isn't emotionally flat, is it? In last month's seminar, predator clips gave volunteers an adrenaline spike that skewed recall artificially.
+Emma: Well, I wasn't planning to show lions hunting—just slow drone footage of glaciers!
+Jack: Okay, though watching icebergs might bore people into quitting, even if Doctor Lewis cleared those clips last term. Still, mild boredom beats accidental arousal, so let's vet the clip tonight.
+Emma: Deal. Next, how should we divide our forty volunteers? Tossing a coin seems neatest.
+Jack: Actually, wait—with twenty per arm, pure coin flips could clump all the exhausted night-owls into the nap group by sheer fluke.
+Emma: True—that wrecked Sam's study last year when night-shift workers clustered early. Could we conceal the nap until arrival?
+Jack: No, hiding conditions breaches consent—they'd walk out. Recruiting only morning larks shrinks our pool too far. Instead, let's rate baseline tiredness first, then balance tired and alert volunteers evenly.
+Emma: Reluctantly, I agree that's cleaner. What about location? The psych corridor echoes constantly.
+Jack: Try the library's basement acoustic booth—Doctor Lewis holds open fortnightly blocks, so scheduling won't trap us.
+Emma: Soundproofing is dead silent—that isn't the catch. I checked it yesterday and was stunned: no radiator valve or air vent inside. By two o'clock it felt like a greenhouse, leaving sleepers hot and irritable.
+Jack: We'll grab a desk fan. Also, Doctor Lewis demands stricter exclusions: no under-eighteens, no coffee, and nobody on drowsy antihistamines.
+Emma: Wait—no coffee? Last term a group lost half their data after double espressos, yet extra disclaimers will slash sign-ups! Delay until after mid-terms?
+Jack: No, delaying misses our autumn deadline, and shrinking the wake-up pause isn't safe. Keep the recovery buffer and grudgingly add the disclaimers now.
+Emma: Let's audit our procedures. You drafted the thirty word-pairs, right?
+Jack: Yeah—though honestly, I didn't pull them from a database. I just chose concrete nouns that felt balanced to me.
+Emma: Cross-check those against frequency norms later. What about testing at two p.m. for the post-lunch dip?
+Jack: Hold on—post-lunch blood sugar and sluggishness swing wildly depending on lunch size, adding an uncontrolled bodily variable.
+Emma: Good catch. Also, I first pencilled a five-minute wake-up gap—actually, wait: an earlier cohort tested at five minutes and recorded random key-mashing from sleep inertia, so fifteen minutes is safer.
+Jack: Agreed. Should we borrow portable EEG headbands to check objectively who fell asleep?
+Emma: Hang on—have you stripped blink noise from raw EEG in MATLAB? Neither of us knows that software, and Doctor Lewis won't debug our code.
+Jack: Fair point—use sleep logs. Lastly, add a twenty-four-hour online follow-up quiz?
+Emma: No—if twelve volunteers ignore next-day emails, our sample drops under thirty and the test loses statistical power. One session only.
 @Q LMCQ
-Why do the students reject a ninety-minute nap? | A It would not improve memory. | B Volunteers would not give so much time. | C The room is not available for so long. | B
-What will the group that stays awake do? | A use their phones | B read a textbook | C watch a film without speech | C
-Why will participants be placed in groups at random? | A to save time | B to prevent tired people all choosing the nap | C because the tutor requires it | B
-Why will the students wait before testing? | A People may be confused just after waking. | B The room must be cleaned. | C The film must finish. | A
-@Q LGAP
-Material to learn: a list of word ____ | pairs
-Length of the nap: ____ minutes | 20/twenty
-Minimum number of participants: ____ | 40/forty
-Place for sleeping: the quiet room in the ____ | library
-Time of the experiment: about ____ o'clock | 2/two
-Participants must be told not to ____ straight afterwards | drive
+Why do the students decide against a ninety-minute nap in their experiment? | A Participants would be unwilling to commit to such a long session. | B Supervision rules prevent lengthy daytime sleep protocols. | C An earlier student trial produced inconclusive recall scores. | B
+What concerns Jack most about letting the awake group watch a silent nature documentary? | A It could trigger physiological alertness that skews recall. | B It might prove too dull for participants to remain attentive. | C It requires extra screening time before ethics approval. | A
+How do the students plan to address potential bias in group allocation? | A by concealing the true purpose of the study | B by balancing baseline fatigue levels across conditions | C by restricting recruitment to regular morning sleepers | B
+What surprises Emma about using the library quiet room? | A It attracts more ambient noise than expected. | B It imposes strict scheduling limits on researchers. | C It lacks adequate climate control for sleeping. | C
+What do the students reluctantly agree to do before submitting their proposal? | A expand the exclusion criteria in the consent form | B delay data collection until after mid-term exams | C shorten the post-nap recovery interval | A
+@Q LMATCH A it draws on an unverified personal hunch; B it mirrors a procedure that failed in an earlier trial; C it threatens to compromise the statistical power of the study; D it demands technical expertise neither student possesses; E it depends on administrative clearance that remains uncertain; F it places an unrealistic burden on volunteer availability; G it introduces an unintended physiological variable
+Word-pair recall list | A
+Afternoon testing slot | G
+Post-nap waking buffer | B
+EEG sleep-stage headband | D
+Follow-up online quiz | C
 
 ## Feedback on an Essay | Section 3
-@CTX You will hear a history student, Daniel, receiving feedback from his tutor on a first draft of an essay.
+@CTX You will hear a history student, Daniel, discussing the first draft of an essay with his tutor.
 @VOICES Tutor=f Daniel=m
 @S
-Tutor: Come in, Daniel. I've read your draft on the Industrial Revolution. Shall we go through it?
-Daniel: Yes, please. I wasn't very happy with it, to be honest.
-Tutor: There's a lot that's good. Your introduction is clear, and you've obviously read widely. I counted eighteen sources in your list.
-Daniel: Thanks. I spent ages in the library.
-Tutor: It shows. But that's also part of the problem. In places the essay becomes a summary of what other historians think. I can't hear your own argument.
-Daniel: I wasn't sure I was allowed to disagree with them.
-Tutor: Not only allowed, but expected. The question asks how far railways caused economic growth. You need to take a position and defend it.
-Daniel: I think they were important, but less than people say. Canals had already reduced transport costs.
-Tutor: Good. Say that in your first paragraph, and build the essay around it.
-Daniel: OK. What about the structure?
-Tutor: The third section, on working conditions in factories, is interesting, but it doesn't answer the question. I'd cut it completely.
-Daniel: That's five hundred words gone.
-Tutor: Which is useful, because you're four hundred words over the limit anyway. Use the space to add evidence. You make claims about the price of coal, for example, without any figures.
-Daniel: I found a table of coal prices in one of the books. I could include that.
-Tutor: Perfect. Then the conclusion. At the moment it introduces a new idea about steamships. A conclusion should only bring together what you've already said.
-Daniel: Right. And my references?
-Tutor: Mostly fine, but you've forgotten page numbers for the quotations. Check each one.
-Daniel: I will. Is the writing style all right?
-Tutor: It's clear, but some sentences are very long. One of them had seventy-two words. Break them up.
-Daniel: When do you want the final version?
-Tutor: The deadline is the thirtieth of January. If you send me a new plan by Friday, I'll look at it.
+Tutor: Come in, Daniel. I've finished reading your Industrial Revolution draft. How did you feel about it?
+Daniel: Honestly, I wasn't thrilled. I spent two weeks tracking down eighteen books and articles, though maybe some of those nineteen-seventies sources are too dated now?
+Tutor: No, the historiography holds up fine, and you haven't misread what those scholars wrote. Your opening overview sets the scene cleanly, too. The trouble is, paragraph after paragraph reads like a neutral digest of competing historians. Your own argument vanishes completely.
+Daniel: Well, I meant to pull everything together at the end—actually, wait, no, that's just an excuse. In first year we were warned against sounding dogmatic, though I shook that habit off last term. Honestly, seeing three prominent economic historians argue railways transformed British output, I felt completely out of my depth contradicting big names.
+Tutor: Understandable in second year, yet challenging consensus is what this module expects, provided your evidence stands up. Where do you genuinely stand?
+Daniel: Railways clearly mattered later, just less decisively than popular accounts claim. Canals had already cut bulk freight costs decades earlier.
+Tutor: That's a crisp thesis. Pull it straight out of your rough notes and anchor paragraph one around it.
+Daniel: Right—and section three, on working conditions in northern cotton mills? Should I shrink that to a hundred and fifty words?
+Tutor: Cut it altogether, Daniel.
+Daniel: Wait—really? Was my tone too sympathetic, or did it overlap with Tuesday's lecture on the Factory Acts?
+Tutor: Neither—your register is measured, and lecture overlap isn't an issue. It simply ignores transport and economic growth. Worse, keeping those five hundred words leaves you four hundred words over the cap, whereas cutting them clears vital room for hard numerical tables on freight rates and coal prices, where you currently make bare assertions.
+Daniel: Fair enough—I left out an annual coal price table from Mitchell's volume for space. What about my closing lines on trans-Atlantic steamships?
+Tutor: Mmm... honestly, no. A conclusion shouldn't smuggle in an entirely fresh maritime topic at the eleventh hour.
+Daniel: Hold on—wait. I figured examiners liked essays gesturing toward wider global trade, and steamships genuinely boosted exports later on.
+Tutor: Only after you've argued it in the body! Dropping an unargued tangent at the finish line breaks the essay's thread and leaves the reader unsure what you actually proved.
+Daniel: Mmm... okay, if you put it like that, it does make the wrap-up feel disjointed and tacked on. Reluctantly, I'll cut it. Was my prose at least clear, or did I overuse economic jargon?
+Tutor: Your terminology is accurate, and your quotes integrate smoothly apart from missing page numbers. My real gripe is sentence architecture. One sentence hit seventy-two words with four nested clauses—by the full stop, I'd lost track of the subject!
+Daniel: Ouch. Let's check my revision plan piece by piece so the next draft works cleanly. Where should that canal haulage point sit?
+Tutor: Right near the start—you buried it on page four, when it needs to establish your core claim in paragraph one so every section tests it.
+Daniel: Got it. And in section two, I claimed Midlands coal prices fell sharply once branch lines opened.
+Tutor: Yes, and currently that's pure guesswork. Replace vague adjectives with exact pithead price figures and percentage drops.
+Daniel: Okay. What about the block comparing cotton, woollen, and iron productivity? Keeping them together showed shared momentum, didn't it?
+Tutor: Actually, wait—cramming three disparate industries into one nine-hundred-word block blurs their separate timelines. Split that section into focused sub-themes so each sector stays clear.
+Daniel: Makes sense. Also, I quoted two speeches from an eighteen-forty-two Parliamentary Committee report, lifted from a modern survey textbook.
+Tutor: Hold on—never quote a primary transcript second-hand from a survey text! Modern summaries often silently edit older wording. Open the digitised archive record itself and verify every line.
+Daniel: Will do—I didn't know textbooks altered quotes like that. Lastly, you mentioned my footnotes.
+Tutor: Mostly tidy, yet half your short citations omit page numbers and mix author-date with footnote formatting. Standardise every reference before the thirtieth of January, and email me a new outline by Friday.
 @Q LMCQ
-The tutor's main criticism of the draft is that it | A uses too few sources. | B lacks the student's own argument. | C has an unclear introduction. | B
-Daniel's view is that the railways were | A the main cause of growth. | B less important than is often claimed. | C harmful to the economy. | B
-What should Daniel do with the section on working conditions? | A move it to the end | B shorten it | C remove it | C
-What is wrong with the conclusion? | A It is too short. | B It introduces a new idea. | C It repeats the introduction. | B
-@Q LGAP
-Number of sources in Daniel's list: ____ | 18/eighteen
-The essay is ____ words over the limit | 400/four hundred
-Daniel will add a table of ____ prices | coal
-The quotations lack ____ numbers | page
-One sentence contained ____ words | 72/seventy-two
-Deadline: the thirtieth of ____ | January
+Why does the tutor view Daniel's extensive reading as problematic? | A Several of his sources are considered outdated by modern historians. | B His reliance on secondary views obscures his central thesis. | C He misinterprets key arguments from the scholars he cites. | B
+What does Daniel admit stopped him from taking a clear stance in his draft? | A He lacked confidence to contradict recognised authorities. | B He thought academic convention required balanced neutrality. | C He intended to reveal his verdict only at the end. | A
+Why does the tutor recommend removing the section on factory working conditions? | A Deleting it makes space for quantitative economic evidence. | B It duplicates material covered in another module. | C Its tone is unsuitable for an academic history essay. | A
+How does Daniel react to the tutor's criticism of his conclusion? | A He insists wider global trade links belong in the summary. | B He argues that brief allusions show independent thinking. | C He concedes it undermines the logical unity of his ending. | C
+What does the tutor imply about Daniel's writing style? | A His economic terminology is overly technical. | B His convoluted syntax makes his reasoning hard to follow. | C His frequent use of quotations interrupts the argument. | B
+@Q LMATCH A requires verification against original archival records; B should be relocated to establish the thesis early; C needs precise statistical evidence to justify the claim; D currently lacks consistent scholarly attribution; E would benefit from being split into narrower sub-themes; F duplicates an argument made earlier in the draft; G relies on an outdated methodological comparison
+Canal transport comparison | B
+Regional coal price claim | C
+Textile and iron output section | E
+Parliamentary committee excerpts | A
+Footnote formatting | D
 
 ## Planning a Marketing Project | Section 3
-@CTX You will hear two business students, Sophie and Marcus, planning a marketing project for a new product.
+@CTX You will hear two business students, Sophie and Marcus, planning a marketing campaign for a new beverage.
 @VOICES Sophie=f Marcus=m
 @S
-Sophie: So, Marcus, we have to design a marketing campaign for a new product. Have you had any ideas?
-Marcus: I thought we could do a drink. An iced tea made with local fruit, with no added sugar.
-Sophie: I like that. Who would buy it?
-Marcus: I was thinking of students and young professionals, people between eighteen and thirty who care about health.
-Sophie: That's a good target group, but it's crowded. There are lots of healthy drinks already. What makes ours different?
-Marcus: The local angle. The fruit comes from farms within fifty kilometres. And the bottle is glass, so it can be returned and reused.
-Sophie: OK, that's a real selling point. What about the price?
-Marcus: Similar products cost about two pounds. I'd go a bit higher, two pounds forty, because people expect quality to cost more.
-Sophie: Hmm. Students won't pay that. I'd keep it at one ninety-five to start with.
-Marcus: You're probably right. We can always raise it later.
-Sophie: Where would we sell it?
-Marcus: Not supermarkets, at least not at first. They demand huge quantities. I'd begin with university cafés and independent coffee shops.
-Sophie: And gyms. That's exactly where our customers are.
-Marcus: Good point. For advertising, I assume social media?
-Sophie: Yes, but everybody does that. I think we should also give out free samples at the city's farmers' market. People need to taste it.
-Marcus: That fits the local idea. We need a name, though.
-Sophie: What about Orchard?
-Marcus: Simple, easy to remember. I like it.
-Sophie: For the assignment we have to include some research. I could run a focus group with eight or ten students to test the name and the flavours.
-Marcus: And I'll analyse three competitors. Their prices, packaging and adverts.
-Sophie: Great. The written report is three thousand words, and we present on the ninth of December.
-Marcus: Let's meet again on Thursday. Bring your results.
+Sophie: Marcus, we need to finalise our campaign pitch before Thursday's seminar. What product did you have in mind?
+Marcus: A cold-brewed iced tea infused with local orchard fruit, completely zero added sugar.
+Sophie: I like the zero-sugar angle—most students actively skip syrupy cans now. Who's the target audience?
+Marcus: Students and young professionals, eighteen to thirty, who care about health and sustainability.
+Sophie: Hold on—look at any campus fridge! Health-conscious eighteen-to-thirty-year-olds is the single most overcrowded beverage segment around. Every shelf has twelve wellness drinks chasing that exact crowd. What actually sets ours apart?
+Marcus: Wait—our fruit isn't imported concentrate. We'd buy surplus apples and berries from orchards within fifty kilometres, bottled in returnable glass. Local farms have plenty of misshapen fruit going spare, so supply is completely viable.
+Sophie: Okay, that gives us a genuine edge. What about pricing? Equivalent craft drinks sit around two pounds.
+Marcus: I'd charge two pounds forty—shoppers equate higher prices with quality, and glass costs more upfront.
+Sophie: Actually, wait—nobody in a union queue pays two forty for an unfamiliar tea, and the bottle deposit is refunded separately anyway. Should we stay permanently at one eighty to beat mainstream rivals?
+Marcus: Mmm... permanent discounting looks cheap, though. What if we launch at an introductory rate of one ninety-five for term one to hook repeat buyers, then step up to two thirty once loyalty sticks?
+Sophie: Reluctantly, I'll grant you that beats staying low forever. Where do we sell first? Surely not big supermarket chains?
+Marcus: Definitely not—and not just over steep shelf-listing fees, though those sting. Even if they waived fees tomorrow, supermarkets require fifty thousand bottles weekly, and our micro-bottler couldn't touch that volume. Independent cafés and campus gyms fit far better.
+Sophie: Agreed. For promotion, social media clips are mandatory, even though everybody posts them. I think we should hand out free samples at Saturday's farmers' market.
+Marcus: Mmm... hold on. Look at who shops at the farmers' market at nine a.m.—mostly retired couples buying organic vegetables, not nineteen-year-olds grabbing cold drinks!
+Sophie: Actually, wait—they added street-food stalls last month, and half the postgraduate crowd goes down there for brunch now!
+Marcus: All right, fair enough—if footfall has shifted younger, let's keep the tasting booth. Now let's review our research components. First, you wanted a student focus group on the brand name, Orchard, and three flavours, plus asking how many bottles they'd buy monthly.
+Sophie: Yeah, why?
+Marcus: Wait—focus-group volunteers always exaggerate hypothetical purchases just to sound polite! Use the session strictly to capture gut reactions to taste and branding, not fake sales estimates.
+Sophie: Fair point—qualitative impressions only. Second, how many rivals are on your competitor-benchmarking sheet?
+Marcus: Twelve so far, from multinationals down to kombucha start-ups.
+Sophie: Twelve? You'll pad our appendix with shallow tables! Narrow it to our three closest sparkling-tea competitors and dissect them deeply.
+Marcus: Okay, three it is. What about my packaging unit-cost breakdown?
+Sophie: I checked it last night—you priced empty glass bottles, yet omitted return-crate haulage, commercial sterilising, and waterproof labels. Those figures won't survive Q-and-A!
+Marcus: Ouch—I'll rebuild those costings. Lastly, what about winter fruit sourcing from our fifty-kilometre orchard?
+Sophie: Hold on—have we actually checked whether they freeze enough autumn stock to guarantee January deliveries after a hard frost? Right now our supply chain is pure guesswork.
+Marcus: I'll ring the grower tomorrow. Before finishing, let's check the assignment brief—written report capped at three and a half thousand words, right?
+Sophie: Wait—that was last year's handbook! Page two of the new brief cuts five hundred words, making three thousand the strict ceiling.
+Marcus: Good save. And on December ninth, we present in the main lecture theatre?
+Sophie: Check yesterday's notice—they swapped us into the upstairs boardroom to simulate a real client pitch. Bring your updated slides Thursday.
 @Q LMCQ
-What makes the product different from competitors? | A It contains no sugar. | B It is made with locally grown fruit. | C It is cheaper. | B
-Why does Sophie want a lower price? | A Students would not pay more. | B The bottle is cheap to make. | C Competitors charge less. | A
-Why do they decide not to sell in supermarkets at first? | A Supermarkets charge high fees. | B Supermarkets require very large quantities. | C Their customers do not shop there. | B
+Why does Sophie challenge Marcus's initial product pitch? | A The proposed demographic is already saturated with rivals. | B Zero-sugar formulations rarely appeal to younger consumers. | C Local fruit sourcing would make production unviable. | A
+How do the students resolve their disagreement over pricing? | A They agree to undercut mainstream rivals permanently. | B They accept Marcus's higher price to cover bottle returns. | C They settle on a temporary launch price with a planned increase. | C
+Why does Marcus rule out approaching major supermarkets initially? | A Supermarkets charge excessive upfront listing payments. | B Their production capacity cannot meet retail volume demands. | C Their target buyers prefer independent coffee shops. | B
+What makes Marcus hesitate about Sophie's promotional sampling idea? | A He doubts free samples translate into regular purchases. | B He fears reliance on social media will look unoriginal. | C He worries the chosen venue attracts the wrong demographic. | C
+@Q LMATCH A needs ethical approval before fieldwork begins; B lacks realistic financial costings; C should focus on qualitative reactions rather than sales figures; D relies on data that may already be outdated; E requires narrowing down to fewer rival products; F ought to be timed to avoid student exam stress; G depends on confirming local supplier reliability
+Student focus group | C
+Competitor pricing audit | E
+Packaging cost breakdown | B
+Orchard fruit sourcing | G
 @Q LGAP
-Target age group: eighteen to ____ | 30/thirty
-The fruit comes from farms within ____ kilometres | 50/fifty
-The bottle is made of ____ | glass
-Free samples will be given out at the farmers' ____ | market
-Name of the product: ____ | Orchard
-Marcus will analyse ____ competitors | 3/three
-Date of the presentation: the ninth of ____ | December
+Maximum permitted length for the written submission: ____ words | 3000/3,000/three thousand
+Simulated client venue booked for the December presentation: the ____ | boardroom
 
 ## Choosing Optional Modules | Section 3
-@CTX You will hear two second-year students, Nadia and Chris, discussing which optional courses to take next year.
+@CTX You will hear two second-year students, Nadia and Chris, discussing optional modules for their final year.
 @VOICES Nadia=f Chris=m
 @S
-Nadia: Chris, have you chosen your optional modules yet? The form has to be in by Friday.
-Chris: Not yet. I'm trying to decide between Environmental Law and Statistics for Social Science.
-Nadia: I took Statistics last year. It's hard work, but honestly it's the most useful course I've done. Every employer asks about data skills.
-Chris: That's what worries me. I'm terrible at maths.
-Nadia: You don't need to be brilliant. The lecturer, Doctor Okafor, explains everything step by step, and there's a help session every Wednesday.
-Chris: How is it assessed?
-Nadia: A two-hour exam is sixty per cent, and the rest is a project, where you analyse real data.
-Chris: Hmm. Environmental Law has no exam at all. It's two essays.
-Nadia: That sounds attractive, but I've heard the reading list is enormous. A friend said she had to read about two hundred pages a week.
-Chris: Really? I didn't know that. What are you taking?
-Nadia: I've signed up for Urban Geography. There's a field trip to Rotterdam in the spring, to look at how the city deals with flooding.
-Chris: Lucky you. Is the trip expensive?
-Nadia: The department pays for travel and the hotel. We just pay for food.
-Chris: I might consider that one too. When are the lectures?
-Nadia: Monday mornings at nine. Not ideal.
-Chris: Ouch. That's when I work at the bookshop.
-Nadia: Could you change your shift?
-Chris: Maybe. I'll ask my manager. The other thing I'm thinking about is the work placement module.
-Nadia: Oh, the one where you spend one day a week in a company?
-Chris: Yes. You have to find the placement yourself, though, and I don't have any contacts.
-Nadia: The careers office has a list of organisations. You should see them soon, because places go quickly.
-Chris: OK. So Statistics, and either Urban Geography or the placement. I'll decide tomorrow.
+Nadia: Chris, have you submitted your third-year module choices yet? The portal locks Friday afternoon.
+Chris: Not yet—I'm stuck oscillating between Environmental Law and Statistics for Social Science.
+Nadia: I took Statistics last year. Tough workload, no doubt, yet easily the smartest choice on my transcript. Every graduate assessment panel grilled me on quantitative fluency—recruiters treat essay options as standard, whereas real data analysis sets candidates apart.
+Chris: That's what scares me off! I scraped a pass in school maths and freeze whenever equations appear.
+Nadia: Hold on—I expected dry algebraic proofs and brutal weekly problem sheets too, and neither materialised. What surprised me most about Doctor Okafor's lectures was how little manual calculation he does; he spends the hour unpacking the conceptual logic behind each test and lets software crunch the numbers. And Wednesday clinics guide you step by step, without needing prior software skills.
+Chris: Wait—zero software experience needed going in?
+Nadia: None—everything's taught in week one, though note the fixed structure: a sixty-per-cent two-hour exam alongside a forty-per-cent data project.
+Chris: Mmm... whereas Environmental Law has no exam—just two coursework essays.
+Nadia: Actually, wait—putting your whole mark into two essays leaves zero safety net if one topic flops, doesn't it?
+Chris: Honestly, I handle coursework better than timed exams—and those inconsistent grading rumours got fixed once the new external examiner arrived.
+Nadia: Fair enough, though have you seen the mandatory reading list? My flatmate spent every Sunday grinding through nearly two hundred pages of dense statutory cases.
+Chris: Two hundred pages weekly? Wait—no chance! Between my bookshop shifts and my core dissertation, a reading load that steep would wreck my schedule. Law's out. What did you pick?
+Nadia: Urban Geography—mainly for the spring Rotterdam field trip studying flood defences.
+Chris: Lucky you! Hang on, though—the department doesn't fund overseas trips, does it? And flood engineering sounds way beyond social science.
+Nadia: No, the faculty covers rail fares and hotels, and it focuses on urban planning policy rather than engineering! The catch is Monday lectures at nine sharp.
+Chris: Oh, no—Monday mornings are my busiest stock-delivery shift at the bookshop, and my manager's already short-staffed. Until I know she'll swap my rota, I can't commit.
+Nadia: What about the work placement module—spending one day weekly inside a company?
+Chris: Looked at it, though you have to source the host yourself, and I lack industry contacts.
+Nadia: Actually, wait—that's a myth! Careers holds a vetted directory of forty partner employers, so contacts don't matter. What genuinely traps students is timing: half my seminar waited until November last year and got stuck with leftover filing roles because top hosts filled up in October.
+Chris: Right—so if I don't book careers this week, I miss the good places. Let's quickly check the practical catches on my remaining shortlist before Friday.
+Nadia: First, in Statistics, the Quantitative Data Project uses menu-driven SPSS rather than programming—so don't panic about code—yet its submission falls literally forty-eight hours before the final exam, leaving barely any time to revise.
+Chris: Yikes. What about the Rotterdam Flood-Policy Trip itself—any hidden catches?
+Nadia: Travel and beds are paid, yes, yet dining out in Rotterdam for five days is steep. Last year's group spent far more out of pocket on meals and local trams than anyone budgeted.
+Chris: Noted. Third on my shortlist was Corporate Sustainability?
+Nadia: Let me check the live timetable... wait—hold on. It runs Thursday afternoons at two, clashing straight with our compulsory Research Methods seminar! You aren't even eligible.
+Chris: Glad you checked! What about swapping in the Independent Reading Option?
+Nadia: Viable, except you can't just tick it online—your personal tutor must sign a written approval sheet confirming your bibliography before registry unlocks it.
+Chris: Okay, and lastly, the GIS Mapping Workshop looked impressive on paper.
+Nadia: Mmm... careful there. Friends didn't complain about coding syntax, yet relentless weekly lab troubleshooting caused nearly a third of the class to drop out before reading week once deadlines stacked up.
+Chris: Right—Statistics plus an early careers booking it is, and I'll ask my manager tonight about Monday mornings.
 @Q LMCQ
-Nadia thinks the Statistics module is | A the most useful course she has taken. | B easy for students who dislike maths. | C badly taught. | A
-What has Nadia heard about Environmental Law? | A The exam is difficult. | B There is a great deal of reading. | C The lecturer is new. | B
-What problem does Chris have with Urban Geography? | A The trip is too expensive. | B The lectures clash with his job. | C The module is full. | B
-@Q LGAP
-Deadline for the form: ____ | Friday
-Statistics help session: every ____ | Wednesday
-The Statistics exam counts for ____ per cent | 60/sixty
-Environmental Law is assessed by two ____ | essays
-The field trip is to ____ | Rotterdam
-On the trip, students pay only for ____ | food
-On the placement, students spend ____ day a week in a company | 1/one
+Why does Nadia recommend the Statistics module despite Chris's anxiety about maths? | A The assessment avoids timed mathematical exams. | B Analytical competence carries significant weight with recruiters. | C Weekly workshops allow students to work at their own pace. | B
+What surprised Nadia about Doctor Okafor's teaching approach in Statistics? | A He focuses more on conceptual logic than manual calculation. | B He expects prior familiarity with statistical software. | C He sets unusually demanding weekly problem sheets. | A
+Why does Chris grow hesitant about choosing Environmental Law? | A Its coursework-only format leaves little margin for error. | B Previous students complained about inconsistent essay grading. | C The volume of mandatory literature could overload his schedule. | C
+What remains Chris's main reservation about taking Urban Geography? | A uncertainty over whether trip expenses are subsidised | B a timetable conflict with his part-time employment | C doubt about the academic relevance of the Rotterdam visit | B
+What do Nadia and Chris agree is the main drawback of the work placement module? | A Students receive insufficient academic credit for workplace hours. | B Securing a suitable host relies too heavily on personal initiative. | C Competition for approved hosts intensifies early in the term. | C
+@Q LMATCH A requires formal written sign-off from a personal tutor; B demands prior proficiency in quantitative coding; C entails significant self-funded living expenses; D suffers from high student drop-out rates mid-semester; E offers flexible assessment weighting for final grades; F clashes with a compulsory core seminar; G leaves limited time for revising between deadlines
+Quantitative Data Project | G
+Rotterdam Flood-Policy Trip | C
+Corporate Sustainability Module | F
+Independent Reading Option | A
+GIS Mapping Workshop | D
 
 ## Reflecting on a Work Placement | Section 3
-@CTX You will hear a student, Aisha, talking to her tutor about her work placement at a newspaper.
+@CTX You will hear a journalism student, Aisha, discussing her newspaper work placement with her tutor.
 @VOICES Tutor=m Aisha=f
 @S
-Tutor: Welcome back, Aisha. How was the placement at the Evening Post?
-Aisha: Really interesting, though not what I expected.
-Tutor: In what way?
-Aisha: I imagined I'd be out interviewing people. In fact, for the first two weeks I mostly checked facts for other journalists. Names, dates, spellings.
-Tutor: That's how most people start. Did you find it dull?
-Aisha: At first. But I realised how many mistakes get into stories. One article had the wrong name for the mayor.
-Tutor: A valuable lesson. Did you get to write anything?
-Aisha: Yes, in the third week. My first piece was about a school that had won a science prize. It was only two hundred words, but seeing my name in print was amazing.
-Tutor: I can imagine. What did you find most difficult?
-Aisha: Deadlines. At university I have weeks for an essay. There I sometimes had forty minutes.
-Tutor: And how did you cope?
-Aisha: Badly, at the beginning. My editor, Mrs Grant, told me to stop trying to make every sentence perfect and just get the facts down first.
-Tutor: Good advice for essays too. What about the online side?
-Aisha: That surprised me most. Most readers now come through their phones, and the website team is bigger than the print team. I spent my last week there, learning how to write headlines that people will click on.
-Tutor: Did that change your career plans?
-Aisha: A little. I used to want to be a foreign correspondent. Now I'm more interested in data journalism, using statistics to find stories.
-Tutor: Then you might take the statistics module next year. Now, your placement report. It should be fifteen hundred words.
-Aisha: Should I describe what I did each week?
-Tutor: Briefly. The main part should be reflection, what you learned and what you'd do differently. And include two or three examples of your work in the appendix.
-Aisha: When is it due?
-Tutor: The fourteenth of March. And well done. Mrs Grant sent me a very positive reference.
+Tutor: Welcome back, Aisha. Now you've completed your month at the Evening Post, how did reality compare with expectations?
+Aisha: Honestly, completely upside down. I arrived picturing daily court coverage and lively street interviews. Instead, for the first fortnight they sat me on the sub-desk checking names, street addresses, and dates for senior writers.
+Tutor: Classic initiation! Did being treated like a human spellchecker grate on you?
+Aisha: At first I felt sidelined, sure—well, actually, wait. That vanished in week one. A senior writer had entered the wrong surname for the outgoing mayor—an error automated spellcheckers missed because it matched a neighbouring councillor—and catching it spared the paper a public retraction. That completely reframed routine checking for me.
+Tutor: Valuable lesson on editorial credibility. Did you eventually get a byline?
+Aisha: Yes, in week three—two hundred words on a primary school winning a robotics grant. I braced myself for sub-editors slashing my draft, though surprisingly they barely altered a comma, and I never checked reader comments online. What genuinely floored me was the surge of pride seeing my name at the bus stop—way bigger buzz than getting a distinction on an essay!
+Tutor: Nothing compares to real ink. What strained you most under newsroom pace?
+Aisha: Forty-minute turnarounds, hands down. Look, I'd already mastered inverted-pyramid structure in first-year seminars, and my reporting notes were complete, so gathering facts wasn't the blocker. My blunder was obsessing over adjectives and polishing transitions five times while the print clock ran out.
+Tutor: Did your editor, Mrs Grant, step in?
+Aisha: Regularly—until she told me to quit chasing polished essays and file clean, verifiable sentences before deadline.
+Tutor: Sound advice for finals too. What about your final week with the digital desk? I worry online teams chase cheap clickbait over journalism.
+Aisha: Well, hold on—I expected shameless clickbait too, yet their web editor bans misleading tease headlines because readers bounce and never return. Print reporters genuinely respect the digital crew, which now outnumbers print. What truly struck me was how smartphone screens reshape reporting—with eighty per cent reading on phones, if your core point isn't visible inside the first two mobile lines, nobody scrolls down to context!
+Tutor: Sharp insight for your placement report—due March fourteenth, fifteen hundred words.
+Aisha: Right—should I structure it chronologically across Weeks One to Four?
+Tutor: Briefly—maybe eighty words total. Mrs Grant's glowing reference doesn't log daily tasks, and fifteen hundred words gives generous room. Diary summaries read passively; what markers want is critical self-reflection—what went wrong, what shifted your thinking, and what you'd adjust next time. Let's review your appendix items.
+Aisha: First is the local council spending investigation where I helped untangle three years of deficit spreadsheets.
+Tutor: That triggered your doubts about foreign correspondence, didn't it?
+Aisha: Completely! Working those raw budget tables sparked an excitement for investigative data reporting I hadn't imagined. Still, when I tried building interactive charts to map housing grants, I hit a wall—I lacked statistical regression skills, so I'm enrolling in the quantitative methods module next autumn to close that gap.
+Tutor: Smart move. And covering the youth magistrate's court?
+Aisha: That rattled me—usefully. I nearly printed a defendant's mother's street name, missing strict statutory anonymity rules banning indirect identification of minors. Navigating legal ethics on the fly felt far trickier than lectures suggested.
+Tutor: Crucial reflection point. You also shot photos at a flood fundraiser?
+Aisha: Included my contact sheet, though the picture desk quietly spiked every shot—my phone frames were grainy, backlit, and unusable for print.
+Tutor: Better to learn safely now! And your final clipping—the Saturday arts supplement?
+Aisha: Quite sobering, actually. Half the local theatre and sports pages had shifted to national wire copy because shrinking ad revenue meant the paper couldn't pay regional freelancers anymore.
 @Q LMCQ
-What did Aisha mainly do in the first two weeks? | A interview people | B check facts | C write headlines | B
-What did Aisha find most difficult? | A working to deadlines | B using the computer system | C working with her editor | A
-What surprised Aisha most? | A how few people read the paper | B the importance of the online edition | C the number of mistakes | B
-@Q LGAP
-Her first article was about a school that won a ____ prize | science
-Length of her first article: ____ words | 200/two hundred
-Her editor advised her to get the ____ down first | facts
-She is now interested in ____ journalism | data
-Length of the placement report: ____ words | 1500/1,500/fifteen hundred
-The main part of the report should be ____ | reflection
-Report due: the fourteenth of ____ | March
+How did Aisha's attitude toward fact-checking change during her first two weeks? | A She came to appreciate how routine verification protects editorial credibility. | B She grew frustrated that senior reporters relied on interns for basic checks. | C She realised automated tools could handle most name and date errors. | A
+What surprised Aisha most about her first published article? | A how drastically the sub-editor altered her original phrasing | B how much satisfaction a brief factual piece gave her | C how quickly local readers responded to the story | B
+What mistake did Aisha make when facing tight newsroom deadlines? | A She spent excessive time verifying secondary background details. | B She delayed submitting drafts while polishing her prose. | C She structured her news reports like university essays. | B
+What key insight did Aisha gain during her week with the online team? | A Print journalists frequently underestimate the quality of digital writing. | B Online editors deliberately prioritise dramatic headlines over strict accuracy. | C Mobile readership habits dictate how stories must open. | C
+Why does the tutor advise Aisha against structuring her report as a weekly diary? | A Chronological summaries rarely demonstrate critical self-evaluation. | B Examiners already receive an employer log of her duties. | C The tight word limit leaves no space for routine descriptions. | A
+@Q LMATCH A revealed an unexpected shift in Aisha's career ambitions; B highlighted a skill gap Aisha hopes to address next year; C required skills Aisha had already mastered at university; D caused initial friction with senior newsroom colleagues; E demonstrated the financial pressures facing local papers; F fell short of the technical standard needed for publication; G proved more ethically sensitive than Aisha anticipated
+Local council spending investigation | A
+Interactive chart software | B
+Youth court coverage | G
+Fundraiser photo gallery | F
+Saturday arts supplement | E
 
 ## A Documentary Film Assignment | Section 3
-@CTX You will hear two film studies students, Zoe and Ryan, discussing a short documentary they have to make.
+@CTX You will hear two film studies students, Zoe and Ryan, planning a short documentary about a closing local cinema.
 @VOICES Zoe=f Ryan=m
 @S
-Zoe: Ryan, we need a subject for our documentary. It has to be ten minutes long and about something local.
-Ryan: I've been thinking. What about the old cinema in Park Road? It's closing next month after ninety years.
-Zoe: That's a great story. Do you think the owner would talk to us?
-Ryan: I already asked. He's happy to be interviewed, and he has a box of old photographs we can use.
-Zoe: Brilliant. Who else should we interview?
-Ryan: Customers, I suppose. There's a woman who has gone there every Friday since nineteen sixty-eight.
-Zoe: Perfect. And maybe someone from the council, to explain what will happen to the building.
-Ryan: I heard it's going to become flats.
-Zoe: We should check that. We can't put rumours in a documentary.
-Ryan: True. How do you want to structure it?
-Zoe: I'd begin with the last evening, the final film, people leaving. Then go back and tell the history.
-Ryan: I like that. But the last evening is the twenty-eighth, and our deadline is the fifth of the following month. That gives us only a week to edit.
-Zoe: It's tight, but we can film the interviews before and edit those first.
-Ryan: OK. What about equipment?
-Zoe: We can borrow a camera from the department for up to five days. We have to book it, though. And we need a separate microphone. The sound on our last project was awful.
-Ryan: It was. You could hardly hear the speakers because of the traffic.
-Zoe: This time let's film the interviews indoors, inside the cinema.
-Ryan: The light in there is poor.
-Zoe: Then we borrow two lamps as well. Do we want music?
-Ryan: Yes, but we can't just use a famous song. We'd need permission. My flatmate plays the piano. I'll ask him to record something.
-Zoe: Great. And narration?
-Ryan: I'd rather not have a narrator. Let the people tell the story themselves.
-Zoe: Agreed. I'll write the interview questions tonight.
+Zoe: Ryan, we need to lock down our concept for the local documentary before tomorrow's tutorial. Any stronger leads than the canal boatyard?
+Ryan: Yes—the old Roxy Cinema on Park Road shuts next month after ninety years, and the owner already agreed to let us film inside the foyer and interview him. Everyone in town says developers are converting it into luxury flats.
+Zoe: Hold on—stop right there! 'Everyone in town says' is how Sam's group dropped a full grade band last semester after airing gossip about the library roof! Unless a council planning officer confirms the application on record, we are not repeating street rumours.
+Ryan: Fair point—I'll call the planning desk tomorrow. How should we structure the cut?
+Zoe: What if we open cold on closing night—credits rolling, seats folding up, patrons exiting—then rewind through the ninety-year history?
+Ryan: Mmm... emotionally that reverse hook hits far harder than starting chronologically in nineteen thirty-six. Wait—hang on. Check the calendar! Final screening is the twenty-eighth, and submission is the fifth. Seven days to log, grade, and mix audio cuts it dangerously fine!
+Zoe: Actually, if we film and pre-edit all historical interviews two weeks early, only the closing sequence needs slotting onto the front.
+Ryan: Reluctantly, I'll admit that might just rescue the schedule. Where should we set up formal interviews—under the neon canopy outside? It looks iconic!
+Zoe: Are you serious? Have you forgotten our market film? Every clip sounded like subjects shouting over a motorway! We shoot strictly indoors inside the auditorium.
+Ryan: Borrowing lights adds setup hassle—it's pitch black in there—though at least we protect the dialogue. I'll book two portable LED panels. What about music? Could we licence a classic nineteen-sixties ballad?
+Zoe: Wait—don't tell me you assumed our student blanket licence covers festival submissions? Even vintage recordings carry performer rights! Ask your flatmate to score original piano tracks instead. Actually, wait—won't relying on a mate risk missing deadlines?
+Ryan: No, he's free this weekend and keen to record. Also, let's skip having an off-screen narrator altogether. Let the projectionist and regulars tell the story; a presenter summarising what audiences feel just flattens the intimacy.
+Zoe: Agreed—no voice-over. Now let's audit our specific production assets carefully so nothing falls apart mid-shoot. First, what did you actually find inside the owner's tin box of vintage photographs?
+Ryan: Brilliant candid shots of nineteen-fifties audiences, except half are water-spotted, creased, and fading badly. We'll need high-res scans and digital scratch removal before any frame can appear on screen.
+Zoe: Add two evenings for restoration. Second, Mrs Henderson—she hasn't missed a Friday matinee since nineteen sixty-eight! Sharp as a tack too, so stamina isn't a worry.
+Ryan: Great, though when we chatted briefly after Friday's screening, she kept assigning nineteen-sixties films to the wrong release years. Let's verify every title and date she mentions against newspaper microfilm at the central library.
+Zoe: Smart. Third, the department's cinema camera—did you confirm our five-day loan?
+Ryan: Sort of—two third-year crews already hold provisional holds that week, so until the technician approves our equipment request on Thursday, nothing's confirmed.
+Zoe: Chase him tomorrow. Fourth, filming patrons leaving on closing night—how do we keep it authentic?
+Ryan: Carefully! Park a massive tripod and furry boom pole inside the lobby doors and people stiffen up and perform for the lens. We need a discreet handheld shot from across the street.
+Zoe: Good call. Finally, double-check the assignment sheet. Didn't the fiction brief allow twelve minutes?
+Ryan: Look at line four: documentaries are capped strictly at ten minutes including credits, or we lose five marks per extra thirty seconds. And remember location release forms for Mrs Henderson and the council officer.
+Zoe: Wait—hold on! Release forms cover physical buildings like the foyer; every featured speaker signs a personal consent form before rolling tape.
 @Q LMCQ
-What must the students check? | A the age of the cinema | B what the building will become | C the owner's name | B
-How does Zoe want the film to begin? | A with the history of the cinema | B with an interview with the owner | C with the cinema's final evening | C
-What was the problem with their previous project? | A The sound was poor. | B It was too long. | C The lighting was bad. | A
-What do they decide about narration? | A Ryan will narrate. | B They will hire an actor. | C There will be no narrator. | C
+Why does Zoe insist on contacting a council planning officer? | A She suspects local residents are exaggerating the building's heritage value. | B She wants to prevent unverified speculation from weakening their credibility. | C She hopes the official will grant permission to film inside the foyer. | B
+What makes Ryan initially doubtful about opening the film with the closing night? | A He fears the final screening may lack emotional impact. | B He thinks audiences will struggle to follow a reverse chronology. | C He worries the post-production window would become dangerously narrow. | C
+Why do the students decide to film all interviews inside the auditorium? | A Poor exterior acoustics ruined their previous documentary. | B Indoor lighting equipment is easier to borrow from the department. | C Street traffic would distract interviewees from answering naturally. | A
+What do Zoe and Ryan agree regarding music and narration? | A A pre-recorded vintage song can be cleared quickly through the college. | B Spoken commentary should be omitted so interviewees carry the narrative. | C Relying on an amateur pianist could delay final editing. | B
+@Q LMATCH A requires technical restoration before appearing on screen; B offers strong visual contrast for the opening sequence; C may need to be shortened if the pacing drags; D could prove unreliable due to an elderly participant's health; E remains unconfirmed pending a formal booking request; F risks looking staged unless captured unobtrusively; G needs factual verification against local newspaper archives
+Owner's box of photographs | A
+Friday patron since 1968 | G
+Departmental cinema camera | E
+Audience exit reactions | F
 @Q LGAP
-Length of the documentary: ____ minutes | 10/ten
-The cinema is closing after ____ years | 90/ninety
-The owner has a box of old ____ | photographs/photos
-A camera can be borrowed for up to ____ days | 5/five
-Interviews will be filmed ____ the cinema | inside
-Music will be recorded on the ____ | piano
+Upper time limit specified in the assignment brief: ____ minutes | 10/ten
+Document that every featured speaker must sign before filming: a ____ form | consent/personal consent
 
 ## Designing a Survey on Eating Habits | Section 3
-@CTX You will hear two nutrition students, Hannah and Leo, discussing a survey for their research project.
+@CTX You will hear two nutrition students, Hannah and Leo, evaluating a draft questionnaire for their research project.
 @VOICES Hannah=f Leo=m
 @S
-Hannah: Leo, I've drafted the questionnaire on students' eating habits. Can we look at it together?
-Leo: Sure. How many questions are there?
-Hannah: Thirty-two at the moment.
-Leo: That's far too many. Nobody will finish it. Doctor Hayes said a survey should take no more than five minutes.
-Hannah: You're right. Which ones should we cut?
-Leo: The section about childhood food. It's interesting, but it isn't what we're studying. Our question is whether students who cook for themselves eat more healthily.
-Hannah: OK, that removes eight questions. What about the one asking people their weight?
-Leo: I'd take it out. It's personal, and people may stop answering.
-Hannah: Fine. Now, question five. How often do you eat fruit and vegetables? The answers are often, sometimes and rarely.
-Leo: Those words mean different things to different people. Better to give numbers. Every day, three to five times a week, and so on.
-Hannah: Good point. I'll change it. I also want an open question at the end, asking what stops them from eating well.
-Leo: One open question is fine, but only one. They take a long time to analyse.
-Hannah: Agreed. How will we find people to answer?
-Leo: We could stand outside the canteen with a tablet.
-Hannah: But then we'd only get students who eat in the canteen. That would distort the results.
-Leo: True. Email, then? The department can send a link to all first-year students.
-Hannah: That's better. We need at least a hundred and twenty answers to say anything meaningful.
-Leo: People ignore emails, though. Could we offer something?
-Hannah: A prize draw, maybe. One twenty-pound voucher for the campus shop.
-Leo: That should help. Before we send it, we ought to test it on a few friends.
-Hannah: Yes, a pilot with five or six people. I'll do that this weekend.
-Leo: And I'll set up the spreadsheet for the results. When do we send it out?
-Hannah: Monday the third. We'll leave it open for two weeks.
+Hannah: Leo, thanks for checking my draft eating-habits questionnaire. Thirty-two items feels thorough, doesn't it?
+Leo: Honestly? Nobody's finishing thirty-two questions. Doctor Hayes stressed a five-minute completion ceiling, and this takes twelve.
+Hannah: Mmm... what if I shrink the eight childhood-meal questions into two quick tick-boxes? That pulls completion time under four minutes.
+Leo: Wait—hold on! Time isn't even the main flaw there. Look at our hypothesis: whether students cooking from scratch achieve stronger nutrient intake today. Childhood habits belong in a completely separate longitudinal project—even if Doctor Hayes never penalised extra sections before, dragging in early-life recall muddies our core comparison!
+Hannah: All right, reluctantly I'll cut all eight childhood items. What about question twelve asking respondents their body weight?
+Leo: Scrap that too.
+Hannah: Wait—wouldn't body mass adjust energy estimates, even if people under-report slightly?
+Leo: Actually, minor reporting error isn't my worry—weight correlates with calorie demand anyway. What ruins surveys is mid-form abandonment. Once first-years hit a sensitive physique question halfway through, half of them shut the browser tab completely, leaving broken incomplete rows.
+Hannah: Fair enough—better a clean dataset. Look at question five: 'How often do you eat fresh vegetables?' I used tidy labels—often, sometimes, and rarely.
+Leo: Tidy on mobile, useless in stats! Think about it: 'often' to a runner eating two salads daily translates to 'three times a month' for someone living on toast. Without explicit weekly bands, you aren't measuring the same habit—even though numeric brackets demand tidier coding.
+Hannah: True—I'll switch to exact weekly counts. How should we recruit? You suggested standing outside the canteen with tablets, sheltered under the porch where lunch queues look bored enough to tap answers.
+Leo: Wait—no, let me backtrack on that! Queue boredom isn't the flaw—selection bias is. Who queues outside a canteen at noon? Disproportionately hall residents who don't cook! Surveying there systematically skips our self-catering group. Let's email the link via the first-year mailing list instead.
+Hannah: Safer, since we need at least a hundred and twenty complete replies. Still, first-years ignore department emails constantly. Could we dangle a twenty-pound campus shop voucher in a raffle?
+Leo: Mmm... one twenty-pound prize across four hundred students looks modest, though free groceries help. Wait—hang on. What about data integrity? Whenever you advertise a prize draw, half the entrants blindly tap the top button down the screen in twelve seconds flat just to enter!
+Hannah: Actually, wait—good catch. Let's add a hidden attention check in the middle so speed-clickers get stripped out. Now let's review the remaining problem items before Monday's launch.
+Leo: First, your single open box at the end asking what stops students cooking. Keep strictly one box—hand-coding a hundred and fifty free-text paragraphs into themes eats days of lab work.
+Hannah: Agreed—one short box only. Second, look closely at item three: 'How many evenings do you cook dinner?' Wait—if someone boils water for packet noodles or microwaves chilled curry, is that cooking? Our wording blurs scratch preparation and basic reheating together!
+Leo: Crucial fix—split fresh preparation from convenience heating. Third, what about vegans or students with coeliac disease? Right now our scoring rubric marks zero dairy or zero wheat as nutritional neglect!
+Hannah: Oh, good grief—yes, we need a clear dietary-restriction filter so exclusions aren't penalised. Fourth, read my cost question: 'Do you agree rising supermarket prices force students to eat unhealthily?'
+Leo: Hold on—stop! You're putting a ready-made excuse straight into their mouths! Phrase it neutrally so respondents aren't nudged toward blaming price.
+Hannah: I'll neutralise that stem tonight. Fortunately Doctor Hayes approved our ethics yesterday, and campus catering stats aren't relevant anyway. Finally, before mailing four hundred freshers, let's pilot the live link on five friends this weekend.
+Leo: Definitely—a dry run catches clumsy phrasing or broken skip-logic before Monday.
 @Q LMCQ
-Why will they remove the section on childhood food? | A It is not relevant to their research question. | B It is too personal. | C The tutor told them to. | A
-What is wrong with answers such as 'often' and 'rarely'? | A They are too long. | B People understand them differently. | C They are difficult to translate. | B
-Why do they reject the idea of surveying outside the canteen? | A It would take too long. | B They have no tablet. | C It would give a distorted sample. | C
-@Q LGAP
-Number of questions in the first draft: ____ | 32/thirty-two
-The survey should take no more than ____ minutes | 5/five
-They will remove the question about people's ____ | weight
-Number of open questions: ____ | 1/one
-Minimum number of answers needed: ____ | 120/a hundred and twenty/one hundred and twenty
-Value of the prize voucher: £ ____ | 20/twenty
-The survey will stay open for ____ weeks | 2/two
+Why do the students agree to remove the section on childhood food? | A Respondents are unlikely to remember early habits accurately. | B It falls outside the core scope of their research question. | C It pushes completion time beyond the tutor's upper limit. | B
+What is Leo's main objection to asking participants for their body weight? | A Self-reported measurements tend to be statistically inaccurate. | B Body weight correlates weakly with daily nutritional quality. | C Intrusive personal questions increase mid-survey drop-out. | C
+Why do the students replace frequency words such as 'often' with numerical bands? | A Qualitative labels carry inconsistent meanings across respondents. | B Numerical categories simplify coding in statistical software. | C Earlier student projects lost marks for imprecise wording. | A
+Why do they reject the idea of surveying students outside the canteen? | A Dining hall queues leave students too rushed to answer thoughtfully. | B The location would over-represent non-cooking students. | C Weather conditions around the building would hinder recruitment. | B
+How do the students feel about offering a prize voucher to attract responses? | A confident it will guarantee a representative mix of students | B doubtful that a single prize will motivate busy undergraduates | C cautious that incentives might attract careless submissions | C
+@Q LMATCH A risks distorting answers through leading phrasing; B needs clearer criteria to handle dietary exceptions; C may prove overly time-consuming to code manually; D should be delayed until ethical clearance is confirmed; E provides an opportunity to identify confusing instructions; F fails to distinguish between types of meal preparation; G duplicates information already collected by the university
+Open-ended barrier question | C
+Self-catering definition item | F
+Vegan and allergy filter | B
+Budget-constraint prompt | A
+Weekend trial with friends | E
 
 ## Applying for a Study Exchange | Section 3
-@CTX You will hear a student, Lucas, asking an adviser about a study exchange programme.
+@CTX You will hear an economics student, Lucas, consulting an exchange adviser about studying abroad.
 @VOICES Adviser=f Lucas=m
 @S
-Adviser: Hello, Lucas. You're interested in the exchange programme, I believe.
-Lucas: Yes. I'd like to spend part of my third year abroad, but I don't know where to begin.
-Adviser: Let's start with the basics. You can go for one semester or for the whole year. Which were you thinking of?
-Lucas: One semester, probably. I'm worried about falling behind.
-Adviser: You won't. The courses you pass abroad count towards your degree, as long as I approve them in advance. Where would you like to go?
-Lucas: Canada was my first idea, but a friend said it's hard to get a place.
-Adviser: It is. We have only four places in Canada, and usually thirty applicants. Have you considered the Netherlands? Our partner in Utrecht teaches entirely in English, and it's excellent for your subject, economics.
-Lucas: I hadn't thought of that. What about the cost?
-Adviser: You pay your normal fees here and nothing to the host university. Accommodation in Utrecht is about five hundred euros a month. And every exchange student receives a grant of three hundred and fifty euros a month.
-Lucas: That helps a lot. What do I need to apply?
-Adviser: Three things. An application form, a statement of about four hundred words explaining why you want to go, and a reference from one of your lecturers.
-Lucas: Do my marks matter?
-Adviser: Yes. You need an average of at least sixty per cent in your second year.
-Lucas: I think I'm at sixty-four.
-Adviser: Then you're fine. Selection is based on your marks and on your statement, so write it carefully. Don't just say you like travelling. Explain what you would study there.
-Lucas: When's the deadline?
-Adviser: The first of December, for departure the following September. There's an information meeting next Tuesday at one o'clock in room two oh five. Students who went last year will be there.
-Lucas: I'll come. Thank you.
-Adviser: One more thing. Check that your passport is valid for the whole stay.
+Adviser: Come in, Lucas. You emailed about spending part of your third year on an exchange programme?
+Lucas: Yes—I'd like to study abroad next autumn, though I'm leaning toward one semester rather than the full year.
+Adviser: Most people start there. Is it mostly stretching your budget across nine months, or adapting to unfamiliar foreign seminar assessment?
+Lucas: Neither, actually—summer shifts covered my savings, and I welcome different teaching styles. My panic is degree progression. If a host department overseas skips intermediate econometrics, I'll return for final year missing a prerequisite for my dissertation!
+Adviser: Reasonable fear, though avoidable. We map every overseas syllabus against your home core modules before you book flights. Where did you want to apply?
+Lucas: Canada was my top pick—Toronto or McGill—though a friend warned places are scarce.
+Adviser: Scarce is mild, Lucas. Across the entire faculty, we hold just four Canadian nominations, and last year thirty-two top-scoring applicants chased those four seats. Unless you're sitting on first-class marks, the odds are brutal. Have you looked at Utrecht University in the Netherlands?
+Lucas: Not seriously—won't it focus purely on European monetary policy, and wouldn't I need Dutch?
+Adviser: Third-year economics tracks there run completely in English, including quantitative macroeconomics, with the same tuition waiver as Canada.
+Lucas: Wait—what about local admin fees once I arrive, and do they guarantee campus dorms?
+Adviser: Hold on—separate those two! You pay standard tuition here and zero tuition or admin fees to Utrecht. However, do NOT assume university housing is guaranteed—the Dutch student rental market is cut-throat, so you enter the housing ballot months early. On the upside, shared flats average around five hundred euros monthly, and our mobility grant pays three hundred and fifty euros a month.
+Lucas: Oh, three-fifty out of five hundred knocks out seventy per cent of the monthly bill! Now, what about grades? I'm at sixty-four per cent in second year, and sixty is the cut-off.
+Adviser: Mmm... technically sixty clears baseline eligibility, yes. Wait—don't get complacent at sixty-four, though. Utrecht splits six spots across economics and politics, and last year's successful cohort averaged sixty-eight. Your score won't unlock an automatic interview, so your written statement has to carry real weight.
+Lucas: Should I list exact Utrecht course codes in those four hundred words?
+Adviser: No, course codes belong on the learning agreement later. What sinks most statements is applicants churning out bland travel-brochure clichés—saying they adore cycling along canals and broadening their horizons! Selection panels skip past wanderlust. Tie your research interests—say central bank independence—to Utrecht's quantitative staff.
+Lucas: Got it—no travel clichés. Let's review the administrative steps before the first of December so nothing trips me up.
+Adviser: Crucial step. First, your academic lecturer reference—never leave chasing a referee until late November! Staff get swamped by twenty reference emails weekly during autumn marking, so an unanswered inbox can stall your application through no fault of yours.
+Lucas: I'll ask Doctor Patel today. Second, how does Utrecht housing work?
+Adviser: Completely outside our portal! Once we nominate you, Utrecht emails a link to their external city-wide student housing platform—if you wait for our system to sort a room, you miss their window.
+Lucas: Good warning. Third, you mentioned a briefing next Tuesday at one in Room Two-Oh-Five?
+Adviser: Definitely go. Three returning students will run a candid Q-and-A covering cycling insurance rules, textbook surprises, and late registration traps you won't read on any brochure.
+Lucas: Sounds essential. Fourth, anything easily missed on travel documents?
+Adviser: Your passport! Check expiry tonight. Even with a Dutch study permit, Schengen border rules require months of leftover validity past your return flight—students genuinely get turned away at gates over six weeks too short.
+Lucas: Checking tonight. Finally, my formal module learning agreement goes in on December first too?
+Adviser: Actually, wait—not quite! Your economics coordinator insists on approving provisional module picks two weeks before our portal closes, because last year two candidates submitted incompatible syllabuses and forfeited their spots.
 @Q LMCQ
-Why is Lucas hesitant about a full year abroad? | A It is too expensive. | B He is worried about falling behind. | C His parents disagree. | B
-Why does the adviser suggest the Netherlands? | A It is the cheapest option. | B Lucas speaks Dutch. | C The university is strong in his subject and teaches in English. | C
-What does the adviser say about the personal statement? | A It should explain what he would study. | B It should describe his love of travel. | C It is less important than the reference. | A
-@Q LGAP
-Number of exchange places in Canada: ____ | 4/four
-Lucas's subject: ____ | economics
-Monthly grant: ____ euros | 350/three hundred and fifty
-Length of the statement: about ____ words | 400/four hundred
-Minimum second-year average: ____ per cent | 60/sixty
-Application deadline: the first of ____ | December
-Information meeting: next ____ at one o'clock | Tuesday
+Why is Lucas reluctant to apply for a full-year exchange? | A He doubts his finances would stretch across two semesters. | B He feels nervous about adapting to an unfamiliar teaching style. | C He worries overseas credits might not align with final-year prerequisites. | C
+What makes the adviser steer Lucas away from applying to Canada? | A Severe competition makes acceptance statistically unlikely. | B Living expenses in North America exceed the standard grant. | C Course content there focuses too heavily on regional policy. | A
+What does the adviser clarify about financial arrangements for Utrecht? | A Students must pay minor local administrative fees on arrival. | B The monthly bursary covers the majority of typical rent costs. | C Host accommodation is guaranteed through university housing offices. | B
+What does the adviser imply about Lucas's current grade average? | A It guarantees him an automatic interview with the selection panel. | B It leaves him vulnerable unless strengthened by his written statement. | C It falls slightly below the preferred benchmark for economics. | B
+According to the adviser, what common mistake weakens most exchange statements? | A overstating language fluency on the application form | B failing to specify exact module codes at the host university | C relying on generic enthusiasm about cultural travel | C
+@Q LMATCH A should be finalised well ahead of the general deadline; B cannot be completed until host universities confirm dates; C often causes avoidable delays if left to busy staff; D carries strict penalties if submitted without supporting proof; E helps clarify practical pitfalls from past participants; F may invalidate entry clearance if overlooked near departure; G requires separate registration independent of the exchange portal
+Academic lecturer reference | C
+Utrecht housing application | G
+Tuesday information briefing | E
+Passport validity check | F
+Departmental module approval | A
 
 ## Building a Model Bridge | Section 3
-@CTX You will hear two engineering students, Mei and Sam, discussing a project in which they must build a model bridge.
+@CTX You will hear two engineering students, Mei and Sam, discussing strategies for a model bridge design competition.
 @VOICES Mei=f Sam=m
 @S
-Mei: Sam, have you read the instructions for the bridge project?
-Sam: Twice. We have to build a model bridge that crosses a gap of sixty centimetres, using only wooden sticks and glue.
-Mei: And it's tested by hanging weights from the middle until it breaks.
-Sam: Right. But the mark isn't just for strength. It's strength divided by the weight of the bridge. So a light bridge that holds a reasonable load beats a heavy one.
-Mei: That changes things. Last year's winners used a simple beam, but they needed far too many sticks.
-Sam: I think we should build a truss, with triangles along the sides. Triangles keep their shape under load.
-Mei: I agree. An arch might be even stronger, but bending the sticks would be very difficult.
-Sam: And we only have three weeks. Let's stay with the truss.
-Mei: How many sticks are we allowed?
-Sam: A maximum of two hundred. I'd aim for about a hundred and fifty.
-Mei: Before we build anything, we should test the materials. I'd like to know how much force one stick can take before it snaps.
-Sam: Good idea. And the glue. The joints are usually the weakest point, not the sticks.
-Mei: Exactly. Last year several bridges failed because the glue hadn't dried. We must leave at least twenty-four hours before testing.
-Sam: Shall we design it on the computer first?
-Mei: Yes. The software in the lab can show where the stress is greatest. Then we can double the sticks in those places.
-Sam: I can do the computer model. I used that program last term.
-Mei: Then I'll do the material tests and order the glue.
-Sam: What do we have to hand in, apart from the bridge?
-Mei: A report of two thousand words, with our calculations and a prediction of the load at which it will fail.
-Sam: And when is the test day?
-Mei: The twenty-second of May, in the main hall. Every team's bridge is tested in front of the whole year.
-Sam: No pressure, then.
+Mei: Sam, have you read the updated specification sheet for our balsa-and-birch bridge contest?
+Sam: Twice—cross sixty centimetres using only craft sticks and white PVA glue, tested by hanging dead weights from the centre until failure. What jumped out, though, is the scoring formula: breaking load divided by the bridge's dead weight!
+Mei: That flips our whole strategy. Look at last year's results—everyone remembers the runners-up whose heavy girder held forty kilos. Yet the team that actually took first place only reached twenty-eight kilos because their stripped-down frame weighed under a hundred and forty grams!
+Sam: Right—packing in timber ruins your ratio. So we run an open triangulated truss along both sides rather than a solid beam. Wait—what about an arch? Curved ribs carry compression beautifully!
+Mei: Mmm... hold on. Before falling for an arch, check the test rig diagram. The frame has end-stops, so outward thrust wouldn't wreck an arch, and steaming sticks isn't banned either. The headache is workshop hours! Bending dozens of matching arches without splitting wood would eat two weeks out of our three-week build.
+Sam: Reluctantly, I'll concede that—truss geometry is faster to jig cleanly. Now, before touching glue, shouldn't we skip pointless stick-snapping tests? Sticks come off one factory cutter, so what breaks bridges isn't wood variance—teams fail because they don't let PVA cure a full twenty-four hours!
+Mei: Wait—hold on! Nobody disputes twenty-four-hour drying, and obviously weak joints fail first once dry. Where I flatly disagree is assuming factory stick batches are uniform! Last term half our supply box mixed brittle cross-grain birch right into clear pine. Five minutes snapping sample spars weeds out defective pieces before they carry peak load!
+Sam: All right, fair enough—I overlooked grain defects. Test a dozen sticks while I build the stress model in the lab's finite-element suite.
+Mei: Wait—can't we skip software and calculate trusses by hand?
+Sam: Well, I spent two weeks wrestling with that exact software during autumn mechanics, so I won't burn hours learning menus—even though hand-checking our final failure load still needs your bench numbers.
+Mei: Nice—splitting simulation and bench tests saves days. Now let's verify our build checklist. First, once your computer stress map finishes, how do we apply it?
+Sam: Instead of thickening every beam and ruining our weight ratio, the colour gradient pinpoints exact peak-compression zones along the top chord and central diagonals—so we double sticks exclusively at those hotspots.
+Mei: Perfect. Second, check our raw stick count—we talked about aiming near a hundred and fifty sticks for lightness.
+Sam: Yes, and keep strictly below the two-hundred-stick ceiling in the contest rules—one stick over means automatic disqualification at weigh-in.
+Mei: Third, our two-thousand-word report must predict the exact failure load. Can I paste straight from your software's theoretical output?
+Sam: Hold on—no! Software assumes flawless wood and zero glue slip. Unless we calibrate the model with your physical stick-break data, its raw number is pure guesswork!
+Mei: Right—I'll bring those numbers Wednesday. Fourth, what worries you most about live testing on the twenty-second of May in the main hall?
+Sam: Testing on stage in front of the whole department! If one side frame sits two millimetres out of plumb, everyone watches it twist and buckle on the big projector.
+Mei: No pressure, then! Before packing up, check report submission—we hand the two-thousand-word file in on test morning, right?
+Sam: Actually, wait—not on test day, and not twenty-four hours prior like last term's hydraulics lab either! Paragraph six says the PDF uploads to the portal forty-eight hours before live testing, on May twentieth.
+Mei: Glad you checked! And what visual goes in the appendix—a close-up photograph of the glued joints?
+Sam: No—photos of wet glue don't count; they require an annotated scale diagram illustrating every joint geometry we used.
 @Q LMCQ
-How is the bridge marked? | A by its strength alone | B by its strength in relation to its weight | C by its appearance | B
-Why do the students reject an arch design? | A It is weaker than a truss. | B It is not allowed. | C Bending the sticks would be too hard. | C
-According to the students, the weakest point is usually | A the joints. | B the sticks. | C the middle of the bridge. | A
+What lesson do the students draw from last year's bridge competition? | A Maximising absolute load capacity is less effective than minimising structural mass. | B Simple beam designs offer unexpected stability when reinforced carefully. | C Using the full allocation of timber sticks usually improves final scores. | A
+Why do the students decide against building an arch design? | A Competition rules prohibit steaming or bending wooden components. | B Fabricating curved members is impractical within the project timeframe. | C Curved structures transfer excessive lateral force onto the supports. | B
+What do the students disagree on initially before starting material tests? | A whether joints need a full day to dry thoroughly | B whether glue seams are weaker than wooden spars | C whether testing individual wood batches is worthwhile | C
+Why does Sam volunteer to create the computer stress model? | A He hopes to save materials by avoiding physical prototypes. | B He possesses prior hands-on experience with the simulation package. | C He wants to generate the final failure prediction directly from software. | B
+@Q LMATCH A requires physical calibration data before proving reliable; B must allow generous curing time prior to load trials; C focuses attention on areas needing double reinforcement; D has a strict ceiling imposed by competition rules; E could expose structural flaws under public scrutiny; F proved unnecessarily heavy in last year's contest; G remains risky if joint overlaps are left uneven
+Truss stress hotspots | C
+Stick-quantity allowance | D
+Failure-load prediction | A
+Main hall demonstration | E
 @Q LGAP
-Gap the bridge must cross: ____ centimetres | 60/sixty
-Maximum number of sticks: ____ | 200/two hundred
-The glue must dry for at least ____ hours | 24/twenty-four
-The software shows where the ____ is greatest | stress
-Sam will make the ____ model | computer
-Length of the report: ____ words | 2000/2,000/two thousand
-Test day: the twenty-second of ____ | May
+Written report must be uploaded to the portal ____ hours before live testing. | 48/forty-eight
+Required visual item inside the written submission: a scale ____ of the joints. | diagram

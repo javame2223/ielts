@@ -2,401 +2,436 @@
 @CTX You will hear a man phoning a college to ask about evening language classes.
 @VOICES Woman=f Man=m
 @S
-Woman: Good afternoon, Westfield College, adult learning department.
-Man: Hello. I'd like some information about your evening Spanish classes, please.
-Woman: Certainly. Have you studied Spanish before?
-Man: Only a little, at school, about fifteen years ago. I've forgotten almost everything.
-Woman: Then I'd suggest the beginners' course. It runs on Tuesday evenings from half past six to half past eight.
-Man: Tuesday is difficult for me. Is there another day?
-Woman: There's also a group on Thursdays at the same time, but that one is nearly full. There are only two places left.
-Man: Thursday would be perfect. How long is the course?
-Woman: Twelve weeks, starting on the fifteenth of September.
-Man: And the cost?
-Woman: It's one hundred and forty pounds for the term. You'll also need the course book, which is about twenty-two pounds from the college shop.
-Man: Is there any discount? I'm a student at the moment.
-Woman: Yes, full-time students pay half price, but you'll need to show your student card when you register.
-Man: Great. Where are the classes held?
-Woman: In the Taylor Building. That's T, A, Y, L, O, R. It's the one behind the library. The room is number three one four, on the third floor.
-Man: Who is the teacher?
-Woman: Her name is Elena Marquez. She's from Madrid, and she's been with us for six years.
-Man: Is there an exam at the end?
-Woman: There's no exam, but if you attend at least ten of the twelve lessons, you'll receive a certificate.
-Man: That sounds fine. How do I register?
-Woman: You can do it online, or come to the office in person. We're open until seven on weekdays. Could I take your name for the list?
-Man: Yes, it's Oliver Sandford.
+Woman: Good afternoon, Westfield College, adult learning office. Rachel speaking.
+Man: Oh, hello. I'm ringing about your evening Spanish classes for the autumn term, please.
+Woman: Certainly. Have you studied Spanish before, or would you be starting from scratch?
+Man: Well... a tiny bit at school, fifteen years ago — actually, closer to eighteen! I only remember numbers to ten and "por favor".
+Woman: Right, so our improvers' group would overwhelm you since they already cover past tenses. Let's put you down for beginners.
+Man: Beginners sounds safer. Which evenings does it run?
+Woman: Our Tuesday evening class, from six thirty to eight thirty, filled up yesterday morning. We do have a Thursday group at the same time, with just two spaces left.
+Man: Thursday's actually better. When does it start? The brochure says the twelfth of September.
+Woman: Wait — let me check the tutor sheet. The twelfth is when Tuesday starts, and... oh, our Thursday tutor's at a conference the next week, so we've moved the first Thursday session to the twenty-sixth of September.
+Man: Good thing I checked! The twenty-sixth works — I'm in Manchester on the nineteenth anyway. Still twelve weeks?
+Woman: Yes, twelve weeks, finishing a week later in December.
+Man: Got it. And the fee?
+Woman: Standard tuition is one hundred and sixty pounds. Wait — are you studying full-time anywhere? Full-time students pay half price, eighty pounds.
+Man: I'm doing a part-time postgraduate diploma in town, two nights a week. Does that qualify?
+Woman: Let me check our concession list... Actually, yes! Part-time accredited learners don't get fifty per cent off, I'm afraid, but you do get a quarter off, bringing tuition down to one hundred and twenty pounds.
+Man: Brilliant, that helps. Would my railcard or a letter from my employer count as proof?
+Woman: No, we stopped taking railcards in January, and workplace letters aren't accepted either. Finance needs an official enrolment letter from your university when you register.
+Man: Fair enough, I'll print that tonight. Are classes in the Taylor Building behind the library?
+Woman: Wait — ignore the flyer if it says Taylor Building. They're rewiring the third floor until November, so we've moved Spanish across to the Fletcher Building — F, L, E, T, C, H, E, R — in Room two oh eight, not three one four.
+Man: Fletcher Building, Room two oh eight. Could I reserve a place now?
+Woman: Of course. Your surname first?
+Man: Oliver Gallagher. People often write one L, so it's G, A, L — sorry, G, A, double L, A, G, H, E, R.
+Woman: G, A, double L, A, G, H, E, R — got it. And your postcode? Is it W, F, four, two, P, L?
+Man: Wait — W, F, four, two, P, L is my parents' house! I moved last month — my new postcode's W, F, one, eight, T, R. Let me check my council tax bill... yes, W, F, one, eight, T, R.
+Woman: Lovely. One last few bits — should I order the twenty-two-pound textbook for you today?
+Man: Yes, please, or can I wait?
+Woman: Hang on — don't buy it from our shop today. They've got plenty on the shelf, it's just that the tutor prefers a different workbook from the one on our website, so she'll confirm the right edition on the night.
+Man: Thanks for warning me. And is there an exam at the end?
+Woman: No exam, though you earn a certificate if you meet the attendance rule. Last term it was nine out of twelve lessons — wait, actually, we tightened that this autumn. You can only miss two sessions, so if you miss three for work travel, you can still attend, you just won't qualify for the certificate.
+Man: Understood. How should I pay?
+Woman: Come to reception twenty minutes before class on the twenty-sixth to pay by card — our phone terminal closes at five — and if you drive, the main car park shuts its barrier at seven, so use the back gate.
 @Q LGAP
-Level of course: ____ | beginners/beginner/beginners'
-Day chosen: ____ | Thursday
-Places left in that group: ____ | 2/two
-Length of course: ____ weeks | 12/twelve
-Start date: 15th ____ | September
-Course fee: £ ____ | 140/one hundred and forty
-Students must show their student ____ | card
-Name of building: ____ Building | Taylor
-Room number: ____ | 314/three one four
-A certificate is given for attending at least ____ lessons | 10/ten
+Confirmed starting date for the Thursday group: ____ September | 26/26th/twenty-sixth/the twenty-sixth
+Reduced tuition payable by the caller: £ ____ | 120/one hundred and twenty
+Document required to verify concession eligibility: ____ | enrolment letter/an enrolment letter
+Relocated venue for the classes: ____ Building | Fletcher
+Allocated classroom number: ____ | 208/two oh eight/two zero eight
+Caller's surname: ____ | Gallagher
+@Q LMCQ
+What is Oliver's current postcode? | A WF4 2PL | B WF1 8RT | C WF1 8TR | C
+Why does Rachel advise against buying the textbook today? | A The college shop has run out of stock. | B The online book list may be out of date. | C Digital copies are provided free of charge. | B
+What happens if a student misses three evening sessions? | A They must transfer to the Tuesday cohort. | B They are removed from the rest of the course. | C They do not qualify for a completion certificate. | C
+How must Oliver pay his fee in person? | A by coming to reception before the first lesson | B by phoning the finance desk before five o'clock | C by paying at the main car park barrier | A
 
 ## Enquiring about a Flat to Rent | Section 1
 @CTX You will hear a woman phoning a letting agency about a flat she has seen advertised.
 @VOICES Agent=m Woman=f
 @S
-Agent: Hillside Lettings, good morning.
-Woman: Hi, I'm calling about the two-bedroom flat in Castle Street. Is it still available?
-Agent: Yes, it is. It only came on the market on Monday.
-Woman: Good. Could you tell me a bit more about it? Which floor is it on?
-Agent: It's on the second floor. I should say there's no lift in the building.
-Woman: That's fine. Is it furnished?
-Agent: Partly. There's a sofa, a dining table and beds, but you'd need to bring your own fridge. The previous one broke and the owner hasn't replaced it.
-Woman: I see. And the rent is seven hundred and fifty a month, is that right?
-Agent: That was a mistake in the advert, I'm afraid. It's seven hundred and ninety. That includes water, but not gas or electricity.
-Woman: Oh. And the deposit?
-Agent: One month's rent, paid in advance.
-Woman: What kind of heating does it have?
-Agent: Gas central heating, with a new boiler fitted last year.
-Woman: Is there anywhere to park?
-Agent: There's no private parking, but you can apply to the council for a resident's permit. That costs about sixty pounds a year.
-Woman: OK. How far is it from the station? I travel to work by train.
-Agent: About ten minutes on foot. And there's a bus stop right outside.
-Woman: That's convenient. Are pets allowed? I have a cat.
-Agent: The owner accepts cats, but not dogs.
-Woman: Lovely. When could I see it?
-Agent: I could show you on Wednesday at five fifteen, or Saturday morning.
-Woman: Wednesday, please.
-Agent: Fine. The address is forty-two Castle Street, flat five. Could I take your name?
-Woman: It's Rebecca Lyle. L, Y, L, E.
-Agent: Thank you. When you come, please bring a reference from your employer.
+Agent: Hillside Lettings, good morning, Marcus speaking.
+Woman: Oh, hi Marcus. I'm calling about the two-bedroom flat on Castle Street on your website — is it still free?
+Agent: Let me check... Ah, forty-two Castle Street actually went under offer an hour ago. Wait — hold on, a similar two-bed came back on our books ten minutes ago, two streets behind Castle Street, on Alderney Avenue.
+Woman: Alderney? Could you spell that?
+Agent: Sure, A, L, D, E, R, N, E, Y — Alderney Avenue, number eighteen. Would you like to hear about it?
+Woman: Yes, please! Which floor is it on, and is there a lift? Carrying a bike up stairs gets tiring.
+Agent: Wait — the draft listing says third floor, though that counts the ground-floor shops as floor one. In ordinary terms it's the second floor. There's a goods lift at the back, actually, though tenants aren't allowed to use it, so it's stairs only. There is a locked bike shed in the courtyard, though.
+Woman: A bike shed solves that! Is it furnished?
+Agent: Partly. There's a sofa, a dining table, wardrobes, and a new fridge-freezer. However, the washing machine belonged to the previous tenant and she took it, so you'd need your own.
+Woman: Okay. And the rent? Castle Street was listed at seven hundred and fifty a month.
+Agent: Let me check the landlord's sheet for Alderney Avenue... It's listed at eight hundred and twenty pounds a month — wait, do you have a car?
+Woman: No, I sold mine last spring. Why?
+Agent: Brilliant! Eight hundred and twenty includes a lock-up garage round the corner. Without the garage, the owner drops it by thirty-five pounds to seven hundred and eighty-five.
+Woman: Seven hundred and eighty-five suits my budget much better! Does that cover any bills?
+Agent: Gas and electricity are on smart meters in your name, and council tax is separate. Wait — the flyer mentioned fast broadband, didn't it? Hang on, that's only in our student blocks. Here, only water is included.
+Woman: Fair enough. How far is it from the railway station? The map makes it look like five minutes.
+Agent: Hmm, five minutes is optimistic unless you sprint! Allow twelve minutes on foot, though the number four bus stops outside.
+Woman: Twelve minutes is fine. Let's check my details if I book a viewing — what do you need?
+Agent: Could I take your full name first?
+Woman: Yes, Rebecca Connolly. C, O, N — sorry, double N! C, O, double N, O, double L, Y.
+Agent: C, O, double N, O, double L, Y — got it. Now, when could you view it?
+Woman: Could I pop over on Tuesday afternoon?
+Agent: Tuesday's no good, I'm out all day at an inspection across town. What about Thursday at five fifteen?
+Woman: Wait — Thursday at five fifteen... oh, I've got a dentist appointment at quarter to five. Could we do Friday?
+Agent: Friday afternoon the outgoing tenant's packing boxes, so it's chaotic. What about Saturday morning at ten forty-five?
+Woman: Saturday at ten forty-five is ideal. One crucial question before I come — I have an indoor cat called Milo. Is that allowed?
+Agent: Wait — let me check the head lease... Some flats used to ban all pets, and last year the freeholder banned dogs building-wide, plus rabbits weirdly enough because of chewed cables. Flat five still permits cats, with a check-out cleaning clause, though no extra monthly rent.
+Woman: What a relief! Should I bring anything on Saturday?
+Agent: Don't bring paper bank statements yet — we run online credit checks. What we must see before handing out an application form is a signed letter from your employer, since you've been sharing with your sister rather than renting from a landlord.
 @Q LGAP
-The flat is on the ____ floor | second/2nd
-The tenant must bring a ____ | fridge
-Monthly rent: £ ____ | 790/seven hundred and ninety
-The rent includes ____ | water
-The boiler was fitted last ____ | year
-A parking permit costs about £ ____ a year | 60/sixty
-Walking time to the station: ____ minutes | 10/ten
-Pets allowed: ____ only | cats/cat
-Viewing: Wednesday at ____ | 5.15/5:15/five fifteen
-The woman should bring a ____ from her employer | reference
+Street name of the available flat: ____ Avenue | Alderney
+Storey of the flat: ____ floor | second/2nd
+Kitchen appliance not supplied by the landlord: ____ | washing machine/a washing machine
+Monthly rent without the garage: £ ____ | 785/seven hundred and eighty-five
+Utility bill included in the rent: ____ | water
+Realistic walking time to the station: ____ minutes | 12/twelve
+Caller's surname: ____ | Connolly
+@Q LMCQ
+Why is Rebecca unable to view the flat on Thursday? | A The agent has a full-day property inspection. | B The outgoing tenant is busy packing boxes. | C She has a dental appointment late that afternoon. | C
+What does the lease state about keeping pets? | A Only cats are permitted in this flat. | B Tenants with pets pay higher monthly rent. | C Pets are banned throughout the whole block. | A
+Which document must Rebecca bring to secure an application form? | A paper bank statements from the last quarter | B a signed letter from her employer | C a reference from a previous landlord | B
 
 ## Booking a Table for a Party | Section 1
 @CTX You will hear a man phoning a restaurant to book a table for a birthday dinner.
 @VOICES Woman=f Man=m
 @S
-Woman: The Olive Tree restaurant. Can I help you?
-Man: Yes, I'd like to book a table for a birthday dinner, please. It's my mother's seventieth.
-Woman: How lovely. When would you like to come?
-Man: Saturday the ninth of May, if possible, at about seven.
-Woman: Let me check. I'm sorry, seven o'clock is fully booked, but I could give you a table at eight fifteen.
-Man: Hmm, that's a little late for my mother. What about the Friday?
-Woman: Friday the eighth is fine. I can do seven o'clock then.
-Man: Perfect. There will be fourteen of us.
-Woman: For a group that size I'd recommend our private room upstairs. It holds up to sixteen, and there's no extra charge.
-Man: Excellent. Are there stairs, though? My mother uses a walking stick.
-Woman: There is a lift, so that's no problem.
-Man: Good. Do you have a set menu for groups?
-Woman: We do. Three courses for thirty-two pounds a head, not including drinks. There's a choice of fish, chicken or a vegetarian dish for the main course.
-Man: Two of our guests are vegetarian, and one can't eat nuts.
-Woman: I'll make a note. We need your choices four days before, so the kitchen can prepare.
-Man: Fine. Could we bring our own birthday cake?
-Woman: Of course. We'll keep it in the fridge and bring it out with candles. Some customers also ask for flowers on the table. We can arrange those for fifteen pounds.
-Man: Yes, please. She loves roses.
-Woman: Roses it is. We do ask for a deposit of fifty pounds for large groups.
-Man: I can pay that by card now.
-Woman: Thank you. And the name?
-Man: Graham Whitlock. W, H, I, T, L, O, C, K.
-Woman: And a contact number?
-Man: Oh one six one, four nine six, oh seven two two.
+Woman: The Olive Tree restaurant, Claire speaking. How can I help?
+Man: Hello, Claire. I'd like to book a table for a birthday dinner — it's my mother's seventy-fifth. Wait — did I say seventy-fifth? Yes, not seventieth!
+Woman: Lovely! Which evening were you thinking of?
+Man: Saturday the ninth of May, around seven o'clock.
+Woman: Let me look... Saturday the ninth at seven is fully booked, I'm afraid. I have nine fifteen, or eight thirty in the bar, though that's noisy.
+Man: Nine fifteen is too late for Mum, and the bar sounds loud. What about Friday the eighth?
+Woman: Friday the eighth... hang on, there's a big wedding rehearsal in the private area that night. Could you push it to Saturday the sixteenth?
+Man: Wait — Sarah, are we free on the sixteenth? ... No, Sam's got a football tournament all Saturday. What about Friday the fifteenth? ... Yes, she's nodding! Would Friday the fifteenth of May at seven work?
+Woman: Friday the fifteenth of May at seven — yes, wide open! How many guests altogether?
+Man: Well, I wrote sixteen on my draft list — wait, my two nephews have university exams in London that weekend, so that brings us down to fourteen.
+Woman: Fine. Do you want a set menu for the fourteen of you?
+Man: Yes, please, if you have one for groups.
+Woman: We do. Two courses are thirty-two pounds a head, or three courses are thirty-eight pounds — forty-five with welcome prosecco.
+Man: Half of us are driving, so skip the prosecco. We'll take the three-course menu without drinks.
+Woman: Grand, thirty-eight pounds a head, plus a ten per cent service charge on tables over ten. Any dietary needs?
+Man: Two cousins are vegetarian, and... hang on, let me check my wife's message! Aunt Ruth watches her sugar, and Tom's fiancée has a serious allergy — wait, not dairy, she grew out of that — it's shellfish she can't touch at all, not even cross-contamination.
+Woman: I'll mark shellfish allergy in bold for the chef. Because it's a Friday for fourteen, we can't wait until two days before like small tables — we need menu choices at least five days ahead, by Sunday evening.
+Man: Five days ahead, noted. Could I put the booking under my mother's surname? It's Bannister — B, A, N, I — sorry, double N! B, A, double N, I, S, T, E, R.
+Woman: B, A, double N, I, S, T, E, R, got it. Now, is anyone in your party bringing mobility aids?
+Man: Actually, yes — Mum uses a walking stick. Are there many stairs to the private room?
+Woman: We usually put fourteen in the Redwood Suite upstairs, which has steep stairs and no lift. Actually, we converted our ground-floor Garden Conservatory into private dining last winter! It opens straight onto the car park with zero steps.
+Man: Brilliant, ground-floor access is ideal. Could we bring our own birthday cake?
+Woman: Of course! Normally we charge three pounds a head to serve an outside cake — wait, on the three-course set menu we waive that fee completely. If you'd like flowers, we arrange roses for fifteen pounds, though we avoid lilies because their scent overpowers the food.
+Man: Cream roses sound lovely, yes please. Do you need a deposit?
+Woman: Yes, fifty pounds for groups under fifteen — sixty for larger parties. If anyone cancels, we only refund their portion with at least forty-eight hours' notice, so by Wednesday evening.
+Man: Clear enough. And just to check, you're on Mercer Street, right?
+Woman: Oh, careful! We closed Mercer Street last autumn and moved across the river to Cromwell Quay, postcode N, G, two, five... wait, let me check the new stationery — N, G, two, seven, L, B!
 @Q LGAP
-Occasion: mother's ____ birthday | 70th/seventieth/70
-Day of the booking: ____ | Friday
-Time: ____ o'clock | 7/seven
-Number of guests: ____ | 14/fourteen
-The private room is ____ | upstairs
-Set menu price: £ ____ per person | 32/thirty-two
-One guest cannot eat ____ | nuts
-Menu choices are needed ____ days before | 4/four
-Flowers requested: ____ | roses
-Deposit: £ ____ | 50/fifty
+Confirmed date of the celebration: ____ May | 15/15th/fifteenth/the fifteenth
+Final number of guests attending: ____ | 14/fourteen
+Set menu price per person (excluding drinks): £ ____ | 38/thirty-eight
+Food strictly excluded due to one guest's allergy: ____ | shellfish
+Minimum advance notice required for menu choices: ____ days | 5/five
+Surname used for the reservation: ____ | Bannister
+@Q LMCQ
+Why is the private dining area suitable for Graham's mother? | A A passenger lift has recently been installed. | B It is situated on the ground floor with no stairs. | C Staff can reserve seats close to the bar entrance. | B
+What is the restaurant's policy on bringing a birthday cake? | A An extra fee is charged per guest for serving it. | B Only cakes with allergen labels can be stored. | C No extra charge applies when ordering the three-course menu. | C
+When can a partial deposit refund be granted if guest numbers fall? | A when notified at least 48 hours beforehand | B when the manager reschedules the booking | C when notice is given a full week in advance | A
+Where should the party go for the dinner? | A Mercer Street, NG2 5LB | B Cromwell Quay, NG2 5LB | C Cromwell Quay, NG2 7LB | C
 
 ## Hiring a Bicycle | Section 1
 @CTX You will hear a tourist asking about hiring bicycles at a hire shop.
 @VOICES Man=m Woman=f
 @S
-Man: Good morning. Welcome to Lakeside Cycle Hire.
-Woman: Morning. My husband and I would like to hire two bikes for the day. What do you have?
-Man: We have standard bikes, mountain bikes and electric bikes. Where are you planning to go?
-Woman: We thought we'd ride around the lake.
-Man: That's a lovely route, twenty-six kilometres in total, and mostly flat. A standard bike is all you need.
-Woman: Good. How much are they?
-Man: Eighteen pounds each for a full day, or twelve for half a day. Electric bikes are thirty-five.
-Woman: We'll take two standard bikes for the full day. Does that include helmets?
-Man: Helmets and locks are free. We also give you a repair kit, in case you get a flat tyre.
-Woman: I hope we won't need it. Do you have a map?
-Man: Yes, here you are. The route is marked in green. I'd recommend going anticlockwise, because then the wind is behind you on the way back.
-Woman: Good tip. Is there anywhere nice to stop for lunch?
-Man: About halfway round there's a village called Ashby, with a very good café next to the church. The only difficult part of the route is just after the village, where there's a steep hill for about a kilometre.
-Woman: We'll manage. What time do we need to be back?
-Man: We close at six, so please return the bikes by half past five.
-Woman: And what do you need from us?
-Man: Some identification, a driving licence for example, and a deposit of forty pounds per bike, which you get back when you return.
-Woman: Can I pay by card?
-Man: Card for the hire, yes, but the deposit has to be in cash, I'm afraid.
-Woman: No problem. Oh, one more question. What happens if it rains?
-Man: If you come back within the first hour, we give you a full refund.
+Man: Good morning, Lakeside Cycle Hire, Pete speaking. How can I help?
+Woman: Morning! My husband and I are staying near the marina and want to hire two bikes for the day. What do you suggest?
+Man: Are you riding round the village, or doing the full lake circuit?
+Woman: All the way round the lake, if it isn't too hilly!
+Man: Normally standard bikes are plenty, since it's flat tarmac. Wait — after last month's floods, the northern path past the bird reserve still has loose gravel. Narrow city tyres puncture there, and electric bikes aren't insured off tarmac, so I'd put you on hybrid bikes instead.
+Woman: Hybrids sound sensible. Which direction do you advise?
+Man: Usually I say anticlockwise so the afternoon breeze pushes you back. Actually, hang on — today's the county charity ride along the east bank until one o'clock, so you'd get stuck behind hundreds of riders! Go clockwise today; you'll face a slight headwind returning, but the lanes will be quiet.
+Woman: Clockwise it is! What happens if it pours down at midday? Is there a rain refund?
+Man: Our old leaflet promised cash back within an hour — wait, we changed that this spring. If you return within forty-five minutes due to rain, we give you a full credit voucher for another day rather than cash.
+Woman: Fair enough, let's hope it stays dry! How long is the lake route?
+Man: Usually twenty-six kilometres. Wait — bridge repairs near the weir add a three-kilometre signposted detour through the woods, making it twenty-nine kilometres today.
+Woman: Twenty-nine kilometres is fine for a whole day. How much are the hybrids?
+Man: Full-day hybrids are twenty-four pounds each, or fifteen for half a day. Standard ones are eighteen, electric thirty-five. Wait — it's Wednesday today! I nearly forgot our midweek couples' discount — every Wednesday full-day hybrids drop by three pounds each, so twenty-one pounds per bike.
+Woman: Lovely! Are helmets and locks included?
+Man: Locks and a repair kit come free. Helmets are four pounds extra on half-day hires, though for a full day they're free too.
+Woman: Even better. Any nice villages for lunch halfway round?
+Man: Skip Brampton — that's miles off the route. Middleton's closer, though Middleton's café shut in April! You want Bellingham — B, E, L... sorry, double L — B, E, double L, I, N, G, H, A, M.
+Woman: B, E, double L, I, N, G, H, A, M. Is the café easy to find?
+Man: Look past the stone bridge — wait, no, there are two bridges; the café sits right beside the old windmill, opposite the green.
+Woman: Sounds lovely. Anything tough after lunch?
+Man: Just past Bellingham, watch out for a steep gradient climbing out of the valley for nearly a kilometre. After the ridge, it's gentle downhill back to the marina.
+Woman: We'll take it steady up there. What time must we return the bikes?
+Man: Our workshop stays open until six thirty and the shop locks at six — wait, everyone must be back by five thirty, because after five forty-five the system adds an automatic late fee.
+Woman: Five thirty sharp, then. What do you need from us now?
+Man: A driving licence or passport for ID, plus a refundable deposit of fifty pounds per bike — it used to be forty, wait, fifty since we upgraded the hybrids. You can pay the hire by card, though our deposit terminal won't take debit cards on Wednesdays, so the deposit must be in cash, please.
+@Q LMCQ
+Why does Pete recommend hybrid bikes rather than electric bikes? | A Electric bikes are already booked out today. | B Electric bikes are not insured for the gravel section. | C Hybrid bikes are easier to lift over wooden gates. | B
+Why should the couple ride clockwise today? | A to avoid a large charity cycling group on the east bank | B to have the wind behind them on the return leg | C to reach the lakeside café before midday | A
+What is the shop's policy if riders return early due to rain? | A They receive a full cash refund within one hour. | B They can exchange to another bike free of charge. | C They get a voucher if back within forty-five minutes. | C
 @Q LGAP
-Length of the route around the lake: ____ kilometres | 26/twenty-six
-Cost of a standard bike for a full day: £ ____ | 18/eighteen
-Free items: helmets and ____ | locks
-The route is marked in ____ on the map | green
-Recommended direction: ____ | anticlockwise
-Village for lunch: ____ | Ashby
-The café is next to the ____ | church
-After the village there is a steep ____ | hill
-Bikes must be returned by ____ | 5.30/5:30/half past five
-The deposit must be paid in ____ | cash
+Total distance including the temporary detour: ____ kilometres | 29/twenty-nine
+Discounted full-day rate per hybrid bike today: £ ____ | 21/twenty-one
+Village recommended for a lunch stop: ____ | Bellingham
+Landmark right beside the café: the old ____ | windmill
+Difficult feature after the village: a steep ____ | gradient
+Latest return time without extra charge: ____ | 5.30/5:30/five thirty
+Refundable cash deposit required per bike: £ ____ | 50/fifty
 
 ## Registering at a Medical Centre | Section 1
 @CTX You will hear a new student registering with a doctor at a university medical centre.
 @VOICES Woman=f Man=m
 @S
-Woman: Hello, University Medical Centre.
-Man: Hi. I'm a new student and I'd like to register with a doctor.
-Woman: Of course. I'll fill in the form with you. What's your full name?
-Man: Kenji Mori. That's M, O, R, I.
-Woman: And your date of birth?
-Man: The third of August, two thousand and five.
-Woman: Thank you. Which course are you on?
-Man: Civil engineering. I'm in my first year.
-Woman: And where are you living?
-Man: In a hall of residence. Room twelve B, Darwin Hall.
-Woman: Do you have a mobile number?
+Woman: Good morning, University Medical Centre, Sandra speaking. How can I help?
+Man: Hello. I've just arrived for my master's degree and I need to register with a GP.
+Woman: Of course, let's get you on the system. Full name and date of birth?
+Man: Kenji Mori — M, O, R, I — born on the third of August, two thousand and five. Wait — I turned twenty this August, does that affect anything?
+Woman: Only prescription charges later on, I'll explain shortly. Which hall of residence are you in?
+Man: My welcome letter originally put me in Darwin Hall, room twelve B... hang on, they moved me yesterday because of a plumbing leak! I'm now in Ellerslie Hall — E, L... sorry, double L — E, double L, E, R, S, L, I, E. Room fourteen B.
+Woman: E, double L, E, R, S, L, I, E, got it. Which department are you in?
+Man: I applied for mechanical engineering originally, though I transferred last week to civil engineering — that's on my updated card.
+Woman: Civil engineering, fine. And a UK mobile number?
 Man: Yes, oh seven four, three one eight, double two, six five nine.
-Woman: Thanks. Now a few health questions. Are you taking any medicine regularly?
-Man: No, nothing.
-Woman: Any allergies?
-Man: Yes, I'm allergic to penicillin.
-Woman: That's important, I'll mark it clearly. Do you smoke?
-Man: No.
-Woman: Good. And how much exercise do you take?
-Man: I go swimming twice a week.
-Woman: Excellent. Now, you'll be registered with Doctor Patel. She's here on Mondays, Wednesdays and Fridays.
-Man: How do I make an appointment?
-Woman: You can call this number, or use our app, which is the quickest way. For anything urgent, there's a walk-in clinic every morning from eight to ten. You don't need an appointment for that.
-Man: What happens if I'm ill at night or at the weekend?
-Woman: Ring one one one. That's the national advice line.
-Man: OK. Do I need to pay for anything?
-Woman: Appointments are free. Prescriptions cost nine pounds ninety per item.
-Man: Fine. Is that everything?
-Woman: Almost. We'd like all new patients to have a short health check with the nurse. I could offer you Thursday at two forty.
-Man: Thursday's fine.
-Woman: Then please bring your passport and your student card.
+Woman: Thanks. Are you taking any regular daily medication?
+Man: Nothing daily — I only take antihistamines each April for hay fever.
+Woman: Any medicine allergies?
+Man: Yes! When I had an ear infection in Tokyo, a clinic gave me amoxicillin and I came out in a rash. My medical summary says it's a penicillin allergy — definitely not aspirin or anything like that.
+Woman: I'll flag penicillin allergy in red. Do you smoke, and how much exercise do you get?
+Man: Non-smoker. I used to run cross-country, though lately I've only been swimming twice a week.
+Woman: Good. Now, engineering students usually see Doctor Patel — wait, she's actually on maternity leave until late November, so she's not taking new patients. I'll register you with Doctor Hargreaves — H, A, R, G, R, E, A, V, E, S — who holds clinics on Mondays and Thursdays.
+Man: Doctor Hargreaves, thanks. Do students pay for appointments or prescriptions?
+Woman: Consultations are free. Since you're over nineteen, NHS prescriptions cost nine pounds ninety per item, unless you buy a prepayment card.
+Man: Clear enough. Is registration finished?
+Woman: Almost! New students have a quick welcome check with our nurse. Could you do Tuesday at ten fifteen?
+Man: Ah, I've got a hydraulics lab until twelve on Tuesdays. Thursday at two forty?
+Woman: Hang on, Nurse Kim finishes at two thirty on Thursdays, so that's out. How about Friday at eleven twenty?
+Man: Friday at eleven twenty works! Now, how do I book urgent appointments if I get ill?
+Woman: Use our app or ring this desk. Wait — if you heard about our walk-in clinic from eight to ten, that stopped in October! You can't turn up unannounced anymore; nurses triage urgent calls by phone from eight thirty and bring same-day emergencies in. Minor sore throats go to a local pharmacy instead.
+Man: Good thing I checked! What if I'm ill on a Saturday night?
+Woman: Don't ring nine nine nine unless it's an emergency, and our phone line just plays a recording after six. Call one one one — the national advice line — and they can book you into the weekend clinic if needed.
+Man: One one one, got it. What should I bring on Friday?
+Woman: We don't accept driving licences for international registration, so bring your passport. Since halls don't issue utility bills, bring your accommodation contract too — we checked your visa share code online already. Oh, and no blood tests unless you study medicine; the nurse just checks height, weight, and whether you need student vaccinations like meningitis.
 @Q LGAP
-Surname: ____ | Mori
-Month of birth: ____ | August
-Course: civil ____ | engineering
-Hall of residence: ____ Hall | Darwin
-Allergic to: ____ | penicillin
-Exercise: ____ twice a week | swimming
-Name of doctor: Doctor ____ | Patel
-Walk-in clinic: every morning from eight to ____ | 10/ten
-Cost of a prescription item: £ ____ | 9.90/nine pounds ninety/nine ninety
-Health check with the nurse: Thursday at ____ | 2.40/2:40/two forty
+Student's current hall of residence: ____ Hall | Ellerslie
+Degree subject on the student's updated record: ____ | civil engineering
+Confirmed medicine allergy: ____ | penicillin
+Assigned doctor: Doctor ____ | Hargreaves
+NHS charge per prescription item: £ ____ | 9.90/nine pounds ninety/nine ninety
+Confirmed time for Friday's health check: ____ | 11.20/11:20/eleven twenty
+@Q LMCQ
+What has recently changed regarding urgent morning appointments? | A The clinic now opens half an hour earlier. | B Patients must be assessed by phone before attending. | C Pharmacists work inside the medical centre daily. | B
+What should Kenji do for non-urgent medical advice at the weekend? | A Leave a message on the surgery's answerphone. | B Go straight to the hospital emergency entrance. | C Phone the national 111 health advice service. | C
+Which two documents must Kenji take to Friday's nurse appointment? | A his passport and his halls accommodation contract | B his passport and a UK driving licence | C his student card and a printed utility bill | A
+What additional check will the nurse focus on for Kenji? | A taking a blood sample for allergy testing | B reviewing his vaccination protection | C examining past running injuries | B
 
 ## Applying for a Part-time Job | Section 1
 @CTX You will hear a student phoning a café about a part-time job.
 @VOICES Man=m Woman=f
 @S
-Man: Hello, Corner House Café, Steve speaking.
-Woman: Hi. I saw your advert for part-time staff in the window. Is the job still open?
-Man: It is. We need someone to serve customers and help behind the counter. Have you worked in a café before?
-Woman: Not a café, but I worked in a hotel restaurant for two summers.
-Man: That's useful experience. What hours are you looking for?
-Woman: I'm a student, so I'm free at weekends and on Wednesday afternoons.
-Man: Weekends are exactly when we need help. The shifts are from eight to two, or from two to eight on Saturdays, and ten to four on Sundays.
-Woman: I'd prefer mornings on Saturday. What's the pay?
-Man: Eleven pounds fifty an hour to start with. After three months it goes up to twelve fifty, and of course you share the tips.
-Woman: That sounds fair. Is there a uniform?
-Man: We give you an apron with our logo. You just need to wear a plain white shirt and black trousers. And comfortable shoes, because you're on your feet all day.
-Woman: OK. Do staff get anything to eat?
-Man: You get a free lunch on every shift, and twenty per cent off anything you buy at other times.
-Woman: Great. Would I need any training?
-Man: The first shift is a training day with our manager, Dawn. She'll show you how to use the coffee machine and the till. The hardest thing for most new people is remembering the table numbers.
-Woman: I'm sure I'd learn. When could I come for an interview?
+Man: Hello, Corner House Café, Steve speaking. How can I help?
+Woman: Hi Steve. I saw the sign in your window for part-time counter staff — is the job still open?
+Man: It is, yes! We need someone reliable on the till, clearing tables, and making drinks. Any café experience?
+Woman: Not a high-street coffee shop, no. Wait — I volunteered in a hospital canteen briefly, and spent two summers at a hotel... actually, tell a lie, the second summer I worked hotel reception, so just one summer waiting tables in the hotel restaurant.
+Man: Solid hospitality background, great for busy breakfasts. What hours suit you?
+Woman: I'm a second-year student, so weekdays are tight. Last term I had Wednesday afternoons free, though my timetable moved this week, so mainly weekends. Saturdays... hang on, my hockey match runs till twelve thirty! So not eight to two, but I can do two to eight on Saturdays, plus Sundays ten to four.
+Man: Saturday two to eight is actually harder to fill than mornings, so that's ideal!
+Woman: Great! What's the hourly rate?
+Man: Twelve pounds fifty once you finish your three-month probation. Everyone starts on eleven pounds fifty... wait, sorry, I'm reading last spring's sheet! Since April's minimum wage rise, starting pay is eleven pounds eighty an hour.
+Woman: Eleven eighty to start, rising to twelve fifty — fair enough. Any uniform?
+Man: We supply a green canvas apron — we dropped the caps last summer because the kitchen got too warm. You'll wear plain black trousers, smart closed-toe shoes — no trainers out front — and a plain white shirt with no logos.
+Woman: White shirt and black trousers, got it. Do staff get meals or discounts?
+Man: You get a free hot lunch on shifts over five hours. Off duty, full-timers get thirty per cent off, and part-time staff get twenty per cent off food and drinks.
+Woman: Lovely. And what's the hardest thing to pick up on the job?
+Man: People think the espresso machine's hardest, when really it's semi-automatic — what catches newcomers out at lunchtime is remembering the table numbers out in the courtyard!
+Woman: I'll draw a little map! Let me double-check where you're located too — the poster said eight Bridge Street, didn't it?
+Man: Wait — eight Bridge Street was our old bakery! We moved in May to fourteen Millgate Street — M, I, double L, G, A, T, E — postcode P, O, two, four, R, B, opposite the post office, not the library which closed.
+Woman: Fourteen Millgate Street, noted. What happens on my first shift if I'm offered the job?
+Man: Your very first Saturday is a paid training shift with Dawn, our supervisor. New starters get the full hourly rate and lunch on day one, though trainees don't join the shared tips jar until week two.
+Woman: Fair enough. Could I come for an interview this week?
 Man: How about Friday at four thirty?
-Woman: Friday is fine. Should I bring anything?
-Man: A copy of your C V and the names of two referees. Sorry, I didn't ask your name.
-Woman: It's Priya Nair. N, A, I, R.
-Man: Thanks, Priya. We're at number eight, Bridge Street, opposite the post office.
+Woman: Wait — four thirty might be tight, my lecture on north campus finishes at four fifteen. Could we make it five fifteen on Friday?
+Man: Let me check... Friday at five fifteen works, it's quieter then anyway. Don't email your CV — our inbox is swamped — bring a printed copy plus the names and phone numbers of two referees, though no written reference letters needed yet.
+Woman: Printed CV and referee contact details, got it. Also, I hold a student visa — is that an issue?
+Man: Totally fine, provided you stay strictly within your twenty-hour weekly limit, and we'll check your digital right-to-work code before you start. What's your name?
+Woman: Priya Nair — N, A, I, R. See you Friday at five fifteen!
 @Q LGAP
-Previous experience: worked in a ____ restaurant | hotel
-Saturday morning shift: eight to ____ | 2/two
-Starting pay: £ ____ an hour | 11.50/eleven fifty/eleven pounds fifty
-Pay rises after ____ months | 3/three
-Staff must wear a plain ____ shirt | white
-Free on every shift: ____ | lunch/a lunch/free lunch
-Staff discount: ____ per cent | 20/twenty
-The hardest thing to remember: the ____ numbers | table
-Interview: Friday at ____ | 4.30/4:30/four thirty
-The café is opposite the ____ | post office
+Venue of Priya's previous waiting work: a ____ restaurant | hotel
+Finishing time of Priya's available Saturday shift: ____ pm | 8/eight
+Current starting hourly rate: £ ____ | 11.80/eleven eighty/eleven pounds eighty
+Colour of shirt required by the dress code: ____ | white
+Off-duty discount for part-time employees: ____ per cent | 20/twenty
+Hardest task for trainees during busy hours: recalling the ____ numbers | table
+New street location of the café: 14 ____ Street | Millgate
+@Q LMCQ
+What is different about a new starter's very first shift? | A New staff are paid a lower training wage. | B Trainees do not share in the customer tips yet. | C Training happens after the café closes to customers. | B
+What must Priya bring to her interview at 5.15 on Friday? | A two signed written reference letters | B her visa documents and student timetable | C a paper CV and referee contact details | C
+What condition applies because Priya holds a student visa? | A She must not exceed 20 hours of work per week. | B She can only be rostered on Sundays. | C She needs written permission from her university tutor. | A
 
 ## Reporting a Broken Washing Machine | Section 1
 @CTX You will hear a woman phoning a repair company about a problem with her washing machine.
 @VOICES Man=m Woman=f
 @S
-Man: Quickfix Home Repairs. How can I help?
-Woman: Hello. My washing machine has stopped working and I'd like someone to look at it.
-Man: I'm sorry to hear that. What make is it?
-Woman: It's a Bosch. I bought it about four years ago.
-Man: So it's out of guarantee. What exactly is the problem?
-Woman: It fills with water and washes normally, but then the water doesn't drain away. And there's a strange smell, like burning.
-Man: Is there an error message on the display?
-Woman: Yes, it says E, eighteen.
-Man: That usually means the pump is blocked or broken. It's quite a common fault.
-Woman: Is that expensive to repair?
-Man: There's a call-out charge of forty-five pounds, which covers the first half hour. If you need a new pump, that's about eighty pounds extra.
-Woman: I see. That's still cheaper than a new machine. When could someone come?
-Man: The earliest I have is Thursday, between twelve and three.
-Woman: I'm at work then. Is there anything on Saturday?
-Man: Saturday morning, between nine and eleven. There's a weekend charge of ten pounds on top.
-Woman: That's all right. I'll take Saturday.
-Man: Can I have your name and address?
-Woman: Mrs Fenton. F, E, N, T, O, N. Seventeen Orchard Close.
-Man: Is that a house or a flat?
-Woman: It's a ground-floor flat. The bell doesn't work, so the engineer should knock on the window.
-Man: I'll tell him. And a phone number?
-Woman: Oh seven nine, double four, eight one, three seven six.
-Man: Thank you. Before he arrives, could you empty the machine and turn off the water at the tap? And please don't try to run it again.
-Woman: I'll do that. How can I pay?
-Man: By card or cash on the day. All our repairs are guaranteed for six months.
+Man: Quickfix Home Repairs, Darren speaking. How can I help?
+Woman: Hello, Darren. My washing machine broke down mid-wash this morning and I need an engineer.
+Man: Sorry to hear that. What make is it, and how old?
+Woman: It's a Bosch. I thought I bought it five years ago, hang on — let me check the receipt on the fridge... No, July four years ago! Wait, doesn't Bosch have a five-year guarantee?
+Man: Only if you registered online within thirty days; standard warranty is two years, so at four years old it's out of cover. What's it doing?
+Woman: It fills up and heats normally, then stops dead before spinning, so the water won't drain away. Plus there's a faint smell of burning rubber.
+Man: Is there an error code flashing on the screen?
+Woman: Yes, E, sixteen... wait, let me put my reading glasses on! Sorry, that's an eight, not a six — E, eighteen.
+Man: Right, let's get you booked in before looking at the bill. Standard call-out is forty-five pounds, covering thirty minutes of diagnosis. Integrated machines take longer to pull out — wait, yours is freestanding, isn't it?
+Woman: Yes, freestanding under the worktop.
+Man: Good, so it stays forty-five pounds. If it's just a coin stuck in the filter, there's no parts fee; a new pump is roughly eighty pounds extra.
+Woman: Still cheaper than a new Bosch. When could someone come?
+Man: I've got Thursday afternoon between twelve and three.
+Woman: I teach until four on Thursdays. Anything Friday?
+Man: Friday's full eight till six. Saturday morning, nine to eleven, is free, though Saturdays carry a ten-pound weekend surcharge.
+Woman: Wait — anything Monday morning to avoid the extra fee?
+Man: Let me check... Monday eight thirty to ten thirty is open, yes.
+Woman: Oh, I've got three kids' school uniforms soaking — I can't wait till Monday! Book Saturday nine to eleven; ten pounds extra is fine.
+Man: Saturday morning it is. Your surname and address?
+Woman: Mrs Fenton — F, E, N, T, O, N. Seventeen Holloway Crescent.
+Man: Is that H, O, L, O, W, A, Y?
+Woman: No, double L — H, O, double L, O, W, A, Y. Don't confuse it with Orchard Close behind us; we're the ground-floor flat off Holloway Crescent, postcode G, L, five, two, H, N — yes, five, two, not five, three.
+Man: Got it, seventeen Holloway Crescent. Now, don't worry too much about that burning smell — people assume the heating element's gone, wait, a faulty heater usually trips your fuse box or shows E, twenty-one, whereas yours still heats fine. With E, eighteen and standing water, it's nearly always the pump. Any access notes?
+Woman: Yes! Our gate buzzer's dead, and my mobile signal disappears inside. Tell him not to knock on the front door — you can't hear it from the kitchen — just tap on the kitchen window along the side path.
+Man: Tap on the kitchen window, noted. Before Saturday, bail the standing water into buckets and turn off the cold tap underneath — engineers aren't insured to empty flooded drums. And never run another spin cycle to clear it, or you risk burning out the motor.
+Woman: I won't touch it. Should I leave cash? I might pop out at ten thirty.
+Man: Someone over eighteen must stay in throughout the visit, and our vans don't carry cash anymore — engineers use contactless card readers. Fitted parts have a six-month guarantee, though that excludes repeat blockages from coins or hairpins!
 @Q LGAP
-Age of the machine: about ____ years | 4/four
-The water does not ____ away | drain
-The smell is like ____ | burning
-Error message: E ____ | 18/eighteen
-Probable fault: the ____ | pump
-Call-out charge: £ ____ | 45/forty-five
-Visit: Saturday between nine and ____ | 11/eleven
-Surname: Mrs ____ | Fenton
-The engineer should knock on the ____ | window
-Repairs are guaranteed for ____ months | 6/six
+Age of the washing machine: ____ years | 4/four
+Problem observed: water fails to ____ away | drain
+Error code shown on the display: E ____ | 18/eighteen
+Call-out fee for freestanding machines: £ ____ | 45/forty-five
+Weekend surcharge for a Saturday visit: £ ____ | 10/ten
+Customer's street address: 17 ____ Crescent | Holloway
+@Q LMCQ
+Why does Darren think the heating element is probably NOT broken? | A The machine continues to heat water normally. | B Heater faults usually prevent water entering the drum. | C A broken heater never produces a burning smell. | A
+How should the engineer contact Mrs Fenton on arrival? | A call her mobile phone from the front gate | B knock firmly on the main front door | C tap on the kitchen window at the side | C
+What does Darren warn Mrs Fenton NOT to do before Saturday? | A switch off the cold supply tap under the sink | B bail standing water out into buckets | C run an extra spin cycle to empty the drum | C
+Which statement about payment and guarantee is accurate? | A Payment must be made by card during the visit. | B Cash is accepted if someone over 18 stays in. | C The six-month guarantee covers repeat coin blockages. | A
 
 ## Booking a Whale-watching Trip | Section 1
 @CTX You will hear a man phoning a tour company to book a boat trip.
 @VOICES Woman=f Man=m
 @S
-Woman: Ocean Adventures, good morning.
-Man: Good morning. I'm on holiday here with my family and we'd like to go on one of your whale-watching trips.
-Woman: Wonderful. We have two trips a day, one at nine in the morning and one at half past one.
-Man: Which would you recommend?
-Woman: The morning. The sea is usually calmer then, and you have a better chance of seeing whales.
-Man: Morning it is. How long does the trip last?
-Woman: About three and a half hours.
-Man: And what are we likely to see?
-Woman: At this time of year, mainly humpback whales. We often see dolphins as well, and sometimes seals on the rocks.
-Man: The children will love that. How much are the tickets?
-Woman: Adults are fifty-eight dollars, children under twelve are thirty, and under-fours go free.
-Man: There are two adults and two children, aged nine and thirteen.
-Woman: So that's three adult tickets and one child, I'm afraid. One hundred and seventy-four plus thirty. Two hundred and four dollars altogether.
-Man: Fine. What happens if we don't see any whales?
-Woman: Then you can come again free of charge on another day.
-Man: That's fair. Is tomorrow possible?
-Woman: Tomorrow is full, but there's space on Wednesday.
-Man: Wednesday is good. Where do we meet?
-Woman: At pier number six in the old harbour, next to the fish market. Please be there twenty minutes before we leave.
-Man: What should we bring?
-Woman: A warm jacket, even if it's sunny, because it's windy at sea. Sunglasses are a good idea too. We provide binoculars and hot drinks on board.
-Man: My wife sometimes gets seasick.
-Woman: She should take a tablet an hour before, and sit at the back of the boat, where there's less movement.
-Man: Thanks. The name is Brennan. B, R, E, double N, A, N.
+Woman: Ocean Adventures, good morning, Tamsin speaking. How can I help?
+Man: Morning, Tamsin. My family and I are holidaying along the coast this week and we'd love to book one of your whale-watching trips.
+Woman: Lovely! We sail twice daily — nine in the morning and half past one in the afternoon.
+Man: Hmm, one thirty sounds a bit warmer for the children, doesn't it?
+Woman: You'd think so, though the afternoon southerly breeze whips up a choppy swell after lunch. Morning water's much flatter, and whales feed near the surface then, so sightings are noticeably better at nine.
+Man: Morning it is, thanks for the honest tip! What species are we likely to spot this week? Blue whales or orcas?
+Woman: Blue whales pass offshore in May, and orcas are rare round here. Right now it's mainly humpback whales, plus pods of common dolphins and grey seals lounging on the rocks.
+Man: The kids will love that. What happens if we're unlucky and don't spot any whales at all?
+Woman: We don't give cash refunds for wildlife — they're wild animals, of course — instead we issue a free return voucher valid for twelve months, provided you rebook for a weekday trip rather than a weekend.
+Man: A weekday voucher's very fair. One small worry — my wife gets quite seasick on ferries. Any advice?
+Woman: Tell her not to stay inside the enclosed cabin — fresh air and keeping an eye on the horizon help — and avoid the bow, where pitching is worst. The stern, right at the back, moves least. Taking a tablet an hour before boarding beats taking one out at sea, too.
+Man: Sit at the back and tablet an hour ahead, got it. How long does the boat stay out?
+Woman: Normally three hours... hang on, this week's pod is feeding two miles further south than usual, so boats take three and a half hours — allow four including boarding, though actual sailing time is three and a half hours.
+Man: Fine. What's the ticket total for the four of us?
+Woman: Adults are fifty-eight dollars, ages four to twelve are thirty, and under-fours travel free. How old are your children?
+Man: Sam's nine, and Maya just turned thirteen last Tuesday.
+Woman: Happy birthday to her — though thirteen counts as an adult fare, I'm afraid. So three adult tickets at fifty-eight, one hundred and seventy-four, plus one child at thirty... two hundred and four dollars altogether.
+Man: Ouch, birthday timing! Still worth it. Could we sail tomorrow, Tuesday?
+Woman: Tomorrow morning's full. Wednesday has seats, though wait — the marine forecast shows stiff gusts Wednesday morning, so Wednesday's held pending a six a.m. safety check. Thursday and Friday are wide open.
+Man: Wait — didn't we book our flight home for Thursday afternoon? No, hang on, the airline shifted us to Friday morning yesterday! Let's skip Wednesday's weather gamble and take Thursday.
+Woman: Smart move — Thursday at nine! Don't head to Pier Four by mistake; that's the ferry for the islands. Our catamaran leaves from pier number six in the old harbour, beside the fish market — not the fruit market by the bridge! Please arrive twenty minutes early.
+Man: Pier six by the fish market, twenty minutes early. What should we bring besides coats?
+Woman: Warm windproof jackets and sunglasses, even if town feels sunny — it's chilly offshore — plus rubber-soled shoes. Leave heavy gear behind: we hand out binoculars and hot drinks free on board.
+Man: Brilliant. Put the booking under Brennan — B, R, E, N... sorry, double N! B, R, E, double N, A, N. People always drop the second N.
+@Q LMCQ
+Why does the caller pick the morning boat trip? | A Afternoon departures are nearly sold out. | B Flatter water improves the chance of sightings. | C Morning tickets are cheaper for families. | B
+Which marine mammal is mostly seen during this season? | A blue whales | B orcas | C humpback whales | C
+What does the company offer if no whales are spotted? | A a voucher for a future weekday cruise | B a partial refund of the ticket price | C a complimentary transfer to the afternoon boat | A
+What is advised to prevent the caller's wife from feeling seasick? | A staying inside the sheltered main cabin | B choosing seats at the rear of the boat | C waiting until departure to take medication | B
 @Q LGAP
-Chosen departure time: ____ in the morning | 9/nine
-Length of trip: about three and a half ____ | hours
-Type of whale usually seen: ____ | humpback/humpbacks/humpback whales
-Adult ticket: $ ____ | 58/fifty-eight
-Total cost: $ ____ | 204/two hundred and four
-Day of the trip: ____ | Wednesday
-Meeting point: pier number ____ | 6/six
-The pier is next to the ____ market | fish
-Provided on board: ____ and hot drinks | binoculars
-Surname: ____ | Brennan
+Expected sailing duration: ____ hours | 3.5/three and a half
+Total ticket cost for the family: $ ____ | 204/two hundred and four
+Confirmed day for the excursion: ____ | Thursday
+Landmark beside Pier 6: the ____ market | fish
+Free item provided on board besides hot drinks: ____ | binoculars
+Family surname for the booking: ____ | Brennan
 
 ## Opening a Student Bank Account | Section 1
 @CTX You will hear a student asking about opening a bank account.
 @VOICES Man=m Woman=f
 @S
-Man: Good morning. How can I help you today?
-Woman: Hello. I've just arrived from Brazil to study here and I need to open a bank account.
-Man: Welcome. We have an account specially for international students. Let me explain how it works.
-Woman: Thank you.
-Man: There's no monthly fee for the first three years. You get a debit card, which arrives by post in about five working days, and you can use our mobile app from the first day.
-Woman: Can I receive money from my parents in Brazil?
-Man: Yes. Receiving international payments is free. Sending money abroad costs four pounds each time.
-Woman: Is there an overdraft?
-Man: Not with this account, I'm afraid. You can only spend what you have.
-Woman: That's probably safer. What documents do I need?
-Man: Your passport, and a letter from your university confirming your address here. You can ask the student office for one. They usually prepare it in two days.
-Woman: I have my passport with me, but not the letter.
-Man: Then we can start the application now and finish it when you bring the letter. May I take your name?
-Woman: Camila Duarte. D, U, A, R, T, E.
-Man: And which university?
-Woman: Northfield University. I'm doing a master's degree in architecture.
-Man: How long is the course?
-Woman: Eighteen months.
-Man: Fine. Do you have a phone number here yet?
-Woman: Yes, oh seven five, eight three, double one, nine four two.
-Man: Thanks. One thing I should mention. If you pay in at least five hundred pounds a month, you earn two per cent interest on your savings.
-Woman: Good to know. Is the branch open on Saturdays?
-Man: Yes, from nine thirty until one. Otherwise our helpline is open twenty-four hours.
-Woman: Perfect. I'll come back on Friday with the letter.
-Man: I'll make an appointment for you. Is eleven o'clock all right?
+Man: Good morning, welcome to Northern Bank. I'm Liam — how can I help today?
+Woman: Hello, Liam. I've just arrived from Brazil to begin a master's degree and I'd like to open a student bank account.
+Man: Welcome to the UK! Let me run through our international student account, because a few rules differ from our domestic one.
+Woman: Please do, thank you.
+Man: First off, our standard graduate account only waives the monthly fee for two years, whereas this international student account charges no monthly fee for the first three years, as long as your university status remains active.
+Woman: Three years free is great. Will my parents in Brazil be able to transfer money into it?
+Man: Yes, receiving international payments carries zero charge from our side, though your Brazilian bank may take a conversion fee. Sending money abroad yourself costs four pounds per transfer in the app — wait, don't do it over the branch counter, because counter transfers cost twelve pounds!
+Woman: Definitely use the app, then! Can we start setting up my profile now?
+Man: Let's save your basic details first. Can I take your surname?
+Woman: Yes, Camila Ferreira — wait, my passport still has my full family name, so better use Ferreira: F, E, R... sorry, double R! F, E, double R, E, I, R, A.
+Man: F, E, double R, E, I, R, A — got it, Camila. And which university and course?
+Woman: Northfield University, master's in architecture — well, urban architecture and planning, though on my offer letter it's just listed as architecture.
+Man: Twelve-month course?
+Woman: Normally yes, twelve months full-time, except I've got a paid studio placement built in, which stretches it to eighteen months altogether.
+Man: Right, eighteen months. Any UK mobile number yet?
+Woman: Yes — oh seven five, eight three, double one, nine four two.
+Man: Thanks. One nice extra: the main current balance doesn't earn interest — wait, if you open the linked savings pocket and deposit at least five hundred pounds a month, we pay two per cent interest. It actually dropped from two point five last Monday, so it's two per cent now.
+Woman: Good to know. Now, when would I actually get a bank card?
+Man: The physical debit card takes about five working days in the post — not counting weekends. Wait — you don't have to wait five days to spend anything! As soon as we verify your ID, you can activate a digital card inside our mobile app and start tapping with your phone the same day.
+Woman: Oh, handy! Does the account come with an overdraft?
+Man: Home UK students can apply for an interest-free five-hundred-pound overdraft after one term — wait, unfortunately international student accounts have no overdraft facility at all. Any payment above your actual balance simply gets declined.
+Woman: Honestly, that's probably safer while I'm getting used to pounds! Could I finish the application right now? I brought my passport and the printed rental agreement from my private landlord.
+Man: Ah, hang on — for student accounts, finance doesn't accept private rental contracts anymore because there were too many unverified PDFs. We must see an official stamped letter from your university confirming your local term address. Your student office usually prints one in two working days.
+Woman: Oh, what a shame! Because of lectures, could I come back with that letter on Saturday instead of Friday?
+Man: Wait — let me check Saturday hours! Our campus desk shuts all weekend, and our city-centre High Street branch closes at one on Saturdays, between nine thirty and one — no booking needed on Saturdays, though queues get long. Or if Friday works, I'm free at eleven thirty?
+Woman: Let's check my Friday morning... I finish a workshop at eleven, so Friday at eleven thirty is actually ideal!
 @Q LGAP
-No monthly fee for the first ____ years | 3/three
-The debit card arrives in about ____ working days | 5/five
-Cost of sending money abroad: £ ____ | 4/four
-The account has no ____ | overdraft
-Document needed: a ____ from the university | letter
-Surname: ____ | Duarte
-Subject: ____ | architecture
-Length of course: ____ months | 18/eighteen
-Interest on savings: ____ per cent | 2/two
-Saturday closing time: ____ | 1/one/1 pm/one o'clock
+Number of years with no monthly fee: ____ | 3/three
+Cost of sending money abroad via the mobile app: £ ____ | 4/four
+Applicant's surname: ____ | Ferreira
+Degree subject listed on Camila's offer: ____ | architecture
+Total length of the course: ____ months | 18/eighteen
+Interest earned on the linked savings pocket: ____ per cent | 2/two
+@Q LMCQ
+When can Camila begin making purchases with the new account? | A straight away using the mobile app | B five working days after her ID check | C once her physical card arrives by post | A
+What does Liam explain about overdrafts? | A International students may request £500 after one term. | B Overdrafts are unavailable on international student accounts. | C A small overdraft is included to cover delayed transfers. | B
+Why can Camila not finish the application today? | A Her university offer letter is missing. | B Her passport has not been scanned yet. | C A private tenancy contract is not accepted. | C
+What must Camila remember about weekend banking? | A Only the city-centre branch opens on Saturday mornings. | B Both branches stay open until midday on Saturdays. | C Saturday visits require booking through the helpline. | A
 
 ## Arranging a House Move | Section 1
 @CTX You will hear a woman phoning a removal company to arrange a house move.
 @VOICES Man=m Woman=f
 @S
-Man: Swift Removals, Alan speaking.
-Woman: Hello. I'm moving house next month and I'd like a price, please.
-Man: Certainly. Where are you moving from?
-Woman: From Reading to Bristol.
-Man: That's about a hundred and twenty kilometres. And what size is your current home?
-Woman: It's a three-bedroom house, with a garage full of boxes, I'm sorry to say.
-Man: Don't worry, we're used to that. Is there anything very large or difficult? A piano, for example?
-Woman: There is a piano, actually. And a big glass table.
-Man: We'll need to send a special team for the piano. That adds seventy-five pounds. What date are you thinking of?
+Man: Swift Removals, Alan speaking. How can I help today?
+Woman: Hello, Alan. I'm moving house next month and was hoping to get a price estimate, please.
+Man: Certainly! Where are you moving from and to?
+Woman: From Reading across to Bristol — well, strictly speaking a village south-east of Bristol called Keynsham, though your online form seemed to group it under Bristol.
+Man: Yes, Keynsham falls in our Bristol zone. Our old sheet quoted a hundred and ten kilometres — wait, lorries aren't allowed over the Clifton bridge weight limit anymore, so via the ring road it's one hundred and twenty kilometres. How big is your current home in Reading?
+Woman: The estate agent advertised it as four bedrooms, though the fourth room is literally a tiny box study, so for moving purposes it's a three-bedroom house — plus a double garage crammed with book boxes, I'm sorry to say!
+Man: Don't worry, we're used to crammed garages! Anything unusually heavy or awkward — a slate snooker table or a piano, maybe?
+Woman: Well, there's a big glass dining table — does that cost extra? Actually, hang on, I nearly forgot my daughter's upright piano in the front parlour!
+Man: Standard blanket padding covers glass tables free of charge. For the upright piano, though, we send a three-person tail-lift crew, which adds seventy-five pounds. Which date are you thinking of?
 Woman: Friday the twenty-first of June.
-Man: Fridays are our busiest days, and the most expensive. If you could move on a Tuesday, you'd save about fifteen per cent.
-Woman: Really? Then Tuesday the eighteenth would be fine.
-Man: Good. Would you like us to do the packing too?
-Woman: How much is that?
-Man: For a house your size, around two hundred pounds, and it includes all the boxes and materials.
-Woman: I'll pack the clothes and books myself, but I'd like you to pack the kitchen. All those plates and glasses.
-Man: A wise choice. We can do the kitchen alone for sixty pounds.
-Woman: Lovely. So what's the total?
-Man: The basic move is six hundred and forty pounds. With the piano and the kitchen, that comes to seven hundred and seventy-five.
-Woman: That's reasonable. Are my things insured?
-Man: Yes, up to twenty thousand pounds, as long as our team does the loading.
-Woman: What time would you arrive?
-Man: At half past seven in the morning. You should be in Bristol by early afternoon.
-Woman: Great. My name is Helen Ashworth. A, S, H, W, O, R, T, H.
-Man: Thank you, Mrs Ashworth. I'll email the details today.
+Man: Ah... Fridays are our peak moving day and carry full weekend-rush rates. If you switch to a Tuesday, we take fifteen per cent off the basic transport charge.
+Woman: Really? Fifteen per cent! Wait — Tuesday the eleventh won't work because our solicitor hasn't completed the keys handover yet. Let me check the calendar... Tuesday the eighteenth of June? Yes, let's lock in Tuesday the eighteenth!
+Man: Eighteenth of June, lovely. Now, would you like our packing service as well? Full packing for a three-bedroom property is around two hundred pounds including all cartons and tape.
+Woman: Hmm, I've already boxed my books and clothes myself. Could you pack just the kitchen — all the plates, mugs, and fragile glassware?
+Man: Very smart choice, let us handle the breakables. We charge sixty pounds for the kitchen on its own.
+Woman: That sounds much better! So what's the total?
+Man: Let me add it up carefully... With the Tuesday discount, basic transport is six hundred and forty pounds. Plus seventy-five for the piano makes seven fifteen... plus sixty for the kitchen comes to seven hundred and seventy-five pounds altogether.
+Woman: Seven hundred and seventy-five is very reasonable! Are my belongings insured during the move?
+Man: Up to twenty thousand pounds. Mind the distinction, though: boxes you packed yourself are covered in a van crash — wait, individual broken items inside self-packed cartons aren't insured, since our policy only covers breakage when our own crew wraps them.
+Woman: Good job you're doing the kitchen, then! What time would your team arrive, and what do I pay today?
+Man: Not nine o'clock — we arrive at seven thirty sharp to beat M4 traffic, reaching Bristol by early afternoon. Make sure there's space outside for an eighteen-tonne lorry, though; if Reading has resident permit bays on your street, you'll need to arrange a council bay suspension yourself. You don't pay seven seventy-five today — just a ten per cent deposit when signing the emailed quote, and the balance forty-eight hours before moving day.
+Woman: Understood! Can I give you my name and the new postcode?
+Man: Please!
+Woman: Helen Whittaker — wait, I nearly gave my husband's name, Ashworth, but the deeds say Whittaker: W, H, I, T — sorry, double T! W, H, I, double T, A, K, E, R. And the new house is twelve Meadowbank Way, B, S, three, zero... hang on, Keynsham's B, S, three, one, G, P!
 @Q LGAP
-Moving from Reading to ____ | Bristol
-Distance: about ____ kilometres | 120/a hundred and twenty/one hundred and twenty
-Number of bedrooms: ____ | 3/three
-Extra charge for the piano: £ ____ | 75/seventy-five
-Moving on a Tuesday saves about ____ per cent | 15/fifteen
-Date of the move: Tuesday ____ June | 18/18th/eighteenth/the eighteenth
-The company will pack the ____ | kitchen
-Total price: £ ____ | 775/seven hundred and seventy-five
-Goods are insured up to £ ____ | 20000/20,000/twenty thousand
-Surname: ____ | Ashworth
+Estimated lorry distance for the move: ____ kilometres | 120/one hundred and twenty/a hundred and twenty
+Assessed house size: ____ bedrooms | 3/three
+Extra fee for moving the piano: £ ____ | 75/seventy-five
+Tuesday booking discount on basic transport: ____ per cent | 15/fifteen
+Confirmed moving date: Tuesday ____ June | 18/18th/eighteenth/the eighteenth
+Only room the company will pack: the ____ | kitchen
+Total quoted price: £ ____ | 775/seven hundred and seventy-five
+@Q LMCQ
+What limitation applies to the company's £20,000 insurance policy? | A Damage inside boxes packed by the customer is excluded. | B Garage items are only insured up to half the total value. | C Glass furniture requires an additional specialist policy. | A
+What must Helen arrange before the lorry arrives at 7.30 am? | A clearance from the local council in Bristol | B extra helpers to carry cartons from the garage | C a parking suspension if spaces outside are restricted | C
+When is the main balance due for the removal? | A at the moment she signs the emailed quote | B two days prior to the scheduled moving date | C once unloading finishes at the new house | B
