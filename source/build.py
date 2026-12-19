@@ -695,6 +695,41 @@ def dump_js(obj):
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
 
 
+def build_idioms(errors):
+    topics, items, seen = [], [], set()
+    tidx = {}
+    for fname in ("idioms_p1.txt", "idioms_p2.txt"):
+        fpath = os.path.join(SRC, fname)
+        if not os.path.exists(fpath):
+            errors.append(f"Missing idioms file: {fname}")
+            continue
+        cur_t = None
+        for ln in open(fpath, encoding="utf-8"):
+            s = ln.strip()
+            if not s:
+                continue
+            if s.startswith("## "):
+                cur_t = s[3:].strip()
+                if cur_t not in tidx:
+                    tidx[cur_t] = len(topics)
+                    topics.append(cur_t)
+                continue
+            if cur_t is None:
+                continue
+            parts = [p.strip() for p in s.split("|")]
+            if len(parts) != 4 or not all(parts):
+                errors.append(f"{fname}: malformed idiom line: {s[:60]}")
+                continue
+            key = parts[0].lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            items.append([parts[0], parts[1], parts[2], parts[3], tidx[cur_t]])
+    if len(items) < 500:
+        errors.append(f"Idioms: expected >= 500 unique items, got {len(items)}")
+    return {"topics": topics, "items": items}
+
+
 def main():
     errors = []
     os.makedirs(os.path.join(ROOT, "web"), exist_ok=True)
@@ -715,9 +750,16 @@ def main():
     writing_html = build_writing(errors)
     speaking_html = rd("speaking.html").replace("{{CARDS}}", build_cards(errors)[0]).replace("{{PART1}}", build_part1(errors))
     w_keys, w_search, sp_keys, sp_search = extract_doc_meta(writing_html, speaking_html)
+    idioms_data = build_idioms(errors)
+    i_search = [
+        {"g": "Idioms", "t": f"{x[0]} — {x[1]}", "s": idioms_data["topics"][x[4]],
+         "h": fold(f"{x[0]} {x[1]} {x[2]} {x[3]} {idioms_data['topics'][x[4]]}"),
+         "go": f"#video={x[0]}", "w": fold(x[0])}
+        for x in idioms_data["items"]
+    ]
     ldata = live_script()
-    search_index = r_search + l_search + w_search + g_search + sp_search
-    mdata = {"r": r_meta, "l": l_meta, "w": w_keys, "sp": sp_keys, "g": gdata}
+    search_index = r_search + l_search + w_search + g_search + sp_search + i_search
+    mdata = {"r": r_meta, "l": l_meta, "w": w_keys, "sp": sp_keys, "g": gdata, "ni": len(idioms_data["items"])}
 
     page = page.replace("{{NG}}", str(len(gt))).replace("{{NR}}", str(nr)).replace("{{NQ}}", str(nq)).replace("{{NL}}", str(nl))
     page = page.replace("{{MDATA}}", dump_js(mdata))
@@ -735,6 +777,7 @@ def main():
         "grammar": g_units,
         "writing": writing_html,
         "speaking": speaking_html,
+        "idioms": idioms_data,
         "live": ldata,
         "words": VOCAB,
         "search": search_index,
@@ -812,7 +855,7 @@ self.addEventListener('fetch', e => {{
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(f):
                 shutil.copyfile(f, dst)
-    print(f"reading passages: {nr}, reading questions: {nq}, listening: {nl}")
+    print(f"reading passages: {nr}, reading questions: {nq}, listening: {nl}, idioms: {len(idioms_data['items'])}")
     print(f"site index: {os.path.join(site, 'index.html')} ({os.path.getsize(os.path.join(site, 'index.html'))//1024} KB)")
     print(f"data chunks: {sum(os.path.getsize(os.path.join(data_dir, f)) for f in os.listdir(data_dir))//1024} KB total")
     for e in errors:

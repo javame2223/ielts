@@ -483,6 +483,34 @@ ol.flow>li:not(:last-child)::after{content:'\2193';right:auto;left:50%;top:auto;
 .maps canvas{flex:1 1 280px;max-width:470px;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
 .proc-wrap{margin:12px 0;width:100%}
 .proc-wrap canvas.proc{display:block;width:100%;max-width:760px;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
+.doclay.full-idioms{grid-template-columns:1fr}.doclay.full-idioms>.side{display:none}
+.vf-card{border-color:color-mix(in srgb,var(--s-col) 34%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--s-col) 10%,var(--card)),color-mix(in srgb,var(--r-col) 6%,var(--card)));margin-bottom:16px}
+.vf-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.vf-bar input{flex:1 1 240px;min-width:0;padding:10px 13px;border:1px solid var(--line-hi);border-radius:11px;font:15px var(--ui);background:var(--card);color:var(--ink)}
+.vf-bar select{padding:10px 10px;border:1px solid var(--line);border-radius:11px;font:600 13.5px var(--ui);background:var(--card);color:var(--ink)}
+.vf-ext{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.vf-ext a{font-size:12.5px;padding:6px 11px;text-decoration:none}
+.vf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.vf-chips button{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card)}
+.yg-shell{margin-top:12px;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:var(--card);min-height:80px;padding:12px}
+.yg-shell iframe{max-width:100%!important;border-radius:10px}
+.id-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.id-toolbar input{flex:1 1 220px;max-width:360px;padding:8px 12px;border:1px solid var(--line-hi);border-radius:10px;font:14px var(--ui);background:var(--card);color:var(--ink)}
+.id-topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.id-topics button{font-size:12px;padding:5px 11px;border-radius:99px}
+.id-topics button[aria-pressed="true"]{background:var(--s-col);color:#fff;border-color:transparent}
+:root[data-theme="dark"] .id-topics button[aria-pressed="true"]{color:#051F16}
+.id-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+@media(max-width:600px){.id-grid{grid-template-columns:1fr}}
+.id-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);min-width:0}
+.id-card.done{border-left:4px solid var(--ok)}
+.id-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.id-card-top b{font-size:15.5px;line-height:1.3;color:var(--ink)}
+.id-def{font-size:13.5px;color:var(--ink);margin:0}
+.id-ru{font-size:13px;font-weight:600;color:var(--acc);margin:0}
+.id-ex{font-size:13px;color:var(--mute);font-style:italic;margin:0;line-height:1.45}
+.id-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.id-acts button{font-size:12px;padding:4px 9px;border-radius:8px}
 ol.ql li details.model{font-size:15px}
 ol.p3 li{margin:8px 0}ol.p3 p{margin:4px 0 0}
 table{border-collapse:collapse;margin:10px 0;font-size:14px;width:100%}
@@ -707,6 +735,7 @@ ol.ql li,ul.ql li{margin:6px 0}
  <button type="button" role="tab" data-part="p1" aria-selected="true">Part 1 · Interview <span class="pt-cnt" id="sCntP1">0</span></button>
  <button type="button" role="tab" data-part="p2" aria-selected="false">Part 2 · Cue Cards <span class="pt-cnt" id="sCntP2">0</span></button>
  <button type="button" role="tab" data-part="p3" aria-selected="false">Part 3 · Discussion <span class="pt-cnt" id="sCntP3">0</span></button>
+ <button type="button" role="tab" data-part="idioms" aria-selected="false">Idioms &amp; Video <span class="pt-cnt" id="sCntId">0</span></button>
  <button type="button" role="tab" data-part="guide" aria-selected="false">Guide &amp; Videos</button>
 </div>
 <div class="doclay"><details class="side" open><summary>Contents</summary><div class="prog" id="sProg"></div><nav id="sToc"></nav></details>
@@ -775,6 +804,7 @@ ol.ql li,ul.ql li{margin:6px 0}
   <div class="lvmodes" id="vDecks">
    <button type="button" data-d="r" aria-pressed="true"><b>Reading</b><span id="vCntR"></span></button>
    <button type="button" data-d="w" aria-pressed="false"><b>Writing</b><span id="vCntW"></span></button>
+   <button type="button" data-d="i" aria-pressed="false"><b>Идиомы (Speaking)</b><span id="vCntI"></span></button>
    <button type="button" data-d="saved" aria-pressed="false"><b>Мои сохранённые</b><span id="vCntS"></span></button>
    <button type="button" data-d="all" aria-pressed="false"><b>Все слова</b><span id="vCntA"></span></button>
    <button type="button" data-d="hard" aria-pressed="false"><b>Сложные слова</b><span id="vCntH"></span></button>
@@ -790,7 +820,7 @@ ol.ql li,ul.ql li{margin:6px 0}
 <div id="vSess" hidden>
  <div class="card vcard">
   <div class="vtop"><span class="eyebrow" id="vProg"></span><button type="button" class="btn" id="vQuit">Завершить</button></div>
-  <div class="vword"><span id="vWord"></span> <button type="button" class="btn vsay" id="vSay" aria-label="Произнести слово">🔊</button></div>
+  <div class="vword"><span id="vWord"></span> <button type="button" class="btn vsay" id="vSay" aria-label="Произнести слово">🔊</button> <button type="button" class="btn vsay" id="vVid" title="Найти в видео с субтитрами" aria-label="Найти в видео с субтитрами">🎬</button></div>
   <p class="vctx" id="vCtx"></p>
   <div id="vBack" hidden><p class="vmean" id="vMean"></p><p class="src" id="vSrc"></p></div>
   <div id="vSpellBox" hidden>
@@ -1675,8 +1705,9 @@ function setWPart(p){
   docProgress();
 }
 function setSPart(p){
-  sPart=['p1','p2','p3','guide'].includes(p)?p:'p1';
+  sPart=['p1','p2','p3','idioms','guide'].includes(p)?p:'p1';
   $$('#sPartTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.part===sPart)));
+  const lay=$('#v-speaking .doclay');if(lay)lay.classList.toggle('full-idioms',sPart==='idioms');
   if(!sMounted)return;
   const domP=sPart==='p3'?'p2':sPart;
   $$('#sDoc .sp-part').forEach(el=>el.classList.toggle('active',el.dataset.part===domP));
@@ -1685,6 +1716,7 @@ function setSPart(p){
   sdoc.classList.toggle('sp-mode-p3',sPart==='p3');
   const sumTxt=sPart==='p3'?'Part 3 — sample answers (Band 8)':'Model answer (Band 8) & examiner notes';
   $$('#sDoc .sp-m-sum').forEach(s=>{s.textContent=sumTxt;});
+  if(sPart==='idioms'){initIdiomsView();docProgress();return;}
   const part=$('#sDoc .sp-part.active');
   buildToc($('#sDoc'),$('#sToc'),'h3,h4',h=>{
     if(part&&!part.contains(h))return false;
@@ -1693,6 +1725,150 @@ function setSPart(p){
     return true;
   });
   docProgress();
+}
+/* ---------- Speaking Idioms (500+) + Live Video Subtitle Finder (YouGlish / PlayPhrase / GetYarn) ---------- */
+let IDD=null,idMounted=false,idTopic=-1,idOnlySaved=false,idShowRu=false,idPage=60;
+let ygWidget=null,ygLoading=false,ygReady=false,ygPending=null,ygErrTimer=null;
+async function ensureIdiomsData(){
+  if(IDD)return IDD;
+  IDD=await loadChunk('idioms');
+  return IDD;
+}
+function updateVfLinks(q){
+  const term=(q||'break the ice').trim()||'break the ice';
+  const enc=encodeURIComponent(term);
+  const pp=$('#vfPlayPhrase'),yr=$('#vfYarn'),fm=$('#vfFilmot'),yg=$('#vfYgExt');
+  if(pp)pp.href='https://www.playphrase.me/#/search?q='+enc;
+  if(yr)yr.href='https://getyarn.io/yarn-find?text='+enc;
+  if(fm)fm.href='https://filmot.com/search/'+enc+'/1';
+  if(yg)yg.href='https://youglish.com/pronounce/'+enc+'/english';
+}
+function showYgFallback(msg,q){
+  const st=$('#ygStatus');if(!st)return;
+  st.innerHTML=`<span>${esc(msg)}</span> <a href="https://youglish.com/pronounce/${encodeURIComponent(q||'break the ice')}/english" target="_blank" rel="noopener">Open YouGlish ↗</a>`;
+}
+function runYgFetch(q,accent){
+  const term=(q||'').trim();if(!term)return;
+  updateVfLinks(term);
+  const st=$('#ygStatus'),box=$('#ygWidgetBox');if(!box||!st)return;
+  st.textContent=`Searching video subtitles for "${term}"…`;
+  if(ygWidget&&ygReady){
+    try{ygWidget.fetch(term,'english',accent&&accent!=='all'?accent:undefined);return;}catch(e){}
+  }
+  ygPending={q:term,accent:accent||'all'};
+  if(window.YG&&window.YG.Widget){mountYgWidget();return;}
+  if(ygLoading)return;
+  ygLoading=true;
+  window.onYouglishAPIReady=()=>{ygLoading=false;mountYgWidget();};
+  clearTimeout(ygErrTimer);
+  ygErrTimer=setTimeout(()=>{if(!ygReady){ygLoading=false;showYgFallback('Embedded player unavailable offline or blocked by browser.',term);}},9000);
+  const sc=document.createElement('script');
+  sc.src='https://youglish.com/public/emb/widget.js';sc.async=true;sc.charset='utf-8';
+  sc.onerror=()=>{clearTimeout(ygErrTimer);ygLoading=false;showYgFallback('Could not load YouGlish widget — use the PlayPhrase / GetYarn buttons above.',term);};
+  document.head.appendChild(sc);
+}
+function mountYgWidget(){
+  const box=$('#ygWidgetBox');if(!box||!window.YG||!window.YG.Widget)return;
+  clearTimeout(ygErrTimer);
+  const w=Math.min(760,Math.max(280,(box.clientWidth||640)));
+  try{
+    ygWidget=new window.YG.Widget('ygWidgetBox',{
+      width:w,components:8415,
+      events:{
+        onFetchDone:e=>{
+          const st=$('#ygStatus');if(!st)return;
+          if(e&&e.totalResult===0)showYgFallback(`No YouGlish clips found for "${ygPending?ygPending.q:''}". Try PlayPhrase.me or GetYarn.io above.`,ygPending?ygPending.q:'');
+          else if(e&&e.totalResult>0)st.textContent=`Found ${e.totalResult} video clips with subtitles — click play or arrows inside the player.`;
+        },
+        onError:()=>{showYgFallback('Embedded YouGlish reached limit or failed — open links above.',ygPending?ygPending.q:'');}
+      }
+    });
+    ygReady=true;
+    if(ygPending){const {q,accent}=ygPending;ygWidget.fetch(q,'english',accent&&accent!=='all'?accent:undefined);}
+  }catch(err){showYgFallback('Embedded player failed to initialize — use the buttons above.',ygPending?ygPending.q:'');}
+}
+function renderIdiomGrid(){
+  if(!IDD)return;
+  const grid=$('#idGrid'),stat=$('#idStat'),more=$('#idMore');if(!grid)return;
+  const q=fold(($('#idSearch')&&$('#idSearch').value||'').trim());
+  const filtered=IDD.items.map((x,idx)=>({x,idx})).filter(({x,idx})=>{
+    if(idTopic>=0&&x[4]!==idTopic)return false;
+    if(idOnlySaved&&!isDone('id-'+idx))return false;
+    if(q&&!fold(x[0]+' '+x[1]+' '+x[2]+' '+x[3]+' '+(IDD.topics[x[4]]||'')).includes(q))return false;
+    return true;
+  });
+  const doneCnt=IDD.items.filter((_,i)=>isDone('id-'+i)).length;
+  if(stat)stat.textContent=`Showing ${Math.min(idPage,filtered.length)} of ${filtered.length} idioms · Mastered ${doneCnt}/${IDD.items.length}`;
+  if($('#sCntId'))$('#sCntId').textContent=`${doneCnt}/${IDD.items.length}`;
+  const slice=filtered.slice(0,idPage);
+  grid.innerHTML=slice.length?slice.map(({x,idx})=>{
+    const done=isDone('id-'+idx),tn=IDD.topics[x[4]]||'Speaking';
+    return `<div class="id-card${done?' done':''}" data-ii="${idx}">`
+      +`<div class="id-card-top"><b>${esc(x[0])}</b><span class="tag">${esc(tn.split(',')[0])}</span></div>`
+      +(idShowRu?`<p class="id-ru">${esc(x[1])}</p>`:'')
+      +`<p class="id-def">${esc(x[2])}</p>`
+      +`<p class="id-ex">“${esc(x[3])}”</p>`
+      +`<div class="id-acts">`
+      +`<button type="button" data-isay="${esc(x[0])}" title="Listen pronunciation">🔊 Say</button>`
+      +`<button type="button" data-ivid="${esc(x[0])}" title="Watch real video clips with subtitles">🎬 Video</button>`
+      +`<button type="button" data-isave="${idx}" title="Save to Vocabulary SRS">+ Save</button>`
+      +`<button type="button" data-idone="${idx}" aria-pressed="${done}">${done?'✓ Mastered':'Mark mastered'}</button>`
+      +`</div></div>`;
+  }).join(''):'<p class="empty">No idioms match this filter.</p>';
+  if(more){more.hidden=filtered.length<=idPage;more.textContent=`Show more (${filtered.length-idPage} remaining)`;}
+}
+async function initIdiomsView(initialQuery){
+  const root=$('#spIdiomsRoot');if(!root)return;
+  if(!IDD){try{await ensureIdiomsData();}catch(e){root.innerHTML='<p class="empty">Could not load idioms dataset.</p>';return;}}
+  if(!idMounted){
+    idMounted=true;
+    root.innerHTML=`<div class="card vf-card" id="vidFinder">`
+      +`<p class="eyebrow" style="margin:0 0 4px">Live Video &amp; Movie Subtitle Finder</p>`
+      +`<h3 style="margin:0 0 6px">Watch any word or idiom in real videos &amp; movie clips</h3>`
+      +`<p class="src" style="margin:0">Type any unknown phrase to load real captioned videos right here (via <b>YouGlish</b>) or jump straight into movie &amp; cartoon scenes on <b>PlayPhrase.me</b> and <b>GetYarn.io</b>.</p>`
+      +`<form class="vf-bar" id="vfForm"><input id="vfQuery" type="search" placeholder="Type a word or idiom (e.g. break the ice, hit the nail on the head)…" aria-label="Search phrase in video subtitles" value="break the ice"><select id="vfAccent" aria-label="English accent"><option value="all">All accents</option><option value="uk">UK (British)</option><option value="us">US (American)</option><option value="aus">AUS (Australian)</option></select><button type="submit" class="btn pri" style="background:var(--s-col)">▶ Find in Videos</button></form>`
+      +`<div class="vf-ext"><span class="src">Movie &amp; cartoon clips (1-click):</span><a id="vfPlayPhrase" class="btn" target="_blank" rel="noopener">🎬 PlayPhrase.me (Movies) ↗</a><a id="vfYarn" class="btn" target="_blank" rel="noopener">🍿 GetYarn.io (Cartoons/TV) ↗</a><a id="vfFilmot" class="btn" target="_blank" rel="noopener">📺 Filmot Captions ↗</a><a id="vfYgExt" class="btn" target="_blank" rel="noopener">YouGlish ↗</a></div>`
+      +`<div class="vf-chips"><span class="src">Try:</span>${['break the ice','burn the midnight oil','once in a blue moon','cut corners','silver lining','call it a day'].map(w=>`<button type="button" data-vfq="${esc(w)}">${esc(w)}</button>`).join('')}</div>`
+      +`<div class="yg-shell"><p class="src" id="ygStatus" style="margin:0 0 8px">Click <b>▶ Find in Videos</b> or click <b>🎬 Video</b> on any idiom below to load real captioned clips.</p><div id="ygWidgetBox"></div></div>`
+      +`</div>`
+      +`<div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">Speaking Idioms Library (${IDD.items.length} Band 7–9 expressions)</h3><p class="src" id="idStat" style="margin:4px 0 0"></p></div><div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="btn" id="idRuTog" aria-pressed="false">Show Russian</button><button type="button" class="btn" id="idDoneTog" aria-pressed="false">Mastered only</button><button type="button" class="btn" id="idRand">🎲 Random</button><a class="btn" href="#words">Study in Vocabulary SRS →</a></div></div>`
+      +`<div class="id-toolbar"><input id="idSearch" type="search" placeholder="Search idiom, meaning, or topic…" aria-label="Search speaking idioms"></div>`
+      +`<div class="id-topics" id="idTopics"><button type="button" data-it="-1" aria-pressed="true">All (${IDD.items.length})</button>${IDD.topics.map((t,i)=>`<button type="button" data-it="${i}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>`
+      +`<div class="id-grid" id="idGrid"></div>`
+      +`<div style="text-align:center;margin-top:14px"><button type="button" class="btn" id="idMore" hidden>Show more</button></div></div>`;
+    updateVfLinks('break the ice');
+    $('#vfQuery').addEventListener('input',e=>updateVfLinks(e.target.value));
+    $('#vfForm').addEventListener('submit',e=>{e.preventDefault();runYgFetch($('#vfQuery').value,$('#vfAccent').value);});
+    $('#vfAccent').addEventListener('change',()=>{if($('#vfQuery').value.trim()&&ygReady)runYgFetch($('#vfQuery').value,$('#vfAccent').value);});
+    root.addEventListener('click',e=>{
+      const chip=e.target.closest('button[data-vfq]');
+      if(chip){$('#vfQuery').value=chip.dataset.vfq;runYgFetch(chip.dataset.vfq,$('#vfAccent').value);return;}
+      const tb=e.target.closest('button[data-it]');
+      if(tb){idTopic=+tb.dataset.it;idPage=60;$$('#idTopics button').forEach(x=>x.setAttribute('aria-pressed',String(x===tb)));renderIdiomGrid();return;}
+      const say=e.target.closest('button[data-isay]');if(say){vSpeak(say.dataset.isay);return;}
+      const vid=e.target.closest('button[data-ivid]');
+      if(vid){$('#vfQuery').value=vid.dataset.ivid;runYgFetch(vid.dataset.ivid,$('#vfAccent').value);$('#vidFinder').scrollIntoView({behavior:'smooth',block:'start'});return;}
+      const sv=e.target.closest('button[data-isave]');
+      if(sv){const it=IDD.items[+sv.dataset.isave];if(it)saveCustomVocabItem(it[0],it[1],it[3],null,'speaking-idioms');return;}
+      const dn=e.target.closest('button[data-idone]');
+      if(dn){const k='id-'+dn.dataset.idone;if(isDone(k))delete S.done[k];else S.done[k]={v:1,at:now()};changed();renderIdiomGrid();return;}
+    });
+    $('#idSearch').addEventListener('input',()=>{idPage=60;renderIdiomGrid();});
+    $('#idRuTog').addEventListener('click',e=>{idShowRu=!idShowRu;e.currentTarget.setAttribute('aria-pressed',String(idShowRu));e.currentTarget.textContent=idShowRu?'Hide Russian':'Show Russian';renderIdiomGrid();});
+    $('#idDoneTog').addEventListener('click',e=>{idOnlySaved=!idOnlySaved;e.currentTarget.setAttribute('aria-pressed',String(idOnlySaved));renderIdiomGrid();});
+    $('#idRand').addEventListener('click',()=>{
+      const it=IDD.items[Math.floor(Math.random()*IDD.items.length)];if(!it)return;
+      $('#idSearch').value=it[0];idTopic=-1;idOnlySaved=false;$$('#idTopics button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===0)));renderIdiomGrid();
+      $('#vfQuery').value=it[0];updateVfLinks(it[0]);vSpeak(it[0]);
+    });
+    $('#idMore').addEventListener('click',()=>{idPage+=60;renderIdiomGrid();});
+    renderIdiomGrid();
+  }
+  if(initialQuery){
+    $('#vfQuery').value=initialQuery;updateVfLinks(initialQuery);
+    runYgFetch(initialQuery,$('#vfAccent')?$('#vfAccent').value:'all');
+    $('#vidFinder').scrollIntoView({behavior:'smooth',block:'start'});
+  }
 }
 if($('#wPartTabs'))$('#wPartTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-part]');if(b)setWPart(b.dataset.part);});
 if($('#sPartTabs'))$('#sPartTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-part]');if(b)setSPart(b.dataset.part);});
@@ -1890,6 +2066,8 @@ function route(){
   else if(h==='speaking-p1'){setSPart('p1');show('speaking',null);}
   else if(h==='speaking-p2'){setSPart('p2');show('speaking',null);}
   else if(h==='speaking-p3'){setSPart('p3');show('speaking',null);}
+  else if(h==='speaking-idioms'||h==='idioms'){setSPart('idioms');show('speaking',null).then(()=>initIdiomsView());}
+  else if(h.startsWith('video=')){const q=decodeURIComponent(h.slice(6));setSPart('idioms');show('speaking',null).then(()=>initIdiomsView(q));}
   else if(h==='speaking-guide'){setSPart('guide');show('speaking',null);}
   else if(views[h])show(h,null);
   else if(/^[cp]\d+$/.test(h))goTo('speaking',()=>document.getElementById(h));
@@ -2249,18 +2427,20 @@ function vPut(id,box,hard){const prev=vSt()[id];const w=Object.assign({},vSt());
 function rebuildSavedDeck(){
   if(!VDK)return;
   VDK.saved=(S.customWords||[]).map(x=>({id:'saved|'+x.w.toLowerCase(),w:x.w,m:x.m,c:x.c||'',src:x.src||'#reading',sl:x.sl||'Reading (моё слово)'}));
-  VDK.all=VDK.r.concat(VDK.w,VDK.saved);
+  VDK.all=VDK.r.concat(VDK.w,VDK.i||[],VDK.saved);
 }
 function vHardList(){const st=vSt();return VDK?VDK.all.filter(c=>{const s=st[c.id];return s&&(s[0]===0||s[2]);}):[];}
 function vGetDeck(d){return d==='hard'?vHardList():VDK[d]||VDK.r;}
 function vCounts(list){const st=vSt(),t=now();let n=0,l=0,k=0,d=0;list.forEach(c=>{const s=st[c.id];if(!s)n++;else{if(s[0]>=3)k++;else l++;if(s[1]<=t)d++;}});return {n,l,k,d,all:list.length};}
 async function ensureWords(){
   if(vInit){rebuildSavedDeck();return;}
-  const data=await loadChunk('words');
+  const [data,idData]=await Promise.all([loadChunk('words'),loadChunk('idioms').catch(()=>({topics:[],items:[]}))]);
   if(vInit){rebuildSavedDeck();return;}
-  VD=data;
+  VD=data;IDD=idData&&idData.items?idData:IDD;
+  const iItems=(idData&&idData.items)||[],iTopics=(idData&&idData.topics)||[];
   VDK={r:VD.r.map(x=>({id:'r|'+x[0]+'|'+x[3],w:x[0],m:x[1],c:x[2],src:'#r'+x[3],sl:'Reading · текст '+x[3]})),
     w:VD.w.map(x=>({id:'w|'+x[0]+'|'+x[3],w:x[0],m:x[1],c:x[2],src:'#w-'+x[3],sl:'Writing · образец '+x[3]})),
+    i:iItems.map((x,idx)=>({id:'i|'+idx,w:x[0],m:x[1],c:x[3],src:'#video='+encodeURIComponent(x[0]),sl:'Speaking Idiom · '+(iTopics[x[4]]||'Idioms')})),
     saved:[]};
   rebuildSavedDeck();
   vInit=true;
@@ -2271,13 +2451,14 @@ function renderVBrowse(){
   const pool=vGetDeck(vDeck==='hard'&&!vHardList().length?'all':vDeck);
   const res=q?pool.filter(c=>fold(c.w+' '+c.m).includes(q)):pool;
   $('#vBrowseList').innerHTML=`<p class="src" style="margin:0 0 6px">Найдено: ${res.length}${res.length>40?' (показаны первые 40)':''}</p>`
-    +res.slice(0,40).map(c=>`<div class="weak-row"><span><b>${esc(c.w)}</b> — ${esc(c.m)}${c.src?` · <a href="${c.src}">${esc(c.sl)}</a>`:''}</span><span style="display:inline-flex;gap:6px;align-items:center"><button type="button" class="btn sp-play mini" data-say="${esc(c.w)}">🔊</button>${c.id.startsWith('saved|')?`<button type="button" class="btn mini" data-del="${esc(c.w)}" title="Удалить слово">✕</button>`:''}</span></div>`).join('');
+    +res.slice(0,40).map(c=>`<div class="weak-row"><span><b>${esc(c.w)}</b> — ${esc(c.m)}${c.src?` · <a href="${c.src}">${esc(c.sl)}</a>`:''}</span><span style="display:inline-flex;gap:6px;align-items:center"><button type="button" class="btn sp-play mini" data-say="${esc(c.w)}">🔊</button><a class="btn mini" href="#video=${encodeURIComponent(cleanSpell(c.w))}" title="Найти в видео">🎬</a>${c.id.startsWith('saved|')?`<button type="button" class="btn mini" data-del="${esc(c.w)}" title="Удалить слово">✕</button>`:''}</span></div>`).join('');
 }
 async function renderWords(){
   await ensureWords();
   const hard=vHardList(),deck=vGetDeck(vDeck);
   const c=vCounts(deck);
   $('#vCntR').textContent=VDK.r.length+' слов из текстов';$('#vCntW').textContent=VDK.w.length+' выражений Writing';
+  if($('#vCntI'))$('#vCntI').textContent=(VDK.i||[]).length+' идиом Speaking';
   if($('#vCntS'))$('#vCntS').textContent=VDK.saved.length+' сохранено из текстов';
   $('#vCntA').textContent=VDK.all.length+' всего';
   if($('#vCntH'))$('#vCntH').textContent=hard.length+' на повтор';
@@ -2350,6 +2531,7 @@ function vMark(known){
 $('#vSess').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!VS)return;
   if(b.id==='vSay'){vSpeak(VS.q[VS.i].w);return;}
+  if(b.id==='vVid'){location.hash='#video='+encodeURIComponent(cleanSpell(VS.q[VS.i].w));return;}
   if(b.id==='vQuit'){vEnd();return;}
   if(b.id==='vSpellChk'){checkSpellAnswer();return;}
   if(b.id==='vSpellHint'){
@@ -2961,11 +3143,11 @@ function renderHome(){
   }
   {
     const sp1=SP.filter(k=>k[0]==='p'),sp2=SP.filter(k=>k[0]==='c'),sp1d=sp1.filter(isDone).length,sp2d=sp2.filter(isDone).length;
-    $('#hs-speaking').innerHTML=`<div class="skill-top"><div class="skill-ico">${SKILL_SVG.s}</div><span class="tag">Part 1 · 2 · 3</span></div>
+    $('#hs-speaking').innerHTML=`<div class="skill-top"><div class="skill-ico">${SKILL_SVG.s}</div><span class="tag">Part 1 · 2 · 3 · Idioms</span></div>
      <div class="hd"><b>Speaking</b></div>
      <div class="nums">${c.sd} <small>of ${SP.length}</small></div><div class="bar"><i style="width:${100*c.sd/Math.max(1,SP.length)}%;background:var(--s-col)"></i></div>
-     <div class="sub">Part 1: <b>${sp1d}/${sp1.length}</b> · Part 2 &amp; 3: <b>${sp2d}/${sp2.length}</b> · Band 8 audio &amp; mic</div>
-     <div class="acts"><a class="btn-skill s" href="#speaking-p1">Part 1 →</a><a class="btn" style="padding:7px 11px;font-size:13px" href="#speaking-p2">Part 2</a><a class="btn" style="padding:7px 11px;font-size:13px" href="#speaking-p3">Part 3</a></div>`;
+     <div class="sub">Part 1: <b>${sp1d}/${sp1.length}</b> · Part 2 &amp; 3: <b>${sp2d}/${sp2.length}</b> · ${MD.ni||'500+'} idioms &amp; video</div>
+     <div class="acts"><a class="btn-skill s" href="#speaking-p1">Part 1 →</a><a class="btn" style="padding:7px 10px;font-size:12.5px" href="#speaking-p2">P2</a><a class="btn" style="padding:7px 10px;font-size:12.5px" href="#speaking-p3">P3</a><a class="btn" style="padding:7px 10px;font-size:12.5px" href="#speaking-idioms">Idioms</a></div>`;
   }
   const nxG=GD.topics.find(x=>(gStat(x.k+'-t')||0)<85);
   const customN=(S.customWords||[]).length;
@@ -3098,6 +3280,7 @@ function docProgress(){
   if($('#sCntP1'))$('#sCntP1').textContent=`${sp1d}/${sp1.length}`;
   if($('#sCntP2'))$('#sCntP2').textContent=`${sp2d}/${sp2.length}`;
   if($('#sCntP3'))$('#sCntP3').textContent=`${sp2.length}`;
+  if($('#sCntId')){const idTot=(IDD&&IDD.items&&IDD.items.length)||MD.ni||0;const idD=Object.keys(S.done||{}).filter(k=>k.startsWith('id-')&&isDone(k)).length;$('#sCntId').textContent=idTot?`${idD}/${idTot}`:'500+';}
   const wCur=wPart==='p1'?wp1:wPart==='p2'?wp2:W;
   const wCurD=wPart==='p1'?wp1d:wPart==='p2'?wp2d:wd;
   const wLbl=wPart==='p1'?'Part 1':wPart==='p2'?'Part 2':'All tasks';
