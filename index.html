@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Free complete IELTS preparation trainer: 102 Academic Reading passages, 52 Listening recordings, Band 9 Writing models, Speaking audio answers, 540 Speaking idioms, Live Speaking AI examiner, 27 Grammar topics, and 2311 vocabulary items.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3jJqtj+J3pNi0ds3NkgXu3C3olDcE/GdoiLgbgn4/5I=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ctEOCrndDC76/XD2zCI9pjMYgWKxoMfflvUNMB1wOkk=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#EBF2FE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -396,6 +396,14 @@ ul.opts li .opt-x:hover{opacity:1;color:var(--bad)}
 .mist-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mist-ctrl input,.mist-ctrl select{font:14.5px var(--ui);padding:6px 10px;border:1px solid var(--line-hi);border-radius:9px;background:var(--card);color:var(--ink)}
 .kbd-hints{font:500 11.5px var(--mono);color:var(--mute);margin-top:8px}
+.gpass{margin-top:18px;border-left:4px solid var(--acc)}
+.gp-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.gp-head h3{margin:2px 0 4px}
+.gp-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gp-body{font:16.5px/1.75 var(--read);color:var(--ink);max-width:74ch}
+.gp-body p{margin:10px 0}
+.gp-mk{background:color-mix(in srgb,var(--acc) 20%,transparent);color:inherit;border-bottom:1.5px solid color-mix(in srgb,var(--acc) 65%,transparent);border-radius:3px;padding:0 3px;transition:background .15s,border-color .15s}
+.gpass.gp-off .gp-mk{background:transparent;border-bottom-color:transparent;padding:0}
 .rw-pop{position:fixed;z-index:55;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--card);border:1px solid var(--line-hi);box-shadow:var(--shadow);font-size:12.5px}
 .rw-pop button{padding:4px 9px;font-size:12px;border-radius:8px;background:var(--elev)}
 .rw-pop .rw-save{background:var(--s-col);color:#FFFFFF;border-color:transparent;font-weight:700}
@@ -1245,6 +1253,13 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('gp-tog')){
+    const sec=b.closest('.gpass');if(!sec)return;
+    const off=sec.classList.toggle('gp-off');
+    b.setAttribute('aria-pressed',String(!off));
+    b.textContent=off?`Highlight examples (${b.dataset.cnt||''})`:'Hide highlights';
+    return;
+  }
   if(b.classList.contains('done')){toggleDone(b.dataset.k);return;}
   if(b.classList.contains('wopen')){toggleWritingWork(b);return;}
   if(b.classList.contains('spopen')){toggleSpeakingWork(b);return;}

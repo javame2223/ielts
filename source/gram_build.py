@@ -148,7 +148,65 @@ def renumber(h):
     return re.sub(r"<span class='n'>\d+</span>", f, h)
 
 
+def load_passages(errors):
+    passages = {}
+    root = os.path.join(os.path.dirname(__file__), "src")
+    for fname in ("gram_passages_1.txt", "gram_passages_2.txt", "gram_passages_3.txt"):
+        fpath = os.path.join(root, fname)
+        if not os.path.exists(fpath):
+            continue
+        cur = None
+        for raw in open(fpath, encoding="utf-8"):
+            ln = raw.strip()
+            if not ln:
+                continue
+            if ln.startswith("=== "):
+                cur = ln[4:].strip()
+                passages[cur] = {"title": "", "source": "", "note": "", "paras": []}
+            elif cur is None:
+                continue
+            elif ln.startswith("TITLE:"):
+                passages[cur]["title"] = ln[6:].strip()
+            elif ln.startswith("SOURCE:"):
+                passages[cur]["source"] = ln[7:].strip()
+            elif ln.startswith("NOTE:"):
+                passages[cur]["note"] = ln[5:].strip()
+            elif ln.startswith("P:"):
+                passages[cur]["paras"].append(ln[2:].strip())
+    return passages
+
+
+def render_passage(k, pdata, errors):
+    if not pdata:
+        errors.append(f"Grammar {k}: missing Reading-in-Context passage")
+        return ""
+    cnt = [0]
+    def mark_fn(m):
+        cnt[0] += 1
+        return f"<mark class='gp-mk'>{E(m.group(1))}</mark>"
+    def fmt_para(txt):
+        out, pos = [], 0
+        for m in re.finditer(r"\[\[([^\[\]]+)\]\]", txt):
+            out.append(E(txt[pos:m.start()]))
+            out.append(mark_fn(m))
+            pos = m.end()
+        out.append(E(txt[pos:]))
+        return f"<p>{''.join(out)}</p>"
+    body = "".join(fmt_para(p) for p in pdata["paras"])
+    if cnt[0] < 20:
+        errors.append(f"Grammar {k} passage: only {cnt[0]} marked examples (expected >= 20)")
+    return (f"<section class='card gpass' data-gp='{k}'>"
+            f"<div class='gp-head'><div><p class='eyebrow'>Reading in Context · Magazine Feature</p>"
+            f"<h3>{E(pdata['title'])}</h3><span class='src'>{E(pdata['source'])}</span></div>"
+            f"<div class='gp-ctrl'><span class='chip good'>{cnt[0]} examples</span>"
+            f"<button type='button' class='btn gp-tog' aria-pressed='true' data-cnt='{cnt[0]}'>Hide highlights</button></div></div>"
+            f"<div class='gp-body'>{body}</div>"
+            + (f"<div class='note'><b>Patterns to notice:</b> {E(pdata['note'])}</div>" if pdata["note"] else "")
+            + "</section>")
+
+
 def build_grammar(errors):
+    passages = load_passages(errors)
     topics, tests = [], []
     for path in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "src", "gram", "*.txt"))):
         meta, sec, blocks = parse(path, errors)
@@ -186,6 +244,7 @@ def build_grammar(errors):
         theory = theory_html(sec.get("THEORY", []))
         use = theory_html(sec.get("USE", [])) if sec.get("USE") else ""
         testu = renumber(unit(f"{k}-t", f"Topic test: {title}", f"{nt} questions. Topic is mastered at 85% or higher.", tparts, True))
+        pass_html = render_passage(k, passages.get(k), errors)
         html_ = (f"<article class='gtopic' id='{k}' hidden data-st='{st}' data-n='{num}' data-title=\"{E(title)}\">"
                  f"<div class='ghead'><a class='btn' href='#grammar'>← All topics</a><p class='eyebrow'>{E(STAGES[st])} · topic {num}</p>"
                  f"<h1 class='vh1'>{num}. {E(title)}</h1>" + (f"<p class='lead'>{inline(desc)}</p>" if desc else "") +
@@ -194,7 +253,7 @@ def build_grammar(errors):
                  f"<ol class='ql'>{plan}</ol><p class='src'>Practice: {np} items in {pi} blocks · test: {nt} questions</p></div>"
                  f"<div class='card gth'><h3>Theory</h3>{theory}</div>"
                  + (f"<div class='card gth'><h3>How to Use This in IELTS</h3>{use}</div>" if use else "")
-                 + "".join(prac) + testu + "</article>")
+                 + "".join(prac) + testu + pass_html + "</article>")
         text = " ".join(sec.get("THEORY", []))
         topics.append(dict(k=k, n=num, st=st, title=title, desc=desc, np=np, nt=nt, pi=pi, html=html_, text=re.sub(r"[*#>|]", " ", text)[:4000]))
     topics.sort(key=lambda t: t["n"])
