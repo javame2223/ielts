@@ -4813,34 +4813,27 @@ function animateHomeNums(){
 /* ---------- Section focus, Review modal, Share score, PDF, Notepad & Skimming ---------- */
 function attachSectionFocus(u){
   const qsBox=$('.qs',u);if(!qsBox||$('.sec-only-btn',qsBox))return;
-  const kids=[...qsBox.children];
-  const groups=[];let cur=null;
-  for(const el of kids){
-    if(el.classList.contains('btns')||el.classList.contains('qjump'))break;
-    if(el.classList.contains('instr')){if(cur&&cur.els.some(x=>x.classList.contains('q')))groups.push(cur);cur={instr:el,els:[el]};}
-    else if(cur){cur.els.push(el);}
-  }
-  if(cur&&cur.els.some(x=>x.classList.contains('q')))groups.push(cur);
+  const groups=$$('.qgroup',qsBox);
   if(groups.length<2)return;
-  let activeIdx=-1;
+  let activeIdx=-1;const btns=[];
   groups.forEach((g,idx)=>{
+    const hdr=$('.instr',g)||g.firstElementChild;if(!hdr)return;
     const btn=document.createElement('button');btn.type='button';btn.className='sec-only-btn';
     btn.setAttribute('aria-pressed','false');btn.textContent='Practice this section only';
     btn.addEventListener('click',()=>{
       if(activeIdx===idx){
         activeIdx=-1;qsBox.classList.remove('sec-focus-on');
-        groups.forEach(gg=>{gg.els.forEach(x=>x.classList.remove('sec-hid'));gg.btn.setAttribute('aria-pressed','false');gg.btn.textContent='Practice this section only';});
+        groups.forEach((gg,gi)=>{gg.classList.remove('sec-hid');if(btns[gi]){btns[gi].setAttribute('aria-pressed','false');btns[gi].textContent='Practice this section only';}});
       }else{
         activeIdx=idx;qsBox.classList.add('sec-focus-on');
         groups.forEach((gg,gi)=>{
-          const hide=gi!==idx;gg.els.forEach(x=>x.classList.toggle('sec-hid',hide));
-          gg.btn.setAttribute('aria-pressed',String(!hide));
-          gg.btn.textContent=hide?'Practice this section only':'Show all questions';
+          const hide=gi!==idx;gg.classList.toggle('sec-hid',hide);
+          if(btns[gi]){btns[gi].setAttribute('aria-pressed',String(!hide));btns[gi].textContent=hide?'Practice this section only':'Show all questions';}
         });
-        g.instr.scrollIntoView({block:'start',behavior:'smooth'});
+        g.scrollIntoView({block:'start',behavior:'smooth'});
       }
     });
-    g.btn=btn;g.instr.appendChild(btn);
+    btns[idx]=btn;hdr.appendChild(btn);
   });
 }
 let revCurUnit=null;
