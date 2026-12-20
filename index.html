@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Free complete IELTS preparation trainer: 102 Academic Reading passages, 52 Listening recordings, Band 9 Writing models, Speaking audio answers, 540 Speaking idioms, Live Speaking AI examiner, 27 Grammar topics, and 2311 vocabulary items.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zzxYeQ3rcEhYSTWEHpzsS/uzIusGzApr+/bnjgHWp98=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9Bl0YXveRNxJrpr6sJ/UDOuUxXHxql5ZK10CD2F4+As=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#EBF2FE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -774,8 +774,9 @@ ol.ql li,ul.ql li{margin:6px 0}
    <label><input type="checkbox" id="lvSubs" checked> Show question subtitles</label>
    <label><input type="checkbox" id="lvStrict"> Strict mode (exam style: no examiner comments)</label>
    <label><input type="checkbox" id="lvType"> Type answers instead (no mic)</label>
-   <label>Speech recognition: <select id="lvLang"><option value="en-US">en-US (US — recommended)</option><option value="en-GB">en-GB (UK)</option></select></label>
-   <label><input type="checkbox" id="lvRec"> Record voice (disable on mobile if speech recognition stalls)</label>
+   <label>Speech recognition: <select id="lvLang"><option value="en-US">en-US (US — recommended)</option><option value="en-GB">en-GB (UK)</option><option value="en-AU">en-AU (Australia)</option><option value="en-IN">en-IN (International)</option></select></label>
+   <label>Microphone: <select id="lvMicSel"><option value="">Default microphone</option></select></label>
+   <label><input type="checkbox" id="lvRec" checked> Record voice per answer (disable only if mobile browser stalls)</label>
   </div>
   <div class="acts"><button type="button" class="btn pri" id="lvStart">Start test</button></div>
   <p class="src" id="lvSupport"></p>
@@ -2643,7 +2644,23 @@ function renderPlan(){
 }
 /* ---------- live speaking ---------- */
 const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
-let lvMode='full',LV=null;
+let lvMode='full',LV=null,lvUrls=[];
+function lvRevokeUrls(){lvUrls.forEach(u=>{try{URL.revokeObjectURL(u);}catch(e){}});lvUrls=[];}
+function lvUrl(blob){const u=URL.createObjectURL(blob);lvUrls.push(u);return u;}
+function lvPickMime(){
+  if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return '';
+  return ['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+}
+async function lvRefreshMics(){
+  const sel=$('#lvMicSel');if(!sel||!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices)return;
+  try{
+    const cur=sel.value;
+    const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');
+    if(!devs.length)return;
+    sel.innerHTML='<option value="">Default microphone</option>'+devs.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||'Microphone '+(i+1))}</option>`).join('');
+    if(cur&&devs.some(d=>d.deviceId===cur))sel.value=cur;
+  }catch(e){}
+}
 const lvAudio=new Audio();lvAudio.preload='auto';
 const lvPick=a=>a[Math.floor(Math.random()*a.length)];
 const lvShuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -2653,17 +2670,18 @@ function releaseMic(session){
   session.stream=null;
   if(session.ac){session.ac.close().catch(()=>{});session.ac=null;}
 }
-window.addEventListener('pagehide',()=>{stopCueRecording();lvAbort();});
+window.addEventListener('pagehide',()=>{stopCueRecording();lvAbort();lvRevokeUrls();});
 function lvAbort(){if(!LV||LV.abort)return;LV.abort=true;releaseMic(LV);try{lvAudio.pause();}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();if(LV.wake)LV.wake();}
 function lvChk(){if(!LV||LV.abort)throw new Error('abort');}
 async function renderLive(){
   const data=await loadChunk('live');
   if(!LD)LD=data;
   if(lvInit)return;lvInit=true;
-  $('#lvRec').checked=!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||!SRec;
+  $('#lvRec').checked=true;
+  lvRefreshMics();
   $('#lvCardSel').insertAdjacentHTML('beforeend',LD.cards.map(c=>`<option value="${c.n}">${c.n}. ${esc(c.t.replace(/^Describe /,'').replace(/\.$/,''))}</option>`).join(''));
-  $('#lvSupport').textContent=SRec?'Speech recognition is available in this browser: you will get an automatic transcript after the test.'
-    :'Speech recognition is unavailable in this browser: audio will be recorded without live transcription (use Chrome or Edge for transcripts).';
+  $('#lvSupport').textContent=SRec?'Speech recognition is available in this browser: each answer is transcribed automatically AND recorded as clean audio so you can replay your real voice.'
+    :'Speech recognition is unavailable in this browser: each answer will still be recorded as voice audio (use Chrome or Edge for live transcripts).';
 }
 $('#lvModes').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;lvMode=b.dataset.m;$$('#lvModes button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
 
@@ -2682,18 +2700,22 @@ function lvSay(line,part){
       u.onend=u.onerror=fin;speechSynthesis.speak(u);};
     LV.wake=fin;lvAudio.onended=fin;lvAudio.onerror=tts;lvAudio.src='audio/sp/'+LV.voice+'/'+line[1]+'.mp3';
     const pr=lvAudio.play();if(pr&&pr.catch)pr.catch(tts);
-  }).then(()=>{lvChk();return new Promise(r=>setTimeout(r,250));});
+  }).then(()=>{lvChk();return new Promise(r=>setTimeout(r,550));});
 }
 
 async function lvMic(session){
   if(session.typed)return false;
   if(!$('#lvRec').checked)return !!SRec;   // Recognition alone does not require a separate recording.
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return !!SRec;
   try{
-    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+    const micId=$('#lvMicSel')?$('#lvMicSel').value:'';
+    const cons={echoCancellation:true,noiseSuppression:true,autoGainControl:true};
+    if(micId)cons.deviceId={exact:micId};
+    const st=await navigator.mediaDevices.getUserMedia({audio:cons});
     if(session!==LV||session.abort){st.getTracks().forEach(t=>t.stop());return false;}
-    LV.stream=st;const AC=window.AudioContext||window.webkitAudioContext;
+    LV.stream=st;lvRefreshMics();
+    const AC=window.AudioContext||window.webkitAudioContext;
     if(AC){const ac=new AC();LV.ac=ac;const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);LV.an=an;LV.buf=new Float32Array(an.fftSize);}
-    if(window.MediaRecorder){try{const mr=new MediaRecorder(st);LV.chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)session.chunks.push(e.data);};mr.start(1000);LV.mr=mr;}catch(e){}}
     return true;
   }catch(e){
     releaseMic(session);
@@ -2706,29 +2728,59 @@ function lvLevel(){LV.an.getFloatTimeDomainData(LV.buf);let s=0;for(let i=0;i<LV
 function lvListen(o){
   lvChk();
   return new Promise(resolve=>{
-    const t0=now();let fin='',inter='',spoke=false,last=now(),done=false,rec=null,floor=1,timer=null;
+    const t0=now();let fin='',inter='',spoke=false,last=now(),done=false,rec=null,floor=1,timer=null,turnMr=null,turnChunks=[],restartT=null;
     $('#lvState').textContent=LV.typed?'Type your answer and press Enter':'Speak now — listening';$('#lvDone').disabled=false;$('#lvLive').innerHTML='';
     const draw=()=>{$('#lvLive').innerHTML=esc(fin)+(inter?' <span class="int">'+esc(inter)+'</span>':'');};
-    const finish=why=>{if(done)return;done=true;clearInterval(timer);LV.wake=null;LV.finish=null;LV.onTyped=null;
-      if(rec){rec.onend=null;try{rec.stop();}catch(e){}}
+    if(!LV.typed&&LV.stream&&window.MediaRecorder&&$('#lvRec').checked){
+      try{
+        const mime=lvPickMime();
+        turnMr=mime?new MediaRecorder(LV.stream,{mimeType:mime}):new MediaRecorder(LV.stream);
+        turnChunks=[];
+        turnMr.ondataavailable=e=>{if(e.data&&e.data.size)turnChunks.push(e.data);};
+        turnMr.start(250);
+      }catch(e){turnMr=null;}
+    }
+    const finish=why=>{if(done)return;done=true;clearInterval(timer);clearTimeout(restartT);LV.wake=null;LV.finish=null;LV.onTyped=null;
+      if(rec){rec.onend=null;rec.onerror=null;try{rec.stop();}catch(e){}}
       $('#lvDone').disabled=true;$('#lvLevel').style.width='0';$('#lvTime').textContent='';$('#lvTypedBox').hidden=true;
-      const tail=inter&&!fin.toLowerCase().endsWith(inter.toLowerCase())?' '+inter:'';
-      resolve({text:(fin+tail).replace(/\s+/g,' ').trim(),ms:now()-t0,why,heard:spoke||!!fin});};
+      const doneResolve=()=>{
+        const tail=inter&&!fin.toLowerCase().endsWith(inter.toLowerCase())?' '+inter:'';
+        const blob=turnChunks.length?new Blob(turnChunks,{type:(turnMr&&turnMr.mimeType)||'audio/webm'}):null;
+        resolve({text:(fin+tail).replace(/\s+/g,' ').trim(),ms:now()-t0,why,heard:spoke||!!fin||!!blob,blob});
+      };
+      if(turnMr&&turnMr.state!=='inactive'){
+        let settled=false;const go=()=>{if(settled)return;settled=true;doneResolve();};
+        turnMr.onstop=go;try{turnMr.stop();}catch(e){go();}
+        setTimeout(go,800);
+      }else doneResolve();
+    };
     LV.wake=()=>finish('abort');LV.finish=finish;
     if(LV.typed){$('#lvTypedBox').hidden=false;const ta=$('#lvTyped');ta.value='';ta.focus();LV.onTyped=v=>{fin=v;finish('typed');};}
     else if(SRec){
-      let base='',sess='';
+      let finParts=[],sessFinal='';
       rec=new SRec();rec.lang=$('#lvLang').value||'en-US';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
       rec.onresult=e=>{let f='',it='';
-        for(let i=0;i<e.results.length;i++){const r=e.results[i],tx=(r[0].transcript||'').trim();if(!tx)continue;
-          if(r.isFinal){const lf=f.toLowerCase(),lt=tx.toLowerCase();
-            if(f&&lt.startsWith(lf))f=tx;            // Android repeats the whole phrase in each final result
-            else if(f&&lf.endsWith(lt))continue;     // duplicate tail
-            else f+=(f?' ':'')+tx;}
-          else it=tx;}
-        sess=f;inter=it;fin=(base+' '+sess).trim();spoke=true;last=now();draw();};
-      rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')rec=null;};
-      rec.onend=()=>{base=(base+' '+sess).trim();sess='';fin=base;if(!done&&rec){try{rec.start();}catch(e){}}};
+        for(let i=0;i<e.results.length;i++){const r=e.results[i],tx=(r[0]&&r[0].transcript||'').trim();if(!tx)continue;
+          if(r.isFinal){
+            const lf=f.toLowerCase(),lt=tx.toLowerCase();
+            if(f&&lt===lf)continue;
+            if(f&&lt.startsWith(lf+' '))f=tx;          // Android Chrome cumulative final segment
+            else if(f&&lf.endsWith(' '+lt))continue;   // exact duplicate tail
+            else f+=(f?' ':'')+tx;
+          }else it+=(it?' ':'')+tx;}
+        sessFinal=f;inter=it;fin=finParts.concat(sessFinal?[sessFinal]:[]).join(' ').trim();spoke=true;last=now();draw();};
+      rec.onerror=e=>{
+        const er=e&&e.error;
+        if(er==='not-allowed'||er==='service-not-allowed'){rec=null;$('#lvState').textContent='Speech permission denied';}
+        else if(er==='audio-capture'){rec=null;$('#lvState').textContent='No mic signal — check Microphone selector';}
+        else if(er==='network'){$('#lvState').textContent='Speech-to-text network hiccup (voice still recording)';}
+        else if(er==='language-not-supported'){rec=null;$('#lvState').textContent='Recognition accent unsupported in this browser';}
+      };
+      rec.onend=()=>{
+        if(sessFinal){finParts.push(sessFinal);sessFinal='';}
+        inter='';fin=finParts.join(' ').trim();draw();
+        if(!done&&rec){restartT=setTimeout(()=>{if(!done&&rec)try{rec.start();}catch(e){}},120);}
+      };
       try{rec.start();}catch(e){}
     }
     timer=setInterval(()=>{
@@ -2758,7 +2810,7 @@ function lvReact(set){const pool=LD.react[set].filter(x=>x[1]!==LV.lastReact);co
 async function lvAsk(part,qq,o,kind){
   let r;
   do{await lvSay(qq,part);r=await lvListen(o);lvChk();}while(r.why==='repeat');
-  const turn={part,q:qq[0],a:r.text,ms:r.ms,heard:r.heard,src:o.src};LV.turns.push(turn);
+  const turn={part,q:qq[0],a:r.text,ms:r.ms,heard:r.heard,src:o.src,blob:r.blob||null};LV.turns.push(turn);
   if(!kind)return turn;
   const words=s=>s?s.split(/\s+/).filter(Boolean).length:0;
   const w=words(r.text),hasT=LV.typed||!!SRec,said=r.heard||w>0;
@@ -2772,7 +2824,7 @@ async function lvAsk(part,qq,o,kind){
     if(short)f=pick||LD.ph[kind==='p1'?'more':'example'];
     else if(budget&&pick&&Math.random()<(kind==='p1'?.4:.55)){f=pick;if(kind==='p1')LV.fuP1--;else LV.fuP3--;}
   }
-  if(f){await lvSay(f,part);const r2=await lvListen(o);lvChk();turn.fu=f[0];turn.a=(turn.a+' … '+r2.text).trim();turn.ms+=r2.ms;}
+  if(f){await lvSay(f,part);const r2=await lvListen(o);lvChk();turn.fu=f[0];turn.fuBlob=r2.blob||null;turn.a=(turn.a+' … '+r2.text).trim();turn.ms+=r2.ms;}
   if(!LV.strict&&said&&!o.last){
     const n=words(turn.a);const set=turn.fu?'fu':kind==='p3'?'p3':(n>=25||(!hasT&&turn.ms>12000))?'long':'mid';
     if(turn.fu||Math.random()<.75)await lvSay(lvReact(set),part);
@@ -2787,13 +2839,13 @@ function lvCountdown(ms){
   }).then(()=>lvChk());
 }
 async function lvRun(){
-  const P1={max:45000,silence:2600,idle:10000},P3={max:80000,silence:3200,idle:12000};
+  const P1={max:45000,silence:3400,idle:11000},P3={max:80000,silence:4000,idle:13000};
   const sel=$('#lvCardSel').value;const card=sel?LD.cards[+sel-1]:lvPick(LD.cards);LV.card=card;
   if(lvMode==='full'){
     const h=new Date().getHours();
     await lvAsk('Introduction',LD.greet[LV.voice][h<12?'morning':h<18?'afternoon':'evening'],{max:15000,silence:1800,idle:9000});
     await lvAsk('Introduction',LD.ph[LV.strict?'call_strict':'call'],{max:12000,silence:1800,idle:8000});
-    await lvAsk('Introduction',LD.ph[LV.strict?'from_strict':'from'],{max:20000,silence:2200,idle:9000});
+    await lvAsk('Introduction',LD.ph[LV.strict?'from_strict':'from'],{max:25000,silence:3000,idle:10000});
   }
   if(lvMode==='full'||lvMode==='p1'){
     await lvSay(LD.ph[lvMode==='full'?'p1intro':'p1intro_short'],'Part 1');
@@ -2813,10 +2865,10 @@ async function lvRun(){
     await lvCountdown(60000);$('#lvPrep').hidden=true;
     await lvSay(LD.ph.p2start,'Part 2');
     const r=await lvListen({max:120000,silence:7000,idle:15000,show:true});lvChk();
-    const turn={part:'Part 2',q:card.t,a:r.text,ms:r.ms,heard:r.heard,src:'c'+card.n,p2:true};LV.turns.push(turn);
+    const turn={part:'Part 2',q:card.t,a:r.text,ms:r.ms,heard:r.heard,src:'c'+card.n,p2:true,blob:r.blob||null};LV.turns.push(turn);
     let timeUp=r.why==='time';
     if(!timeUp&&r.ms<60000){await lvSay(LD.ph.p2add,'Part 2');const r2=await lvListen({max:120000-r.ms,silence:5000,idle:8000,show:true});lvChk();
-      turn.a=(turn.a+' '+r2.text).trim();turn.ms+=r2.ms;timeUp=r2.why==='time';}
+      turn.a=(turn.a+' '+r2.text).trim();turn.fuBlob=r2.blob||null;turn.ms+=r2.ms;timeUp=r2.why==='time';}
     await lvSay(LD.ph[timeUp?'stop':(!LV.strict&&turn.ms>=90000?'p2good':'thanks')],'Part 2');$('#lvCard').hidden=true;
   }
   if(lvMode==='full'||lvMode==='p23'){
@@ -2845,14 +2897,10 @@ $('#lvStart').addEventListener('click',async()=>{
 const LV_STOP=new Set('the a an and or but so to of in on at for with is are was were be been it this that i you he she we they my your our their me him her us them do did does have has had not no yes very really just as if then than there here what which who when where why how about from by can could would will should all some any more most also because like well'.split(' '));
 function lvFinish(){
   const L=LV;if(!L||L.ended)return;L.ended=true;L.abort=true;
-  const done=()=>{
-    releaseMic(L);
-    $('#lvRoom').hidden=true;syncFocusChrome();
-    if(!L.turns.length){$('#lvSetup').hidden=false;return;}
-    const blob=L.chunks&&L.chunks.length?new Blob(L.chunks,{type:(L.mr&&L.mr.mimeType)||'audio/webm'}):null;
-    lvResults(L,blob);
-  };
-  if(L.mr&&L.mr.state!=='inactive'){L.mr.onstop=done;try{L.mr.stop();}catch(e){done();}}else done();
+  releaseMic(L);
+  $('#lvRoom').hidden=true;syncFocusChrome();
+  if(!L.turns.length){$('#lvSetup').hidden=false;return;}
+  lvResults(L,null);
   pushHist({k:'live',at:now()});changed();
 }
 function lvResults(L,blob){
@@ -2877,17 +2925,21 @@ function lvResults(L,blob){
   if(!tips.length&&hasText)tips.push('Solid performance: speaking length and pace are well balanced. Compare your answers with the Band 8 samples and adopt 5 natural phrases.');
   const links=[...new Map(T.filter(t=>t.src).map(t=>[t.src,t])).values()].map(t=>{const isC=t.src[0]==='c';const name=isC?'Part 2–3: '+(L.card?L.card.t:''):'Part 1: '+t.part.replace(/^Part 1 · /,'');
     return `<li><a href="#${t.src}">${esc(name)}</a></li>`;}).join('');
-  const turns=L.turns.map(t=>{const n=words(t.a).length;const fl=shortT(t)&&!/^Introduction/.test(t.part);
+  lvRevokeUrls();
+  const turns=L.turns.map((t,idx)=>{const n=words(t.a).length;const fl=shortT(t)&&!/^Introduction/.test(t.part);
     const hasLink=/\b(however|moreover|therefore|for instance|personally|in addition|on the other hand|actually|to be honest)\b/i.test(t.a);
     const hasFill=/\b(um+|uh+|erm|er|you know|i mean|sort of|kind of)\b/i.test(t.a);
     const badges=(!fl&&n>=20?'<span class="sp-badge ok">✓ Solid depth</span>':'')+(hasLink?'<span class="sp-badge ok">✓ Discourse marker</span>':'')+(fl?'<span class="sp-badge warn">⚠ Short answer</span>':'')+(hasFill?'<span class="sp-badge warn">⚠ Filler</span>':'');
+    const aHtml=(t.blob?(()=>{const u=lvUrl(t.blob),ext=/mp4/.test(t.blob.type)?'m4a':'webm';return `<div style="margin:6px 0"><audio controls src="${u}" style="width:100%;height:34px"></audio><a class="src" download="answer-${idx+1}.${ext}" href="${u}">⬇ Download answer #${idx+1}</a></div>`;})():'')
+      +(t.fuBlob?(()=>{const u=lvUrl(t.fuBlob),ext=/mp4/.test(t.fuBlob.type)?'m4a':'webm';return `<div style="margin:4px 0"><span class="src">Follow-up recording:</span><audio controls src="${u}" style="width:100%;height:32px"></audio><a class="src" download="answer-${idx+1}-followup.${ext}" href="${u}">⬇ Download follow-up</a></div>`;})():'');
     return `<div class="lvturn"><div class="lv-bub-ex"><div class="mm">${esc(t.part)} · Examiner</div><div class="qq">${esc(t.q)}</div>${t.fu?`<div class="mm" style="margin-top:4px">Follow-up: ${esc(t.fu)}</div>`:''}</div>`
-    +`<div class="lv-bub-me">${badges?`<div>${badges}</div>`:''}<div class="aa">${t.a?esc(t.a):'<i>(no transcript captured)</i>'}</div><div class="mm">${lvClock(Math.round(t.ms/1000))} · ${n} words</div></div></div>`;}).join('');
+    +`<div class="lv-bub-me">${badges?`<div>${badges}</div>`:''}${aHtml}<div class="aa">${t.a?esc(t.a):'<i>(no transcript captured)</i>'}</div><div class="mm">${lvClock(Math.round(t.ms/1000))} · ${n} words · auto-transcript</div></div></div>`;}).join('');
+  const anyAudio=L.turns.some(t=>t.blob||t.fuBlob);
   $('#lvResult').innerHTML=`<div class="card"><p class="eyebrow">Results · WritSpeak View</p><h2>Speaking Test Complete</h2>
    <div class="lvsum"><div><b>${L.typed?'—':lvClock(Math.round(speakMs/1000))}</b><span>speaking time</span></div><div><b>${hasText?all.length:'—'}</b><span>words</span></div>
    <div><b>${wpm??'—'}</b><span>words/min (target 120–170)</span></div><div><b>${hasText?fill:'—'}</b><span>filler words</span></div>
    <div><b>${hasText&&content.length?Math.round(100*uniq/content.length)+'%':'—'}</b><span>lexical variety</span></div><div><b>${p2?lvClock(Math.round(p2.ms/1000)):'—'}</b><span>Part 2 (target 1:40–2:00)</span></div></div>
-   ${blob?`<p><b>Full exam recording:</b></p><audio controls src="${URL.createObjectURL(blob)}" style="width:100%"></audio><p><a class="btn" download="ielts-speaking.${/mp4/.test(blob.type)?'m4a':'webm'}" href="${URL.createObjectURL(blob)}">Download recording</a></p>`:''}
+   ${anyAudio?'<p class="src" style="margin-top:8px"><b>Tip:</b> Each answer below now includes its own clean voice recording (without examiner echo). Play it back to hear your real pronunciation and compare it with the automatic browser transcript.</p>':''}
    <h3>How to improve</h3><ul class="ql">${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    ${links?`<h3>Band 8 model answers for these questions</h3><ul class="ql">${links}</ul>`:''}
    <div id="lvAi"></div>
@@ -2897,7 +2949,7 @@ function lvResults(L,blob){
    <p class="src">Transcripts are automatic and may omit hesitations like "um" or "uh". Listen back to your recording to judge pronunciation and compare with the Band 8 samples.</p></div>
    <div class="card"><h3>Dialogue Transcript</h3>${turns}</div>`;
   $('#lvResult').hidden=false;window.scrollTo(0,0);
-  $('#lvAgain').addEventListener('click',()=>{$('#lvResult').hidden=true;$('#lvSetup').hidden=false;window.scrollTo(0,0);});
+  $('#lvAgain').addEventListener('click',()=>{lvRevokeUrls();$('#lvResult').hidden=true;$('#lvSetup').hidden=false;window.scrollTo(0,0);});
   $('#lvPasteTog').addEventListener('click',()=>{$('#lvPasteBox').hidden=!$('#lvPasteBox').hidden;});
   $('#lvPasteGo').addEventListener('click',()=>{const p=parseAiReport($('#lvPasteIn').value);if(!p){toast('Paste the AI evaluation first');return;}$('#lvWsOut').innerHTML=renderWsReportHTML(p,true);$('#lvPasteBox').hidden=true;toast('Speaking report rendered');});
   $('#lvCopyAi').addEventListener('click',()=>{
