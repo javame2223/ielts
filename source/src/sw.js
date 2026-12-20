@@ -1,7 +1,7 @@
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'ielts-pack:' + ROOT.pathname + ':';
 const CACHE = PREFIX + '{{VERSION}}';
-const CORE = ['./', './manifest.webmanifest', './icon.svg'];
+const CORE = ['./', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const DATA = new Set({{CHUNKS}});
 const absolute = path => new URL(path, ROOT).href;
 const files = new Set([...CORE, ...DATA].map(absolute));

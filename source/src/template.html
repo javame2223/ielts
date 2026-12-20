@@ -352,6 +352,28 @@ sup.el{font:700 11px var(--mono);color:var(--acc);margin:0 2px 0 4px}
 .qjump button.answ{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--elev))}
 .qjump button.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);border-color:var(--ok);color:var(--ok)}
 .qjump button.bad{background:color-mix(in srgb,var(--bad) 20%,transparent);border-color:var(--bad);color:var(--bad)}
+.qjump button.flag{background:color-mix(in srgb,var(--gold) 26%,transparent);border-color:var(--gold);color:#92400E;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent)}
+:root[data-theme="dark"] .qjump button.flag{color:#FDE68A}
+.q.flagged{border-left:3px solid var(--gold);padding-left:10px;border-radius:4px}
+.q-flag-btn{font-size:11.5px;padding:1px 7px;margin-left:6px;border-radius:99px;vertical-align:middle;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.q-flag-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 22%,transparent);border-color:var(--gold);color:#92400E}
+:root[data-theme="dark"] .q-flag-btn[aria-pressed="true"]{color:#FDE68A}
+ul.opts li{position:relative;cursor:pointer;border-radius:6px;padding:2px 24px 2px 6px;transition:opacity .15s,background .15s}
+ul.opts li:hover{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+ul.opts li.struck{text-decoration:line-through;opacity:.42}
+ul.opts li .opt-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--mute);font:700 12px var(--mono);cursor:pointer;padding:0 4px;line-height:1;opacity:.65}
+ul.opts li .opt-x:hover{opacity:1;color:var(--bad)}
+#v-unit .text,#v-unit .q,#v-unit ul.opts{font-size:var(--read-fs,16px)}
+.fs-grp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.fs-grp button{border:0;border-radius:0;padding:5px 8px;font:700 12px var(--mono);background:transparent;color:var(--ink)}
+.fs-grp button:hover{background:var(--elev)}
+.lv-fill{background:color-mix(in srgb,var(--gold) 28%,transparent);border-bottom:1.5px solid var(--gold);border-radius:3px;padding:0 3px;font-weight:600}
+.mist-card{display:grid;gap:8px;padding:15px 16px}
+.mist-card.solved{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.mist-q{font:15.5px/1.55 var(--read);color:var(--ink)}
+.mist-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mist-ctrl input,.mist-ctrl select{font:14.5px var(--ui);padding:6px 10px;border:1px solid var(--line-hi);border-radius:9px;background:var(--card);color:var(--ink)}
+.kbd-hints{font:500 11.5px var(--mono);color:var(--mute);margin-top:8px}
 .rw-pop{position:fixed;z-index:55;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--card);border:1px solid var(--line-hi);box-shadow:var(--shadow);font-size:12.5px}
 .rw-pop button{padding:4px 9px;font-size:12px;border-radius:8px;background:var(--elev)}
 .rw-pop .rw-save{background:var(--s-col);color:#FFFFFF;border-color:transparent;font-weight:700}
@@ -831,6 +853,7 @@ ol.ql li,ul.ql li{margin:6px 0}
   </div>
   <div class="vopts" id="vOpts" hidden></div>
   <div class="acts" id="vActs"></div>
+  <p class="kbd-hints">Клавиши: Space — показать перевод · 1 — не знал / вариант 1 · 2 — знал / вариант 2 · 3–4 — варианты 3–4</p>
  </div>
 </div>
 <div id="vDone" hidden></div>
@@ -849,18 +872,24 @@ ol.ql li,ul.ql li{margin:6px 0}
 <div class="res" id="sRes"></div>
 </section>
 
+<section class="view wrap" id="v-mistakes" hidden>
+<div class="lhead"><div><h1 class="vh1">Mistake Notebook</h1><p class="lead">Every incorrect question from Reading, Listening, and Grammar is saved here automatically. Re-solve them until the queue hits zero.</p></div><div class="stats-mini" id="mMini"></div></div>
+<div class="filters" id="mFilters"></div>
+<div class="stack" id="mList"></div>
+</section>
+
 <section class="view" id="v-unit" hidden>
 <div class="ubar" id="ubar"><div class="wrap">
  <a class="btn" id="uBack" href="#reading">← All passages</a>
  <div class="ttl"><h1 class="vh1 u-ttl" id="uTitle"></h1><span id="uMeta"></span></div>
- <div class="nav"><span id="uStatus"></span><button id="uTimer" type="button">Timer 20:00</button><button id="uThemeBtn" type="button" class="iconbtn" aria-label="Toggle theme" title="Toggle theme">☀</button><a class="btn" id="uPrev" href="#">← Prev</a><a class="btn" id="uNext" href="#">Next →</a></div>
+ <div class="nav"><span id="uStatus"></span><span class="fs-grp" role="group" aria-label="Text size"><button id="uFontDec" type="button" title="Smaller text">A−</button><button id="uFontInc" type="button" title="Larger text">A+</button></span><button id="uTimer" type="button">Timer 20:00</button><button id="uThemeBtn" type="button" class="iconbtn" aria-label="Toggle theme" title="Toggle theme">☀</button><a class="btn" id="uPrev" href="#">← Prev</a><a class="btn" id="uNext" href="#">Next →</a></div>
 </div></div>
 <div class="wrap" id="units"></div>
 </section>
 </main>
 <footer class="ftr"><div class="wrap">
  <span>IELTS Skills Pack · IELTS Exam Preparation</span>
- <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#live">Live Speaking</a><a href="#grammar">Grammar</a><a href="#words">Vocabulary</a></nav>
+ <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#live">Live Speaking</a><a href="#grammar">Grammar</a><a href="#words">Vocabulary</a><a href="#mistakes">Mistakes</a></nav>
 </div></footer>
 <script type="application/json" id="mdata">{{MDATA}}</script>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -948,13 +977,17 @@ navTabs.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
 
 /* ---------- progress state ---------- */
 const KEY='ielts-pack-progress-v1';
-const blank=()=>({v:1,units:{},done:{},drafts:{},qstats:{},hl:{},hlNotes:{},customWords:[],examHistory:[],calc:{l:6.5,r:6.5,w:6.0,s:6.5,goal:7.0},last:null,lastAt:0,hist:[]});
+const blank=()=>({v:1,units:{},done:{},drafts:{},qstats:{},mistakes:{},flags:{},hl:{},hlNotes:{},customWords:[],examHistory:[],calc:{l:6.5,r:6.5,w:6.0,s:6.5,goal:7.0},last:null,lastAt:0,hist:[]});
 function normalize(x){
   const s=blank(); if(!x||typeof x!=='object'||Array.isArray(x))return s;
   s.units=cleanObj(x.units);
   s.done=cleanObj(x.done);
   s.drafts=cleanObj(x.drafts);
   s.qstats=cleanObj(x.qstats);
+  s.mistakes=cleanObj(x.mistakes);
+  s.flags=cleanObj(x.flags);
+  const mk=Object.keys(s.mistakes);
+  if(mk.length>150)mk.sort((a,b)=>(+((s.mistakes[a]||{}).at)||0)-(+((s.mistakes[b]||{}).at)||0)).slice(0,mk.length-150).forEach(k=>{delete s.mistakes[k];});
   s.hl=cleanObj(x.hl);
   s.hlNotes=cleanObj(x.hlNotes);
   if(Array.isArray(x.customWords))s.customWords=x.customWords.filter(w=>w&&typeof w.w==='string').slice(0,500).map(w=>({id:typeof w.id==='string'?w.id:'saved|'+w.w.toLowerCase(),w:w.w.slice(0,120),m:String(w.m||'').slice(0,400),c:String(w.c||'').slice(0,400),src:safeHref(w.src||'#reading'),sl:String(w.sl||'Saved').slice(0,120),at:+w.at||0}));
@@ -970,6 +1003,8 @@ function merge(a,b){
   new Set([...Object.keys(a.done),...Object.keys(b.done)]).forEach(k=>{const x=a.done[k],y=b.done[k];s.done[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.drafts),...Object.keys(b.drafts)]).forEach(k=>{const x=a.drafts[k],y=b.drafts[k];s.drafts[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.qstats||{}),...Object.keys(b.qstats||{})]).forEach(k=>{const x=a.qstats[k],y=b.qstats[k];s.qstats[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
+  new Set([...Object.keys(a.mistakes||{}),...Object.keys(b.mistakes||{})]).forEach(k=>{const x=a.mistakes[k],y=b.mistakes[k];s.mistakes[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
+  new Set([...Object.keys(a.flags||{}),...Object.keys(b.flags||{})]).forEach(k=>{const x=a.flags[k],y=b.flags[k];s.flags[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.hl||{}),...Object.keys(b.hl||{})]).forEach(k=>{const x=a.hl[k],y=b.hl[k];s.hl[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.hlNotes||{}),...Object.keys(b.hlNotes||{})]).forEach(k=>{const x=a.hlNotes[k],y=b.hlNotes[k];s.hlNotes[k]=!x?y:!y?x:Object.assign({},x,y);});
   const cwMap=new Map();
@@ -1113,12 +1148,28 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{if(e.target.matches('.q select'))e.target.dispatchEvent(new Event('input',{bubbles:true}));});
 function recordQStats(k,u){
   const map={};
-  $$('.q[data-qt]',u).forEach(q=>{
-    const qt=q.dataset.qt;if(!qt)return;
-    const cur=map[qt]||(map[qt]=[0,0]);
-    cur[1]++;if(q.classList.contains('ok'))cur[0]++;
+  const nextM=Object.assign({},S.mistakes||{});
+  const sec=/^r\d+$/.test(k)?'r':/^l\d+$/.test(k)?'l':/^gs?\d+/.test(k)?'g':'other';
+  const unitTitle=(byK[k]&&((sec==='r'?'Passage ':'Listening ')+byK[k].n+'. '+byK[k].title))||k;
+  $$('.q',u).forEach((q,idx)=>{
+    const qt=q.dataset.qt||'';
+    if(qt){const cur=map[qt]||(map[qt]=[0,0]);cur[1]++;if(q.classList.contains('ok'))cur[0]++;}
+    const mid=k+':'+idx;
+    if(q.classList.contains('ok')){delete nextM[mid];}
+    else if(q.classList.contains('bad')&&q.dataset.a){
+      const cl=q.cloneNode(true);
+      $$('.ans,.q-flag-btn,ul.opts,input,select',cl).forEach(x=>x.remove());
+      const qTxt=cl.textContent.replace(/\s+/g,' ').trim().slice(0,320);
+      const sel=q.querySelector('select');
+      const selOpts=sel?[...sel.options].map(o=>o.value||o.textContent).filter(Boolean).slice(0,12):[];
+      const opts=$$('ul.opts li',q).map(li=>li.textContent.replace(/×$/,'').trim()).slice(0,8);
+      nextM[mid]={k,qi:idx,sec,qt,title:unitTitle,text:qTxt||('Question '+(idx+1)),opts,selOpts,a:q.dataset.a,at:now()};
+    }
   });
+  const mKeys=Object.keys(nextM);
+  if(mKeys.length>150)mKeys.sort((a,b)=>(+((nextM[a]||{}).at)||0)-(+((nextM[b]||{}).at)||0)).slice(0,mKeys.length-150).forEach(x=>{delete nextM[x];});
   S.qstats=Object.assign({},S.qstats,{[k]:{q:map,at:now()}});
+  S.mistakes=nextM;
 }
 function fallbackCopy(txt){
   const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';
@@ -1730,8 +1781,8 @@ function enhanceSpeaking(){
 }
 
 /* ---------- views & lazy mounting ---------- */
-const views={words:$('#v-words'),live:$('#v-live'),grammar:$('#v-grammar'),gram:$('#v-gram'),home:$('#v-home'),reading:$('#v-reading'),listening:$('#v-listening'),writing:$('#v-writing'),speaking:$('#v-speaking'),search:$('#v-search'),unit:$('#v-unit')};
-const tabTitles={home:'Home',reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',live:'Live Speaking',grammar:'Grammar',words:'Vocabulary',search:'Search'};
+const views={words:$('#v-words'),live:$('#v-live'),grammar:$('#v-grammar'),gram:$('#v-gram'),home:$('#v-home'),reading:$('#v-reading'),listening:$('#v-listening'),writing:$('#v-writing'),speaking:$('#v-speaking'),search:$('#v-search'),mistakes:$('#v-mistakes'),unit:$('#v-unit')};
+const tabTitles={home:'Home',reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',live:'Live Speaking',grammar:'Grammar',words:'Vocabulary',search:'Search',mistakes:'Mistakes'};
 let curView=null,curUnit=null,pendingFn=null;
 let wMounted=false,sMounted=false,lvInit=false,vInit=false,LD=null,VD=null,VDK=null;
 let wPart='p1',sPart='p1';
@@ -2235,26 +2286,65 @@ function attachQJump(u){
   if($('.qjump',u))return;
   const qs=$$('.q',u);const btns=$('.btns',u);
   if(!qs.length||!btns)return;
+  const k=u.dataset.k||'';
   const bar=document.createElement('div');bar.className='qjump';
-  bar.innerHTML='<span class="qj-lbl">Questions:</span>'+qs.map((_,i)=>`<button type="button" data-qi="${i}">${i+1}</button>`).join('');
+  bar.innerHTML='<span class="qj-lbl">Questions:</span>'+qs.map((_,i)=>`<button type="button" data-qi="${i}" title="Click to jump · Right-click to flag">${i+1}</button>`).join('')+'<span class="kbd-hints" style="margin:0 0 0 auto">←/→ jump · Space audio · right-click ✕ strike / 🚩 flag</span>';
+  const toggleFlag=i=>{
+    const fk=k+':'+i;if(!S.flags)S.flags={};
+    if(S.flags[fk])delete S.flags[fk];else S.flags[fk]={v:1,at:now()};
+    saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
+    syncQJump(u);
+  };
+  qs.forEach((q,i)=>{
+    if(!$('.q-flag-btn',q)){
+      const fb=document.createElement('button');fb.type='button';fb.className='q-flag-btn';fb.dataset.fi=String(i);fb.setAttribute('aria-pressed','false');fb.textContent='🚩';fb.title='Flag for review';
+      fb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleFlag(i);});
+      q.appendChild(fb);
+    }
+    $$('ul.opts li',q).forEach(li=>{
+      if($('.opt-x',li))return;
+      const xb=document.createElement('button');xb.type='button';xb.className='opt-x';xb.textContent='×';xb.title='Strike out option';xb.setAttribute('aria-label','Strike out option');
+      const tog=e=>{e.preventDefault();e.stopPropagation();li.classList.toggle('struck');};
+      xb.addEventListener('click',tog);
+      li.addEventListener('contextmenu',tog);
+      li.appendChild(xb);
+    });
+  });
   bar.addEventListener('click',e=>{
     const b=e.target.closest('button[data-qi]');if(!b)return;
     const q=qs[+b.dataset.qi];if(!q)return;
     q.scrollIntoView({block:'center',behavior:'smooth'});
     const inp=q.querySelector('input,select');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),180);
   });
+  bar.addEventListener('contextmenu',e=>{
+    const b=e.target.closest('button[data-qi]');if(!b)return;
+    e.preventDefault();toggleFlag(+b.dataset.qi);
+  });
   btns.before(bar);
+  syncQJump(u);
 }
 function syncQJump(u){
   const bar=$('.qjump',u);if(!bar)return;
+  const k=u.dataset.k||'';
   const qs=$$('.q',u),bs=$$('button[data-qi]',bar);
   qs.forEach((q,i)=>{const b=bs[i];if(!b)return;
     const c=q.querySelector('input,select');const val=c&&c.value.trim();
+    const fl=!!(S.flags&&S.flags[k+':'+i]);
+    q.classList.toggle('flagged',fl);
+    const fb=$('.q-flag-btn',q);if(fb)fb.setAttribute('aria-pressed',String(fl));
     b.classList.toggle('ok',q.classList.contains('ok'));
     b.classList.toggle('bad',q.classList.contains('bad'));
-    b.classList.toggle('answ',!!val&&!q.classList.contains('ok')&&!q.classList.contains('bad'));
+    b.classList.toggle('flag',fl&&!q.classList.contains('ok')&&!q.classList.contains('bad'));
+    b.classList.toggle('answ',!!val&&!q.classList.contains('ok')&&!q.classList.contains('bad')&&!fl);
   });
 }
+/* ---------- CD-IELTS reading font size (A- / A+) ---------- */
+const FS_KEY='ielts-read-fs',FS_STEPS=[14,15,16,18,20,22];
+let curFs=(()=>{try{const v=+localStorage.getItem(FS_KEY);return FS_STEPS.includes(v)?v:16;}catch(e){return 16;}})();
+function applyReadFs(){const vu=$('#v-unit');if(vu)vu.style.setProperty('--read-fs',curFs+'px');}
+applyReadFs();
+if($('#uFontDec'))$('#uFontDec').addEventListener('click',()=>{const i=Math.max(0,FS_STEPS.indexOf(curFs)-1);curFs=FS_STEPS[i];applyReadFs();try{localStorage.setItem(FS_KEY,String(curFs));}catch(e){}toast('Text size: '+curFs+'px');});
+if($('#uFontInc'))$('#uFontInc').addEventListener('click',()=>{const i=Math.min(FS_STEPS.length-1,FS_STEPS.indexOf(curFs)+1);curFs=FS_STEPS[i];applyReadFs();try{localStorage.setItem(FS_KEY,String(curFs));}catch(e){}toast('Text size: '+curFs+'px');});
 function attachHighlighter(u){
   const pane=$('.pane-text',u),textEl=$('.pane-text .text',u);if(!pane||!textEl||$('.hlbar',pane))return;
   const k=u.dataset.k;
@@ -2913,29 +3003,38 @@ function lvResults(L,blob){
     return `<li><a href="#${t.src}">${esc(name)}</a></li>`;}).join('');
   lvRevokeUrls();
   const turns=L.turns.map((t,idx)=>{const n=words(t.a).length;const fl=shortT(t)&&!/^Introduction/.test(t.part);
+    const fillRx=/\b(um+|uh+|erm|er|you know|i mean|basically|sort of|kind of)\b/gi;
+    const tFills=(t.a.match(fillRx)||[]).length;
+    const tWpm=!L.typed&&n>=4&&t.ms>1500?Math.round(n/(t.ms/60000)):null;
     const hasLink=/\b(however|moreover|therefore|for instance|personally|in addition|on the other hand|actually|to be honest)\b/i.test(t.a);
-    const hasFill=/\b(um+|uh+|erm|er|you know|i mean|sort of|kind of)\b/i.test(t.a);
-    const badges=(!fl&&n>=20?'<span class="sp-badge ok">✓ Solid depth</span>':'')+(hasLink?'<span class="sp-badge ok">✓ Discourse marker</span>':'')+(fl?'<span class="sp-badge warn">⚠ Short answer</span>':'')+(hasFill?'<span class="sp-badge warn">⚠ Filler</span>':'');
+    const tWords=words(t.a).filter(w=>w.length>3&&!LV_STOP.has(w)),tMap={};tWords.forEach(w=>{tMap[w]=(tMap[w]||0)+1;});
+    const tRep=Object.entries(tMap).filter(([,c])=>c>=3).map(([w,c])=>`${w}×${c}`);
+    const wpmBadge=tWpm!=null?`<span class="sp-badge ${tWpm>=115&&tWpm<=175?'ok':'warn'}">${tWpm} WPM</span>`:'';
+    const badges=wpmBadge+(!fl&&n>=20?'<span class="sp-badge ok">✓ Solid depth</span>':'')+(hasLink?'<span class="sp-badge ok">✓ Discourse marker</span>':'')+(fl?'<span class="sp-badge warn">⚠ Short answer</span>':'')+(tFills?`<span class="sp-badge warn">⚠ ${tFills} filler${tFills>1?'s':''}</span>`:'')+(tRep.length?`<span class="sp-badge warn">↻ ${esc(tRep.slice(0,2).join(', '))}</span>`:'');
+    const hlTxt=t.a?esc(t.a).replace(/\b(um+|uh+|erm|er|you know|i mean|basically|sort of|kind of)\b/gi,'<span class="lv-fill">$1</span>'):'<i>(no transcript captured)</i>';
     const aHtml=(t.blob?(()=>{const u=lvUrl(t.blob),ext=/mp4/.test(t.blob.type)?'m4a':'webm';return `<div style="margin:6px 0"><audio controls src="${u}" style="width:100%;height:34px"></audio><a class="src" download="answer-${idx+1}.${ext}" href="${u}">⬇ Download answer #${idx+1}</a></div>`;})():'')
       +(t.fuBlob?(()=>{const u=lvUrl(t.fuBlob),ext=/mp4/.test(t.fuBlob.type)?'m4a':'webm';return `<div style="margin:4px 0"><span class="src">Follow-up recording:</span><audio controls src="${u}" style="width:100%;height:32px"></audio><a class="src" download="answer-${idx+1}-followup.${ext}" href="${u}">⬇ Download follow-up</a></div>`;})():'');
     return `<div class="lvturn"><div class="lv-bub-ex"><div class="mm">${esc(t.part)} · Examiner</div><div class="qq">${esc(t.q)}</div>${t.fu?`<div class="mm" style="margin-top:4px">Follow-up: ${esc(t.fu)}</div>`:''}</div>`
-    +`<div class="lv-bub-me">${badges?`<div>${badges}</div>`:''}${aHtml}<div class="aa">${t.a?esc(t.a):'<i>(no transcript captured)</i>'}</div><div class="mm">${lvClock(Math.round(t.ms/1000))} · ${n} words · auto-transcript</div></div></div>`;}).join('');
+    +`<div class="lv-bub-me">${badges?`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px">${badges}</div>`:''}${aHtml}<div class="aa">${hlTxt}</div><div class="mm">${lvClock(Math.round(t.ms/1000))} · ${n} words · auto-transcript</div></div></div>`;}).join('');
   const anyAudio=L.turns.some(t=>t.blob||t.fuBlob);
+  const flRate=all.length?fill/all.length:0;
+  const estFl=!hasText?'—':(Math.max(4,Math.min(8.5,Math.round((5.0+(wpm&&wpm>=115&&wpm<=175?1.5:wpm?0.5:0.8)+(flRate<0.02?1.0:flRate<0.05?0.4:-0.5)+(all.length>=180?0.7:all.length>=80?0.3:-0.3))*2)/2)).toFixed(1));
   $('#lvResult').innerHTML=`<div class="card"><p class="eyebrow">Results · WritSpeak View</p><h2>Speaking Test Complete</h2>
    <div class="lvsum"><div><b>${L.typed?'—':lvClock(Math.round(speakMs/1000))}</b><span>speaking time</span></div><div><b>${hasText?all.length:'—'}</b><span>words</span></div>
    <div><b>${wpm??'—'}</b><span>words/min (target 120–170)</span></div><div><b>${hasText?fill:'—'}</b><span>filler words</span></div>
-   <div><b>${hasText&&content.length?Math.round(100*uniq/content.length)+'%':'—'}</b><span>lexical variety</span></div><div><b>${p2?lvClock(Math.round(p2.ms/1000)):'—'}</b><span>Part 2 (target 1:40–2:00)</span></div></div>
-   ${anyAudio?'<p class="src" style="margin-top:8px"><b>Tip:</b> Each answer below now includes its own clean voice recording (without examiner echo). Play it back to hear your real pronunciation and compare it with the automatic browser transcript.</p>':''}
+   <div><b>${hasText&&content.length?Math.round(100*uniq/content.length)+'%':'—'}</b><span>lexical variety</span></div><div><b>${estFl}</b><span>est. fluency band</span></div></div>
+   ${anyAudio?'<p class="src" style="margin-top:8px"><b>Tip:</b> Each answer below includes its own clean voice recording (without examiner echo) with inline filler highlighting (<span class="lv-fill">um / like / you know</span>).</p>':''}
    <h3>How to improve</h3><ul class="ql">${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    ${links?`<h3>Band 8 model answers for these questions</h3><ul class="ql">${links}</ul>`:''}
    <div id="lvAi"></div>
-   <div class="acts"><button type="button" class="btn pri" id="lvAgain">Take test again</button><button type="button" class="btn" id="lvCopyAi">📋 Copy for AI Evaluation</button><button type="button" class="btn" id="lvPasteTog">📥 Paste AI Report</button></div>
+   <div class="acts"><button type="button" class="btn pri" id="lvAgain">Take test again</button><button type="button" class="btn" id="lvCopyTr">📄 Copy Transcript</button><button type="button" class="btn" id="lvCopyAi">📋 Copy for AI Evaluation</button><button type="button" class="btn" id="lvPasteTog">📥 Paste AI Report</button></div>
    <div id="lvPasteBox" class="ws-paste" hidden style="margin-top:12px"><textarea id="lvPasteIn" placeholder="Paste ChatGPT / Claude Speaking report (JSON block or text)…"></textarea><div><button type="button" class="btn pri" id="lvPasteGo">Render Report Card</button></div></div>
    <div id="lvWsOut" style="margin-top:12px"></div>
    <p class="src">Transcripts are automatic and may omit hesitations like "um" or "uh". Listen back to your recording to judge pronunciation and compare with the Band 8 samples.</p></div>
    <div class="card"><h3>Dialogue Transcript</h3>${turns}</div>`;
   $('#lvResult').hidden=false;window.scrollTo(0,0);
   $('#lvAgain').addEventListener('click',()=>{lvRevokeUrls();$('#lvResult').hidden=true;$('#lvSetup').hidden=false;window.scrollTo(0,0);});
+  $('#lvCopyTr').addEventListener('click',()=>{const clean=L.turns.map(t=>`${t.part}\nExaminer: ${t.q}\nMe (${Math.round(t.ms/1000)}s): ${t.a||'(no transcript)'}`).join('\n\n');copyText(clean).then(()=>toast('Clean transcript copied'));});
   $('#lvPasteTog').addEventListener('click',()=>{$('#lvPasteBox').hidden=!$('#lvPasteBox').hidden;});
   $('#lvPasteGo').addEventListener('click',()=>{const p=parseAiReport($('#lvPasteIn').value);if(!p){toast('Paste the AI evaluation first');return;}$('#lvWsOut').innerHTML=renderWsReportHTML(p,true);$('#lvPasteBox').hidden=true;toast('Speaking report rendered');});
   $('#lvCopyAi').addEventListener('click',()=>{
@@ -3019,7 +3118,68 @@ function render(v){
   if(v==='reading')return renderReading();
   if(v==='listening')return renderListening();
   if(v==='search')return renderSearch();
+  if(v==='mistakes')return renderMistakes();
 }
+/* ---------- Mistake Notebook (#mistakes) ---------- */
+let mFilter='all';
+function renderMistakes(){
+  const allM=Object.entries(S.mistakes||{}).map(([id,m])=>Object.assign({id},m)).sort((a,b)=>(+b.at||0)-(+a.at||0));
+  const countsM={all:allM.length,r:allM.filter(x=>x.sec==='r').length,l:allM.filter(x=>x.sec==='l').length,g:allM.filter(x=>x.sec==='g').length};
+  if($('#mMini'))$('#mMini').innerHTML=`<div><b>${allM.length}</b><span>to review</span></div>`;
+  if($('#mFilters'))$('#mFilters').innerHTML=[['all','All'],['r','Reading'],['l','Listening'],['g','Grammar']].map(([v,lbl])=>`<button type="button" data-mf="${v}" aria-pressed="${mFilter===v}">${lbl} · ${countsM[v]}</button>`).join('')+(allM.length?'<button type="button" class="btn-danger" id="mClearAll" style="margin-left:auto">Clear all</button>':'');
+  const list=mFilter==='all'?allM:allM.filter(x=>x.sec===mFilter);
+  const host=$('#mList');if(!host)return;
+  host.innerHTML=list.length?list.map(m=>{
+    const ctrl=m.selOpts&&m.selOpts.length?`<select class="m-in" aria-label="Your answer"><option value="">—</option>${m.selOpts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input type="text" class="m-in" placeholder="Type answer…" aria-label="Your answer">`;
+    const opts=m.opts&&m.opts.length?`<ul class="ql src" style="margin:0">${m.opts.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:'';
+    return `<div class="card mist-card" data-mid="${esc(m.id)}" data-a="${esc(m.a)}">`
+      +`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><span class="chip low">${esc(QT_NAME[m.qt]||(m.sec==='g'?'Grammar':m.sec==='r'?'Reading':'Listening'))}</span><a class="src" href="#${esc(m.k)}">${esc(m.title||m.k)} ↗</a></div>`
+      +`<div class="mist-q">${esc(m.text)}</div>${opts}`
+      +`<div class="mist-ctrl">${ctrl}<button type="button" class="btn pri m-chk">Check</button><button type="button" class="btn m-shw">Show answer</button><button type="button" class="btn m-del" title="Dismiss">Dismiss</button><span class="src m-fb"></span></div></div>`;
+  }).join(''):`<div class="card"><p class="empty">${allM.length?'No mistakes in this category yet.':'🎉 Your Mistake Notebook is empty! Check any Reading, Listening, or Grammar test — missed questions appear here automatically.'}</p></div>`;
+}
+if($('#mFilters'))$('#mFilters').addEventListener('click',e=>{
+  if(e.target.id==='mClearAll'){if(confirm('Clear all saved mistakes?')){S.mistakes={};changed();renderMistakes();}return;}
+  const b=e.target.closest('button[data-mf]');if(!b)return;mFilter=b.dataset.mf;renderMistakes();
+});
+if($('#mList'))$('#mList').addEventListener('click',e=>{
+  const card=e.target.closest('.mist-card');if(!card)return;
+  const id=card.dataset.mid,fb=$('.m-fb',card);
+  if(e.target.classList.contains('m-del')){delete S.mistakes[id];changed();renderMistakes();return;}
+  if(e.target.classList.contains('m-shw')){if(fb)fb.innerHTML=`Answer: <b>${esc(card.dataset.a.split(' / ')[0])}</b>`;return;}
+  if(e.target.classList.contains('m-chk')){
+    const val=($('.m-in',card)||{}).value||'';
+    const good=card.dataset.a.split('/').map(norm);
+    if(good.includes(norm(val))){
+      card.classList.add('solved');if(fb)fb.innerHTML='<b style="color:var(--ok)">✓ Fixed! Removed from Mistake Notebook.</b>';
+      delete S.mistakes[id];saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
+      setTimeout(()=>{if(curView==='mistakes')renderMistakes();},650);
+    }else if(fb)fb.innerHTML='<b style="color:var(--bad)">✗ Not quite — try again or click Show answer.</b>';
+  }
+});
+/* ---------- global trainer keyboard shortcuts ---------- */
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const tag=((document.activeElement||{}).tagName||'');
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(tag)||(document.activeElement&&document.activeElement.isContentEditable))return;
+  if(curView==='unit'){
+    if(e.key===' '){const a=$('#units audio');if(a){e.preventDefault();if(a.paused)a.play().catch(()=>{});else a.pause();}}
+    else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      const bs=$$('#units .qjump button[data-qi]');if(!bs.length)return;
+      e.preventDefault();
+      const qs=$$('#units .q');
+      const curIdx=qs.findIndex(q=>q.contains(document.activeElement));
+      const nxt=e.key==='ArrowRight'?Math.min(bs.length-1,(curIdx<0?-1:curIdx)+1):Math.max(0,(curIdx<0?1:curIdx)-1);
+      bs[nxt].click();
+    }
+  }else if(curView==='words'&&!$('#vSess').hidden){
+    if(e.key===' '){const fl=$('#vFlip');if(fl){e.preventDefault();fl.click();}}
+    else if(e.key==='1'){const n=$('#vNo')||$$('#vOpts button')[0];if(n){e.preventDefault();n.click();}}
+    else if(e.key==='2'){const y=$('#vYes')||$$('#vOpts button')[1];if(y){e.preventDefault();y.click();}}
+    else if(e.key==='3'){const o=$$('#vOpts button')[2];if(o){e.preventDefault();o.click();}}
+    else if(e.key==='4'){const o=$$('#vOpts button')[3];if(o){e.preventDefault();o.click();}}
+  }
+});
 const firstOpen=list=>list.find(u=>status(u.k)!=='done');
 const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 function when(t){const d=new Date(t),td=new Date();const diff=Math.round((new Date(td.toDateString())-new Date(d.toDateString()))/864e5);
@@ -3323,7 +3483,9 @@ function renderWeakness(){
   const weakQt=Object.entries(agg).filter(([,[,tot]])=>tot>=2).map(([qt,[ok,tot]])=>({qt,ok,tot,p:Math.round(100*ok/tot)})).sort((a,b)=>a.p-b.p).slice(0,4);
   const weakG=GD.topics.map(x=>({x,p:gStat(x.k+'-t')})).filter(o=>o.p!=null&&o.p<85).sort((a,b)=>a.p-b.p).slice(0,3);
   const stVoc=vSt(),hardN=Object.values(stVoc).filter(s=>s&&(s[0]===0||s[2])).length;
+  const mistN=Object.keys(S.mistakes||{}).length;
   let rows='';
+  if(mistN)rows+=`<div class="weak-row"><a href="#mistakes"><b>📓 Mistake Notebook</b> — re-solve missed questions</a><a href="#mistakes" class="chip low" style="text-decoration:none">${mistN} to review →</a></div>`;
   weakQt.forEach(o=>{rows+=`<div class="weak-row"><span>${esc(QT_NAME[o.qt]||o.qt)}</span><span class="chip ${o.p>=80?'good':o.p>=60?'mid':'low'}">${o.p}% (${o.ok}/${o.tot})</span></div>`;});
   weakG.forEach(o=>{rows+=`<div class="weak-row"><a href="#${o.x.k}">Grammar: ${esc(o.x.title)}</a><span class="chip ${o.p>=60?'mid':'low'}">${o.p}%</span></div>`;});
   if(hardN)rows+=`<div class="weak-row"><a href="#words">Vocabulary: "Difficult words"</a><span class="chip mid">${hardN} words</span></div>`;

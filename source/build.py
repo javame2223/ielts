@@ -784,6 +784,16 @@ def main():
         "<meta name=\"theme-color\" content=\"#EBF2FE\">\n"
         "<link rel=\"manifest\" href=\"manifest.webmanifest\">\n"
         "<link rel=\"icon\" type=\"image/svg+xml\" href=\"icon.svg\">\n"
+        "<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"icon-192.png\">\n"
+        "<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"apple-touch-icon.png\">\n"
+        "<meta property=\"og:type\" content=\"website\">\n"
+        "<meta property=\"og:title\" content=\"IELTS Skills Pack — Free Band 9 Prep Studio\">\n"
+        f"<meta property=\"og:description\" content=\"{nr} Reading passages, {nl} Cambridge-level Listening tracks, Writing Mock &amp; Writing9 grader, {len(idioms_data['items'])} Speaking idioms &amp; video finder, Live AI Examiner, and {len(gt)} Grammar lessons.\">\n"
+        "<meta property=\"og:url\" content=\"https://javame2223.github.io/ielts/\">\n"
+        "<meta property=\"og:image\" content=\"https://javame2223.github.io/ielts/og-image.png\">\n"
+        "<meta name=\"twitter:card\" content=\"summary_large_image\">\n"
+        "<meta name=\"twitter:title\" content=\"IELTS Skills Pack — Free Band 9 Prep Studio\">\n"
+        "<meta name=\"twitter:image\" content=\"https://javame2223.github.io/ielts/og-image.png\">\n"
     )
 
     chunks = {

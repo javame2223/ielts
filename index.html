@@ -6,10 +6,20 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Free complete IELTS preparation trainer: 102 Academic Reading passages, 52 Listening recordings, Band 9 Writing models, Speaking audio answers, 540 Speaking idioms, Live Speaking AI examiner, 27 Grammar topics, and 2311 vocabulary items.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9Bl0YXveRNxJrpr6sJ/UDOuUxXHxql5ZK10CD2F4+As=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3jJqtj+J3pNi0ds3NkgXu3C3olDcE/GdoiLgbgn4/5I=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#EBF2FE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IELTS Skills Pack — Free Band 9 Prep Studio">
+<meta property="og:description" content="102 Reading passages, 52 Cambridge-level Listening tracks, Writing Mock &amp; Writing9 grader, 540 Speaking idioms &amp; video finder, Live AI Examiner, and 27 Grammar lessons.">
+<meta property="og:url" content="https://javame2223.github.io/ielts/">
+<meta property="og:image" content="https://javame2223.github.io/ielts/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IELTS Skills Pack — Free Band 9 Prep Studio">
+<meta name="twitter:image" content="https://javame2223.github.io/ielts/og-image.png">
 <title>IELTS Skills Pack</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -364,6 +374,28 @@ sup.el{font:700 11px var(--mono);color:var(--acc);margin:0 2px 0 4px}
 .qjump button.answ{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--elev))}
 .qjump button.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);border-color:var(--ok);color:var(--ok)}
 .qjump button.bad{background:color-mix(in srgb,var(--bad) 20%,transparent);border-color:var(--bad);color:var(--bad)}
+.qjump button.flag{background:color-mix(in srgb,var(--gold) 26%,transparent);border-color:var(--gold);color:#92400E;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent)}
+:root[data-theme="dark"] .qjump button.flag{color:#FDE68A}
+.q.flagged{border-left:3px solid var(--gold);padding-left:10px;border-radius:4px}
+.q-flag-btn{font-size:11.5px;padding:1px 7px;margin-left:6px;border-radius:99px;vertical-align:middle;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.q-flag-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 22%,transparent);border-color:var(--gold);color:#92400E}
+:root[data-theme="dark"] .q-flag-btn[aria-pressed="true"]{color:#FDE68A}
+ul.opts li{position:relative;cursor:pointer;border-radius:6px;padding:2px 24px 2px 6px;transition:opacity .15s,background .15s}
+ul.opts li:hover{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+ul.opts li.struck{text-decoration:line-through;opacity:.42}
+ul.opts li .opt-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--mute);font:700 12px var(--mono);cursor:pointer;padding:0 4px;line-height:1;opacity:.65}
+ul.opts li .opt-x:hover{opacity:1;color:var(--bad)}
+#v-unit .text,#v-unit .q,#v-unit ul.opts{font-size:var(--read-fs,16px)}
+.fs-grp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.fs-grp button{border:0;border-radius:0;padding:5px 8px;font:700 12px var(--mono);background:transparent;color:var(--ink)}
+.fs-grp button:hover{background:var(--elev)}
+.lv-fill{background:color-mix(in srgb,var(--gold) 28%,transparent);border-bottom:1.5px solid var(--gold);border-radius:3px;padding:0 3px;font-weight:600}
+.mist-card{display:grid;gap:8px;padding:15px 16px}
+.mist-card.solved{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.mist-q{font:15.5px/1.55 var(--read);color:var(--ink)}
+.mist-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mist-ctrl input,.mist-ctrl select{font:14.5px var(--ui);padding:6px 10px;border:1px solid var(--line-hi);border-radius:9px;background:var(--card);color:var(--ink)}
+.kbd-hints{font:500 11.5px var(--mono);color:var(--mute);margin-top:8px}
 .rw-pop{position:fixed;z-index:55;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--card);border:1px solid var(--line-hi);box-shadow:var(--shadow);font-size:12.5px}
 .rw-pop button{padding:4px 9px;font-size:12px;border-radius:8px;background:var(--elev)}
 .rw-pop .rw-save{background:var(--s-col);color:#FFFFFF;border-color:transparent;font-weight:700}
@@ -845,6 +877,7 @@ ol.ql li,ul.ql li{margin:6px 0}
   </div>
   <div class="vopts" id="vOpts" hidden></div>
   <div class="acts" id="vActs"></div>
+  <p class="kbd-hints">Клавиши: Space — показать перевод · 1 — не знал / вариант 1 · 2 — знал / вариант 2 · 3–4 — варианты 3–4</p>
  </div>
 </div>
 <div id="vDone" hidden></div>
@@ -863,18 +896,24 @@ ol.ql li,ul.ql li{margin:6px 0}
 <div class="res" id="sRes"></div>
 </section>
 
+<section class="view wrap" id="v-mistakes" hidden>
+<div class="lhead"><div><h1 class="vh1">Mistake Notebook</h1><p class="lead">Every incorrect question from Reading, Listening, and Grammar is saved here automatically. Re-solve them until the queue hits zero.</p></div><div class="stats-mini" id="mMini"></div></div>
+<div class="filters" id="mFilters"></div>
+<div class="stack" id="mList"></div>
+</section>
+
 <section class="view" id="v-unit" hidden>
 <div class="ubar" id="ubar"><div class="wrap">
  <a class="btn" id="uBack" href="#reading">← All passages</a>
  <div class="ttl"><h1 class="vh1 u-ttl" id="uTitle"></h1><span id="uMeta"></span></div>
- <div class="nav"><span id="uStatus"></span><button id="uTimer" type="button">Timer 20:00</button><button id="uThemeBtn" type="button" class="iconbtn" aria-label="Toggle theme" title="Toggle theme">☀</button><a class="btn" id="uPrev" href="#">← Prev</a><a class="btn" id="uNext" href="#">Next →</a></div>
+ <div class="nav"><span id="uStatus"></span><span class="fs-grp" role="group" aria-label="Text size"><button id="uFontDec" type="button" title="Smaller text">A−</button><button id="uFontInc" type="button" title="Larger text">A+</button></span><button id="uTimer" type="button">Timer 20:00</button><button id="uThemeBtn" type="button" class="iconbtn" aria-label="Toggle theme" title="Toggle theme">☀</button><a class="btn" id="uPrev" href="#">← Prev</a><a class="btn" id="uNext" href="#">Next →</a></div>
 </div></div>
 <div class="wrap" id="units"></div>
 </section>
 </main>
 <footer class="ftr"><div class="wrap">
  <span>IELTS Skills Pack · IELTS Exam Preparation</span>
- <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#live">Live Speaking</a><a href="#grammar">Grammar</a><a href="#words">Vocabulary</a></nav>
+ <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#live">Live Speaking</a><a href="#grammar">Grammar</a><a href="#words">Vocabulary</a><a href="#mistakes">Mistakes</a></nav>
 </div></footer>
 <script type="application/json" id="mdata">{"r": [{"k": "r1", "n": 1, "title": "The Decline of the Honeybee", "cat": "Science & Nature", "words": 555, "nq": 13}, {"k": "r2", "n": 2, "title": "Coral Reefs Under Pressure", "cat": "Science & Nature", "words": 539, "nq": 13}, {"k": "r3", "n": 3, "title": "The Intelligence of the Octopus", "cat": "Science & Nature", "words": 511, "nq": 13}, {"k": "r4", "n": 4, "title": "How Birds Find Their Way", "cat": "Science & Nature", "words": 540, "nq": 13}, {"k": "r5", "n": 5, "title": "Living with Volcanoes", "cat": "Science & Nature", "words": 484, "nq": 13}, {"k": "r6", "n": 6, "title": "The Deep Sea: Earth's Last Frontier", "cat": "Science & Nature", "words": 510, "nq": 13}, {"k": "r7", "n": 7, "title": "Why We Sleep", "cat": "Science & Nature", "words": 508, "nq": 13}, {"k": "r8", "n": 8, "title": "The Moon and the Tides", "cat": "Science & Nature", "words": 542, "nq": 13}, {"k": "r9", "n": 9, "title": "Bamboo: The Giant Grass", "cat": "Science & Nature", "words": 536, "nq": 13}, {"k": "r10", "n": 10, "title": "How Memory Works", "cat": "Science & Nature", "words": 510, "nq": 13}, {"k": "r11", "n": 11, "title": "The Invention of Paper", "cat": "History", "words": 534, "nq": 13}, {"k": "r12", "n": 12, "title": "The Silk Road", "cat": "History", "words": 509, "nq": 13}, {"k": "r13", "n": 13, "title": "Gutenberg and the Printing Press", "cat": "History", "words": 528, "nq": 13}, {"k": "r14", "n": 14, "title": "Building the Great Pyramid", "cat": "History", "words": 529, "nq": 13}, {"k": "r15", "n": 15, "title": "A Short History of Tea", "cat": "History", "words": 528, "nq": 13}, {"k": "r16", "n": 16, "title": "Measuring Time", "cat": "History", "words": 497, "nq": 13}, {"k": "r17", "n": 17, "title": "Roman Roads", "cat": "History", "words": 519, "nq": 13}, {"k": "r18", "n": 18, "title": "The Story of Maps", "cat": "History", "words": 507, "nq": 13}, {"k": "r19", "n": 19, "title": "Salt: The Mineral that Shaped History", "cat": "History", "words": 503, "nq": 13}, {"k": "r20", "n": 20, "title": "Lighthouses", "cat": "History", "words": 555, "nq": 13}, {"k": "r21", "n": 21, "title": "Artificial Intelligence in the Clinic", "cat": "Technology", "words": 502, "nq": 13}, {"k": "r22", "n": 22, "title": "The Return of the Electric Car", "cat": "Technology", "words": 504, "nq": 13}, {"k": "r23", "n": 23, "title": "Printing in Three Dimensions", "cat": "Technology", "words": 506, "nq": 13}, {"k": "r24", "n": 24, "title": "The Origins of the Internet", "cat": "Technology", "words": 505, "nq": 13}, {"k": "r25", "n": 25, "title": "Drones at Work", "cat": "Technology", "words": 500, "nq": 13}, {"k": "r26", "n": 26, "title": "How GPS Knows Where You Are", "cat": "Technology", "words": 513, "nq": 13}, {"k": "r27", "n": 27, "title": "Power from the Sun", "cat": "Technology", "words": 538, "nq": 13}, {"k": "r28", "n": 28, "title": "Robots on the Factory Floor", "cat": "Technology", "words": 530, "nq": 13}, {"k": "r29", "n": 29, "title": "The Attention Economy", "cat": "Technology", "words": 519, "nq": 13}, {"k": "r30", "n": 30, "title": "What Happens to Our Plastic?", "cat": "Technology", "words": 508, "nq": 13}, {"k": "r31", "n": 31, "title": "Farming in the City", "cat": "Environment", "words": 503, "nq": 13}, {"k": "r32", "n": 32, "title": "Losing the Forests", "cat": "Environment", "words": 512, "nq": 13}, {"k": "r33", "n": 33, "title": "Plastic in the Oceans", "cat": "Environment", "words": 507, "nq": 13}, {"k": "r34", "n": 34, "title": "The World's Water Problem", "cat": "Environment", "words": 555, "nq": 13}, {"k": "r35", "n": 35, "title": "Harvesting the Wind", "cat": "Environment", "words": 517, "nq": 13}, {"k": "r36", "n": 36, "title": "The Wolves of Yellowstone", "cat": "Environment", "words": 523, "nq": 13}, {"k": "r37", "n": 37, "title": "Rivers of Ice", "cat": "Environment", "words": 541, "nq": 13}, {"k": "r38", "n": 38, "title": "The Hidden Cost of Noise", "cat": "Environment", "words": 497, "nq": 13}, {"k": "r39", "n": 39, "title": "When the Stars Disappeared", "cat": "Environment", "words": 504, "nq": 13}, {"k": "r40", "n": 40, "title": "The True Price of Fast Fashion", "cat": "Environment", "words": 539, "nq": 13}, {"k": "r41", "n": 41, "title": "The Bilingual Brain", "cat": "Education & Psychology", "words": 513, "nq": 13}, {"k": "r42", "n": 42, "title": "Why Children Need to Play", "cat": "Education & Psychology", "words": 527, "nq": 13}, {"k": "r43", "n": 43, "title": "The Homework Debate", "cat": "Education & Psychology", "words": 496, "nq": 13}, {"k": "r44", "n": 44, "title": "Two Ways of Thinking about Ability", "cat": "Education & Psychology", "words": 520, "nq": 13}, {"k": "r45", "n": 45, "title": "Putting Things Off", "cat": "Education & Psychology", "words": 543, "nq": 13}, {"k": "r46", "n": 46, "title": "Reading for Pleasure", "cat": "Education & Psychology", "words": 514, "nq": 13}, {"k": "r47", "n": 47, "title": "Learning Online", "cat": "Education & Psychology", "words": 519, "nq": 13}, {"k": "r48", "n": 48, "title": "Taking a Year Out", "cat": "Education & Psychology", "words": 501, "nq": 13}, {"k": "r49", "n": 49, "title": "Music Lessons and the Mind", "cat": "Education & Psychology", "words": 535, "nq": 13}, {"k": "r50", "n": 50, "title": "Pen or Keyboard?", "cat": "Education & Psychology", "words": 509, "nq": 13}, {"k": "r51", "n": 51, "title": "Exercise as Medicine", "cat": "Health", "words": 529, "nq": 13}, {"k": "r52", "n": 52, "title": "Sweet and Dangerous", "cat": "Health", "words": 543, "nq": 13}, {"k": "r53", "n": 53, "title": "The First Vaccine", "cat": "Health", "words": 527, "nq": 13}, {"k": "r54", "n": 54, "title": "The End of the Antibiotic Age?", "cat": "Health", "words": 522, "nq": 13}, {"k": "r55", "n": 55, "title": "The Simplest Exercise", "cat": "Health", "words": 506, "nq": 13}, {"k": "r56", "n": 56, "title": "The Science of Laughter", "cat": "Health", "words": 528, "nq": 13}, {"k": "r57", "n": 57, "title": "Meditation under the Microscope", "cat": "Health", "words": 509, "nq": 13}, {"k": "r58", "n": 58, "title": "Green Spaces and Health", "cat": "Health", "words": 519, "nq": 13}, {"k": "r59", "n": 59, "title": "Where People Live Longest", "cat": "Health", "words": 500, "nq": 13}, {"k": "r60", "n": 60, "title": "The Doctor Who Washed His Hands", "cat": "Health", "words": 518, "nq": 13}, {"k": "r61", "n": 61, "title": "Working from Home", "cat": "Society & Business", "words": 524, "nq": 13}, {"k": "r62", "n": 62, "title": "Too Many Tourists", "cat": "Society & Business", "words": 503, "nq": 13}, {"k": "r63", "n": 63, "title": "The Art of Persuasion", "cat": "Society & Business", "words": 508, "nq": 13}, {"k": "r64", "n": 64, "title": "The Four-Day Week", "cat": "Society & Business", "words": 520, "nq": 13}, {"k": "r65", "n": 65, "title": "The Global Journey of Coffee", "cat": "Society & Business", "words": 539, "nq": 13}, {"k": "r66", "n": 66, "title": "Sharing Instead of Owning", "cat": "Society & Business", "words": 532, "nq": 13}, {"k": "r67", "n": 67, "title": "The Age of the Megacity", "cat": "Society & Business", "words": 526, "nq": 13}, {"k": "r68", "n": 68, "title": "Too Much Choice", "cat": "Society & Business", "words": 523, "nq": 13}, {"k": "r69", "n": 69, "title": "Why People Volunteer", "cat": "Society & Business", "words": 505, "nq": 13}, {"k": "r70", "n": 70, "title": "Businesses Owned by Their Members", "cat": "Society & Business", "words": 512, "nq": 13}, {"k": "r71", "n": 71, "title": "What Are Museums For?", "cat": "Culture & Arts", "words": 523, "nq": 13}, {"k": "r72", "n": 72, "title": "The Origins of Music", "cat": "Culture & Arts", "words": 514, "nq": 13}, {"k": "r73", "n": 73, "title": "The Birth of the Cinema", "cat": "Culture & Arts", "words": 520, "nq": 13}, {"k": "r74", "n": 74, "title": "Writing on the Wall", "cat": "Culture & Arts", "words": 503, "nq": 13}, {"k": "r75", "n": 75, "title": "Before Writing: The Storytellers", "cat": "Culture & Arts", "words": 531, "nq": 13}, {"k": "r76", "n": 76, "title": "The Game of Kings", "cat": "Culture & Arts", "words": 513, "nq": 13}, {"k": "r77", "n": 77, "title": "Languages in Danger", "cat": "Culture & Arts", "words": 511, "nq": 13}, {"k": "r78", "n": 78, "title": "Bridges: Crossing the Gap", "cat": "Culture & Arts", "words": 523, "nq": 13}, {"k": "r79", "n": 79, "title": "Capturing Light", "cat": "Culture & Arts", "words": 522, "nq": 13}, {"k": "r80", "n": 80, "title": "How Football Got Its Rules", "cat": "Culture & Arts", "words": 517, "nq": 13}, {"k": "r81", "n": 81, "title": "The Social Life of Elephants", "cat": "Animals & Geography", "words": 527, "nq": 13}, {"k": "r82", "n": 82, "title": "Emperors of the Ice", "cat": "Animals & Geography", "words": 514, "nq": 13}, {"k": "r83", "n": 83, "title": "The Changing Sahara", "cat": "Animals & Geography", "words": 536, "nq": 13}, {"k": "r84", "n": 84, "title": "The Mighty Amazon", "cat": "Animals & Geography", "words": 556, "nq": 13}, {"k": "r85", "n": 85, "title": "The Coldest Continent", "cat": "Animals & Geography", "words": 531, "nq": 13}, {"k": "r86", "n": 86, "title": "Clever Crows", "cat": "Animals & Geography", "words": 533, "nq": 13}, {"k": "r87", "n": 87, "title": "Songs of the Humpback", "cat": "Animals & Geography", "words": 540, "nq": 13}, {"k": "r88", "n": 88, "title": "The Ship of the Desert", "cat": "Animals & Geography", "words": 514, "nq": 13}, {"k": "r89", "n": 89, "title": "Iceland: Energy from the Earth", "cat": "Animals & Geography", "words": 537, "nq": 13}, {"k": "r90", "n": 90, "title": "The Sea that Disappeared", "cat": "Animals & Geography", "words": 547, "nq": 13}, {"k": "r91", "n": 91, "title": "Next Stop, Mars", "cat": "Space & Ideas", "words": 562, "nq": 13}, {"k": "r92", "n": 92, "title": "Eyes on the Universe", "cat": "Space & Ideas", "words": 526, "nq": 13}, {"k": "r93", "n": 93, "title": "Food of the Gods", "cat": "Space & Ideas", "words": 521, "nq": 13}, {"k": "r94", "n": 94, "title": "The Grain that Feeds Half the World", "cat": "Space & Ideas", "words": 518, "nq": 13}, {"k": "r95", "n": 95, "title": "The Machine that Changed Mobility", "cat": "Space & Ideas", "words": 530, "nq": 13}, {"k": "r96", "n": 96, "title": "Transparent and Everywhere", "cat": "Space & Ideas", "words": 543, "nq": 13}, {"k": "r97", "n": 97, "title": "The Number that Means Nothing", "cat": "Space & Ideas", "words": 543, "nq": 13}, {"k": "r98", "n": 98, "title": "The Psychology of Colour", "cat": "Space & Ideas", "words": 542, "nq": 13}, {"k": "r99", "n": 99, "title": "Why Do We Dream?", "cat": "Space & Ideas", "words": 529, "nq": 13}, {"k": "r100", "n": 100, "title": "The Olympic Games, Ancient and Modern", "cat": "Space & Ideas", "words": 525, "nq": 13}, {"k": "r101", "n": 101, "title": "The Architects of Timekeeping", "cat": "History & Science", "words": 335, "nq": 13}, {"k": "r102", "n": 102, "title": "Rewiring the Urban Forest", "cat": "Environment & Cities", "words": 273, "nq": 13}], "l": [{"k": "l1", "n": 1, "title": "Joining a Sports Centre", "cat": "Section 1"}, {"k": "l2", "n": 2, "title": "Booking a Holiday Cottage", "cat": "Section 1"}, {"k": "l3", "n": 3, "title": "Lost Property at the Station", "cat": "Section 1"}, {"k": "l4", "n": 4, "title": "Enrolling on an Evening Course", "cat": "Section 1"}, {"k": "l5", "n": 5, "title": "Enquiring about a Flat to Rent", "cat": "Section 1"}, {"k": "l6", "n": 6, "title": "Booking a Table for a Party", "cat": "Section 1"}, {"k": "l7", "n": 7, "title": "Hiring a Bicycle", "cat": "Section 1"}, {"k": "l8", "n": 8, "title": "Registering at a Medical Centre", "cat": "Section 1"}, {"k": "l9", "n": 9, "title": "Applying for a Part-time Job", "cat": "Section 1"}, {"k": "l10", "n": 10, "title": "Reporting a Broken Washing Machine", "cat": "Section 1"}, {"k": "l11", "n": 11, "title": "Booking a Whale-watching Trip", "cat": "Section 1"}, {"k": "l12", "n": 12, "title": "Opening a Student Bank Account", "cat": "Section 1"}, {"k": "l13", "n": 13, "title": "Arranging a House Move", "cat": "Section 1"}, {"k": "l14", "n": 14, "title": "A Tour of the City Museum", "cat": "Section 2"}, {"k": "l15", "n": 15, "title": "Volunteering at the Summer Festival", "cat": "Section 2"}, {"k": "l16", "n": 16, "title": "Changes to the Public Library", "cat": "Section 2"}, {"k": "l17", "n": 17, "title": "Welcome to the Youth Hostel", "cat": "Section 2"}, {"k": "l18", "n": 18, "title": "The New Recycling Scheme", "cat": "Section 2"}, {"k": "l19", "n": 19, "title": "A Tour of the Botanical Garden", "cat": "Section 2"}, {"k": "l20", "n": 20, "title": "Podcast: Europe by Train", "cat": "Section 2"}, {"k": "l21", "n": 21, "title": "Induction for New Supermarket Staff", "cat": "Section 2"}, {"k": "l22", "n": 22, "title": "The Charity Fun Run", "cat": "Section 2"}, {"k": "l23", "n": 23, "title": "Visiting the National Park", "cat": "Section 2"}, {"k": "l24", "n": 24, "title": "Classes at the Community Centre", "cat": "Section 2"}, {"k": "l25", "n": 25, "title": "Audio Guide: Ravensmoor Castle", "cat": "Section 2"}, {"k": "l26", "n": 26, "title": "Planning a Group Presentation", "cat": "Section 3"}, {"k": "l27", "n": 27, "title": "Discussing a Field Trip Report", "cat": "Section 3"}, {"k": "l28", "n": 28, "title": "Choosing a Dissertation Topic", "cat": "Section 3"}, {"k": "l29", "n": 29, "title": "A Psychology Experiment on Sleep", "cat": "Section 3"}, {"k": "l30", "n": 30, "title": "Feedback on an Essay", "cat": "Section 3"}, {"k": "l31", "n": 31, "title": "Planning a Marketing Project", "cat": "Section 3"}, {"k": "l32", "n": 32, "title": "Choosing Optional Modules", "cat": "Section 3"}, {"k": "l33", "n": 33, "title": "Reflecting on a Work Placement", "cat": "Section 3"}, {"k": "l34", "n": 34, "title": "A Documentary Film Assignment", "cat": "Section 3"}, {"k": "l35", "n": 35, "title": "Designing a Survey on Eating Habits", "cat": "Section 3"}, {"k": "l36", "n": 36, "title": "Applying for a Study Exchange", "cat": "Section 3"}, {"k": "l37", "n": 37, "title": "Building a Model Bridge", "cat": "Section 3"}, {"k": "l38", "n": 38, "title": "The History of the Postal Service", "cat": "Section 4"}, {"k": "l39", "n": 39, "title": "How Bees Communicate", "cat": "Section 4"}, {"k": "l40", "n": 40, "title": "The Development of the Shipping Container", "cat": "Section 4"}, {"k": "l41", "n": 41, "title": "Urban Heat Islands", "cat": "Section 4"}, {"k": "l42", "n": 42, "title": "The History of the Pencil", "cat": "Section 4"}, {"k": "l43", "n": 43, "title": "How Animals Sleep", "cat": "Section 4"}, {"k": "l44", "n": 44, "title": "The Science of Habits", "cat": "Section 4"}, {"k": "l45", "n": 45, "title": "The Origins of Writing", "cat": "Section 4"}, {"k": "l46", "n": 46, "title": "Plants of the Desert", "cat": "Section 4"}, {"k": "l47", "n": 47, "title": "Lifts and the Rise of the Skyscraper", "cat": "Section 4"}, {"k": "l48", "n": 48, "title": "Podcast: The Food that Never Goes Bad", "cat": "Section 4"}, {"k": "l49", "n": 49, "title": "Podcast: The Lines that Changed Shopping", "cat": "Section 4"}, {"k": "l50", "n": 50, "title": "Podcast: The Rubber Ducks that Mapped the Ocean", "cat": "Section 4"}, {"k": "l51", "n": 51, "title": "Riverside Community Sports Centre", "cat": "Section 2"}, {"k": "l52", "n": 52, "title": "Campus Sustainability Audit", "cat": "Section 3"}], "w": ["w-t1", "w-t9", "w-t4", "w-t5", "w-t10", "w-t23", "w-t21", "w-t2", "w-t3", "w-t11", "w-t12", "w-t13", "w-t14", "w-t22", "w-t7", "w-t8", "w-t15", "w-t20", "w-t24", "w-t25", "w-t26", "w-t6", "w-t16", "w-t18", "w-t19", "w-t17", "w-t27", "w-t28", "w-t29", "w-g1", "w-g2", "w-g3", "w-g4", "w-g5", "w-g6", "w-g7", "w-g8", "w-g9", "w-1", "w-2", "w-3", "w-4", "w-5", "w-6", "w-7", "w-8", "w-9", "w-10", "w-11", "w-12", "w-13", "w-14", "w-15", "w-16", "w-17", "w-18", "w-19", "w-20", "w-21", "w-22", "w-23", "w-24", "w-25", "w-26", "w-27", "w-28", "w-29", "w-30", "w-C1", "w-C2", "w-C3", "w-C4", "w-C5", "w-C6", "w-C7", "w-C8", "w-s1", "w-s2", "w-s3", "w-s4", "w-s5", "w-s6", "w-s7", "w-s8", "w-s9", "w-s10", "w-s11", "w-s12", "w-s13", "w-s14", "w-s15", "w-s16", "w-s17", "w-s18", "w-s19", "w-s20", "w-s21", "w-s22", "w-s23", "w-s24", "w-s25", "w-s26", "w-s27", "w-s28", "w-s29", "w-s30", "w-s31", "w-s32", "w-s33", "w-s34", "w-s35", "w-s36"], "sp": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10", "p11", "p12", "p13", "p14", "p15", "p16", "p17", "p18", "p19", "p20", "p21", "p22", "p23", "p24", "p25", "p26", "p27", "p28", "p29", "p30", "p31", "p32", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31", "c32", "c33", "c34", "c35", "c36", "c37", "c38", "c39", "c40", "c41", "c42", "c43", "c44", "c45", "c46", "c47", "c48", "c49", "c50"], "g": {"stages": {"1": "Stage 1 — Foundations", "2": "Stage 2 — Core Structures", "3": "Stage 3 — Intermediate", "4": "Stage 4 — Advanced"}, "topics": [{"k": "g1", "n": 1, "st": 1, "title": "Sentence Structure", "desc": "Word order, dummy subjects it/there, and simple, compound, and complex sentences", "np": 36, "nt": 15, "pi": 4}, {"k": "g2", "n": 2, "st": 1, "title": "Parts of Speech", "desc": "Word classes and word formation: turning economy into economic, economical, and economically", "np": 38, "nt": 15, "pi": 4}, {"k": "g3", "n": 3, "st": 1, "title": "Pronouns", "desc": "Personal, possessive, reflexive, and indefinite pronouns; it, they, one, and each other", "np": 35, "nt": 15, "pi": 4}, {"k": "g4", "n": 4, "st": 1, "title": "Articles", "desc": "a / an / the / zero article: rules, exceptions, and common article patterns in IELTS", "np": 42, "nt": 15, "pi": 4}, {"k": "g5", "n": 5, "st": 1, "title": "Nouns & Plurals", "desc": "Countable and uncountable nouns, irregular plurals, much/many, and subject-verb agreement", "np": 38, "nt": 15, "pi": 4}, {"k": "g6", "n": 6, "st": 1, "title": "Adjectives & Adverbs", "desc": "Adjective vs adverb, -ed/-ing, adjective order, so/such, too/enough, and hard/hardly", "np": 36, "nt": 15, "pi": 4}, {"k": "g7", "n": 7, "st": 1, "title": "Prepositions", "desc": "Time, place, movement, dependent prepositions, and Task 1 chart prepositions (rise by / to, an increase in)", "np": 43, "nt": 15, "pi": 5}, {"k": "g8", "n": 8, "st": 2, "title": "Present Tenses", "desc": "Present Simple, Present Continuous, stative verbs, and Present Perfect / Perfect Continuous basics", "np": 38, "nt": 15, "pi": 5}, {"k": "g9", "n": 9, "st": 2, "title": "Past Tenses", "desc": "Past Simple, irregular verbs, Past Continuous, Past Perfect, used to, and would", "np": 38, "nt": 15, "pi": 5}, {"k": "g10", "n": 10, "st": 2, "title": "Future Forms", "desc": "will, be going to, Present Continuous and Simple for the future, Task 1 projections, Future Continuous and Perfect", "np": 33, "nt": 15, "pi": 5}, {"k": "g11", "n": 11, "st": 2, "title": "Questions & Negatives", "desc": "Questions in all tenses, subject questions, indirect questions, tag questions, and negatives", "np": 34, "nt": 15, "pi": 5}, {"k": "g12", "n": 12, "st": 2, "title": "Modal Verbs", "desc": "can, could, may, might, must, have to, should, ought to, need: ability, obligation, advice, probability, and hedging", "np": 32, "nt": 15, "pi": 5}, {"k": "g13", "n": 13, "st": 2, "title": "Comparatives & Superlatives", "desc": "Comparatives and superlatives, as…as, twice as many as, the more…the more, much/far/slightly + comparative", "np": 36, "nt": 15, "pi": 5}, {"k": "g14", "n": 14, "st": 3, "title": "Present Perfect vs Past Simple", "desc": "Present connection vs finished past: time markers, for/since, experience, news, Task 1, and Speaking", "np": 46, "nt": 20, "pi": 6}, {"k": "g15", "n": 15, "st": 3, "title": "Gerund & Infinitive", "desc": "-ing vs to + infinitive: verbs, adjectives, prepositions; stop/remember/try with changed meaning; let/make; gerund as subject", "np": 56, "nt": 20, "pi": 6}, {"k": "g16", "n": 16, "st": 3, "title": "Conditionals", "desc": "Zero, First, Second, Third; unless, as long as, provided that, in case; were, could, might in conditionals; conditionals in Task 2 arguments", "np": 39, "nt": 20, "pi": 5}, {"k": "g17", "n": 17, "st": 3, "title": "Passive Voice", "desc": "Passive across all tenses and modals; by-agent; get-passive; It is said that… / He is said to…; have something done; passive in Task 1 processes", "np": 45, "nt": 20, "pi": 6}, {"k": "g18", "n": 18, "st": 3, "title": "Reported Speech", "desc": "Indirect speech: tense backshift, pronouns and time expressions; questions and requests; reporting verbs (claim, deny, suggest, warn)", "np": 42, "nt": 20, "pi": 6}, {"k": "g19", "n": 19, "st": 3, "title": "Relative Clauses", "desc": "who, which, that, whose, where, when, why; defining and non-defining; commas; omitting pronouns; preposition + which; sentence-level which", "np": 37, "nt": 20, "pi": 5}, {"k": "g20", "n": 20, "st": 3, "title": "Phrasal Verbs", "desc": "How phrasal verbs work, separable vs inseparable, 60 essential verbs for IELTS and their formal synonyms", "np": 44, "nt": 20, "pi": 5}, {"k": "g21", "n": 21, "st": 4, "title": "Mixed Conditionals", "desc": "Past condition → present result and vice versa; inverted conditionals (Had I known…); but for, if it weren't for, otherwise, without", "np": 34, "nt": 20, "pi": 6}, {"k": "g22", "n": 22, "st": 4, "title": "Inversion", "desc": "Inverted word order after negative and restrictive adverbs: Never have I…, Not only…but also, Hardly…when, No sooner…than, Only then, Little did I know, So…that", "np": 37, "nt": 20, "pi": 5}, {"k": "g23", "n": 23, "st": 4, "title": "Cleft Sentences", "desc": "It is … that / who; What … is …; All … is; The thing / reason / place … is; It was not until … that — focusing key ideas", "np": 34, "nt": 19, "pi": 5}, {"k": "g24", "n": 24, "st": 4, "title": "Advanced Modal Structures", "desc": "must / might / can't have done; should have done; needn't have vs didn't need to; could have; be bound / likely / supposed to; would rather; may as well; modals with continuous and passive", "np": 36, "nt": 19, "pi": 6}, {"k": "g25", "n": 25, "st": 4, "title": "Participle Clauses", "desc": "-ing, -ed, having + V3; reduced clauses of time, reason, condition, and relative clauses; dangling participles — the #1 trap", "np": 38, "nt": 19, "pi": 5}, {"k": "g26", "n": 26, "st": 4, "title": "Subjunctive", "desc": "Mandative subjunctive (suggest / insist / it is essential that he be); I wish / If only; were; It's time we…; as if; would rather you…; fixed expressions", "np": 38, "nt": 19, "pi": 5}, {"k": "g27", "n": 27, "st": 4, "title": "Advanced Sentence Structures", "desc": "Nominalisation, complex noun phrases, parallelism, concession (despite / whereas / much as / however + adj), apposition, emphatic do, ellipsis, whereby / thereby", "np": 38, "nt": 19, "pi": 6}], "tests": [{"k": "gs1", "st": 1, "n": 100, "title": "Stage 1 Final Test"}, {"k": "gs2", "st": 2, "n": 100, "title": "Stage 2 Final Test"}, {"k": "gs3", "st": 3, "n": 100, "title": "Stage 3 Final Test"}, {"k": "gs4", "st": 4, "n": 100, "title": "Stage 4 Final Test"}]}, "ni": 540}</script>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -962,13 +1001,17 @@ navTabs.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
 
 /* ---------- progress state ---------- */
 const KEY='ielts-pack-progress-v1';
-const blank=()=>({v:1,units:{},done:{},drafts:{},qstats:{},hl:{},hlNotes:{},customWords:[],examHistory:[],calc:{l:6.5,r:6.5,w:6.0,s:6.5,goal:7.0},last:null,lastAt:0,hist:[]});
+const blank=()=>({v:1,units:{},done:{},drafts:{},qstats:{},mistakes:{},flags:{},hl:{},hlNotes:{},customWords:[],examHistory:[],calc:{l:6.5,r:6.5,w:6.0,s:6.5,goal:7.0},last:null,lastAt:0,hist:[]});
 function normalize(x){
   const s=blank(); if(!x||typeof x!=='object'||Array.isArray(x))return s;
   s.units=cleanObj(x.units);
   s.done=cleanObj(x.done);
   s.drafts=cleanObj(x.drafts);
   s.qstats=cleanObj(x.qstats);
+  s.mistakes=cleanObj(x.mistakes);
+  s.flags=cleanObj(x.flags);
+  const mk=Object.keys(s.mistakes);
+  if(mk.length>150)mk.sort((a,b)=>(+((s.mistakes[a]||{}).at)||0)-(+((s.mistakes[b]||{}).at)||0)).slice(0,mk.length-150).forEach(k=>{delete s.mistakes[k];});
   s.hl=cleanObj(x.hl);
   s.hlNotes=cleanObj(x.hlNotes);
   if(Array.isArray(x.customWords))s.customWords=x.customWords.filter(w=>w&&typeof w.w==='string').slice(0,500).map(w=>({id:typeof w.id==='string'?w.id:'saved|'+w.w.toLowerCase(),w:w.w.slice(0,120),m:String(w.m||'').slice(0,400),c:String(w.c||'').slice(0,400),src:safeHref(w.src||'#reading'),sl:String(w.sl||'Saved').slice(0,120),at:+w.at||0}));
@@ -984,6 +1027,8 @@ function merge(a,b){
   new Set([...Object.keys(a.done),...Object.keys(b.done)]).forEach(k=>{const x=a.done[k],y=b.done[k];s.done[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.drafts),...Object.keys(b.drafts)]).forEach(k=>{const x=a.drafts[k],y=b.drafts[k];s.drafts[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.qstats||{}),...Object.keys(b.qstats||{})]).forEach(k=>{const x=a.qstats[k],y=b.qstats[k];s.qstats[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
+  new Set([...Object.keys(a.mistakes||{}),...Object.keys(b.mistakes||{})]).forEach(k=>{const x=a.mistakes[k],y=b.mistakes[k];s.mistakes[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
+  new Set([...Object.keys(a.flags||{}),...Object.keys(b.flags||{})]).forEach(k=>{const x=a.flags[k],y=b.flags[k];s.flags[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.hl||{}),...Object.keys(b.hl||{})]).forEach(k=>{const x=a.hl[k],y=b.hl[k];s.hl[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.hlNotes||{}),...Object.keys(b.hlNotes||{})]).forEach(k=>{const x=a.hlNotes[k],y=b.hlNotes[k];s.hlNotes[k]=!x?y:!y?x:Object.assign({},x,y);});
   const cwMap=new Map();
@@ -1127,12 +1172,28 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{if(e.target.matches('.q select'))e.target.dispatchEvent(new Event('input',{bubbles:true}));});
 function recordQStats(k,u){
   const map={};
-  $$('.q[data-qt]',u).forEach(q=>{
-    const qt=q.dataset.qt;if(!qt)return;
-    const cur=map[qt]||(map[qt]=[0,0]);
-    cur[1]++;if(q.classList.contains('ok'))cur[0]++;
+  const nextM=Object.assign({},S.mistakes||{});
+  const sec=/^r\d+$/.test(k)?'r':/^l\d+$/.test(k)?'l':/^gs?\d+/.test(k)?'g':'other';
+  const unitTitle=(byK[k]&&((sec==='r'?'Passage ':'Listening ')+byK[k].n+'. '+byK[k].title))||k;
+  $$('.q',u).forEach((q,idx)=>{
+    const qt=q.dataset.qt||'';
+    if(qt){const cur=map[qt]||(map[qt]=[0,0]);cur[1]++;if(q.classList.contains('ok'))cur[0]++;}
+    const mid=k+':'+idx;
+    if(q.classList.contains('ok')){delete nextM[mid];}
+    else if(q.classList.contains('bad')&&q.dataset.a){
+      const cl=q.cloneNode(true);
+      $$('.ans,.q-flag-btn,ul.opts,input,select',cl).forEach(x=>x.remove());
+      const qTxt=cl.textContent.replace(/\s+/g,' ').trim().slice(0,320);
+      const sel=q.querySelector('select');
+      const selOpts=sel?[...sel.options].map(o=>o.value||o.textContent).filter(Boolean).slice(0,12):[];
+      const opts=$$('ul.opts li',q).map(li=>li.textContent.replace(/×$/,'').trim()).slice(0,8);
+      nextM[mid]={k,qi:idx,sec,qt,title:unitTitle,text:qTxt||('Question '+(idx+1)),opts,selOpts,a:q.dataset.a,at:now()};
+    }
   });
+  const mKeys=Object.keys(nextM);
+  if(mKeys.length>150)mKeys.sort((a,b)=>(+((nextM[a]||{}).at)||0)-(+((nextM[b]||{}).at)||0)).slice(0,mKeys.length-150).forEach(x=>{delete nextM[x];});
   S.qstats=Object.assign({},S.qstats,{[k]:{q:map,at:now()}});
+  S.mistakes=nextM;
 }
 function fallbackCopy(txt){
   const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';
@@ -1744,8 +1805,8 @@ function enhanceSpeaking(){
 }
 
 /* ---------- views & lazy mounting ---------- */
-const views={words:$('#v-words'),live:$('#v-live'),grammar:$('#v-grammar'),gram:$('#v-gram'),home:$('#v-home'),reading:$('#v-reading'),listening:$('#v-listening'),writing:$('#v-writing'),speaking:$('#v-speaking'),search:$('#v-search'),unit:$('#v-unit')};
-const tabTitles={home:'Home',reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',live:'Live Speaking',grammar:'Grammar',words:'Vocabulary',search:'Search'};
+const views={words:$('#v-words'),live:$('#v-live'),grammar:$('#v-grammar'),gram:$('#v-gram'),home:$('#v-home'),reading:$('#v-reading'),listening:$('#v-listening'),writing:$('#v-writing'),speaking:$('#v-speaking'),search:$('#v-search'),mistakes:$('#v-mistakes'),unit:$('#v-unit')};
+const tabTitles={home:'Home',reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',live:'Live Speaking',grammar:'Grammar',words:'Vocabulary',search:'Search',mistakes:'Mistakes'};
 let curView=null,curUnit=null,pendingFn=null;
 let wMounted=false,sMounted=false,lvInit=false,vInit=false,LD=null,VD=null,VDK=null;
 let wPart='p1',sPart='p1';
@@ -2249,26 +2310,65 @@ function attachQJump(u){
   if($('.qjump',u))return;
   const qs=$$('.q',u);const btns=$('.btns',u);
   if(!qs.length||!btns)return;
+  const k=u.dataset.k||'';
   const bar=document.createElement('div');bar.className='qjump';
-  bar.innerHTML='<span class="qj-lbl">Questions:</span>'+qs.map((_,i)=>`<button type="button" data-qi="${i}">${i+1}</button>`).join('');
+  bar.innerHTML='<span class="qj-lbl">Questions:</span>'+qs.map((_,i)=>`<button type="button" data-qi="${i}" title="Click to jump · Right-click to flag">${i+1}</button>`).join('')+'<span class="kbd-hints" style="margin:0 0 0 auto">←/→ jump · Space audio · right-click ✕ strike / 🚩 flag</span>';
+  const toggleFlag=i=>{
+    const fk=k+':'+i;if(!S.flags)S.flags={};
+    if(S.flags[fk])delete S.flags[fk];else S.flags[fk]={v:1,at:now()};
+    saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
+    syncQJump(u);
+  };
+  qs.forEach((q,i)=>{
+    if(!$('.q-flag-btn',q)){
+      const fb=document.createElement('button');fb.type='button';fb.className='q-flag-btn';fb.dataset.fi=String(i);fb.setAttribute('aria-pressed','false');fb.textContent='🚩';fb.title='Flag for review';
+      fb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleFlag(i);});
+      q.appendChild(fb);
+    }
+    $$('ul.opts li',q).forEach(li=>{
+      if($('.opt-x',li))return;
+      const xb=document.createElement('button');xb.type='button';xb.className='opt-x';xb.textContent='×';xb.title='Strike out option';xb.setAttribute('aria-label','Strike out option');
+      const tog=e=>{e.preventDefault();e.stopPropagation();li.classList.toggle('struck');};
+      xb.addEventListener('click',tog);
+      li.addEventListener('contextmenu',tog);
+      li.appendChild(xb);
+    });
+  });
   bar.addEventListener('click',e=>{
     const b=e.target.closest('button[data-qi]');if(!b)return;
     const q=qs[+b.dataset.qi];if(!q)return;
     q.scrollIntoView({block:'center',behavior:'smooth'});
     const inp=q.querySelector('input,select');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),180);
   });
+  bar.addEventListener('contextmenu',e=>{
+    const b=e.target.closest('button[data-qi]');if(!b)return;
+    e.preventDefault();toggleFlag(+b.dataset.qi);
+  });
   btns.before(bar);
+  syncQJump(u);
 }
 function syncQJump(u){
   const bar=$('.qjump',u);if(!bar)return;
+  const k=u.dataset.k||'';
   const qs=$$('.q',u),bs=$$('button[data-qi]',bar);
   qs.forEach((q,i)=>{const b=bs[i];if(!b)return;
     const c=q.querySelector('input,select');const val=c&&c.value.trim();
+    const fl=!!(S.flags&&S.flags[k+':'+i]);
+    q.classList.toggle('flagged',fl);
+    const fb=$('.q-flag-btn',q);if(fb)fb.setAttribute('aria-pressed',String(fl));
     b.classList.toggle('ok',q.classList.contains('ok'));
     b.classList.toggle('bad',q.classList.contains('bad'));
-    b.classList.toggle('answ',!!val&&!q.classList.contains('ok')&&!q.classList.contains('bad'));
+    b.classList.toggle('flag',fl&&!q.classList.contains('ok')&&!q.classList.contains('bad'));
+    b.classList.toggle('answ',!!val&&!q.classList.contains('ok')&&!q.classList.contains('bad')&&!fl);
   });
 }
+/* ---------- CD-IELTS reading font size (A- / A+) ---------- */
+const FS_KEY='ielts-read-fs',FS_STEPS=[14,15,16,18,20,22];
+let curFs=(()=>{try{const v=+localStorage.getItem(FS_KEY);return FS_STEPS.includes(v)?v:16;}catch(e){return 16;}})();
+function applyReadFs(){const vu=$('#v-unit');if(vu)vu.style.setProperty('--read-fs',curFs+'px');}
+applyReadFs();
+if($('#uFontDec'))$('#uFontDec').addEventListener('click',()=>{const i=Math.max(0,FS_STEPS.indexOf(curFs)-1);curFs=FS_STEPS[i];applyReadFs();try{localStorage.setItem(FS_KEY,String(curFs));}catch(e){}toast('Text size: '+curFs+'px');});
+if($('#uFontInc'))$('#uFontInc').addEventListener('click',()=>{const i=Math.min(FS_STEPS.length-1,FS_STEPS.indexOf(curFs)+1);curFs=FS_STEPS[i];applyReadFs();try{localStorage.setItem(FS_KEY,String(curFs));}catch(e){}toast('Text size: '+curFs+'px');});
 function attachHighlighter(u){
   const pane=$('.pane-text',u),textEl=$('.pane-text .text',u);if(!pane||!textEl||$('.hlbar',pane))return;
   const k=u.dataset.k;
@@ -2927,29 +3027,38 @@ function lvResults(L,blob){
     return `<li><a href="#${t.src}">${esc(name)}</a></li>`;}).join('');
   lvRevokeUrls();
   const turns=L.turns.map((t,idx)=>{const n=words(t.a).length;const fl=shortT(t)&&!/^Introduction/.test(t.part);
+    const fillRx=/\b(um+|uh+|erm|er|you know|i mean|basically|sort of|kind of)\b/gi;
+    const tFills=(t.a.match(fillRx)||[]).length;
+    const tWpm=!L.typed&&n>=4&&t.ms>1500?Math.round(n/(t.ms/60000)):null;
     const hasLink=/\b(however|moreover|therefore|for instance|personally|in addition|on the other hand|actually|to be honest)\b/i.test(t.a);
-    const hasFill=/\b(um+|uh+|erm|er|you know|i mean|sort of|kind of)\b/i.test(t.a);
-    const badges=(!fl&&n>=20?'<span class="sp-badge ok">✓ Solid depth</span>':'')+(hasLink?'<span class="sp-badge ok">✓ Discourse marker</span>':'')+(fl?'<span class="sp-badge warn">⚠ Short answer</span>':'')+(hasFill?'<span class="sp-badge warn">⚠ Filler</span>':'');
+    const tWords=words(t.a).filter(w=>w.length>3&&!LV_STOP.has(w)),tMap={};tWords.forEach(w=>{tMap[w]=(tMap[w]||0)+1;});
+    const tRep=Object.entries(tMap).filter(([,c])=>c>=3).map(([w,c])=>`${w}×${c}`);
+    const wpmBadge=tWpm!=null?`<span class="sp-badge ${tWpm>=115&&tWpm<=175?'ok':'warn'}">${tWpm} WPM</span>`:'';
+    const badges=wpmBadge+(!fl&&n>=20?'<span class="sp-badge ok">✓ Solid depth</span>':'')+(hasLink?'<span class="sp-badge ok">✓ Discourse marker</span>':'')+(fl?'<span class="sp-badge warn">⚠ Short answer</span>':'')+(tFills?`<span class="sp-badge warn">⚠ ${tFills} filler${tFills>1?'s':''}</span>`:'')+(tRep.length?`<span class="sp-badge warn">↻ ${esc(tRep.slice(0,2).join(', '))}</span>`:'');
+    const hlTxt=t.a?esc(t.a).replace(/\b(um+|uh+|erm|er|you know|i mean|basically|sort of|kind of)\b/gi,'<span class="lv-fill">$1</span>'):'<i>(no transcript captured)</i>';
     const aHtml=(t.blob?(()=>{const u=lvUrl(t.blob),ext=/mp4/.test(t.blob.type)?'m4a':'webm';return `<div style="margin:6px 0"><audio controls src="${u}" style="width:100%;height:34px"></audio><a class="src" download="answer-${idx+1}.${ext}" href="${u}">⬇ Download answer #${idx+1}</a></div>`;})():'')
       +(t.fuBlob?(()=>{const u=lvUrl(t.fuBlob),ext=/mp4/.test(t.fuBlob.type)?'m4a':'webm';return `<div style="margin:4px 0"><span class="src">Follow-up recording:</span><audio controls src="${u}" style="width:100%;height:32px"></audio><a class="src" download="answer-${idx+1}-followup.${ext}" href="${u}">⬇ Download follow-up</a></div>`;})():'');
     return `<div class="lvturn"><div class="lv-bub-ex"><div class="mm">${esc(t.part)} · Examiner</div><div class="qq">${esc(t.q)}</div>${t.fu?`<div class="mm" style="margin-top:4px">Follow-up: ${esc(t.fu)}</div>`:''}</div>`
-    +`<div class="lv-bub-me">${badges?`<div>${badges}</div>`:''}${aHtml}<div class="aa">${t.a?esc(t.a):'<i>(no transcript captured)</i>'}</div><div class="mm">${lvClock(Math.round(t.ms/1000))} · ${n} words · auto-transcript</div></div></div>`;}).join('');
+    +`<div class="lv-bub-me">${badges?`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px">${badges}</div>`:''}${aHtml}<div class="aa">${hlTxt}</div><div class="mm">${lvClock(Math.round(t.ms/1000))} · ${n} words · auto-transcript</div></div></div>`;}).join('');
   const anyAudio=L.turns.some(t=>t.blob||t.fuBlob);
+  const flRate=all.length?fill/all.length:0;
+  const estFl=!hasText?'—':(Math.max(4,Math.min(8.5,Math.round((5.0+(wpm&&wpm>=115&&wpm<=175?1.5:wpm?0.5:0.8)+(flRate<0.02?1.0:flRate<0.05?0.4:-0.5)+(all.length>=180?0.7:all.length>=80?0.3:-0.3))*2)/2)).toFixed(1));
   $('#lvResult').innerHTML=`<div class="card"><p class="eyebrow">Results · WritSpeak View</p><h2>Speaking Test Complete</h2>
    <div class="lvsum"><div><b>${L.typed?'—':lvClock(Math.round(speakMs/1000))}</b><span>speaking time</span></div><div><b>${hasText?all.length:'—'}</b><span>words</span></div>
    <div><b>${wpm??'—'}</b><span>words/min (target 120–170)</span></div><div><b>${hasText?fill:'—'}</b><span>filler words</span></div>
-   <div><b>${hasText&&content.length?Math.round(100*uniq/content.length)+'%':'—'}</b><span>lexical variety</span></div><div><b>${p2?lvClock(Math.round(p2.ms/1000)):'—'}</b><span>Part 2 (target 1:40–2:00)</span></div></div>
-   ${anyAudio?'<p class="src" style="margin-top:8px"><b>Tip:</b> Each answer below now includes its own clean voice recording (without examiner echo). Play it back to hear your real pronunciation and compare it with the automatic browser transcript.</p>':''}
+   <div><b>${hasText&&content.length?Math.round(100*uniq/content.length)+'%':'—'}</b><span>lexical variety</span></div><div><b>${estFl}</b><span>est. fluency band</span></div></div>
+   ${anyAudio?'<p class="src" style="margin-top:8px"><b>Tip:</b> Each answer below includes its own clean voice recording (without examiner echo) with inline filler highlighting (<span class="lv-fill">um / like / you know</span>).</p>':''}
    <h3>How to improve</h3><ul class="ql">${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    ${links?`<h3>Band 8 model answers for these questions</h3><ul class="ql">${links}</ul>`:''}
    <div id="lvAi"></div>
-   <div class="acts"><button type="button" class="btn pri" id="lvAgain">Take test again</button><button type="button" class="btn" id="lvCopyAi">📋 Copy for AI Evaluation</button><button type="button" class="btn" id="lvPasteTog">📥 Paste AI Report</button></div>
+   <div class="acts"><button type="button" class="btn pri" id="lvAgain">Take test again</button><button type="button" class="btn" id="lvCopyTr">📄 Copy Transcript</button><button type="button" class="btn" id="lvCopyAi">📋 Copy for AI Evaluation</button><button type="button" class="btn" id="lvPasteTog">📥 Paste AI Report</button></div>
    <div id="lvPasteBox" class="ws-paste" hidden style="margin-top:12px"><textarea id="lvPasteIn" placeholder="Paste ChatGPT / Claude Speaking report (JSON block or text)…"></textarea><div><button type="button" class="btn pri" id="lvPasteGo">Render Report Card</button></div></div>
    <div id="lvWsOut" style="margin-top:12px"></div>
    <p class="src">Transcripts are automatic and may omit hesitations like "um" or "uh". Listen back to your recording to judge pronunciation and compare with the Band 8 samples.</p></div>
    <div class="card"><h3>Dialogue Transcript</h3>${turns}</div>`;
   $('#lvResult').hidden=false;window.scrollTo(0,0);
   $('#lvAgain').addEventListener('click',()=>{lvRevokeUrls();$('#lvResult').hidden=true;$('#lvSetup').hidden=false;window.scrollTo(0,0);});
+  $('#lvCopyTr').addEventListener('click',()=>{const clean=L.turns.map(t=>`${t.part}\nExaminer: ${t.q}\nMe (${Math.round(t.ms/1000)}s): ${t.a||'(no transcript)'}`).join('\n\n');copyText(clean).then(()=>toast('Clean transcript copied'));});
   $('#lvPasteTog').addEventListener('click',()=>{$('#lvPasteBox').hidden=!$('#lvPasteBox').hidden;});
   $('#lvPasteGo').addEventListener('click',()=>{const p=parseAiReport($('#lvPasteIn').value);if(!p){toast('Paste the AI evaluation first');return;}$('#lvWsOut').innerHTML=renderWsReportHTML(p,true);$('#lvPasteBox').hidden=true;toast('Speaking report rendered');});
   $('#lvCopyAi').addEventListener('click',()=>{
@@ -3033,7 +3142,68 @@ function render(v){
   if(v==='reading')return renderReading();
   if(v==='listening')return renderListening();
   if(v==='search')return renderSearch();
+  if(v==='mistakes')return renderMistakes();
 }
+/* ---------- Mistake Notebook (#mistakes) ---------- */
+let mFilter='all';
+function renderMistakes(){
+  const allM=Object.entries(S.mistakes||{}).map(([id,m])=>Object.assign({id},m)).sort((a,b)=>(+b.at||0)-(+a.at||0));
+  const countsM={all:allM.length,r:allM.filter(x=>x.sec==='r').length,l:allM.filter(x=>x.sec==='l').length,g:allM.filter(x=>x.sec==='g').length};
+  if($('#mMini'))$('#mMini').innerHTML=`<div><b>${allM.length}</b><span>to review</span></div>`;
+  if($('#mFilters'))$('#mFilters').innerHTML=[['all','All'],['r','Reading'],['l','Listening'],['g','Grammar']].map(([v,lbl])=>`<button type="button" data-mf="${v}" aria-pressed="${mFilter===v}">${lbl} · ${countsM[v]}</button>`).join('')+(allM.length?'<button type="button" class="btn-danger" id="mClearAll" style="margin-left:auto">Clear all</button>':'');
+  const list=mFilter==='all'?allM:allM.filter(x=>x.sec===mFilter);
+  const host=$('#mList');if(!host)return;
+  host.innerHTML=list.length?list.map(m=>{
+    const ctrl=m.selOpts&&m.selOpts.length?`<select class="m-in" aria-label="Your answer"><option value="">—</option>${m.selOpts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input type="text" class="m-in" placeholder="Type answer…" aria-label="Your answer">`;
+    const opts=m.opts&&m.opts.length?`<ul class="ql src" style="margin:0">${m.opts.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:'';
+    return `<div class="card mist-card" data-mid="${esc(m.id)}" data-a="${esc(m.a)}">`
+      +`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><span class="chip low">${esc(QT_NAME[m.qt]||(m.sec==='g'?'Grammar':m.sec==='r'?'Reading':'Listening'))}</span><a class="src" href="#${esc(m.k)}">${esc(m.title||m.k)} ↗</a></div>`
+      +`<div class="mist-q">${esc(m.text)}</div>${opts}`
+      +`<div class="mist-ctrl">${ctrl}<button type="button" class="btn pri m-chk">Check</button><button type="button" class="btn m-shw">Show answer</button><button type="button" class="btn m-del" title="Dismiss">Dismiss</button><span class="src m-fb"></span></div></div>`;
+  }).join(''):`<div class="card"><p class="empty">${allM.length?'No mistakes in this category yet.':'🎉 Your Mistake Notebook is empty! Check any Reading, Listening, or Grammar test — missed questions appear here automatically.'}</p></div>`;
+}
+if($('#mFilters'))$('#mFilters').addEventListener('click',e=>{
+  if(e.target.id==='mClearAll'){if(confirm('Clear all saved mistakes?')){S.mistakes={};changed();renderMistakes();}return;}
+  const b=e.target.closest('button[data-mf]');if(!b)return;mFilter=b.dataset.mf;renderMistakes();
+});
+if($('#mList'))$('#mList').addEventListener('click',e=>{
+  const card=e.target.closest('.mist-card');if(!card)return;
+  const id=card.dataset.mid,fb=$('.m-fb',card);
+  if(e.target.classList.contains('m-del')){delete S.mistakes[id];changed();renderMistakes();return;}
+  if(e.target.classList.contains('m-shw')){if(fb)fb.innerHTML=`Answer: <b>${esc(card.dataset.a.split(' / ')[0])}</b>`;return;}
+  if(e.target.classList.contains('m-chk')){
+    const val=($('.m-in',card)||{}).value||'';
+    const good=card.dataset.a.split('/').map(norm);
+    if(good.includes(norm(val))){
+      card.classList.add('solved');if(fb)fb.innerHTML='<b style="color:var(--ok)">✓ Fixed! Removed from Mistake Notebook.</b>';
+      delete S.mistakes[id];saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
+      setTimeout(()=>{if(curView==='mistakes')renderMistakes();},650);
+    }else if(fb)fb.innerHTML='<b style="color:var(--bad)">✗ Not quite — try again or click Show answer.</b>';
+  }
+});
+/* ---------- global trainer keyboard shortcuts ---------- */
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const tag=((document.activeElement||{}).tagName||'');
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(tag)||(document.activeElement&&document.activeElement.isContentEditable))return;
+  if(curView==='unit'){
+    if(e.key===' '){const a=$('#units audio');if(a){e.preventDefault();if(a.paused)a.play().catch(()=>{});else a.pause();}}
+    else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      const bs=$$('#units .qjump button[data-qi]');if(!bs.length)return;
+      e.preventDefault();
+      const qs=$$('#units .q');
+      const curIdx=qs.findIndex(q=>q.contains(document.activeElement));
+      const nxt=e.key==='ArrowRight'?Math.min(bs.length-1,(curIdx<0?-1:curIdx)+1):Math.max(0,(curIdx<0?1:curIdx)-1);
+      bs[nxt].click();
+    }
+  }else if(curView==='words'&&!$('#vSess').hidden){
+    if(e.key===' '){const fl=$('#vFlip');if(fl){e.preventDefault();fl.click();}}
+    else if(e.key==='1'){const n=$('#vNo')||$$('#vOpts button')[0];if(n){e.preventDefault();n.click();}}
+    else if(e.key==='2'){const y=$('#vYes')||$$('#vOpts button')[1];if(y){e.preventDefault();y.click();}}
+    else if(e.key==='3'){const o=$$('#vOpts button')[2];if(o){e.preventDefault();o.click();}}
+    else if(e.key==='4'){const o=$$('#vOpts button')[3];if(o){e.preventDefault();o.click();}}
+  }
+});
 const firstOpen=list=>list.find(u=>status(u.k)!=='done');
 const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 function when(t){const d=new Date(t),td=new Date();const diff=Math.round((new Date(td.toDateString())-new Date(d.toDateString()))/864e5);
@@ -3337,7 +3507,9 @@ function renderWeakness(){
   const weakQt=Object.entries(agg).filter(([,[,tot]])=>tot>=2).map(([qt,[ok,tot]])=>({qt,ok,tot,p:Math.round(100*ok/tot)})).sort((a,b)=>a.p-b.p).slice(0,4);
   const weakG=GD.topics.map(x=>({x,p:gStat(x.k+'-t')})).filter(o=>o.p!=null&&o.p<85).sort((a,b)=>a.p-b.p).slice(0,3);
   const stVoc=vSt(),hardN=Object.values(stVoc).filter(s=>s&&(s[0]===0||s[2])).length;
+  const mistN=Object.keys(S.mistakes||{}).length;
   let rows='';
+  if(mistN)rows+=`<div class="weak-row"><a href="#mistakes"><b>📓 Mistake Notebook</b> — re-solve missed questions</a><a href="#mistakes" class="chip low" style="text-decoration:none">${mistN} to review →</a></div>`;
   weakQt.forEach(o=>{rows+=`<div class="weak-row"><span>${esc(QT_NAME[o.qt]||o.qt)}</span><span class="chip ${o.p>=80?'good':o.p>=60?'mid':'low'}">${o.p}% (${o.ok}/${o.tot})</span></div>`;});
   weakG.forEach(o=>{rows+=`<div class="weak-row"><a href="#${o.x.k}">Grammar: ${esc(o.x.title)}</a><span class="chip ${o.p>=60?'mid':'low'}">${o.p}%</span></div>`;});
   if(hardN)rows+=`<div class="weak-row"><a href="#words">Vocabulary: "Difficult words"</a><span class="chip mid">${hardN} words</span></div>`;
