@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Free complete IELTS preparation trainer: 102 Academic Reading passages, 52 Listening recordings, Band 9 Writing models, Speaking audio answers, 540 Speaking idioms, Live Speaking AI examiner, 27 Grammar topics, and 2311 vocabulary items.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qcphX53wJ4bu33MeIzUsvWoyvtgWgNOTWRlYBx654N8=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data: https://api.dictionaryapi.dev; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com https://api.dictionaryapi.dev https://api.mymemory.translated.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gfEQjoRubVOZDkdW1Cjg+0QS5UYVOG4cfx/ciBX5BSo=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data: https://api.dictionaryapi.dev; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com https://api.dictionaryapi.dev https://api.mymemory.translated.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#EBF2FE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -38,6 +38,107 @@
 --acc:#60A5FA;--on-acc:#0B0E14;--word:#34D399;--mark:#E2B714;--ok:#34D399;--warn:#FB923C;--bad:#F87171;
 --r-col:#60A5FA;--l-col:#FB923C;--w-col:#A78BFA;--s-col:#34D399;--gold:#E2B714;
 --shadow:0 12px 36px rgba(0,0,0,.38)}
+/* Global skins (paired with data-theme light/dark so all dark overrides keep working) */
+:root[data-skin="craft"]{--bg:#F6F5F1;--card:#FFFFFF;--elev:#EFECE4;--ink:#162033;--mute:#526075;--line:rgba(22,32,51,.12);--line-hi:rgba(22,32,51,.25);--soft:#EFECE4;--glass:rgba(246,245,241,.86);--shadow:0 4px 20px rgba(22,32,51,.06)}
+:root[data-skin="serika"]{--bg:#323437;--card:#2C2E31;--elev:#25272A;--ink:#E2E0D5;--mute:#9A9DA2;--line:rgba(226,224,213,.10);--line-hi:rgba(226,183,20,.38);--soft:#25272A;--glass:rgba(44,46,49,.86);--acc:#E2B714;--on-acc:#1A1A1A;--gold:#E2B714;--shadow:0 12px 34px rgba(0,0,0,.35)}
+:root[data-skin="nord"]{--bg:#242933;--card:#2E3440;--elev:#3B4252;--ink:#ECEFF4;--mute:#A5B1C2;--line:rgba(236,239,244,.10);--line-hi:rgba(136,192,208,.36);--soft:#3B4252;--glass:rgba(46,52,64,.86);--acc:#88C0D0;--on-acc:#1A2029;--r-col:#88C0D0;--s-col:#A3BE8C;--warn:#D08770;--bad:#BF616A;--ok:#A3BE8C;--shadow:0 12px 34px rgba(0,0,0,.36)}
+:root[data-skin="oled"]{--bg:#000000;--card:#0D0F14;--elev:#161921;--ink:#F3F4F6;--mute:#8F98A8;--line:rgba(255,255,255,.10);--line-hi:rgba(255,255,255,.22);--soft:#161921;--glass:rgba(10,12,16,.86);--shadow:0 14px 40px rgba(0,0,0,.72)}
+/* Custom accent overrides */
+:root[data-accent="blue"]{--acc:#2563EB;--on-acc:#FFFFFF}
+:root[data-theme="dark"][data-accent="blue"]{--acc:#60A5FA;--on-acc:#0B0E14}
+:root[data-accent="violet"]{--acc:#7C3AED;--on-acc:#FFFFFF}
+:root[data-theme="dark"][data-accent="violet"]{--acc:#A78BFA;--on-acc:#130D24}
+:root[data-accent="emerald"]{--acc:#059669;--on-acc:#FFFFFF}
+:root[data-theme="dark"][data-accent="emerald"]{--acc:#34D399;--on-acc:#051F16}
+:root[data-accent="amber"]{--acc:#D97706;--on-acc:#FFFFFF}
+:root[data-theme="dark"][data-accent="amber"]{--acc:#FBBF24;--on-acc:#1F1303}
+:root[data-accent="coral"]{--acc:#E11D48;--on-acc:#FFFFFF}
+:root[data-theme="dark"][data-accent="coral"]{--acc:#FB7185;--on-acc:#21070E}
+/* Reading typography & width & spacing */
+:root[data-rfont="sans"]{--read:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+:root[data-rfont="mono"]{--read:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+:root[data-rwidth="narrow"]{--read-w:54ch}
+:root[data-rwidth="normal"]{--read-w:68ch}
+:root[data-rwidth="wide"]{--read-w:none}
+:root[data-rlh="compact"]{--read-lh:1.54}
+:root[data-rlh="normal"]{--read-lh:1.72}
+:root[data-rlh="airy"]{--read-lh:1.96}
+/* Compact UI density */
+:root[data-density="compact"] .card{padding:13px 15px;border-radius:13px}
+:root[data-density="compact"] .pane{padding:14px 16px;border-radius:13px}
+:root[data-density="compact"] .list a{padding:9px 12px}
+:root[data-density="compact"] .weak-row{padding:6px 0}
+:root[data-density="compact"] .stack>*+*{margin-top:11px}
+:root[data-density="compact"] h1,:root[data-density="compact"] .vh1{margin:14px 0 4px}
+:root[data-density="compact"] main{padding-bottom:44px}
+/* Explicit Reduce Motion switch */
+:root[data-motion="reduced"] *,:root[data-motion="reduced"] *::before,:root[data-motion="reduced"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+:root[data-motion="reduced"] .skill-card:hover{transform:none!important}
+/* View Transitions API (circular theme reveal + smooth route crossfade) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+:root.vt-circle::view-transition-old(root),:root.vt-circle::view-transition-new(root){animation:none;mix-blend-mode:normal}
+:root.vt-circle::view-transition-new(root){z-index:2}
+:root.vt-circle::view-transition-old(root){z-index:1}
+@keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.965)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes apIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* Sliding active pill for navTabs and part-tabs */
+.tabs.has-pill,.part-tabs.has-pill{position:relative}
+.tabs.has-pill>a,.part-tabs.has-pill>button{position:relative;z-index:1}
+.tabs.has-pill>a.on{background:transparent!important}
+.part-tabs.has-pill>button[aria-selected="true"]{background:transparent!important;box-shadow:none!important}
+.slide-pill{position:absolute;top:0;left:0;z-index:0;border-radius:999px;pointer-events:none;background:color-mix(in srgb,var(--acc) 16%,transparent);transition:transform .28s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1),height .28s cubic-bezier(.22,1,.36,1),opacity .18s}
+.part-tabs .slide-pill{border-radius:10px;background:var(--acc);box-shadow:0 2px 8px color-mix(in srgb,var(--acc) 26%,transparent)}
+#v-writing .part-tabs .slide-pill{background:var(--w-col);box-shadow:0 2px 8px color-mix(in srgb,var(--w-col) 28%,transparent)}
+#v-speaking .part-tabs .slide-pill{background:var(--s-col);box-shadow:0 2px 8px color-mix(in srgb,var(--s-col) 28%,transparent)}
+:root[data-theme="dark"] #v-writing .part-tabs .slide-pill{background:color-mix(in srgb,var(--w-col) 24%,var(--card));box-shadow:none;border:1px solid var(--w-col)}
+:root[data-theme="dark"] #v-speaking .part-tabs .slide-pill{background:color-mix(in srgb,var(--s-col) 24%,var(--card));box-shadow:none;border:1px solid var(--s-col)}
+@media(max-width:1060px){.tabs .slide-pill{display:none!important}.tabs.has-pill>a.on{background:color-mix(in srgb,var(--acc) 14%,transparent)!important}}
+/* Reading progress bar */
+.read-prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:61;pointer-events:none;opacity:0;transition:opacity .2s}
+.read-prog.on{opacity:1}
+.read-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--w-col));border-radius:0 99px 99px 0;transition:width .08s linear}
+/* Appearance popover */
+.ap-pop{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--top,56px) + 8px);right:18px;z-index:64;width:min(336px,calc(100vw - 24px));max-height:min(82vh,640px);overflow-y:auto;padding:14px 15px 15px;border-radius:18px;background:color-mix(in srgb,var(--card) 96%,transparent);border:1px solid var(--line-hi);box-shadow:0 20px 56px rgba(15,23,42,.26);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:apIn .22s cubic-bezier(.22,1,.36,1)}
+body.focus-chrome .ap-pop{top:calc(env(safe-area-inset-top,0px) + var(--ub,52px) + 8px)}
+@media(max-width:460px){.top .wrap{gap:6px}.top-r{gap:5px}.iconbtn{min-width:31px;height:31px;padding:0 7px;font-size:12.5px}.ov{font-size:11.5px}}
+.ap-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.ap-head b{font-size:14.5px;display:block;line-height:1.2}
+.ap-head .src{font-size:11.5px;color:var(--mute)}
+.ap-sec{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.ap-sec:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.ap-lbl{font:700 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:7px;display:block}
+.ap-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ap-sw{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 5px;border-radius:11px;border:1.5px solid var(--line);background:var(--elev);color:var(--ink);font:600 11.5px var(--ui);cursor:pointer}
+.ap-sw i{display:block;width:100%;height:20px;border-radius:6px;border:1px solid rgba(128,128,128,.25)}
+.ap-sw[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 22%,transparent)}
+.ap-dots{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.ap-dot{width:26px;height:26px;border-radius:99px;padding:0;border:2px solid transparent;cursor:pointer;position:relative;transition:transform .14s}
+.ap-dot:hover{transform:scale(1.1)}
+.ap-dot[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.08)}
+.ap-dot.auto{width:auto;height:26px;padding:0 9px;font:600 11.5px var(--ui);background:var(--elev);color:var(--ink);border:1px solid var(--line)}
+.ap-dot.auto[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+.ap-seg{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--elev);border:1px solid var(--line)}
+.ap-seg button{flex:1;padding:5px 7px;border-radius:7px;border:0;background:transparent;color:var(--mute);font:600 12px var(--ui)}
+.ap-seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(15,23,42,.12)}
+.ap-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px;cursor:pointer}
+.ap-row input{accent-color:var(--acc);width:16px;height:16px}
+.ap-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+/* Draggable split-pane divider & paragraph focus */
+.split-res{display:none}
+@media(min-width:1024px){
+ #units .unit.reading.active .panes{grid-template-columns:minmax(280px,calc(var(--split-pct,55) * 1% - 5px)) 12px minmax(260px,1fr);gap:6px}
+ #units .unit.reading.active .split-res{display:flex;align-items:center;justify-content:center;cursor:col-resize;user-select:none;touch-action:none;border-radius:8px;transition:background .15s}
+ #units .unit.reading.active .split-res::before{content:"";width:3px;height:44px;border-radius:99px;background:var(--line-hi);transition:background .15s,height .15s}
+ #units .unit.reading.active .split-res:hover,#units .unit.reading.active .split-res.drag{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+ #units .unit.reading.active .split-res:hover::before,#units .unit.reading.active .split-res.drag::before{background:var(--acc);height:72px}
+ body.is-resizing{cursor:col-resize!important;user-select:none!important}
+}
+body.p-focus .unit.reading .text p,body.p-focus .gpass .gp-body p{transition:opacity .18s ease}
+body.p-focus .unit.reading .text:hover p,body.p-focus .unit.reading .text.pf-has p,body.p-focus .gpass .gp-body:hover p,body.p-focus .gpass .gp-body.pf-has p{opacity:.33}
+body.p-focus .unit.reading .text p:hover,body.p-focus .unit.reading .text p.pf-cur,body.p-focus .gpass .gp-body p:hover,body.p-focus .gpass .gp-body p.pf-cur{opacity:1}
+.hlbar .pfocus-tog[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:var(--acc);color:var(--acc)}
+/* Confetti overlay */
+.confetti-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:85}
 :root mark.rhl{background:rgba(250,204,21,.36);color:#0F172A;border-bottom:1.5px solid #CA8A04;border-radius:4px;padding:1px 3px;cursor:pointer}
 :root[data-theme="dark"] mark.rhl{background:color-mix(in srgb,var(--gold) 26%,transparent);color:inherit;border-bottom-color:var(--gold)}
 *{box-sizing:border-box}
@@ -349,8 +450,8 @@ sup.el{font:700 11px var(--mono);color:var(--acc);margin:0 2px 0 4px}
 .vocab{background:var(--elev);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
 .vocab summary,.script summary,details.model summary{cursor:pointer;font-weight:700}
 .vocab ul{columns:2;margin:6px 0;padding-left:18px}
-.text,details.model p{font:17.5px/1.72 var(--read)}
-.text p{margin:12px 0;max-width:68ch}
+.text,details.model p{font:17.5px/var(--read-lh,1.72) var(--read)}
+.text p{margin:12px 0;max-width:var(--read-w,68ch)}
 .pl{font:700 12px var(--mono);color:var(--r-col);margin-right:5px;background:color-mix(in srgb,var(--r-col) 14%,transparent);padding:1px 6px;border-radius:5px}
 .vw{color:var(--word);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
 .qs{border-top:1px dashed var(--line);margin-top:14px;padding-top:6px;font-size:15px}
@@ -400,14 +501,14 @@ ul.opts li .opt-x:hover{opacity:1;color:var(--bad)}
 .gp-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
 .gp-head h3{margin:2px 0 4px}
 .gp-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.gp-body{font:16.5px/1.75 var(--read);color:var(--ink);max-width:74ch}
+.gp-body{font:16.5px/var(--read-lh,1.75) var(--read);color:var(--ink);max-width:var(--read-w,74ch)}
 .gp-body p{margin:10px 0}
 .gp-mk{background:color-mix(in srgb,var(--acc) 20%,transparent);color:inherit;border-bottom:1.5px solid color-mix(in srgb,var(--acc) 65%,transparent);border-radius:3px;padding:0 3px;transition:background .15s,border-color .15s}
 .gpass.gp-off .gp-mk{background:transparent;border-bottom-color:transparent;padding:0}
 .dict-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:58;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 15px;border-radius:99px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line-hi));color:var(--ink);font:700 13.5px var(--ui);box-shadow:0 10px 28px rgba(15,23,42,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .16s ease,border-color .16s ease,background .16s ease}
 .dict-fab:hover{transform:translateY(-2px);border-color:var(--acc);background:var(--card)}
 .dict-fab[aria-expanded="true"]{background:var(--acc);color:var(--on-acc);border-color:transparent}
-.dict-pop{position:fixed;right:18px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:58;width:min(396px,calc(100vw - 24px));max-height:min(74vh,600px);display:flex;flex-direction:column;border-radius:20px;background:color-mix(in srgb,var(--card) 96%,transparent);border:1px solid var(--line-hi);box-shadow:0 20px 56px rgba(15,23,42,.26);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+.dict-pop{position:fixed;right:18px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:58;width:min(396px,calc(100vw - 24px));max-height:min(74vh,600px);display:flex;flex-direction:column;border-radius:20px;background:color-mix(in srgb,var(--card) 96%,transparent);border:1px solid var(--line-hi);box-shadow:0 20px 56px rgba(15,23,42,.26);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden;animation:popIn .24s cubic-bezier(.22,1,.36,1)}
 .dict-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line)}
 .dict-head b{font-size:14.5px;display:block;line-height:1.2}
 .dict-head .src{font-size:11.5px;color:var(--mute)}
@@ -686,6 +787,7 @@ ol.ql li,ul.ql li{margin:6px 0}
 <div class="search" id="searchWrap"><input id="q" type="search" placeholder="Search (⌘K)…" autocomplete="off" aria-label="Search all study materials"></div>
 <div class="top-r">
  <div class="ov" title="Overall progress"><span class="bar"><i id="ovBar"></i></span><span id="ovPct">0%</span></div>
+ <button type="button" class="iconbtn" id="apBtn" aria-expanded="false" aria-controls="apPop" aria-label="Appearance settings" title="Appearance &amp; Reading">🎨</button>
  <button type="button" class="iconbtn" id="themeBtn" aria-label="Switch to dark theme" title="Dark theme">🌙</button>
  <button type="button" class="iconbtn mob-only" id="searchToggle" aria-label="Search" aria-expanded="false" aria-controls="searchWrap">🔍</button>
  <button type="button" class="iconbtn mob-only" id="menuToggle" aria-label="Sections menu" aria-expanded="false" aria-controls="navTabs">☰ <span id="menuCur">Sections</span></button>
@@ -952,7 +1054,7 @@ ol.ql li,ul.ql li{margin:6px 0}
 <div class="ubar" id="ubar"><div class="wrap">
  <a class="btn" id="uBack" href="#reading">← All passages</a>
  <div class="ttl"><h1 class="vh1 u-ttl" id="uTitle"></h1><span id="uMeta"></span></div>
- <div class="nav"><span id="uStatus"></span><span class="fs-grp" role="group" aria-label="Text size"><button id="uFontDec" type="button" title="Smaller text">A−</button><button id="uFontInc" type="button" title="Larger text">A+</button></span><button id="uTimer" type="button">Timer 20:00</button><button id="uThemeBtn" type="button" class="iconbtn" aria-label="Toggle theme" title="Toggle theme">☀</button><a class="btn" id="uPrev" href="#">← Prev</a><a class="btn" id="uNext" href="#">Next →</a></div>
+ <div class="nav"><span id="uStatus"></span><span class="fs-grp" role="group" aria-label="Text size"><button id="uFontDec" type="button" title="Smaller text">A−</button><button id="uFontInc" type="button" title="Larger text">A+</button></span><button id="uTimer" type="button">Timer 20:00</button><button id="uApBtn" type="button" class="iconbtn" aria-expanded="false" aria-controls="apPop" aria-label="Appearance settings" title="Appearance &amp; Reading">🎨</button><button id="uThemeBtn" type="button" class="iconbtn" aria-label="Toggle theme" title="Toggle theme">☀</button><a class="btn" id="uPrev" href="#">← Prev</a><a class="btn" id="uNext" href="#">Next →</a></div>
 </div></div>
 <div class="wrap" id="units"></div>
 </section>
@@ -962,6 +1064,63 @@ ol.ql li,ul.ql li{margin:6px 0}
  <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#live">Live Speaking</a><a href="#grammar">Grammar</a><a href="#words">Vocabulary</a><a href="#mistakes">Mistakes</a></nav>
 </div></footer>
 <script type="application/json" id="mdata">{"r": [{"k": "r1", "n": 1, "title": "The Decline of the Honeybee", "cat": "Science & Nature", "words": 555, "nq": 13}, {"k": "r2", "n": 2, "title": "Coral Reefs Under Pressure", "cat": "Science & Nature", "words": 539, "nq": 13}, {"k": "r3", "n": 3, "title": "The Intelligence of the Octopus", "cat": "Science & Nature", "words": 511, "nq": 13}, {"k": "r4", "n": 4, "title": "How Birds Find Their Way", "cat": "Science & Nature", "words": 540, "nq": 13}, {"k": "r5", "n": 5, "title": "Living with Volcanoes", "cat": "Science & Nature", "words": 484, "nq": 13}, {"k": "r6", "n": 6, "title": "The Deep Sea: Earth's Last Frontier", "cat": "Science & Nature", "words": 510, "nq": 13}, {"k": "r7", "n": 7, "title": "Why We Sleep", "cat": "Science & Nature", "words": 508, "nq": 13}, {"k": "r8", "n": 8, "title": "The Moon and the Tides", "cat": "Science & Nature", "words": 542, "nq": 13}, {"k": "r9", "n": 9, "title": "Bamboo: The Giant Grass", "cat": "Science & Nature", "words": 536, "nq": 13}, {"k": "r10", "n": 10, "title": "How Memory Works", "cat": "Science & Nature", "words": 510, "nq": 13}, {"k": "r11", "n": 11, "title": "The Invention of Paper", "cat": "History", "words": 534, "nq": 13}, {"k": "r12", "n": 12, "title": "The Silk Road", "cat": "History", "words": 509, "nq": 13}, {"k": "r13", "n": 13, "title": "Gutenberg and the Printing Press", "cat": "History", "words": 528, "nq": 13}, {"k": "r14", "n": 14, "title": "Building the Great Pyramid", "cat": "History", "words": 529, "nq": 13}, {"k": "r15", "n": 15, "title": "A Short History of Tea", "cat": "History", "words": 528, "nq": 13}, {"k": "r16", "n": 16, "title": "Measuring Time", "cat": "History", "words": 497, "nq": 13}, {"k": "r17", "n": 17, "title": "Roman Roads", "cat": "History", "words": 519, "nq": 13}, {"k": "r18", "n": 18, "title": "The Story of Maps", "cat": "History", "words": 507, "nq": 13}, {"k": "r19", "n": 19, "title": "Salt: The Mineral that Shaped History", "cat": "History", "words": 503, "nq": 13}, {"k": "r20", "n": 20, "title": "Lighthouses", "cat": "History", "words": 555, "nq": 13}, {"k": "r21", "n": 21, "title": "Artificial Intelligence in the Clinic", "cat": "Technology", "words": 502, "nq": 13}, {"k": "r22", "n": 22, "title": "The Return of the Electric Car", "cat": "Technology", "words": 504, "nq": 13}, {"k": "r23", "n": 23, "title": "Printing in Three Dimensions", "cat": "Technology", "words": 506, "nq": 13}, {"k": "r24", "n": 24, "title": "The Origins of the Internet", "cat": "Technology", "words": 505, "nq": 13}, {"k": "r25", "n": 25, "title": "Drones at Work", "cat": "Technology", "words": 500, "nq": 13}, {"k": "r26", "n": 26, "title": "How GPS Knows Where You Are", "cat": "Technology", "words": 513, "nq": 13}, {"k": "r27", "n": 27, "title": "Power from the Sun", "cat": "Technology", "words": 538, "nq": 13}, {"k": "r28", "n": 28, "title": "Robots on the Factory Floor", "cat": "Technology", "words": 530, "nq": 13}, {"k": "r29", "n": 29, "title": "The Attention Economy", "cat": "Technology", "words": 519, "nq": 13}, {"k": "r30", "n": 30, "title": "What Happens to Our Plastic?", "cat": "Technology", "words": 508, "nq": 13}, {"k": "r31", "n": 31, "title": "Farming in the City", "cat": "Environment", "words": 503, "nq": 13}, {"k": "r32", "n": 32, "title": "Losing the Forests", "cat": "Environment", "words": 512, "nq": 13}, {"k": "r33", "n": 33, "title": "Plastic in the Oceans", "cat": "Environment", "words": 507, "nq": 13}, {"k": "r34", "n": 34, "title": "The World's Water Problem", "cat": "Environment", "words": 555, "nq": 13}, {"k": "r35", "n": 35, "title": "Harvesting the Wind", "cat": "Environment", "words": 517, "nq": 13}, {"k": "r36", "n": 36, "title": "The Wolves of Yellowstone", "cat": "Environment", "words": 523, "nq": 13}, {"k": "r37", "n": 37, "title": "Rivers of Ice", "cat": "Environment", "words": 541, "nq": 13}, {"k": "r38", "n": 38, "title": "The Hidden Cost of Noise", "cat": "Environment", "words": 497, "nq": 13}, {"k": "r39", "n": 39, "title": "When the Stars Disappeared", "cat": "Environment", "words": 504, "nq": 13}, {"k": "r40", "n": 40, "title": "The True Price of Fast Fashion", "cat": "Environment", "words": 539, "nq": 13}, {"k": "r41", "n": 41, "title": "The Bilingual Brain", "cat": "Education & Psychology", "words": 513, "nq": 13}, {"k": "r42", "n": 42, "title": "Why Children Need to Play", "cat": "Education & Psychology", "words": 527, "nq": 13}, {"k": "r43", "n": 43, "title": "The Homework Debate", "cat": "Education & Psychology", "words": 496, "nq": 13}, {"k": "r44", "n": 44, "title": "Two Ways of Thinking about Ability", "cat": "Education & Psychology", "words": 520, "nq": 13}, {"k": "r45", "n": 45, "title": "Putting Things Off", "cat": "Education & Psychology", "words": 543, "nq": 13}, {"k": "r46", "n": 46, "title": "Reading for Pleasure", "cat": "Education & Psychology", "words": 514, "nq": 13}, {"k": "r47", "n": 47, "title": "Learning Online", "cat": "Education & Psychology", "words": 519, "nq": 13}, {"k": "r48", "n": 48, "title": "Taking a Year Out", "cat": "Education & Psychology", "words": 501, "nq": 13}, {"k": "r49", "n": 49, "title": "Music Lessons and the Mind", "cat": "Education & Psychology", "words": 535, "nq": 13}, {"k": "r50", "n": 50, "title": "Pen or Keyboard?", "cat": "Education & Psychology", "words": 509, "nq": 13}, {"k": "r51", "n": 51, "title": "Exercise as Medicine", "cat": "Health", "words": 529, "nq": 13}, {"k": "r52", "n": 52, "title": "Sweet and Dangerous", "cat": "Health", "words": 543, "nq": 13}, {"k": "r53", "n": 53, "title": "The First Vaccine", "cat": "Health", "words": 527, "nq": 13}, {"k": "r54", "n": 54, "title": "The End of the Antibiotic Age?", "cat": "Health", "words": 522, "nq": 13}, {"k": "r55", "n": 55, "title": "The Simplest Exercise", "cat": "Health", "words": 506, "nq": 13}, {"k": "r56", "n": 56, "title": "The Science of Laughter", "cat": "Health", "words": 528, "nq": 13}, {"k": "r57", "n": 57, "title": "Meditation under the Microscope", "cat": "Health", "words": 509, "nq": 13}, {"k": "r58", "n": 58, "title": "Green Spaces and Health", "cat": "Health", "words": 519, "nq": 13}, {"k": "r59", "n": 59, "title": "Where People Live Longest", "cat": "Health", "words": 500, "nq": 13}, {"k": "r60", "n": 60, "title": "The Doctor Who Washed His Hands", "cat": "Health", "words": 518, "nq": 13}, {"k": "r61", "n": 61, "title": "Working from Home", "cat": "Society & Business", "words": 524, "nq": 13}, {"k": "r62", "n": 62, "title": "Too Many Tourists", "cat": "Society & Business", "words": 503, "nq": 13}, {"k": "r63", "n": 63, "title": "The Art of Persuasion", "cat": "Society & Business", "words": 508, "nq": 13}, {"k": "r64", "n": 64, "title": "The Four-Day Week", "cat": "Society & Business", "words": 520, "nq": 13}, {"k": "r65", "n": 65, "title": "The Global Journey of Coffee", "cat": "Society & Business", "words": 539, "nq": 13}, {"k": "r66", "n": 66, "title": "Sharing Instead of Owning", "cat": "Society & Business", "words": 532, "nq": 13}, {"k": "r67", "n": 67, "title": "The Age of the Megacity", "cat": "Society & Business", "words": 526, "nq": 13}, {"k": "r68", "n": 68, "title": "Too Much Choice", "cat": "Society & Business", "words": 523, "nq": 13}, {"k": "r69", "n": 69, "title": "Why People Volunteer", "cat": "Society & Business", "words": 505, "nq": 13}, {"k": "r70", "n": 70, "title": "Businesses Owned by Their Members", "cat": "Society & Business", "words": 512, "nq": 13}, {"k": "r71", "n": 71, "title": "What Are Museums For?", "cat": "Culture & Arts", "words": 523, "nq": 13}, {"k": "r72", "n": 72, "title": "The Origins of Music", "cat": "Culture & Arts", "words": 514, "nq": 13}, {"k": "r73", "n": 73, "title": "The Birth of the Cinema", "cat": "Culture & Arts", "words": 520, "nq": 13}, {"k": "r74", "n": 74, "title": "Writing on the Wall", "cat": "Culture & Arts", "words": 503, "nq": 13}, {"k": "r75", "n": 75, "title": "Before Writing: The Storytellers", "cat": "Culture & Arts", "words": 531, "nq": 13}, {"k": "r76", "n": 76, "title": "The Game of Kings", "cat": "Culture & Arts", "words": 513, "nq": 13}, {"k": "r77", "n": 77, "title": "Languages in Danger", "cat": "Culture & Arts", "words": 511, "nq": 13}, {"k": "r78", "n": 78, "title": "Bridges: Crossing the Gap", "cat": "Culture & Arts", "words": 523, "nq": 13}, {"k": "r79", "n": 79, "title": "Capturing Light", "cat": "Culture & Arts", "words": 522, "nq": 13}, {"k": "r80", "n": 80, "title": "How Football Got Its Rules", "cat": "Culture & Arts", "words": 517, "nq": 13}, {"k": "r81", "n": 81, "title": "The Social Life of Elephants", "cat": "Animals & Geography", "words": 527, "nq": 13}, {"k": "r82", "n": 82, "title": "Emperors of the Ice", "cat": "Animals & Geography", "words": 514, "nq": 13}, {"k": "r83", "n": 83, "title": "The Changing Sahara", "cat": "Animals & Geography", "words": 536, "nq": 13}, {"k": "r84", "n": 84, "title": "The Mighty Amazon", "cat": "Animals & Geography", "words": 556, "nq": 13}, {"k": "r85", "n": 85, "title": "The Coldest Continent", "cat": "Animals & Geography", "words": 531, "nq": 13}, {"k": "r86", "n": 86, "title": "Clever Crows", "cat": "Animals & Geography", "words": 533, "nq": 13}, {"k": "r87", "n": 87, "title": "Songs of the Humpback", "cat": "Animals & Geography", "words": 540, "nq": 13}, {"k": "r88", "n": 88, "title": "The Ship of the Desert", "cat": "Animals & Geography", "words": 514, "nq": 13}, {"k": "r89", "n": 89, "title": "Iceland: Energy from the Earth", "cat": "Animals & Geography", "words": 537, "nq": 13}, {"k": "r90", "n": 90, "title": "The Sea that Disappeared", "cat": "Animals & Geography", "words": 547, "nq": 13}, {"k": "r91", "n": 91, "title": "Next Stop, Mars", "cat": "Space & Ideas", "words": 562, "nq": 13}, {"k": "r92", "n": 92, "title": "Eyes on the Universe", "cat": "Space & Ideas", "words": 526, "nq": 13}, {"k": "r93", "n": 93, "title": "Food of the Gods", "cat": "Space & Ideas", "words": 521, "nq": 13}, {"k": "r94", "n": 94, "title": "The Grain that Feeds Half the World", "cat": "Space & Ideas", "words": 518, "nq": 13}, {"k": "r95", "n": 95, "title": "The Machine that Changed Mobility", "cat": "Space & Ideas", "words": 530, "nq": 13}, {"k": "r96", "n": 96, "title": "Transparent and Everywhere", "cat": "Space & Ideas", "words": 543, "nq": 13}, {"k": "r97", "n": 97, "title": "The Number that Means Nothing", "cat": "Space & Ideas", "words": 543, "nq": 13}, {"k": "r98", "n": 98, "title": "The Psychology of Colour", "cat": "Space & Ideas", "words": 542, "nq": 13}, {"k": "r99", "n": 99, "title": "Why Do We Dream?", "cat": "Space & Ideas", "words": 529, "nq": 13}, {"k": "r100", "n": 100, "title": "The Olympic Games, Ancient and Modern", "cat": "Space & Ideas", "words": 525, "nq": 13}, {"k": "r101", "n": 101, "title": "The Architects of Timekeeping", "cat": "History & Science", "words": 335, "nq": 13}, {"k": "r102", "n": 102, "title": "Rewiring the Urban Forest", "cat": "Environment & Cities", "words": 273, "nq": 13}], "l": [{"k": "l1", "n": 1, "title": "Joining a Sports Centre", "cat": "Section 1"}, {"k": "l2", "n": 2, "title": "Booking a Holiday Cottage", "cat": "Section 1"}, {"k": "l3", "n": 3, "title": "Lost Property at the Station", "cat": "Section 1"}, {"k": "l4", "n": 4, "title": "Enrolling on an Evening Course", "cat": "Section 1"}, {"k": "l5", "n": 5, "title": "Enquiring about a Flat to Rent", "cat": "Section 1"}, {"k": "l6", "n": 6, "title": "Booking a Table for a Party", "cat": "Section 1"}, {"k": "l7", "n": 7, "title": "Hiring a Bicycle", "cat": "Section 1"}, {"k": "l8", "n": 8, "title": "Registering at a Medical Centre", "cat": "Section 1"}, {"k": "l9", "n": 9, "title": "Applying for a Part-time Job", "cat": "Section 1"}, {"k": "l10", "n": 10, "title": "Reporting a Broken Washing Machine", "cat": "Section 1"}, {"k": "l11", "n": 11, "title": "Booking a Whale-watching Trip", "cat": "Section 1"}, {"k": "l12", "n": 12, "title": "Opening a Student Bank Account", "cat": "Section 1"}, {"k": "l13", "n": 13, "title": "Arranging a House Move", "cat": "Section 1"}, {"k": "l14", "n": 14, "title": "A Tour of the City Museum", "cat": "Section 2"}, {"k": "l15", "n": 15, "title": "Volunteering at the Summer Festival", "cat": "Section 2"}, {"k": "l16", "n": 16, "title": "Changes to the Public Library", "cat": "Section 2"}, {"k": "l17", "n": 17, "title": "Welcome to the Youth Hostel", "cat": "Section 2"}, {"k": "l18", "n": 18, "title": "The New Recycling Scheme", "cat": "Section 2"}, {"k": "l19", "n": 19, "title": "A Tour of the Botanical Garden", "cat": "Section 2"}, {"k": "l20", "n": 20, "title": "Podcast: Europe by Train", "cat": "Section 2"}, {"k": "l21", "n": 21, "title": "Induction for New Supermarket Staff", "cat": "Section 2"}, {"k": "l22", "n": 22, "title": "The Charity Fun Run", "cat": "Section 2"}, {"k": "l23", "n": 23, "title": "Visiting the National Park", "cat": "Section 2"}, {"k": "l24", "n": 24, "title": "Classes at the Community Centre", "cat": "Section 2"}, {"k": "l25", "n": 25, "title": "Audio Guide: Ravensmoor Castle", "cat": "Section 2"}, {"k": "l26", "n": 26, "title": "Planning a Group Presentation", "cat": "Section 3"}, {"k": "l27", "n": 27, "title": "Discussing a Field Trip Report", "cat": "Section 3"}, {"k": "l28", "n": 28, "title": "Choosing a Dissertation Topic", "cat": "Section 3"}, {"k": "l29", "n": 29, "title": "A Psychology Experiment on Sleep", "cat": "Section 3"}, {"k": "l30", "n": 30, "title": "Feedback on an Essay", "cat": "Section 3"}, {"k": "l31", "n": 31, "title": "Planning a Marketing Project", "cat": "Section 3"}, {"k": "l32", "n": 32, "title": "Choosing Optional Modules", "cat": "Section 3"}, {"k": "l33", "n": 33, "title": "Reflecting on a Work Placement", "cat": "Section 3"}, {"k": "l34", "n": 34, "title": "A Documentary Film Assignment", "cat": "Section 3"}, {"k": "l35", "n": 35, "title": "Designing a Survey on Eating Habits", "cat": "Section 3"}, {"k": "l36", "n": 36, "title": "Applying for a Study Exchange", "cat": "Section 3"}, {"k": "l37", "n": 37, "title": "Building a Model Bridge", "cat": "Section 3"}, {"k": "l38", "n": 38, "title": "The History of the Postal Service", "cat": "Section 4"}, {"k": "l39", "n": 39, "title": "How Bees Communicate", "cat": "Section 4"}, {"k": "l40", "n": 40, "title": "The Development of the Shipping Container", "cat": "Section 4"}, {"k": "l41", "n": 41, "title": "Urban Heat Islands", "cat": "Section 4"}, {"k": "l42", "n": 42, "title": "The History of the Pencil", "cat": "Section 4"}, {"k": "l43", "n": 43, "title": "How Animals Sleep", "cat": "Section 4"}, {"k": "l44", "n": 44, "title": "The Science of Habits", "cat": "Section 4"}, {"k": "l45", "n": 45, "title": "The Origins of Writing", "cat": "Section 4"}, {"k": "l46", "n": 46, "title": "Plants of the Desert", "cat": "Section 4"}, {"k": "l47", "n": 47, "title": "Lifts and the Rise of the Skyscraper", "cat": "Section 4"}, {"k": "l48", "n": 48, "title": "Podcast: The Food that Never Goes Bad", "cat": "Section 4"}, {"k": "l49", "n": 49, "title": "Podcast: The Lines that Changed Shopping", "cat": "Section 4"}, {"k": "l50", "n": 50, "title": "Podcast: The Rubber Ducks that Mapped the Ocean", "cat": "Section 4"}, {"k": "l51", "n": 51, "title": "Riverside Community Sports Centre", "cat": "Section 2"}, {"k": "l52", "n": 52, "title": "Campus Sustainability Audit", "cat": "Section 3"}], "w": ["w-t1", "w-t9", "w-t4", "w-t5", "w-t10", "w-t23", "w-t21", "w-t2", "w-t3", "w-t11", "w-t12", "w-t13", "w-t14", "w-t22", "w-t7", "w-t8", "w-t15", "w-t20", "w-t24", "w-t25", "w-t26", "w-t6", "w-t16", "w-t18", "w-t19", "w-t17", "w-t27", "w-t28", "w-t29", "w-g1", "w-g2", "w-g3", "w-g4", "w-g5", "w-g6", "w-g7", "w-g8", "w-g9", "w-1", "w-2", "w-3", "w-4", "w-5", "w-6", "w-7", "w-8", "w-9", "w-10", "w-11", "w-12", "w-13", "w-14", "w-15", "w-16", "w-17", "w-18", "w-19", "w-20", "w-21", "w-22", "w-23", "w-24", "w-25", "w-26", "w-27", "w-28", "w-29", "w-30", "w-C1", "w-C2", "w-C3", "w-C4", "w-C5", "w-C6", "w-C7", "w-C8", "w-s1", "w-s2", "w-s3", "w-s4", "w-s5", "w-s6", "w-s7", "w-s8", "w-s9", "w-s10", "w-s11", "w-s12", "w-s13", "w-s14", "w-s15", "w-s16", "w-s17", "w-s18", "w-s19", "w-s20", "w-s21", "w-s22", "w-s23", "w-s24", "w-s25", "w-s26", "w-s27", "w-s28", "w-s29", "w-s30", "w-s31", "w-s32", "w-s33", "w-s34", "w-s35", "w-s36"], "sp": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10", "p11", "p12", "p13", "p14", "p15", "p16", "p17", "p18", "p19", "p20", "p21", "p22", "p23", "p24", "p25", "p26", "p27", "p28", "p29", "p30", "p31", "p32", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31", "c32", "c33", "c34", "c35", "c36", "c37", "c38", "c39", "c40", "c41", "c42", "c43", "c44", "c45", "c46", "c47", "c48", "c49", "c50"], "g": {"stages": {"1": "Stage 1 — Foundations", "2": "Stage 2 — Core Structures", "3": "Stage 3 — Intermediate", "4": "Stage 4 — Advanced"}, "topics": [{"k": "g1", "n": 1, "st": 1, "title": "Sentence Structure", "desc": "Word order, dummy subjects it/there, and simple, compound, and complex sentences", "np": 36, "nt": 15, "pi": 4}, {"k": "g2", "n": 2, "st": 1, "title": "Parts of Speech", "desc": "Word classes and word formation: turning economy into economic, economical, and economically", "np": 38, "nt": 15, "pi": 4}, {"k": "g3", "n": 3, "st": 1, "title": "Pronouns", "desc": "Personal, possessive, reflexive, and indefinite pronouns; it, they, one, and each other", "np": 35, "nt": 15, "pi": 4}, {"k": "g4", "n": 4, "st": 1, "title": "Articles", "desc": "a / an / the / zero article: rules, exceptions, and common article patterns in IELTS", "np": 42, "nt": 15, "pi": 4}, {"k": "g5", "n": 5, "st": 1, "title": "Nouns & Plurals", "desc": "Countable and uncountable nouns, irregular plurals, much/many, and subject-verb agreement", "np": 38, "nt": 15, "pi": 4}, {"k": "g6", "n": 6, "st": 1, "title": "Adjectives & Adverbs", "desc": "Adjective vs adverb, -ed/-ing, adjective order, so/such, too/enough, and hard/hardly", "np": 36, "nt": 15, "pi": 4}, {"k": "g7", "n": 7, "st": 1, "title": "Prepositions", "desc": "Time, place, movement, dependent prepositions, and Task 1 chart prepositions (rise by / to, an increase in)", "np": 43, "nt": 15, "pi": 5}, {"k": "g8", "n": 8, "st": 2, "title": "Present Tenses", "desc": "Present Simple, Present Continuous, stative verbs, and Present Perfect / Perfect Continuous basics", "np": 38, "nt": 15, "pi": 5}, {"k": "g9", "n": 9, "st": 2, "title": "Past Tenses", "desc": "Past Simple, irregular verbs, Past Continuous, Past Perfect, used to, and would", "np": 38, "nt": 15, "pi": 5}, {"k": "g10", "n": 10, "st": 2, "title": "Future Forms", "desc": "will, be going to, Present Continuous and Simple for the future, Task 1 projections, Future Continuous and Perfect", "np": 33, "nt": 15, "pi": 5}, {"k": "g11", "n": 11, "st": 2, "title": "Questions & Negatives", "desc": "Questions in all tenses, subject questions, indirect questions, tag questions, and negatives", "np": 34, "nt": 15, "pi": 5}, {"k": "g12", "n": 12, "st": 2, "title": "Modal Verbs", "desc": "can, could, may, might, must, have to, should, ought to, need: ability, obligation, advice, probability, and hedging", "np": 32, "nt": 15, "pi": 5}, {"k": "g13", "n": 13, "st": 2, "title": "Comparatives & Superlatives", "desc": "Comparatives and superlatives, as…as, twice as many as, the more…the more, much/far/slightly + comparative", "np": 36, "nt": 15, "pi": 5}, {"k": "g14", "n": 14, "st": 3, "title": "Present Perfect vs Past Simple", "desc": "Present connection vs finished past: time markers, for/since, experience, news, Task 1, and Speaking", "np": 46, "nt": 20, "pi": 6}, {"k": "g15", "n": 15, "st": 3, "title": "Gerund & Infinitive", "desc": "-ing vs to + infinitive: verbs, adjectives, prepositions; stop/remember/try with changed meaning; let/make; gerund as subject", "np": 56, "nt": 20, "pi": 6}, {"k": "g16", "n": 16, "st": 3, "title": "Conditionals", "desc": "Zero, First, Second, Third; unless, as long as, provided that, in case; were, could, might in conditionals; conditionals in Task 2 arguments", "np": 39, "nt": 20, "pi": 5}, {"k": "g17", "n": 17, "st": 3, "title": "Passive Voice", "desc": "Passive across all tenses and modals; by-agent; get-passive; It is said that… / He is said to…; have something done; passive in Task 1 processes", "np": 45, "nt": 20, "pi": 6}, {"k": "g18", "n": 18, "st": 3, "title": "Reported Speech", "desc": "Indirect speech: tense backshift, pronouns and time expressions; questions and requests; reporting verbs (claim, deny, suggest, warn)", "np": 42, "nt": 20, "pi": 6}, {"k": "g19", "n": 19, "st": 3, "title": "Relative Clauses", "desc": "who, which, that, whose, where, when, why; defining and non-defining; commas; omitting pronouns; preposition + which; sentence-level which", "np": 37, "nt": 20, "pi": 5}, {"k": "g20", "n": 20, "st": 3, "title": "Phrasal Verbs", "desc": "How phrasal verbs work, separable vs inseparable, 60 essential verbs for IELTS and their formal synonyms", "np": 44, "nt": 20, "pi": 5}, {"k": "g21", "n": 21, "st": 4, "title": "Mixed Conditionals", "desc": "Past condition → present result and vice versa; inverted conditionals (Had I known…); but for, if it weren't for, otherwise, without", "np": 34, "nt": 20, "pi": 6}, {"k": "g22", "n": 22, "st": 4, "title": "Inversion", "desc": "Inverted word order after negative and restrictive adverbs: Never have I…, Not only…but also, Hardly…when, No sooner…than, Only then, Little did I know, So…that", "np": 37, "nt": 20, "pi": 5}, {"k": "g23", "n": 23, "st": 4, "title": "Cleft Sentences", "desc": "It is … that / who; What … is …; All … is; The thing / reason / place … is; It was not until … that — focusing key ideas", "np": 34, "nt": 19, "pi": 5}, {"k": "g24", "n": 24, "st": 4, "title": "Advanced Modal Structures", "desc": "must / might / can't have done; should have done; needn't have vs didn't need to; could have; be bound / likely / supposed to; would rather; may as well; modals with continuous and passive", "np": 36, "nt": 19, "pi": 6}, {"k": "g25", "n": 25, "st": 4, "title": "Participle Clauses", "desc": "-ing, -ed, having + V3; reduced clauses of time, reason, condition, and relative clauses; dangling participles — the #1 trap", "np": 38, "nt": 19, "pi": 5}, {"k": "g26", "n": 26, "st": 4, "title": "Subjunctive", "desc": "Mandative subjunctive (suggest / insist / it is essential that he be); I wish / If only; were; It's time we…; as if; would rather you…; fixed expressions", "np": 38, "nt": 19, "pi": 5}, {"k": "g27", "n": 27, "st": 4, "title": "Advanced Sentence Structures", "desc": "Nominalisation, complex noun phrases, parallelism, concession (despite / whereas / much as / however + adj), apposition, emphatic do, ellipsis, whereby / thereby", "np": 38, "nt": 19, "pi": 6}], "tests": [{"k": "gs1", "st": 1, "n": 100, "title": "Stage 1 Final Test"}, {"k": "gs2", "st": 2, "n": 100, "title": "Stage 2 Final Test"}, {"k": "gs3", "st": 3, "n": 100, "title": "Stage 3 Final Test"}, {"k": "gs4", "st": 4, "n": 100, "title": "Stage 4 Final Test"}]}, "ni": 540}</script>
+<div class="read-prog" id="readProg" aria-hidden="true"><i id="readProgBar"></i></div>
+<aside class="ap-pop" id="apPop" role="dialog" aria-label="Appearance &amp; Reading settings" hidden>
+  <div class="ap-head"><div><b>🎨 Appearance</b><span class="src">Themes, fonts, motion &amp; reading mode</span></div><button type="button" class="dict-close" id="apClose" aria-label="Close appearance settings">✕</button></div>
+  <div class="ap-sec"><span class="ap-lbl">Theme</span>
+    <div class="ap-themes" id="apThemes">
+      <button type="button" class="ap-sw" data-skin="ice" aria-pressed="true"><i style="background:linear-gradient(135deg,#EBF2FE 50%,#2563EB 50%)"></i>Ice Blue</button>
+      <button type="button" class="ap-sw" data-skin="craft" aria-pressed="false"><i style="background:linear-gradient(135deg,#F6F5F1 50%,#B4530A 50%)"></i>Craft</button>
+      <button type="button" class="ap-sw" data-skin="graphite" aria-pressed="false"><i style="background:linear-gradient(135deg,#101114 50%,#60A5FA 50%)"></i>Graphite</button>
+      <button type="button" class="ap-sw" data-skin="serika" aria-pressed="false"><i style="background:linear-gradient(135deg,#323437 50%,#E2B714 50%)"></i>Serika</button>
+      <button type="button" class="ap-sw" data-skin="nord" aria-pressed="false"><i style="background:linear-gradient(135deg,#2E3440 50%,#88C0D0 50%)"></i>Nord</button>
+      <button type="button" class="ap-sw" data-skin="oled" aria-pressed="false"><i style="background:linear-gradient(135deg,#000000 50%,#A78BFA 50%)"></i>OLED</button>
+    </div>
+  </div>
+  <div class="ap-sec"><span class="ap-lbl">Accent color</span>
+    <div class="ap-dots" id="apAccents">
+      <button type="button" class="ap-dot auto" data-accent="auto" aria-pressed="true">Auto</button>
+      <button type="button" class="ap-dot" data-accent="blue" aria-label="Blue accent" aria-pressed="false" style="background:#2563EB"></button>
+      <button type="button" class="ap-dot" data-accent="violet" aria-label="Violet accent" aria-pressed="false" style="background:#7C3AED"></button>
+      <button type="button" class="ap-dot" data-accent="emerald" aria-label="Emerald accent" aria-pressed="false" style="background:#059669"></button>
+      <button type="button" class="ap-dot" data-accent="amber" aria-label="Amber accent" aria-pressed="false" style="background:#D97706"></button>
+      <button type="button" class="ap-dot" data-accent="coral" aria-label="Coral accent" aria-pressed="false" style="background:#E11D48"></button>
+    </div>
+  </div>
+  <div class="ap-sec"><span class="ap-lbl">Reading font</span>
+    <div class="ap-seg" id="apFont">
+      <button type="button" data-rfont="serif" aria-pressed="true">Serif</button>
+      <button type="button" data-rfont="sans" aria-pressed="false">Sans</button>
+      <button type="button" data-rfont="mono" aria-pressed="false">Mono</button>
+    </div>
+  </div>
+  <div class="ap-sec"><span class="ap-lbl">Text width</span>
+    <div class="ap-seg" id="apWidth">
+      <button type="button" data-rwidth="narrow" aria-pressed="false">Narrow</button>
+      <button type="button" data-rwidth="normal" aria-pressed="true">Normal</button>
+      <button type="button" data-rwidth="wide" aria-pressed="false">Wide</button>
+    </div>
+  </div>
+  <div class="ap-sec"><span class="ap-lbl">Line spacing</span>
+    <div class="ap-seg" id="apLh">
+      <button type="button" data-rlh="compact" aria-pressed="false">Compact</button>
+      <button type="button" data-rlh="normal" aria-pressed="true">Normal</button>
+      <button type="button" data-rlh="airy" aria-pressed="false">Airy</button>
+    </div>
+  </div>
+  <div class="ap-sec"><span class="ap-lbl">Interface density</span>
+    <div class="ap-seg" id="apDensity">
+      <button type="button" data-density="comfortable" aria-pressed="true">Comfortable</button>
+      <button type="button" data-density="compact" aria-pressed="false">Compact</button>
+    </div>
+  </div>
+  <div class="ap-sec">
+    <label class="ap-row"><span>¶ Paragraph focus (dim others)</span><input type="checkbox" id="apPFocus"></label>
+    <label class="ap-row"><span>Reduce motion</span><input type="checkbox" id="apMotion"></label>
+    <label class="ap-row"><span>Soft UI sounds (Web Audio)</span><input type="checkbox" id="apSounds"></label>
+  </div>
+  <div class="ap-foot"><span class="src">Saved automatically</span><button type="button" class="btn" id="apReset" style="padding:5px 10px;font-size:12px">Reset</button></div>
+</aside>
 <div class="toast" id="toast" role="status" hidden></div>
 <button type="button" class="dict-fab" id="dictFab" aria-expanded="false" aria-controls="dictPop" title="Quick Dictionary (Alt+L)"><span aria-hidden="true">📖</span><span class="dict-lbl">Dictionary</span></button>
 <aside class="dict-pop" id="dictPop" role="dialog" aria-label="Quick Dictionary" hidden>
@@ -1009,26 +1168,195 @@ function estBand(ok,t){
   return '< 4.0';
 }
 
-/* ---------- theme (Light Ice-Blue default, opt-in Graphite Dark) & focus chrome ---------- */
-const THEME_KEY='ielts-theme-v2';
-function applyTheme(dark){
-  if(dark)document.documentElement.setAttribute('data-theme','dark');
-  else document.documentElement.removeAttribute('data-theme');
+/* ---------- theme, Appearance prefs, View Transitions & UI Audio ---------- */
+const THEME_KEY='ielts-theme-v2',PREFS_KEY='ielts-prefs-v1',SPLIT_KEY='ielts-split-pct';
+const DARK_SKINS=new Set(['graphite','serika','nord','oled']);
+const SKIN_BG={ice:'#EBF2FE',craft:'#F6F5F1',graphite:'#101114',serika:'#323437',nord:'#242933',oled:'#000000'};
+const DEF_PREFS={skin:'ice',accent:'auto',rfont:'serif',rwidth:'normal',rlh:'normal',density:'comfortable',motion:'full',pFocus:false,sounds:false};
+const loadPrefs=()=>{
+  const p=Object.assign({},DEF_PREFS);
+  try{
+    const raw=JSON.parse(localStorage.getItem(PREFS_KEY)||'null');
+    if(raw&&typeof raw==='object'){
+      if(['ice','craft','graphite','serika','nord','oled'].includes(raw.skin))p.skin=raw.skin;
+      if(['auto','blue','violet','emerald','amber','coral'].includes(raw.accent))p.accent=raw.accent;
+      if(['serif','sans','mono'].includes(raw.rfont))p.rfont=raw.rfont;
+      if(['narrow','normal','wide'].includes(raw.rwidth))p.rwidth=raw.rwidth;
+      if(['compact','normal','airy'].includes(raw.rlh))p.rlh=raw.rlh;
+      if(['comfortable','compact'].includes(raw.density))p.density=raw.density;
+      if(['full','reduced'].includes(raw.motion))p.motion=raw.motion;
+      p.pFocus=Boolean(raw.pFocus);p.sounds=Boolean(raw.sounds);
+    }else if(localStorage.getItem(THEME_KEY)==='dark'){p.skin='graphite';}
+  }catch(e){}
+  return p;
+};
+let PREFS=loadPrefs();
+const motionReduced=()=>PREFS.motion==='reduced'||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+function savePrefs(){
+  try{localStorage.setItem(PREFS_KEY,JSON.stringify(PREFS));localStorage.setItem(THEME_KEY,DARK_SKINS.has(PREFS.skin)?'dark':'light');}catch(e){}
+}
+function applyPrefs(){
+  const root=document.documentElement;
+  const dark=DARK_SKINS.has(PREFS.skin);
+  if(dark)root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
+  root.setAttribute('data-skin',PREFS.skin);
+  if(PREFS.accent==='auto')root.removeAttribute('data-accent');else root.setAttribute('data-accent',PREFS.accent);
+  root.setAttribute('data-rfont',PREFS.rfont);
+  root.setAttribute('data-rwidth',PREFS.rwidth);
+  root.setAttribute('data-rlh',PREFS.rlh);
+  root.setAttribute('data-density',PREFS.density);
+  if(PREFS.motion==='reduced')root.setAttribute('data-motion','reduced');else root.removeAttribute('data-motion');
+  if(document.body)document.body.classList.toggle('p-focus',PREFS.pFocus);
+  const mc=$('meta[name="theme-color"]');if(mc)mc.setAttribute('content',SKIN_BG[PREFS.skin]||'#EBF2FE');
   ['#themeBtn','#uThemeBtn'].forEach(sel=>{
     const b=$(sel);if(!b)return;
     b.textContent=dark?'☀':'🌙';
-    b.title=dark?'Light blue theme':'Dark Graphite theme';
-    b.setAttribute('aria-label',dark?'Switch to light blue theme':'Switch to dark theme');
+    b.title=dark?'Switch to light theme':'Switch to dark theme';
+    b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
   });
+  $$('.pfocus-tog').forEach(b=>b.setAttribute('aria-pressed',String(PREFS.pFocus)));
+  syncApUI();
+  if(typeof syncAllPills==='function')requestAnimationFrame(syncAllPills);
 }
-try{applyTheme(localStorage.getItem(THEME_KEY)==='dark');}catch(e){applyTheme(false);}
-function toggleTheme(){
-  const dark=document.documentElement.getAttribute('data-theme')!=='dark';
-  applyTheme(dark);
-  try{localStorage.setItem(THEME_KEY,dark?'dark':'light');}catch(e){}
+function syncApUI(){
+  const pop=$('#apPop');if(!pop)return;
+  $$('#apThemes [data-skin]',pop).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===PREFS.skin)));
+  $$('#apAccents [data-accent]',pop).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.accent===PREFS.accent)));
+  $$('#apFont [data-rfont]',pop).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rfont===PREFS.rfont)));
+  $$('#apWidth [data-rwidth]',pop).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rwidth===PREFS.rwidth)));
+  $$('#apLh [data-rlh]',pop).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rlh===PREFS.rlh)));
+  $$('#apDensity [data-density]',pop).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.density===PREFS.density)));
+  const pf=$('#apPFocus'),mo=$('#apMotion'),sn=$('#apSounds');
+  if(pf)pf.checked=PREFS.pFocus;if(mo)mo.checked=PREFS.motion==='reduced';if(sn)sn.checked=PREFS.sounds;
 }
+function runCircleTheme(btn,fn){
+  if(!document.startViewTransition||motionReduced()||!btn){fn();return;}
+  try{
+    const r=btn.getBoundingClientRect();
+    const x=r.left+r.width/2,y=r.top+r.height/2;
+    const rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.documentElement.classList.add('vt-circle');
+    const vt=document.startViewTransition(fn);
+    vt.ready.then(()=>{
+      document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:440,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'});
+    }).catch(()=>{});
+    vt.finished.finally(()=>document.documentElement.classList.remove('vt-circle'));
+  }catch(e){document.documentElement.classList.remove('vt-circle');fn();}
+}
+function toggleTheme(ev){
+  const dark=DARK_SKINS.has(PREFS.skin);
+  const next=dark?'ice':'graphite';
+  const btn=(ev&&ev.currentTarget)||$('#themeBtn');
+  runCircleTheme(btn,()=>{PREFS.skin=next;applyPrefs();savePrefs();});
+}
+applyPrefs();
 $('#themeBtn').addEventListener('click',toggleTheme);
 if($('#uThemeBtn'))$('#uThemeBtn').addEventListener('click',toggleTheme);
+let lastApBtn=null;
+function closeAp(){
+  const pop=$('#apPop');if(!pop||pop.hidden)return;
+  pop.hidden=true;['#apBtn','#uApBtn'].forEach(s=>{const b=$(s);if(b)b.setAttribute('aria-expanded','false');});
+}
+function toggleAp(btn){
+  const pop=$('#apPop');if(!pop||document.body.classList.contains('no-dict'))return;
+  if(!pop.hidden&&lastApBtn===btn){closeAp();return;}
+  if(typeof closeDict==='function')closeDict();
+  lastApBtn=btn;pop.hidden=false;syncApUI();
+  ['#apBtn','#uApBtn'].forEach(s=>{const b=$(s);if(b)b.setAttribute('aria-expanded',String(b===btn));});
+}
+if($('#apBtn'))$('#apBtn').addEventListener('click',e=>toggleAp(e.currentTarget));
+if($('#uApBtn'))$('#uApBtn').addEventListener('click',e=>toggleAp(e.currentTarget));
+if($('#apClose'))$('#apClose').addEventListener('click',closeAp);
+if($('#apPop')){
+  $('#apPop').addEventListener('click',e=>{
+    const sw=e.target.closest('[data-skin]');if(sw){const sk=sw.dataset.skin;if(sk!==PREFS.skin)runCircleTheme(sw,()=>{PREFS.skin=sk;applyPrefs();savePrefs();});return;}
+    const ac=e.target.closest('[data-accent]');if(ac){PREFS.accent=ac.dataset.accent;applyPrefs();savePrefs();return;}
+    const rf=e.target.closest('[data-rfont]');if(rf){PREFS.rfont=rf.dataset.rfont;applyPrefs();savePrefs();return;}
+    const rw=e.target.closest('[data-rwidth]');if(rw){PREFS.rwidth=rw.dataset.rwidth;applyPrefs();savePrefs();return;}
+    const rl=e.target.closest('[data-rlh]');if(rl){PREFS.rlh=rl.dataset.rlh;applyPrefs();savePrefs();return;}
+    const dn=e.target.closest('[data-density]');if(dn){PREFS.density=dn.dataset.density;applyPrefs();savePrefs();return;}
+    if(e.target.id==='apReset'){runCircleTheme(e.target,()=>{PREFS=Object.assign({},DEF_PREFS);applyPrefs();savePrefs();toast('Appearance reset to defaults');});}
+  });
+  $('#apPFocus').addEventListener('change',e=>{PREFS.pFocus=e.target.checked;applyPrefs();savePrefs();});
+  $('#apMotion').addEventListener('change',e=>{PREFS.motion=e.target.checked?'reduced':'full';applyPrefs();savePrefs();});
+  $('#apSounds').addEventListener('change',e=>{PREFS.sounds=e.target.checked;savePrefs();if(PREFS.sounds)uiSound('ok');});
+  document.addEventListener('mousedown',e=>{if(!$('#apPop').hidden&&!e.target.closest('#apPop,#apBtn,#uApBtn'))closeAp();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#apPop').hidden)closeAp();});
+}
+/* Optional Web Audio UI tones (off by default) */
+let uiCtx=null;
+function uiSound(kind){
+  if(!PREFS.sounds)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!uiCtx)uiCtx=new AC();if(uiCtx.state==='suspended')uiCtx.resume();
+    const t=uiCtx.currentTime;
+    const tone=(freq,delay,dur,vol,type)=>{
+      const o=uiCtx.createOscillator(),g=uiCtx.createGain();
+      o.type=type||'sine';o.frequency.setValueAtTime(freq,t+delay);
+      g.gain.setValueAtTime(0.0001,t+delay);g.gain.exponentialRampToValueAtTime(vol,t+delay+.015);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+delay+dur);
+      o.connect(g);g.connect(uiCtx.destination);o.start(t+delay);o.stop(t+delay+dur+.02);
+    };
+    if(kind==='flip')tone(520,0,.07,.045,'triangle');
+    else if(kind==='ok'){tone(587,0,.09,.05);tone(880,.07,.14,.055);}
+    else if(kind==='bad'){tone(240,0,.11,.045,'triangle');}
+    else if(kind==='done'){tone(523,0,.12,.05);tone(659,.08,.12,.05);tone(784,.16,.24,.06);}
+  }catch(e){}
+}
+/* Lightweight mini confetti burst (no external libraries) */
+function boomConfetti(){
+  if(motionReduced())return;
+  try{
+    const cv=document.createElement('canvas');cv.className='confetti-cv';
+    const dpr=Math.min(2,window.devicePixelRatio||1),w=innerWidth,h=innerHeight;
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+    const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);document.body.appendChild(cv);
+    const cols=['#2563EB','#7C3AED','#059669','#FB923C','#E2B714','#EC4899'];
+    const ps=Array.from({length:68},(_,i)=>({
+      x:w*.5+(Math.random()-.5)*w*.28,y:h*.26,
+      vx:(Math.random()-.5)*11,vy:-(Math.random()*9+4),
+      sz:5+Math.random()*5,rot:Math.random()*6.28,vr:(Math.random()-.5)*.28,
+      c:cols[i%cols.length],rect:i%3!==0
+    }));
+    const t0=performance.now();
+    const tick=now=>{
+      const el=now-t0;ctx.clearRect(0,0,w,h);
+      const fade=el>1050?Math.max(0,1-(el-1050)/550):1;
+      for(const p of ps){
+        p.vy+=.34;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+        ctx.save();ctx.globalAlpha=fade;ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;
+        if(p.rect)ctx.fillRect(-p.sz/2,-p.sz*.3,p.sz,p.sz*.6);else{ctx.beginPath();ctx.arc(0,0,p.sz*.38,0,6.28);ctx.fill();}
+        ctx.restore();
+      }
+      if(el<1650)requestAnimationFrame(tick);else cv.remove();
+    };
+    requestAnimationFrame(tick);
+  }catch(e){}
+}
+/* Sliding active pill indicator */
+function movePill(box,sel){
+  if(!box)return;
+  const pill=box.querySelector(':scope>.slide-pill');if(!pill)return;
+  const act=box.querySelector(sel);
+  if(!act||!act.offsetWidth||box.offsetParent===null){pill.style.opacity='0';return;}
+  pill.style.opacity='1';
+  pill.style.width=act.offsetWidth+'px';
+  pill.style.height=act.offsetHeight+'px';
+  pill.style.transform=`translate3d(${act.offsetLeft}px,${act.offsetTop}px,0)`;
+}
+function initPill(box,sel){
+  if(!box||box.querySelector(':scope>.slide-pill'))return;
+  const pill=document.createElement('span');pill.className='slide-pill';pill.setAttribute('aria-hidden','true');
+  box.classList.add('has-pill');box.prepend(pill);
+  if('ResizeObserver' in window)new ResizeObserver(()=>movePill(box,sel)).observe(box);
+  requestAnimationFrame(()=>movePill(box,sel));
+}
+function syncAllPills(){
+  movePill($('#navTabs'),'a.on');
+  movePill($('#wPartTabs'),'button[aria-selected="true"]');
+  movePill($('#sPartTabs'),'button[aria-selected="true"]');
+}
 document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
     e.preventDefault();
@@ -1324,7 +1652,9 @@ document.addEventListener('click',e=>{
     setUnit(k,{a:ctrls(u).map(x=>x.value),s:ok,t:n,ck:1});pushHist({k,s:ok,t:n,at:now()});changed();
     if(updateMockSummaryFn)updateMockSummaryFn();
     const bnd=(k[0]==='r'||k[0]==='l')?estBand(ok,n):null;
-    toast(`Saved: ${ok} of ${n} (${Math.round(100*ok/n)}%)${bnd?' · ≈ Band '+bnd:''}`);
+    const pct=n?Math.round(100*ok/n):0;
+    if(pct>=85){uiSound('done');boomConfetti();}else if(pct>=60)uiSound('ok');else uiSound('bad');
+    toast(`Saved: ${ok} of ${n} (${pct}%)${bnd?' · ≈ Band '+bnd:''}`);
   }else if(b.classList.contains('shw')){$$('.q',u).forEach(q=>q.classList.add('show'));}
   else if(b.classList.contains('rst')){
     clearTimeout(pend[k]);$$('.q',u).forEach(q=>{q.classList.remove('ok','bad','show');const c=q.querySelector('input,select');if(c)c.value='';});
@@ -1383,8 +1713,9 @@ function syncFocusChrome(){
   const fc=curView==='unit'||curView==='gram'||noDict;
   document.body.classList.toggle('focus-chrome',fc);
   document.body.classList.toggle('no-dict',noDict);
-  if(noDict&&typeof closeDict==='function')closeDict();
+  if(noDict){if(typeof closeDict==='function')closeDict();if(typeof closeAp==='function')closeAp();}
   measure();
+  if(typeof updateReadProg==='function')updateReadProg();
 }
 function measure(){rootS.setProperty('--top',(document.body.classList.contains('focus-chrome')?0:$('#top').offsetHeight)+'px');const ub=$('#ubar');if(ub.offsetHeight)rootS.setProperty('--ub',ub.offsetHeight+'px');}
 if('ResizeObserver' in window){const ro=new ResizeObserver(measure);ro.observe($('#top'));ro.observe($('#ubar'));}
@@ -1877,6 +2208,7 @@ const isWT1=k=>/^w-[tg]\d+$/.test(k);
 function setWPart(p){
   wPart=['p1','p2','guide'].includes(p)?p:'p1';
   $$('#wPartTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.part===wPart)));
+  requestAnimationFrame(()=>movePill($('#wPartTabs'),'button[aria-selected="true"]'));
   if(!wMounted)return;
   $$('#wDoc .w-part').forEach(el=>el.classList.toggle('active',el.dataset.part===wPart));
   const part=$('#wDoc .w-part.active');
@@ -1887,6 +2219,7 @@ function setSPart(p){
   if(p!==sPart)stopCueRecording();
   sPart=['p1','p2','p3','idioms','guide'].includes(p)?p:'p1';
   $$('#sPartTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.part===sPart)));
+  requestAnimationFrame(()=>movePill($('#sPartTabs'),'button[aria-selected="true"]'));
   const lay=$('#v-speaking .doclay');if(lay)lay.classList.toggle('full-idioms',sPart==='idioms');
   $('#sDoc').hidden=sPart==='idioms';
   $('#spIdiomsRoot').hidden=sPart!=='idioms';
@@ -2268,10 +2601,17 @@ async function show(v,k){
   if(v!=='live'&&typeof lvAbort==='function')lvAbort();
   if(v!=='unit')$('#units').innerHTML='';
   if(v!=='gram')$('#v-gram').innerHTML='';
-  Object.entries(views).forEach(([n,el])=>{el.hidden=n!==v;});
-  const tab=v==='unit'?(k[0]==='r'?'reading':'listening'):v==='gram'?'grammar':v;
-  $$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
-  $('#menuCur').textContent=tabTitles[tab]||'Sections';
+  const prevV=curView,prevU=curUnit;
+  const swapDOM=()=>{
+    Object.entries(views).forEach(([n,el])=>{el.hidden=n!==v;});
+    const tab=v==='unit'?(k[0]==='r'?'reading':'listening'):v==='gram'?'grammar':v;
+    $$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
+    $('#menuCur').textContent=tabTitles[tab]||'Sections';
+    requestAnimationFrame(syncAllPills);
+  };
+  if(document.startViewTransition&&!motionReduced()&&prevV&&(prevV!==v||prevU!==k)){
+    try{document.startViewTransition(swapDOM);}catch(e){swapDOM();}
+  }else swapDOM();
   if(v==='search'&&matchMedia('(max-width:1040px)').matches)setSearchOpen(true);
   curView=v;curUnit=k;
   syncFocusChrome();
@@ -2436,9 +2776,10 @@ function attachHighlighter(u){
   const pane=$('.pane-text',u),textEl=$('.pane-text .text',u);if(!pane||!textEl||$('.hlbar',pane))return;
   const k=u.dataset.k;
   const bar=document.createElement('div');bar.className='hlbar';
-  bar.innerHTML='<button type="button" class="btn hl-tog" aria-pressed="false">🖍 Highlighter</button><span class="src">Select phrase to highlight, add Note, or + Save to #words</span><button type="button" class="btn hl-clr">Clear</button>';
+  bar.innerHTML=`<button type="button" class="btn hl-tog" aria-pressed="false">🖍 Highlighter</button><button type="button" class="btn pfocus-tog" aria-pressed="${PREFS.pFocus}" title="Dim surrounding paragraphs">¶ Focus</button><span class="src">Select phrase to highlight, add Note, or + Save to #words</span><button type="button" class="btn hl-clr">Clear</button>`;
   pane.prepend(bar);
-  const tog=$('.hl-tog',bar),clr=$('.hl-clr',bar);
+  const tog=$('.hl-tog',bar),pfTog=$('.pfocus-tog',bar),clr=$('.hl-clr',bar);
+  pfTog.addEventListener('click',()=>{PREFS.pFocus=!PREFS.pFocus;applyPrefs();savePrefs();toast(PREFS.pFocus?'Paragraph focus ON':'Paragraph focus OFF');});
   applyHl(textEl,k);
   const getSel=()=>{
     const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
@@ -2543,10 +2884,36 @@ function attachHighlighter(u){
     applyHl(textEl,k);closeRwPop();toast('Highlights cleared');
   });
 }
+function attachSplitResizer(u){
+  const panes=$('.panes',u);if(!panes||$('.split-res',panes))return;
+  const kids=[...panes.children];if(kids.length<2)return;
+  const res=document.createElement('div');res.className='split-res';
+  res.setAttribute('role','separator');res.setAttribute('aria-orientation','vertical');
+  res.setAttribute('aria-label','Resize reading passage and questions');res.setAttribute('tabindex','0');
+  res.title='Drag to resize · Double-click to reset';
+  const applyPct=p=>{p=Math.max(32,Math.min(72,Math.round(p)));panes.style.setProperty('--split-pct',String(p));res.setAttribute('aria-valuenow',String(p));return p;};
+  let saved=55;try{const x=parseFloat(localStorage.getItem(SPLIT_KEY));if(x>=32&&x<=72)saved=x;}catch(e){}
+  applyPct(saved);
+  kids[0].after(res);
+  let drag=false;
+  const setFromX=cx=>{const r=panes.getBoundingClientRect();if(r.width<=0)return;const pct=applyPct((cx-r.left)/r.width*100);try{localStorage.setItem(SPLIT_KEY,String(pct));}catch(e){}};
+  res.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;drag=true;res.classList.add('drag');document.body.classList.add('is-resizing');try{res.setPointerCapture(e.pointerId);}catch(err){}});
+  res.addEventListener('pointermove',e=>{if(drag)setFromX(e.clientX);});
+  const end=()=>{if(!drag)return;drag=false;res.classList.remove('drag');document.body.classList.remove('is-resizing');};
+  res.addEventListener('pointerup',end);res.addEventListener('pointercancel',end);
+  res.addEventListener('dblclick',()=>{applyPct(55);try{localStorage.setItem(SPLIT_KEY,'55');}catch(e){}toast('Split reset (55 / 45)');});
+  res.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();const cur=parseFloat(panes.style.getPropertyValue('--split-pct'))||55;
+      const pct=applyPct(cur+(e.key==='ArrowRight'?2:-2));try{localStorage.setItem(SPLIT_KEY,String(pct));}catch(err){}
+    }
+  });
+}
 function restoreSingleUnit(u,k){
   initChartsAndMaps(u);
-  if(k[0]==='r')attachHighlighter(u);
+  if(k[0]==='r'){attachHighlighter(u);attachSplitResizer(u);}
   attachQJump(u);
+  if(typeof updateReadProg==='function')requestAnimationFrame(updateReadProg);
   const st=S.units[k],cs=ctrls(u);
   $$('.q',u).forEach(q=>q.classList.remove('ok','bad','show'));
   cs.forEach((c,j)=>{c.value=(st&&Array.isArray(st.a)&&st.a[j])||'';});
@@ -2765,8 +3132,23 @@ $('#vSess').addEventListener('click',e=>{
     $('#vSpellFb').textContent='Подсказка: '+tgt.split(' ').map(w=>w[0]+' · '.repeat(Math.max(0,w.length-1)).trim()).join('   ');
     $('#vSpellIn').focus();return;
   }
-  if(b.id==='vFlip'){$('#vBack').hidden=false;vSpeak(VS.q[VS.i].w);$('#vActs').innerHTML='<button type="button" class="btn" id="vNo">Не знал</button><button type="button" class="btn pri" id="vYes">Знал</button>';return;}
-  if(b.id==='vNo'){vMark(false);return;}if(b.id==='vYes'){vMark(true);return;}
+  if(b.id==='vFlip'){
+    const card=$('#vSess .vcard');
+    const revealBack=()=>{
+      $('#vBack').hidden=false;vSpeak(VS.q[VS.i].w);
+      $('#vActs').innerHTML='<button type="button" class="btn" id="vNo">Не знал</button><button type="button" class="btn pri" id="vYes">Знал</button>';
+    };
+    uiSound('flip');
+    if(card&&card.animate&&!motionReduced()){
+      b.disabled=true;
+      card.animate([{transform:'perspective(1100px) rotateY(0deg)'},{transform:'perspective(1100px) rotateY(88deg) scale(.975)'}],{duration:150,easing:'ease-in'}).onfinish=()=>{
+        revealBack();
+        card.animate([{transform:'perspective(1100px) rotateY(-88deg) scale(.975)'},{transform:'perspective(1100px) rotateY(0deg)'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'});
+      };
+    }else revealBack();
+    return;
+  }
+  if(b.id==='vNo'){uiSound('bad');vMark(false);return;}if(b.id==='vYes'){uiSound('ok');vMark(true);return;}
   if(b.dataset.m!==undefined&&!b.disabled){
     const c=VS.q[VS.i],good=b.dataset.m===c.m;
     $$('#vOpts button').forEach(x=>{x.disabled=true;if(x.dataset.m===c.m)x.classList.add('ok');});if(!good)b.classList.add('bad');
@@ -2781,6 +3163,7 @@ $('#vGoSpell').addEventListener('click',()=>vStart('spell'));
 function vEnd(){
   if(!VS)return;const r=VS;VS=null;$('#vSess').hidden=true;
   if(r.ok+r.bad>0){pushHist({k:'words',at:now()});changed();}
+  if(r.ok>=5&&r.ok/(r.ok+r.bad)>=0.85){uiSound('done');boomConfetti();}
   $('#vDone').innerHTML=`<div class="card vcard"><p class="eyebrow">Сессия завершена</p><h2>Карточек пройдено: ${r.ok+r.bad}</h2><p>Ответил сразу: <b>${r.ok}</b> · Ошибок: <b>${r.bad}</b> (эти слова вернутся на повтор быстрее)</p>
    <div class="acts"><button type="button" class="btn pri" id="vMore">Ещё 20 слов</button><button type="button" class="btn" id="vBackHome">К наборам слов</button></div></div>`;
   $('#vDone').hidden=false;renderWords();
@@ -3517,6 +3900,7 @@ function renderHome(){
   $('#hDock').innerHTML=`<a class="card dock-it" href="#live"><div><b>Live Speaking Room</b><span>Interactive Emma / James mock interview</span></div><span class="chip good">Open →</span></a>
    <a class="card dock-it" href="${nxG?'#'+nxG.k:'#grammar'}"><div><b>Grammar Path (Stages 1–4)</b><span>${c.gd} of ${GT.length+GS.length} mastered (85%+)</span></div><span class="chip wip">${nxG?'Topic '+nxG.n:'All'} →</span></a>
    <a class="card dock-it" href="#words"><div><b>Vocabulary SRS</b><span>2,235+ cards${customN?' · '+customN+' saved':''} · Russian definitions</span></div><span class="chip new">Study →</span></a>`;
+  animateHomeNums();
   const rec=checks.slice(-6).reverse();
   $('#hRecent').innerHTML=rec.length?'<ul class="rlist">'+rec.map(x=>{const p=x.t?Math.round(100*x.s/x.t):0;const b=(x.k[0]==='r'||x.k[0]==='l')?estBand(x.s,x.t):null;return `<li><a href="#${x.k}"><span>${esc(label(x.k))}</span><span class="when">${when(x.at)}</span><span class="chip ${p>=80?'good':p>=60?'mid':'low'}">${x.s} / ${x.t}${b?' · ≈ '+b:''}</span></a></li>`;}).join('')+'</ul>':'<p class="empty">Your recent quiz scores will appear here after your first check.</p>';
   const per={};S.hist.forEach(x=>{const d=day(x.at);per[d]=(per[d]||0)+1;});
@@ -4233,6 +4617,7 @@ async function lookupDict(raw){
 function openDict(prefill){
   const pop=$('#dictPop'),fab=$('#dictFab'),inp=$('#dictIn');
   if(!pop||!fab||document.body.classList.contains('no-dict'))return;
+  if(typeof closeAp==='function')closeAp();
   pop.hidden=false;fab.setAttribute('aria-expanded','true');
   renderDictRecent();
   if(prefill&&String(prefill).trim())lookupDict(prefill);
@@ -4282,6 +4667,54 @@ if($('#dictFab')){
   });
   renderDictRecent();
 }
+/* Reading progress bar + paragraph focus lock + Home count-up */
+function updateReadProg(){
+  const wrap=$('#readProg'),bar=$('#readProgBar');if(!wrap||!bar)return;
+  const active=(curView==='unit'||curView==='gram')&&!$('.w-focus-ov');
+  wrap.classList.toggle('on',active);
+  if(!active){bar.style.width='0%';return;}
+  let pct=0;
+  const pane=$('#units .unit.reading.active .pane-text');
+  if(pane&&pane.scrollHeight>pane.clientHeight+24&&matchMedia('(min-width:1024px)').matches){
+    pct=pane.scrollTop/(pane.scrollHeight-pane.clientHeight)*100;
+  }else{
+    const max=document.documentElement.scrollHeight-innerHeight;
+    pct=max>20?window.scrollY/max*100:0;
+  }
+  bar.style.width=Math.max(0,Math.min(100,pct)).toFixed(1)+'%';
+}
+window.addEventListener('scroll',updateReadProg,{passive:true});
+document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('pane-text'))updateReadProg();},true);
+document.addEventListener('click',e=>{
+  if(!PREFS.pFocus)return;
+  if(e.target.closest('a,button,mark.rhl,.rw-note-tag'))return;
+  const sel=(window.getSelection&&window.getSelection().toString()||'').trim();
+  if(sel.length>0)return;
+  const p=e.target.closest('.unit.reading .text p,.gpass .gp-body p');
+  if(!p)return;
+  const box=p.closest('.text,.gp-body');if(!box)return;
+  const was=p.classList.contains('pf-cur');
+  $$('p.pf-cur',box).forEach(x=>x.classList.remove('pf-cur'));
+  if(!was){p.classList.add('pf-cur');box.classList.add('pf-has');}else box.classList.remove('pf-has');
+});
+function animateHomeNums(){
+  if(motionReduced())return;
+  $$('#hStats .big,#hStats .statrow b').forEach(el=>{
+    const m=/^(\d+)(%?)$/.exec(el.textContent.trim());if(!m)return;
+    const tgt=+m[1],suf=m[2];if(tgt<=0)return;
+    const t0=performance.now();
+    const step=now=>{
+      const k=Math.min(1,(now-t0)/480),ease=1-Math.pow(1-k,3);
+      el.textContent=Math.round(tgt*ease)+suf;
+      if(k<1)requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+initPill($('#navTabs'),'a.on');
+initPill($('#wPartTabs'),'button[aria-selected="true"]');
+initPill($('#sPartTabs'),'button[aria-selected="true"]');
+window.addEventListener('resize',syncAllPills);
 refresh();
 route();
 })();
