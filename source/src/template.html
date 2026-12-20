@@ -117,6 +117,62 @@ body.p-focus .unit.reading .text p:hover,body.p-focus .unit.reading .text p.pf-c
 .hlbar .pfocus-tog[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:var(--acc);color:var(--acc)}
 /* Confetti overlay */
 .confetti-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:85}
+/* Question-type analytics bars (#mistakes) */
+.qt-stats{margin-bottom:16px}
+.qt-stats h3{margin:0 0 10px;font-size:15.5px}
+.qt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.qt-row{display:flex;flex-direction:column;gap:4px;padding:9px 11px;border-radius:11px;background:var(--elev);border:1px solid var(--line)}
+.qt-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px}
+.qt-row-top b{font-weight:700;color:var(--ink)}
+.qt-row-top span{font:700 12px var(--mono);color:var(--mute)}
+.qt-row .bar{height:7px}
+.qt-row a{font-size:11.5px;text-decoration:none;align-self:flex-end;margin-top:2px}
+/* Section focus, Review modal, Share button */
+.sec-only-btn{margin-left:8px;padding:2px 8px;font-size:11.5px;border-radius:99px;vertical-align:middle;background:var(--elev);border:1px solid var(--line-hi);color:var(--acc);font-weight:600}
+.sec-only-btn:hover{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.sec-only-btn[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:transparent}
+.qs.sec-focus-on .sec-hid{display:none!important}
+.qj-rev{margin-left:auto;padding:4px 10px;font-size:12px;font-weight:700;border-radius:9px;background:var(--elev);border:1px solid var(--line-hi);color:var(--ink)}
+.qj-rev:hover{border-color:var(--acc);color:var(--acc)}
+.rev-scrim{position:fixed;inset:0;z-index:68;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.48);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rev-box{width:min(540px,100%);max-height:85vh;overflow-y:auto;padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line-hi);box-shadow:0 24px 64px rgba(15,23,42,.34);animation:popIn .22s cubic-bezier(.22,1,.36,1)}
+.rev-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.rev-head h3{margin:0;font-size:17px}
+.rev-stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font:600 12.5px var(--mono)}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px;margin-bottom:14px}
+.rev-grid button{height:40px;padding:0;font:700 13.5px var(--mono);border-radius:10px;border:1px solid var(--line);background:var(--elev);color:var(--mute)}
+.rev-grid button.answ{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:var(--acc);color:var(--acc)}
+.rev-grid button.flag{background:color-mix(in srgb,var(--gold) 22%,var(--card));border-color:var(--gold);color:var(--gold)}
+.rev-grid button.ok{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok);color:var(--ok)}
+.rev-grid button.bad{background:color-mix(in srgb,var(--bad) 16%,var(--card));border-color:var(--bad);color:var(--bad)}
+.share-sc{font-size:12.5px;padding:6px 11px}
+/* Notepad drawer (bottom-left, separate from Dictionary) */
+.note-pop{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:59;width:min(360px,calc(100vw - 24px));max-height:min(68vh,500px);display:flex;flex-direction:column;border-radius:18px;background:color-mix(in srgb,var(--card) 96%,transparent);border:1px solid var(--line-hi);box-shadow:0 20px 52px rgba(15,23,42,.26);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;animation:popIn .22s cubic-bezier(.22,1,.36,1)}
+.note-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;border-bottom:1px solid var(--line)}
+.note-head b{font-size:14px}
+.note-tabs{display:flex;gap:4px;padding:8px 13px 0}
+.note-tabs button{font-size:12px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--elev);color:var(--mute)}
+.note-tabs button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:transparent}
+.note-body{flex:1;overflow-y:auto;padding:10px 13px 12px;display:flex;flex-direction:column;gap:8px}
+.note-body textarea{width:100%;min-height:170px;resize:vertical;padding:10px 11px;border-radius:11px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink);font:14px/1.55 var(--ui)}
+.note-body textarea:focus{outline:none;border-color:var(--acc);background:var(--card)}
+.note-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--mute)}
+.note-search{width:100%;padding:7px 10px;border-radius:10px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink);font:13px var(--ui)}
+.note-it{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--elev);font-size:12.5px}
+.note-it a{font-weight:700;text-decoration:none}
+.note-it p{margin:3px 0 0;color:var(--mute);white-space:pre-wrap;word-break:break-word}
+/* Skimming trainer */
+.skim-grp{display:inline-flex;align-items:center;gap:3px;background:var(--elev);border:1px solid var(--line);border-radius:9px;padding:2px}
+.skim-grp button{border:0!important;background:transparent!important;padding:3px 7px!important;font-size:12px!important;border-radius:7px!important;color:var(--ink)!important}
+.skim-grp .skim-tog[aria-pressed="true"]{background:var(--acc)!important;color:var(--on-acc)!important}
+.sk-w.sk-on{background:color-mix(in srgb,var(--acc) 26%,transparent);border-radius:4px;box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 18%,transparent)}
+@media(max-width:760px){.note-pop{left:12px;right:12px;width:auto;bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
+@media print{
+  #top,#ubar,#dictFab,#dictPop,#apPop,#notePop,#revModal,.read-prog,.toast,.hlbar,.qjump,.split-res,.btns,.sec-only-btn,.q-flag-btn,.opt-x,.ftr,.confetti-cv{display:none!important}
+  body,main,.card,.pane{background:#fff!important;color:#000!important;box-shadow:none!important;border-color:#ccc!important}
+  #units .unit.reading.active .panes{display:block!important;height:auto!important}
+  .unit.reading .pane{overflow:visible!important;margin-bottom:16px!important}
+}
 :root mark.rhl{background:rgba(250,204,21,.36);color:#0F172A;border-bottom:1.5px solid #CA8A04;border-radius:4px;padding:1px 3px;cursor:pointer}
 :root[data-theme="dark"] mark.rhl{background:color-mix(in srgb,var(--gold) 26%,transparent);color:inherit;border-bottom-color:var(--gold)}
 *{box-sizing:border-box}
@@ -1022,6 +1078,7 @@ ol.ql li,ul.ql li{margin:6px 0}
 
 <section class="view wrap" id="v-mistakes" hidden>
 <div class="lhead"><div><h1 class="vh1">Mistake Notebook</h1><p class="lead">Every incorrect question from Reading, Listening, and Grammar is saved here automatically. Re-solve them until the queue hits zero.</p></div><div class="stats-mini" id="mMini"></div></div>
+<div class="card qt-stats" id="mStats" hidden></div>
 <div class="filters" id="mFilters"></div>
 <div class="stack" id="mList"></div>
 </section>
@@ -1030,7 +1087,7 @@ ol.ql li,ul.ql li{margin:6px 0}
 <div class="ubar" id="ubar"><div class="wrap">
  <a class="btn" id="uBack" href="#reading">← All passages</a>
  <div class="ttl"><h1 class="vh1 u-ttl" id="uTitle"></h1><span id="uMeta"></span></div>
- <div class="nav"><span id="uStatus"></span><span class="fs-grp" role="group" aria-label="Text size"><button id="uFontDec" type="button" title="Smaller text">A−</button><button id="uFontInc" type="button" title="Larger text">A+</button></span><button id="uTimer" type="button">Timer 20:00</button><button id="uApBtn" type="button" class="iconbtn" aria-expanded="false" aria-controls="apPop" aria-label="Appearance settings" title="Appearance &amp; Reading">🎨</button><button id="uThemeBtn" type="button" class="iconbtn" aria-label="Toggle theme" title="Toggle theme">☀</button><a class="btn" id="uPrev" href="#">← Prev</a><a class="btn" id="uNext" href="#">Next →</a></div>
+ <div class="nav"><span id="uStatus"></span><span class="fs-grp" role="group" aria-label="Text size"><button id="uFontDec" type="button" title="Smaller text">A−</button><button id="uFontInc" type="button" title="Larger text">A+</button></span><button id="uNoteBtn" type="button" class="iconbtn" aria-expanded="false" aria-controls="notePop" aria-label="Notepad" title="Notepad">📝</button><button id="uPrintBtn" type="button" class="iconbtn" aria-label="Print or export PDF" title="Print / Export PDF">🖨</button><button id="uTimer" type="button">Timer 20:00</button><button id="uApBtn" type="button" class="iconbtn" aria-expanded="false" aria-controls="apPop" aria-label="Appearance settings" title="Appearance &amp; Reading">🎨</button><button id="uThemeBtn" type="button" class="iconbtn" aria-label="Toggle theme" title="Toggle theme">☀</button><a class="btn" id="uPrev" href="#">← Prev</a><a class="btn" id="uNext" href="#">Next →</a></div>
 </div></div>
 <div class="wrap" id="units"></div>
 </section>
@@ -1098,6 +1155,26 @@ ol.ql li,ul.ql li{margin:6px 0}
   <div class="ap-foot"><span class="src">Saved automatically</span><button type="button" class="btn" id="apReset" style="padding:5px 10px;font-size:12px">Reset</button></div>
 </aside>
 <div class="toast" id="toast" role="status" hidden></div>
+<aside class="note-pop" id="notePop" role="dialog" aria-label="Notepad" hidden>
+  <div class="note-head"><div><b>📝 Notepad</b> <span class="src" id="noteCtx"></span></div><button type="button" class="dict-close" id="noteClose" aria-label="Close notepad">✕</button></div>
+  <div class="note-tabs"><button type="button" id="noteTabCur" aria-pressed="true">This lesson</button><button type="button" id="noteTabAll" aria-pressed="false">All notes</button></div>
+  <div class="note-body" id="noteCurPane">
+    <textarea id="noteTa" placeholder="Jot down paraphrases, dates, speaker names, or vocabulary ideas…"></textarea>
+    <div class="note-foot"><span id="noteLen">0 chars</span><button type="button" class="btn" id="noteClr" style="padding:3px 9px;font-size:11.5px">Clear</button></div>
+  </div>
+  <div class="note-body" id="noteAllPane" hidden>
+    <input type="search" class="note-search" id="noteSearch" placeholder="Search all saved notes…" aria-label="Search all notes">
+    <div id="noteAllList" style="display:flex;flex-direction:column;gap:7px"></div>
+  </div>
+</aside>
+<div class="rev-scrim" id="revModal" role="dialog" aria-modal="true" aria-label="Review questions" hidden>
+  <div class="rev-box">
+    <div class="rev-head"><h3>Review Questions</h3><button type="button" class="dict-close" id="revClose" aria-label="Close review">✕</button></div>
+    <div class="rev-stats" id="revStats"></div>
+    <div class="rev-grid" id="revGrid"></div>
+    <div class="acts" style="justify-content:flex-end;margin-top:0"><button type="button" class="btn" id="revBack">Keep working</button><button type="button" class="btn pri" id="revSubmit">Submit &amp; Check</button></div>
+  </div>
+</div>
 <button type="button" class="dict-fab" id="dictFab" aria-expanded="false" aria-controls="dictPop" title="Quick Dictionary (Alt+L)"><span aria-hidden="true">📖</span><span class="dict-lbl">Dictionary</span></button>
 <aside class="dict-pop" id="dictPop" role="dialog" aria-label="Quick Dictionary" hidden>
   <div class="dict-head"><div><b>📖 Quick Dictionary</b><span class="src">Cambridge-style definition + русский перевод</span></div><button type="button" class="dict-close" id="dictClose" aria-label="Close dictionary">✕</button></div>
@@ -1641,6 +1718,7 @@ document.addEventListener('click',e=>{
     const pct=n?Math.round(100*ok/n):0;
     if(pct>=85){uiSound('done');boomConfetti();}else if(pct>=60)uiSound('ok');else uiSound('bad');
     toast(`Saved: ${ok} of ${n} (${pct}%)${bnd?' · ≈ Band '+bnd:''}`);
+    ensureShareBtn(u,k,ok,n,bnd);
   }else if(b.classList.contains('shw')){$$('.q',u).forEach(q=>q.classList.add('show'));}
   else if(b.classList.contains('rst')){
     clearTimeout(pend[k]);$$('.q',u).forEach(q=>{q.classList.remove('ok','bad','show');const c=q.querySelector('input,select');if(c)c.value='';});
@@ -1699,7 +1777,8 @@ function syncFocusChrome(){
   const fc=curView==='unit'||curView==='gram'||noDict;
   document.body.classList.toggle('focus-chrome',fc);
   document.body.classList.toggle('no-dict',noDict);
-  if(noDict){if(typeof closeDict==='function')closeDict();if(typeof closeAp==='function')closeAp();}
+  if(noDict){if(typeof closeDict==='function')closeDict();if(typeof closeAp==='function')closeAp();if(typeof closeNote==='function')closeNote();}
+  if(typeof stopSkim==='function'&&curView!=='unit')stopSkim();
   measure();
   if(typeof updateReadProg==='function')updateReadProg();
 }
@@ -2581,6 +2660,7 @@ function route(){
   else show('home',null);
 }
 async function show(v,k){
+  if(typeof stopSkim==='function')stopSkim();
   closeRwPop();if(closeFocus)closeFocus();
   if(curView&&curView!=='unit')scrollMem[curView]=window.scrollY;
   stopMedia();if(v!=='writing'){stopExamTimer();const wt=$('#wExamBox .wtimer');if(wt){wt.classList.remove('run');if(+wt.dataset.sec>0)wt.textContent='▶ '+fmt(+wt.dataset.sec);}}
@@ -2701,7 +2781,7 @@ function attachQJump(u){
   if(!qs.length||!btns)return;
   const k=u.dataset.k||'';
   const bar=document.createElement('div');bar.className='qjump';
-  bar.innerHTML='<span class="qj-lbl">Questions:</span>'+qs.map((_,i)=>`<button type="button" data-qi="${i}" title="Click to jump · Right-click to flag">${i+1}</button>`).join('')+'<span class="kbd-hints" style="margin:0 0 0 auto">←/→ jump · Space audio · right-click ✕ strike / 🚩 flag</span>';
+  bar.innerHTML='<span class="qj-lbl">Questions:</span>'+qs.map((_,i)=>`<button type="button" data-qi="${i}" title="Click to jump · Right-click to flag">${i+1}</button>`).join('')+`<button type="button" class="btn qj-rev" data-rev="1" title="Open CD-IELTS Review grid">Review (0/${qs.length})</button>`+'<span class="kbd-hints" style="margin:0">←/→ · Space audio · right-click ✕ / 🚩</span>';
   const toggleFlag=i=>{
     const fk=k+':'+i;if(!S.flags)S.flags={};
     if(S.flags[fk])delete S.flags[fk];else S.flags[fk]={v:1,at:now()};
@@ -2724,6 +2804,7 @@ function attachQJump(u){
     });
   });
   bar.addEventListener('click',e=>{
+    if(e.target.closest('.qj-rev')){openRevModal(u);return;}
     const b=e.target.closest('button[data-qi]');if(!b)return;
     const q=qs[+b.dataset.qi];if(!q)return;
     q.scrollIntoView({block:'center',behavior:'smooth'});
@@ -2740,8 +2821,9 @@ function syncQJump(u){
   const bar=$('.qjump',u);if(!bar)return;
   const k=u.dataset.k||'';
   const qs=$$('.q',u),bs=$$('button[data-qi]',bar);
+  let ansCnt=0;
   qs.forEach((q,i)=>{const b=bs[i];if(!b)return;
-    const c=q.querySelector('input,select');const val=c&&c.value.trim();
+    const c=q.querySelector('input,select');const val=c&&c.value.trim();if(val)ansCnt++;
     const fl=!!(S.flags&&S.flags[k+':'+i]);
     q.classList.toggle('flagged',fl);
     const fb=$('.q-flag-btn',q);if(fb)fb.setAttribute('aria-pressed',String(fl));
@@ -2750,6 +2832,7 @@ function syncQJump(u){
     b.classList.toggle('flag',fl&&!q.classList.contains('ok')&&!q.classList.contains('bad'));
     b.classList.toggle('answ',!!val&&!q.classList.contains('ok')&&!q.classList.contains('bad')&&!fl);
   });
+  const rv=$('.qj-rev',bar);if(rv)rv.textContent=`Review (${ansCnt}/${qs.length})`;
 }
 /* ---------- CD-IELTS reading font size (A- / A+) ---------- */
 const FS_KEY='ielts-read-fs',FS_STEPS=[14,15,16,18,20,22];
@@ -2762,10 +2845,12 @@ function attachHighlighter(u){
   const pane=$('.pane-text',u),textEl=$('.pane-text .text',u);if(!pane||!textEl||$('.hlbar',pane))return;
   const k=u.dataset.k;
   const bar=document.createElement('div');bar.className='hlbar';
-  bar.innerHTML=`<button type="button" class="btn hl-tog" aria-pressed="false">🖍 Highlighter</button><button type="button" class="btn pfocus-tog" aria-pressed="${PREFS.pFocus}" title="Dim surrounding paragraphs">¶ Focus</button><span class="src">Select phrase to highlight, add Note, or + Save to #words</span><button type="button" class="btn hl-clr">Clear</button>`;
+  bar.innerHTML=`<button type="button" class="btn hl-tog" aria-pressed="false">🖍 Highlighter</button><button type="button" class="btn pfocus-tog" aria-pressed="${PREFS.pFocus}" title="Dim surrounding paragraphs">¶ Focus</button><button type="button" class="btn note-tog" title="Open Notepad">📝 Notes</button><span class="skim-grp" role="group" aria-label="Practice Skimming"><button type="button" class="skim-tog" aria-pressed="false" title="Start speed-reading skimming guide">⚡ Skim 1×</button><button type="button" class="skim-dec" aria-label="Slower skimming" title="Slower">−</button><button type="button" class="skim-inc" aria-label="Faster skimming" title="Faster">+</button></span><span class="src">Select phrase to highlight, Dict, or Save</span><button type="button" class="btn hl-clr">Clear</button>`;
   pane.prepend(bar);
   const tog=$('.hl-tog',bar),pfTog=$('.pfocus-tog',bar),clr=$('.hl-clr',bar);
   pfTog.addEventListener('click',()=>{PREFS.pFocus=!PREFS.pFocus;applyPrefs();savePrefs();toast(PREFS.pFocus?'Paragraph focus ON':'Paragraph focus OFF');});
+  $('.note-tog',bar).addEventListener('click',()=>openNote(k));
+  attachSkimmer(bar,textEl);
   applyHl(textEl,k);
   const getSel=()=>{
     const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
@@ -2898,13 +2983,14 @@ function attachSplitResizer(u){
 function restoreSingleUnit(u,k){
   initChartsAndMaps(u);
   if(k[0]==='r'){attachHighlighter(u);attachSplitResizer(u);}
+  attachSectionFocus(u);
   attachQJump(u);
   if(typeof updateReadProg==='function')requestAnimationFrame(updateReadProg);
   const st=S.units[k],cs=ctrls(u);
   $$('.q',u).forEach(q=>q.classList.remove('ok','bad','show'));
   cs.forEach((c,j)=>{c.value=(st&&Array.isArray(st.a)&&st.a[j])||'';});
   const sc=$('.score',u);if(sc)sc.textContent='';
-  if(st&&st.s!=null){if(st.ck&&st.ck>=st.at){mark(u);if(sc)sc.textContent=scoreText(k,st.s,st.t);}else if(sc)sc.textContent='Last score: '+scoreText(k,st.s,st.t);}
+  if(st&&st.s!=null){if(st.ck&&st.ck>=st.at){mark(u);if(sc)sc.textContent=scoreText(k,st.s,st.t);ensureShareBtn(u,k,st.s,st.t,(k[0]==='r'||k[0]==='l')?estBand(st.s,st.t):null);}else if(sc)sc.textContent='Last score: '+scoreText(k,st.s,st.t);}
   syncQJump(u);
 }
 async function openMock(k){
@@ -3583,6 +3669,21 @@ function renderMistakes(){
   const allM=Object.entries(S.mistakes||{}).map(([id,m])=>Object.assign({id},m)).sort((a,b)=>(+b.at||0)-(+a.at||0));
   const countsM={all:allM.length,r:allM.filter(x=>x.sec==='r').length,l:allM.filter(x=>x.sec==='l').length,g:allM.filter(x=>x.sec==='g').length};
   if($('#mMini'))$('#mMini').innerHTML=`<div><b>${allM.length}</b><span>to review</span></div>`;
+  const stBox=$('#mStats');
+  if(stBox){
+    const agg={};
+    Object.values(S.qstats||{}).forEach(u=>{if(!u||!u.q)return;Object.entries(u.q).forEach(([qt,v])=>{if(!Array.isArray(v)||!v[1])return;const a=agg[qt]||(agg[qt]=[0,0]);a[0]+=+v[0]||0;a[1]+=+v[1]||0;});});
+    const rows=Object.entries(agg).filter(([qt,v])=>v[1]>0&&QT_NAME[qt]).sort((a,b)=>(a[1][0]/a[1][1])-(b[1][0]/b[1][1]));
+    if(rows.length){
+      stBox.hidden=false;
+      stBox.innerHTML='<h3>Accuracy by Question Type</h3><div class="qt-grid">'+rows.map(([qt,[ok,tot]])=>{
+        const pct=Math.round(100*ok/tot);
+        const col=pct>=80?'var(--ok)':pct>=60?'var(--warn)':'var(--bad)';
+        const isL=qt.startsWith('L');
+        return `<div class="qt-row"><div class="qt-row-top"><b>${esc(QT_NAME[qt])}</b><span>${ok}/${tot} · ${pct}%</span></div><div class="bar"><i style="width:${pct}%;background:${col}"></i></div><a href="#${isL?'listening':'reading'}" data-qtjump="${esc(qt)}">Practice →</a></div>`;
+      }).join('')+'</div>';
+    }else{stBox.hidden=true;stBox.innerHTML='';}
+  }
   if($('#mFilters'))$('#mFilters').innerHTML=[['all','All'],['r','Reading'],['l','Listening'],['g','Grammar']].map(([v,lbl])=>`<button type="button" data-mf="${v}" aria-pressed="${mFilter===v}">${lbl} · ${countsM[v]}</button>`).join('')+(allM.length?'<button type="button" class="btn-danger" id="mClearAll" style="margin-left:auto">Clear all</button>':'');
   const list=mFilter==='all'?allM:allM.filter(x=>x.sec===mFilter);
   const host=$('#mList');if(!host)return;
@@ -3933,7 +4034,7 @@ function renderBandCalc(c){
   });
   upd(false);
 }
-const QT_NAME={TFNG:'Reading · True / False / Not Given',YNNG:'Reading · Yes / No / Not Given',HEAD:'Reading · Headings',INFO:'Reading · Matching Info',MATCHF:'Reading · Matching Features',SENT:'Reading · Sentence Endings',MCQ:'Reading · Multiple Choice',MCQM:'Reading · Choice (2)',GAP:'Reading · Gap Fill',SUM:'Reading · Summary',SHORT:'Reading · Short Answer',LGAP:'Listening · Gap Fill',LMCQ:'Listening · Multiple Choice',LMCQM:'Listening · Choice (2)',LMAP:'Listening · Map Labelling',LMATCH:'Listening · Matching'};
+const QT_NAME={TFNG:'Reading · True / False / Not Given',YNNG:'Reading · Yes / No / Not Given',HEAD:'Reading · Headings',INFO:'Reading · Matching Info',MATCH:'Reading · Matching Info',MATCHF:'Reading · Matching Features',SENT:'Reading · Sentence Endings',MCQ:'Reading · Multiple Choice',MCQM:'Reading · Choice (2)',GAP:'Reading · Gap Fill',SUM:'Reading · Summary',SHORT:'Reading · Short Answer',LGAP:'Listening · Gap Fill',LMCQ:'Listening · Multiple Choice',LMCQM:'Listening · Choice (2)',LMAP:'Listening · Map Labelling',LMATCH:'Listening · Matching'};
 function renderWeakness(){
   const el=$('#hWeak');if(!el)return;
   const agg={};
@@ -3949,7 +4050,7 @@ function renderWeakness(){
   if(hardN)rows+=`<div class="weak-row"><a href="#words">Vocabulary: "Difficult words"</a><span class="chip mid">${hardN} words</span></div>`;
   el.innerHTML=`<p class="eyebrow">Priority weak areas</p>${rows||'<p class="empty">Complete at least 1 Reading passage, Listening recording, or Grammar test — your weakest question types and topics will appear here automatically.</p>'}`;
 }
-const rf={st:'all',cat:'all'},lf={st:'all'};
+const rf={st:'all',cat:'all',qt:'all'},lf={st:'all',qt:'all'};
 function stCount(list){const o={all:list.length,new:0,wip:0,done:0};list.forEach(u=>o[status(u.k)]++);return o;}
 function filterBar(el,state,list,extra){
   const c=stCount(list);
@@ -3961,9 +4062,16 @@ function itemHTML(u){const k=u.k,s=status(k);
 const cats=[...new Set(R.map(u=>u.cat))];
 function testOf(u){const sec=L.filter(x=>x.cat===u.cat);const i=sec.indexOf(u);const n=Math.min(...['Section 1','Section 2','Section 3','Section 4'].map(s=>L.filter(x=>x.cat===s).length));
   return i<n?`Test ${i+1} · 10 questions`:'Bonus · 10 questions';}
+function qtSelectHTML(id,list,cur){
+  const cnt={};list.forEach(u=>(u.qt||[]).forEach(q=>{cnt[q]=(cnt[q]||0)+1;}));
+  const keys=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+  if(!keys.length)return '';
+  const shortLbl=q=>(QT_NAME[q]||q).replace(/^(Reading|Listening) · /,'');
+  return `<select id="${id}" aria-label="Find tests containing question type"><option value="all">All question types</option>${keys.map(q=>`<option value="${esc(q)}" ${cur===q?'selected':''}>${esc(shortLbl(q))} (${cnt[q]})</option>`).join('')}</select>`;
+}
 function renderReading(){
-  filterBar($('#rFilters'),rf,R,`<select id="rCat" aria-label="Topic"><option value="all">All topics</option>${cats.map(c=>`<option ${rf.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>`);
-  const list=R.filter(u=>(rf.st==='all'||status(u.k)===rf.st)&&(rf.cat==='all'||u.cat===rf.cat));
+  filterBar($('#rFilters'),rf,R,`<select id="rCat" aria-label="Topic"><option value="all">All topics</option>${cats.map(c=>`<option ${rf.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>`+qtSelectHTML('rQt',R,rf.qt));
+  const list=R.filter(u=>(rf.st==='all'||status(u.k)===rf.st)&&(rf.cat==='all'||u.cat===rf.cat)&&(rf.qt==='all'||(u.qt||[]).includes(rf.qt)));
   $('#rList').innerHTML=list.length?list.map(itemHTML).join(''):'<p class="empty">No passages match this filter.</p>';
   const nRM=Math.floor(R.length/3);
   let rRows='<tr><th>Set</th><th>Passage 1</th><th>Passage 2</th><th>Passage 3</th><th>Total</th><th></th></tr>';
@@ -3977,11 +4085,11 @@ function renderReading(){
   $('#rMocks').innerHTML=rRows;
 }
 $('#rFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-st]');if(!b)return;rf.st=b.dataset.st;renderReading();});
-$('#rFilters').addEventListener('change',e=>{if(e.target.id==='rCat'){rf.cat=e.target.value;renderReading();}});
+$('#rFilters').addEventListener('change',e=>{if(e.target.id==='rCat'){rf.cat=e.target.value;renderReading();}else if(e.target.id==='rQt'){rf.qt=e.target.value;renderReading();}});
 function renderListening(){
-  filterBar($('#lFilters'),lf,L);
+  filterBar($('#lFilters'),lf,L,qtSelectHTML('lQt',L,lf.qt));
   const secs=[...new Set(L.map(u=>u.cat))];
-  $('#lList').innerHTML=secs.map(sec=>{const list=L.filter(u=>u.cat===sec&&(lf.st==='all'||status(u.k)===lf.st));
+  $('#lList').innerHTML=secs.map(sec=>{const list=L.filter(u=>u.cat===sec&&(lf.st==='all'||status(u.k)===lf.st)&&(lf.qt==='all'||(u.qt||[]).includes(lf.qt)));
     return list.length?`<div class="group"><h2>${esc(sec)}</h2><div class="grid">${list.map(itemHTML).join('')}</div></div>`:'';}).join('')||'<p class="empty">No recordings match this filter.</p>';
   const bySec=sec=>L.filter(u=>u.cat===sec);
   const S1=bySec('Section 1'),S2=bySec('Section 2'),S3=bySec('Section 3'),S4=bySec('Section 4');
@@ -3995,6 +4103,11 @@ function renderListening(){
   $('#lTests').innerHTML=rows;
 }
 $('#lFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-st]');if(!b)return;lf.st=b.dataset.st;renderListening();});
+$('#lFilters').addEventListener('change',e=>{if(e.target.id==='lQt'){lf.qt=e.target.value;renderListening();}});
+if($('#mStats'))$('#mStats').addEventListener('click',e=>{
+  const a=e.target.closest('a[data-qtjump]');if(!a)return;
+  const qt=a.dataset.qtjump;if(qt.startsWith('L'))lf.qt=qt;else rf.qt=qt;
+});
 
 /* writing & speaking: table of contents and progress */
 function buildToc(doc,nav,sel,pred){
@@ -4695,6 +4808,179 @@ function animateHomeNums(){
       if(k<1)requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
+  });
+}
+/* ---------- Section focus, Review modal, Share score, PDF, Notepad & Skimming ---------- */
+function attachSectionFocus(u){
+  const qsBox=$('.qs',u);if(!qsBox||$('.sec-only-btn',qsBox))return;
+  const kids=[...qsBox.children];
+  const groups=[];let cur=null;
+  for(const el of kids){
+    if(el.classList.contains('btns')||el.classList.contains('qjump'))break;
+    if(el.classList.contains('instr')){if(cur&&cur.els.some(x=>x.classList.contains('q')))groups.push(cur);cur={instr:el,els:[el]};}
+    else if(cur){cur.els.push(el);}
+  }
+  if(cur&&cur.els.some(x=>x.classList.contains('q')))groups.push(cur);
+  if(groups.length<2)return;
+  let activeIdx=-1;
+  groups.forEach((g,idx)=>{
+    const btn=document.createElement('button');btn.type='button';btn.className='sec-only-btn';
+    btn.setAttribute('aria-pressed','false');btn.textContent='Practice this section only';
+    btn.addEventListener('click',()=>{
+      if(activeIdx===idx){
+        activeIdx=-1;qsBox.classList.remove('sec-focus-on');
+        groups.forEach(gg=>{gg.els.forEach(x=>x.classList.remove('sec-hid'));gg.btn.setAttribute('aria-pressed','false');gg.btn.textContent='Practice this section only';});
+      }else{
+        activeIdx=idx;qsBox.classList.add('sec-focus-on');
+        groups.forEach((gg,gi)=>{
+          const hide=gi!==idx;gg.els.forEach(x=>x.classList.toggle('sec-hid',hide));
+          gg.btn.setAttribute('aria-pressed',String(!hide));
+          gg.btn.textContent=hide?'Practice this section only':'Show all questions';
+        });
+        g.instr.scrollIntoView({block:'start',behavior:'smooth'});
+      }
+    });
+    g.btn=btn;g.instr.appendChild(btn);
+  });
+}
+let revCurUnit=null;
+function openRevModal(u){
+  const m=$('#revModal');if(!m||!u)return;
+  revCurUnit=u;
+  const k=u.dataset.k||'',qs=$$('.q',u);
+  let answ=0,flag=0,ok=0,bad=0;
+  $('#revGrid').innerHTML=qs.map((q,i)=>{
+    const c=q.querySelector('input,select'),val=c&&c.value.trim();
+    const fl=!!(S.flags&&S.flags[k+':'+i]);
+    const isOk=q.classList.contains('ok'),isBad=q.classList.contains('bad');
+    if(val)answ++;if(fl)flag++;if(isOk)ok++;if(isBad)bad++;
+    const cls=isOk?'ok':isBad?'bad':fl?'flag':val?'answ':'';
+    return `<button type="button" class="${cls}" data-rqi="${i}" aria-label="Question ${i+1}">${i+1}${fl?'🚩':''}</button>`;
+  }).join('');
+  $('#revStats').innerHTML=`<span class="chip wip">Answered ${answ}/${qs.length}</span><span class="chip new">Unanswered ${qs.length-answ}</span>${flag?`<span class="chip mid">Flagged ${flag}</span>`:''}${ok+bad?`<span class="chip good">Correct ${ok}</span>`:''}`;
+  m.hidden=false;
+}
+function closeRevModal(){const m=$('#revModal');if(m)m.hidden=true;revCurUnit=null;}
+if($('#revModal')){
+  $('#revClose').addEventListener('click',closeRevModal);
+  $('#revBack').addEventListener('click',closeRevModal);
+  $('#revModal').addEventListener('click',e=>{if(e.target.id==='revModal')closeRevModal();});
+  $('#revGrid').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-rqi]');if(!b||!revCurUnit)return;
+    const qs=$$('.q',revCurUnit),q=qs[+b.dataset.rqi];closeRevModal();
+    if(q){q.scrollIntoView({block:'center',behavior:'smooth'});const inp=q.querySelector('input,select');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),180);}
+  });
+  $('#revSubmit').addEventListener('click',()=>{
+    const u=revCurUnit;closeRevModal();
+    const chk=u&&$('.chk',u);if(chk)chk.click();
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#revModal').hidden)closeRevModal();});
+}
+function ensureShareBtn(u,k,ok,n,bnd){
+  const btns=$('.btns',u);if(!btns)return;
+  let b=$('.share-sc',btns);
+  if(!b){b=document.createElement('button');b.type='button';b.className='btn share-sc';b.textContent='Share score';btns.appendChild(b);}
+  const ttl=(byK[k]&&((k[0]==='r'?'Reading ':'Listening ')+byK[k].n+'. '+byK[k].title))||k;
+  const pct=n?Math.round(100*ok/n):0;
+  b.onclick=()=>{
+    const txt=`IELTS Skills Pack · ${ttl}: ${ok}/${n} (${pct}%)${bnd?' ≈ Band '+bnd:''} — https://javame2223.github.io/ielts/#${k}`;
+    copyText(txt).then(()=>toast('Score summary copied to clipboard!'));
+  };
+}
+if($('#uPrintBtn'))$('#uPrintBtn').addEventListener('click',()=>window.print());
+/* Notepad drawer (per-unit + search all notes) */
+const NOTES_KEY='ielts-notes-v1';
+let noteKey='',noteSaveT=null;
+function loadAllNotes(){try{const x=JSON.parse(localStorage.getItem(NOTES_KEY)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}catch(e){return {};}}
+function saveAllNotes(m){try{localStorage.setItem(NOTES_KEY,JSON.stringify(m));}catch(e){}}
+function renderNoteList(){
+  const host=$('#noteAllList');if(!host)return;
+  const q=fold(($('#noteSearch')||{}).value||'');
+  const all=loadAllNotes();
+  const entries=Object.entries(all).filter(([k,v])=>v&&String(v).trim()&&(!q||fold(k+' '+label(k)+' '+v).includes(q)));
+  host.innerHTML=entries.length?entries.map(([k,v])=>`<div class="note-it"><a href="${esc(safeHref('#'+k))}">${esc(label(k))}</a><p>${esc(String(v).slice(0,260))}</p></div>`).join(''):'<p class="src" style="margin:6px 0">No saved notes match.</p>';
+}
+function openNote(k){
+  const pop=$('#notePop'),btn=$('#uNoteBtn');if(!pop||document.body.classList.contains('no-dict'))return;
+  if(matchMedia('(max-width:760px)').matches&&typeof closeDict==='function')closeDict();
+  noteKey=k||curUnit||curView||'general';
+  if($('#noteCtx'))$('#noteCtx').textContent='· '+label(noteKey).slice(0,28);
+  const ta=$('#noteTa');if(ta){ta.value=loadAllNotes()[noteKey]||'';$('#noteLen').textContent=ta.value.length+' chars';}
+  pop.hidden=false;if(btn)btn.setAttribute('aria-expanded','true');
+  if($('#noteTabCur')){$('#noteTabCur').setAttribute('aria-pressed','true');$('#noteTabAll').setAttribute('aria-pressed','false');$('#noteCurPane').hidden=false;$('#noteAllPane').hidden=true;}
+  if(ta)setTimeout(()=>ta.focus(),30);
+}
+function closeNote(){
+  const pop=$('#notePop'),btn=$('#uNoteBtn');if(!pop||pop.hidden)return;
+  pop.hidden=true;if(btn)btn.setAttribute('aria-expanded','false');
+}
+if($('#uNoteBtn'))$('#uNoteBtn').addEventListener('click',()=>{if($('#notePop').hidden)openNote(curUnit||curView);else closeNote();});
+if($('#notePop')){
+  $('#noteClose').addEventListener('click',closeNote);
+  $('#noteTa').addEventListener('input',e=>{
+    const v=e.target.value;$('#noteLen').textContent=v.length+' chars';
+    clearTimeout(noteSaveT);noteSaveT=setTimeout(()=>{const m=loadAllNotes();if(v.trim())m[noteKey]=v.slice(0,8000);else delete m[noteKey];saveAllNotes(m);},250);
+  });
+  $('#noteClr').addEventListener('click',()=>{
+    const ta=$('#noteTa');ta.value='';$('#noteLen').textContent='0 chars';
+    const m=loadAllNotes();delete m[noteKey];saveAllNotes(m);toast('Note cleared');
+  });
+  $('#noteTabCur').addEventListener('click',()=>{$('#noteTabCur').setAttribute('aria-pressed','true');$('#noteTabAll').setAttribute('aria-pressed','false');$('#noteCurPane').hidden=false;$('#noteAllPane').hidden=true;});
+  $('#noteTabAll').addEventListener('click',()=>{$('#noteTabCur').setAttribute('aria-pressed','false');$('#noteTabAll').setAttribute('aria-pressed','true');$('#noteCurPane').hidden=true;$('#noteAllPane').hidden=false;renderNoteList();});
+  $('#noteSearch').addEventListener('input',renderNoteList);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#notePop').hidden)closeNote();if(typeof stopSkim==='function')stopSkim();}});
+}
+/* Speed-reading Skimming trainer (Practice Skimming 1x −/+) */
+let skimState=null;
+function stopSkim(){
+  if(!skimState)return;
+  clearInterval(skimState.timer);
+  const {textEl,tog,spd}=skimState;
+  $$('span.sk-w',textEl).forEach(sp=>{sp.replaceWith(document.createTextNode(sp.textContent));});
+  textEl.normalize();
+  if(tog){tog.setAttribute('aria-pressed','false');tog.textContent=`⚡ Skim ${spd}×`;}
+  skimState=null;
+}
+function attachSkimmer(bar,textEl){
+  const tog=$('.skim-tog',bar),dec=$('.skim-dec',bar),inc=$('.skim-inc',bar);if(!tog)return;
+  let spd=1;
+  const setSpd=v=>{
+    spd=Math.max(0.5,Math.min(2.5,Math.round(v*4)/4));
+    if(skimState&&skimState.textEl===textEl){
+      skimState.spd=spd;clearInterval(skimState.timer);
+      skimState.timer=setInterval(skimState.step,Math.max(80,Math.round(780/spd)));
+      tog.textContent=`■ Stop (${spd}×)`;
+    }else tog.textContent=`⚡ Skim ${spd}×`;
+  };
+  dec.addEventListener('click',()=>setSpd(spd-0.25));
+  inc.addEventListener('click',()=>setSpd(spd+0.25));
+  tog.addEventListener('click',()=>{
+    if(skimState&&skimState.textEl===textEl){stopSkim();return;}
+    stopSkim();
+    const nodes=[];const walker=document.createTreeWalker(textEl,NodeFilter.SHOW_TEXT);let n;
+    while((n=walker.nextNode())){if(n.nodeValue.trim()&&!n.parentElement.closest('.pl'))nodes.push(n);}
+    const words=[];
+    nodes.forEach(tn=>{
+      const parts=tn.nodeValue.split(/(\s+)/);const frag=document.createDocumentFragment();
+      parts.forEach(p=>{
+        if(!p)return;
+        if(/^\s+$/.test(p))frag.appendChild(document.createTextNode(p));
+        else{const sp=document.createElement('span');sp.className='sk-w';sp.textContent=p;frag.appendChild(sp);words.push(sp);}
+      });
+      tn.replaceWith(frag);
+    });
+    if(!words.length)return;
+    let idx=0;const win=3;
+    const step=()=>{
+      words.slice(Math.max(0,idx-win),idx).forEach(el=>el.classList.remove('sk-on'));
+      if(idx>=words.length){stopSkim();toast('Skimming finished!');return;}
+      const slice=words.slice(idx,idx+win);slice.forEach(el=>el.classList.add('sk-on'));
+      if(slice[0])slice[0].scrollIntoView({block:'nearest',behavior:'auto'});
+      idx+=win;
+    };
+    tog.setAttribute('aria-pressed','true');tog.textContent=`■ Stop (${spd}×)`;
+    skimState={textEl,tog,spd,step,timer:setInterval(step,Math.max(80,Math.round(780/spd)))};
+    step();
   });
 }
 initPill($('#navTabs'),'a.on');

@@ -242,7 +242,8 @@ def build_reading(errors):
                                "h": fold(vtxt), "go": f"#r{num}", "w": fold(vtxt)})
             k = f"r{num}"
             v_joined = " | ".join(a.strip() for a, _ in vocab)
-            meta.append({"k": k, "n": num, "title": name, "cat": cat, "words": words, "nq": nq})
+            meta.append({"k": k, "n": num, "title": name, "cat": cat, "words": words, "nq": nq,
+                         "qt": sorted(set(re.findall(r"data-qt='([^']+)'", qhtml)))})
             search.append({"g": "Reading", "t": f"Passage {num}. {name}", "s": cat,
                            "h": fold(f"{name} {cat} {v_joined} {' '.join(paras)}"), "go": f"#{k}", "w": fold(name)})
             units[k] = (
@@ -312,7 +313,8 @@ def build_listening(errors):
         if not (os.path.exists(os.path.join(ROOT, audio)) or os.path.exists(os.path.join(parent, audio))):
             errors.append(f"{where}: missing {audio}")
         k = f"l{num}"
-        meta.append({"k": k, "n": num, "title": name, "cat": cat})
+        meta.append({"k": k, "n": num, "title": name, "cat": cat,
+                     "qt": sorted(set(re.findall(r"data-qt='([^']+)'", qhtml)))})
         search.append({"g": "Listening", "t": f"Listening {num}. {name}", "s": cat,
                        "h": fold(f"{name} {u['ctx']} {script_txt}"), "go": f"#{k}", "w": fold(name)})
         map_html = ""
