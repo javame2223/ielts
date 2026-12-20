@@ -382,6 +382,44 @@ ul.opts li .opt-x:hover{opacity:1;color:var(--bad)}
 .gp-body p{margin:10px 0}
 .gp-mk{background:color-mix(in srgb,var(--acc) 20%,transparent);color:inherit;border-bottom:1.5px solid color-mix(in srgb,var(--acc) 65%,transparent);border-radius:3px;padding:0 3px;transition:background .15s,border-color .15s}
 .gpass.gp-off .gp-mk{background:transparent;border-bottom-color:transparent;padding:0}
+.dict-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:58;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 15px;border-radius:99px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line-hi));color:var(--ink);font:700 13.5px var(--ui);box-shadow:0 10px 28px rgba(15,23,42,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.dict-fab:hover{transform:translateY(-2px);border-color:var(--acc);background:var(--card)}
+.dict-fab[aria-expanded="true"]{background:var(--acc);color:var(--on-acc);border-color:transparent}
+.dict-pop{position:fixed;right:18px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:58;width:min(396px,calc(100vw - 24px));max-height:min(74vh,600px);display:flex;flex-direction:column;border-radius:20px;background:color-mix(in srgb,var(--card) 96%,transparent);border:1px solid var(--line-hi);box-shadow:0 20px 56px rgba(15,23,42,.26);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+.dict-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+.dict-head b{font-size:14.5px;display:block;line-height:1.2}
+.dict-head .src{font-size:11.5px;color:var(--mute)}
+.dict-close{width:30px;height:30px;border-radius:9px;padding:0;display:grid;place-items:center;font-size:15px;border:1px solid var(--line);background:var(--elev);color:var(--ink)}
+.dict-form{display:flex;gap:7px;padding:10px 14px 8px}
+.dict-form input{flex:1;min-width:0;padding:8px 11px;border-radius:11px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink);font:14.5px var(--ui)}
+.dict-form input:focus{outline:none;border-color:var(--acc);background:var(--card)}
+.dict-recent{display:flex;flex-wrap:wrap;gap:5px;padding:0 14px 8px}
+.dict-recent button{font:500 11.5px var(--ui);padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--elev);color:var(--mute)}
+.dict-recent button:hover{color:var(--ink);border-color:var(--acc)}
+.dict-body{flex:1;overflow-y:auto;padding:4px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.dict-ru{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,var(--elev));border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line))}
+.dict-ru-lbl{font:700 10.5px var(--mono);color:var(--acc);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:2px}
+.dict-ru-main{font:700 16px/1.35 var(--ui);color:var(--ink)}
+.dict-ru-alt{font-size:12.5px;color:var(--mute);margin-top:3px}
+.dict-local{padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--word) 9%,var(--elev));border:1px solid color-mix(in srgb,var(--word) 28%,var(--line));font-size:13px}
+.dict-local-lbl{font:700 10.5px var(--mono);color:var(--word);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px;display:block}
+.dict-local-it+.dict-local-it{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.dict-hw{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dict-hw b{font:800 19px/1.2 var(--read);color:var(--ink)}
+.dict-ipa{font:500 13px var(--mono);color:var(--mute)}
+.dict-play{padding:3px 9px;border-radius:99px;font-size:12px;background:var(--elev);border:1px solid var(--line-hi);color:var(--ink)}
+.dict-mean{border-top:1px solid var(--line);padding-top:8px}
+.dict-pos{display:inline-block;font:700 11px var(--mono);text-transform:uppercase;color:var(--acc);letter-spacing:.04em;margin-bottom:4px}
+.dict-def{margin:4px 0;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.dict-ex{margin:2px 0 0 10px;font:italic 12.8px/1.45 var(--read);color:var(--mute)}
+.dict-syns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
+.dict-syns button{font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--elev);border:1px solid var(--line);color:var(--ink)}
+.dict-syns button:hover{border-color:var(--acc);color:var(--acc)}
+.dict-acts{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
+.dict-acts .btn{font-size:12px;padding:6px 10px}
+.dict-msg{font-size:13px;color:var(--mute);line-height:1.5;padding:6px 2px}
+body.no-dict #dictFab,body.no-dict #dictPop{display:none!important}
+@media(max-width:600px){.dict-fab{width:46px;height:46px;padding:0;justify-content:center;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.dict-fab .dict-lbl{display:none}.dict-pop{left:12px;right:12px;width:auto;bottom:calc(68px + env(safe-area-inset-bottom,0px));max-height:70vh}}
 .rw-pop{position:fixed;z-index:55;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--card);border:1px solid var(--line-hi);box-shadow:var(--shadow);font-size:12.5px}
 .rw-pop button{padding:4px 9px;font-size:12px;border-radius:8px;background:var(--elev)}
 .rw-pop .rw-save{background:var(--s-col);color:#FFFFFF;border-color:transparent;font-weight:700}
@@ -901,6 +939,13 @@ ol.ql li,ul.ql li{margin:6px 0}
 </div></footer>
 <script type="application/json" id="mdata">{{MDATA}}</script>
 <div class="toast" id="toast" role="status" hidden></div>
+<button type="button" class="dict-fab" id="dictFab" aria-expanded="false" aria-controls="dictPop" title="Quick Dictionary (Alt+L)"><span aria-hidden="true">📖</span><span class="dict-lbl">Dictionary</span></button>
+<aside class="dict-pop" id="dictPop" role="dialog" aria-label="Quick Dictionary" hidden>
+  <div class="dict-head"><div><b>📖 Quick Dictionary</b><span class="src">Cambridge-style definition + русский перевод</span></div><button type="button" class="dict-close" id="dictClose" aria-label="Close dictionary">✕</button></div>
+  <form class="dict-form" id="dictForm" autocomplete="off"><input type="search" id="dictIn" placeholder="Type an English word or phrase…" enterkeyhint="search" aria-label="English word or phrase"><button type="submit" class="btn pri">Look up</button></form>
+  <div class="dict-recent" id="dictRecent" hidden></div>
+  <div class="dict-body" id="dictBody"><p class="dict-msg">Type any English word to see its <b>definition</b>, <b>pronunciation</b>, <b>examples</b>, and <b>Russian translation</b>.<br><span class="src">Tip: select a word in Reading and tap <b>📖 Dict</b>, or press <code>Alt+L</code>.</span></p></div>
+</aside>
 <script>
 (function(){
 'use strict';
@@ -1310,8 +1355,11 @@ if('speechSynthesis' in window){speechSynthesis.getVoices();}
 /* ---------- layout measurements & Focus Chrome ---------- */
 const rootS=document.documentElement.style;
 function syncFocusChrome(){
-  const fc=curView==='unit'||curView==='gram'||(curView==='live'&&$('#lvRoom')&&!$('#lvRoom').hidden)||!!$('.w-focus-ov');
+  const noDict=!!$('.w-focus-ov')||(curView==='live'&&$('#lvRoom')&&!$('#lvRoom').hidden);
+  const fc=curView==='unit'||curView==='gram'||noDict;
   document.body.classList.toggle('focus-chrome',fc);
+  document.body.classList.toggle('no-dict',noDict);
+  if(noDict&&typeof closeDict==='function')closeDict();
   measure();
 }
 function measure(){rootS.setProperty('--top',(document.body.classList.contains('focus-chrome')?0:$('#top').offsetHeight)+'px');const ub=$('#ubar');if(ub.offsetHeight)rootS.setProperty('--ub',ub.offsetHeight+'px');}
@@ -2289,7 +2337,7 @@ function saveCustomVocabItem(w,m,c,u,k){
   const word=w.trim();if(!word)return;
   const mean=(m||'').trim()||'Сохранено из Reading (добавьте перевод)';
   const ctx=(c||word).trim();
-  const item={id:'saved|'+word.toLowerCase()+'|'+k,w:word,m:mean,c:ctx,src:'#'+k,sl:($('#uTitle')?$('#uTitle').textContent:k),at:now()};
+  const item={id:'saved|'+word.toLowerCase()+'|'+k,w:word,m:mean,c:ctx,src:k==='dict'?(location.hash&&location.hash.startsWith('#')?location.hash:'#words'):'#'+k,sl:k==='dict'?'Quick Dictionary':($('#uTitle')?$('#uTitle').textContent:k),at:now()};
   const list=(S.customWords||[]).filter(x=>x.w.toLowerCase()!==word.toLowerCase());
   list.unshift(item);
   S.customWords=list.slice(0,500);
@@ -2396,10 +2444,11 @@ function attachHighlighter(u){
     pop.style.top=topPos+'px';pop.style.left=leftPos+'px';
     if(opts.mode==='sel'){
       const defGuess=lookupPassageVocab(u,opts.txt);
-      pop.innerHTML=`<button type="button" data-act="hl">🖍 Highlight</button><button type="button" data-act="note">💬 Note</button><button type="button" class="rw-save" data-act="save">+ Save to #words</button>`;
+      pop.innerHTML=`<button type="button" data-act="dict" title="Look up definition &amp; Russian">📖 Dict</button><button type="button" data-act="hl">🖍 Highlight</button><button type="button" data-act="note">💬 Note</button><button type="button" class="rw-save" data-act="save">+ Save to #words</button>`;
       pop.addEventListener('click',e=>{
         const btn=e.target.closest('button[data-act]');if(!btn)return;
         const act=btn.dataset.act;
+        if(act==='dict'){closeRwPop();if(typeof openDict==='function')openDict(opts.txt);return;}
         if(act==='hl'){addHighlight(opts.a,opts.b);opts.sel.removeAllRanges();closeRwPop();}
         else if(act==='note'){
           pop.innerHTML=`<input type="text" placeholder="Short note…" style="width:180px;padding:4px 8px;border:1px solid var(--line);border-radius:7px;font-size:12px"><button type="button" class="rw-save">Save</button>`;
@@ -4007,6 +4056,208 @@ let deferredPwa=null;const pwaBtn=$('#pwaBtn');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPwa=e;if(pwaBtn)pwaBtn.hidden=false;});
 window.addEventListener('appinstalled',()=>{deferredPwa=null;if(pwaBtn)pwaBtn.hidden=true;toast('App installed');});
 if(pwaBtn)pwaBtn.addEventListener('click',async()=>{if(!deferredPwa)return;deferredPwa.prompt();await deferredPwa.userChoice;deferredPwa=null;pwaBtn.hidden=true;});
+/* ---------- quick dictionary widget (English definition + Russian translation) ---------- */
+const DICT_REC_KEY='ielts-dict-recent';
+const dictCache=new Map();
+let dictSeq=0,dictAudio=null,dictLast=null;
+function dictLoadRecent(){try{const a=JSON.parse(localStorage.getItem(DICT_REC_KEY)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,6):[];}catch(e){return [];}}
+function dictSaveRecent(w){
+  const term=w.trim();if(!term)return;
+  const list=[term,...dictLoadRecent().filter(x=>x.toLowerCase()!==term.toLowerCase())].slice(0,6);
+  try{localStorage.setItem(DICT_REC_KEY,JSON.stringify(list));}catch(e){}
+  renderDictRecent();
+}
+function renderDictRecent(){
+  const box=$('#dictRecent');if(!box)return;
+  const list=dictLoadRecent();
+  if(!list.length){box.hidden=true;box.innerHTML='';return;}
+  box.hidden=false;
+  box.innerHTML=list.map(w=>`<button type="button" data-dq="${esc(w)}">${esc(w)}</button>`).join('');
+}
+function safeDictAudio(u){
+  return typeof u==='string'&&/^https:\/\/api\.dictionaryapi\.dev\/media\/pronunciations\/[A-Za-z0-9._/-]+\.mp3(?:\?.*)?$/i.test(u)?u:'';
+}
+function dictPlayWord(w,audioUrl){
+  if(dictAudio){try{dictAudio.pause();}catch(e){}dictAudio=null;}
+  const safe=safeDictAudio(audioUrl);
+  if(safe){
+    try{
+      const a=new Audio(safe);dictAudio=a;
+      a.play().catch(()=>vSpeak(w));
+      return;
+    }catch(e){}
+  }
+  vSpeak(w);
+}
+async function fetchWithTimeout(url,ms){
+  const ctrl=typeof AbortController==='function'?new AbortController():null;
+  const t=ctrl?setTimeout(()=>ctrl.abort(),ms):null;
+  try{
+    const res=await fetch(url,ctrl?{signal:ctrl.signal}:undefined);
+    return res;
+  }finally{if(t)clearTimeout(t);}
+}
+function localDictMatch(raw){
+  if(!VDK||!Array.isArray(VDK.all))return [];
+  const q=fold(raw.trim());if(!q)return [];
+  const exact=[],pref=[];
+  for(const c of VDK.all){
+    const w=fold(c.w);
+    if(w===q)exact.push(c);
+    else if(q.length>=3&&(w.startsWith(q)||w.includes(' '+q)||q.includes(w)&&w.length>=4))pref.push(c);
+    if(exact.length>=3)break;
+  }
+  const seen=new Set();
+  return [...exact,...pref].filter(c=>{const id=fold(c.w)+'|'+c.m;if(seen.has(id))return false;seen.add(id);return true;}).slice(0,3);
+}
+async function fetchDictDef(term){
+  const r=await fetchWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(term)}`,8000);
+  if(r.status===404)return {notFound:true};
+  if(!r.ok)throw new Error('dict_'+r.status);
+  const arr=await r.json();
+  if(!Array.isArray(arr)||!arr.length)return {notFound:true};
+  const entry=arr[0]||{};
+  const phonetics=Array.isArray(entry.phonetics)?entry.phonetics:[];
+  const ipa=entry.phonetic||(phonetics.find(p=>p&&p.text)||{}).text||'';
+  const audioObj=phonetics.find(p=>p&&safeDictAudio(p.audio));
+  const audio=audioObj?safeDictAudio(audioObj.audio):'';
+  const meanings=[];
+  for(const m of (entry.meanings||[])){
+    if(meanings.length>=3)break;
+    const defs=(m.definitions||[]).slice(0,2).map(d=>({def:String(d.definition||'').trim(),ex:String(d.example||'').trim()})).filter(d=>d.def);
+    if(!defs.length)continue;
+    const synSet=new Set();
+    (m.synonyms||[]).concat(...(m.definitions||[]).slice(0,2).map(d=>d.synonyms||[])).forEach(s=>{if(typeof s==='string'&&s.trim()&&s.length<=32)synSet.add(s.trim());});
+    meanings.push({pos:String(m.partOfSpeech||'').trim(),defs,syns:[...synSet].slice(0,6)});
+  }
+  return {word:String(entry.word||term),ipa:String(ipa||''),audio,meanings};
+}
+async function fetchRuTrans(term){
+  const r=await fetchWithTimeout(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(term)}&langpair=en%7Cru`,8000);
+  if(!r.ok)throw new Error('ru_'+r.status);
+  const d=await r.json();
+  const cands=[];
+  const clean=t=>{
+    t=String(t||'').replace(/\s+/g,' ').trim();
+    if(!t||/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(t))return '';
+    if(!/[А-Яа-яЁё]/.test(t))return '';
+    if(fold(t)===fold(term))return '';
+    return t;
+  };
+  const main=clean(d&&d.responseData&&d.responseData.translatedText);
+  if(main)cands.push(main);
+  if(Array.isArray(d&&d.matches)){
+    d.matches.slice().sort((a,b)=>(+b.quality||0)-(+a.quality||0)||(+b.match||0)-(+a.match||0)).forEach(x=>{
+      const t=clean(x&&x.translation);
+      if(t&&!cands.some(y=>y.toLowerCase()===t.toLowerCase()))cands.push(t);
+    });
+  }
+  return {main:cands[0]||'',alts:cands.slice(1,3)};
+}
+function renderDictResult(res){
+  const body=$('#dictBody');if(!body)return;
+  dictLast=res;
+  const parts=[];
+  if(res.ru&&res.ru.main){
+    parts.push(`<div class="dict-ru"><span class="dict-ru-lbl">Русский перевод</span><div class="dict-ru-main">${esc(res.ru.main)}</div>${res.ru.alts&&res.ru.alts.length?`<div class="dict-ru-alt">Also: ${esc(res.ru.alts.join(' · '))}</div>`:''}</div>`);
+  }
+  if(res.local&&res.local.length){
+    parts.push(`<div class="dict-local"><span class="dict-local-lbl">In this IELTS Pack (offline)</span>${res.local.map(c=>`<div class="dict-local-it"><b>${esc(c.w)}</b> — ${esc(c.m)}${c.src?` <a href="${esc(safeHref(c.src))}" style="font-size:11.5px">(${esc(c.sl||'Source')})</a>`:''}</div>`).join('')}</div>`);
+  }
+  if(res.def&&!res.def.notFound&&res.def.meanings&&res.def.meanings.length){
+    const d=res.def;
+    parts.push(`<div class="dict-hw"><b>${esc(d.word)}</b>${d.ipa?`<span class="dict-ipa">${esc(d.ipa)}</span>`:''}<button type="button" class="dict-play" id="dictPlayBtn" title="Listen to pronunciation">🔊 Listen</button></div>`);
+    d.meanings.forEach(m=>{
+      parts.push(`<div class="dict-mean"><span class="dict-pos">${esc(m.pos||'word')}</span>${m.defs.map((df,i)=>`<p class="dict-def">${m.defs.length>1?`<b>${i+1}.</b> `:''}${esc(df.def)}</p>${df.ex?`<p class="dict-ex">“${esc(df.ex)}”</p>`:''}`).join('')}${m.syns.length?`<div class="dict-syns"><span class="src" style="font-size:11px">Synonyms:</span>${m.syns.map(s=>`<button type="button" data-dq="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}</div>`);
+    });
+  }else if(res.loading){
+    parts.push(`<p class="dict-msg">Looking up definition &amp; Russian translation…</p>`);
+  }else{
+    const why=res.netErr?'Dictionary service is offline or unreachable right now.':'No single-word English definition found (try checking Cambridge Dictionary below).';
+    parts.push(`<div class="dict-hw"><b>${esc(res.term)}</b><button type="button" class="dict-play" id="dictPlayBtn" title="Listen to pronunciation">🔊 Listen</button></div><p class="dict-msg">${esc(why)}</p>`);
+  }
+  const enc=encodeURIComponent(res.term);
+  const cambSlug=encodeURIComponent(res.term.trim().toLowerCase().replace(/\s+/g,'-'));
+  parts.push(`<div class="dict-acts"><button type="button" class="btn pri" id="dictSaveBtn">+ Save to Vocabulary</button><a class="btn" href="https://dictionary.cambridge.org/dictionary/english/${cambSlug}" target="_blank" rel="noopener noreferrer">Cambridge ↗</a><a class="btn" href="#video=${enc}" id="dictVidBtn">🎬 Video</a></div>`);
+  body.innerHTML=parts.join('');
+}
+async function lookupDict(raw){
+  const term=String(raw||'').replace(/\s+/g,' ').trim().slice(0,80);
+  if(!term)return;
+  const seq=++dictSeq;
+  const inp=$('#dictIn');if(inp)inp.value=term;
+  dictSaveRecent(term);
+  const key=term.toLowerCase();
+  const localNow=localDictMatch(term);
+  const cached=dictCache.get(key);
+  if(cached){renderDictResult(Object.assign({},cached,{local:localNow.length?localNow:cached.local,loading:false}));return;}
+  renderDictResult({term,local:localNow,def:null,ru:null,loading:true});
+  const localProm=vInit?Promise.resolve(localNow):ensureWords().then(()=>localDictMatch(term)).catch(()=>[]);
+  const isPhrase=term.split(' ').length>2;
+  const defProm=isPhrase?Promise.resolve({notFound:true}):fetchDictDef(term).catch(()=>({err:true}));
+  const ruProm=fetchRuTrans(term).catch(()=>({main:'',alts:[],err:true}));
+  const [local,defRes,ruRes]=await Promise.all([localProm,defProm,ruProm]);
+  if(seq!==dictSeq)return;
+  const netErr=Boolean(defRes&&defRes.err&&ruRes&&ruRes.err);
+  const payload={term,local,def:defRes&&!defRes.err?defRes:null,ru:ruRes&&!ruRes.err?ruRes:null,netErr,loading:false};
+  if(!netErr){
+    if(dictCache.size>=80){const fk=dictCache.keys().next().value;dictCache.delete(fk);}
+    dictCache.set(key,payload);
+  }
+  renderDictResult(payload);
+}
+function openDict(prefill){
+  const pop=$('#dictPop'),fab=$('#dictFab'),inp=$('#dictIn');
+  if(!pop||!fab||document.body.classList.contains('no-dict'))return;
+  pop.hidden=false;fab.setAttribute('aria-expanded','true');
+  renderDictRecent();
+  if(prefill&&String(prefill).trim())lookupDict(prefill);
+  if(inp){setTimeout(()=>{inp.focus();inp.select();},20);}
+}
+function closeDict(){
+  const pop=$('#dictPop'),fab=$('#dictFab');
+  if(!pop||!fab||pop.hidden)return;
+  pop.hidden=true;fab.setAttribute('aria-expanded','false');
+  if(dictAudio){try{dictAudio.pause();}catch(e){}dictAudio=null;}
+}
+if($('#dictFab')){
+  $('#dictFab').addEventListener('click',()=>{
+    const pop=$('#dictPop');
+    if(!pop.hidden){closeDict();return;}
+    const sel=(window.getSelection&&window.getSelection().toString()||'').replace(/\s+/g,' ').trim();
+    openDict(sel&&sel.length<=80?sel:'');
+  });
+  $('#dictClose').addEventListener('click',closeDict);
+  $('#dictForm').addEventListener('submit',e=>{e.preventDefault();lookupDict($('#dictIn').value);});
+  $('#dictRecent').addEventListener('click',e=>{const b=e.target.closest('button[data-dq]');if(b)lookupDict(b.dataset.dq);});
+  $('#dictBody').addEventListener('click',e=>{
+    const dq=e.target.closest('button[data-dq]');if(dq){lookupDict(dq.dataset.dq);return;}
+    const pl=e.target.closest('#dictPlayBtn');if(pl&&dictLast){dictPlayWord(dictLast.def&&dictLast.def.word||dictLast.term,dictLast.def&&dictLast.def.audio);return;}
+    const sv=e.target.closest('#dictSaveBtn');if(sv&&dictLast){
+      const w=(dictLast.def&&dictLast.def.word)||dictLast.term;
+      const locM=dictLast.local&&dictLast.local[0]&&dictLast.local[0].m;
+      const def0=dictLast.def&&dictLast.def.meanings&&dictLast.def.meanings[0]&&dictLast.def.meanings[0].defs[0];
+      const ruM=dictLast.ru&&dictLast.ru.main;
+      const mean=locM||ruM||(def0&&def0.def)||'';
+      const ctx=(def0&&def0.ex)||(dictLast.local&&dictLast.local[0]&&dictLast.local[0].c)||w;
+      saveCustomVocabItem(w,mean,ctx,null,'dict');
+      return;
+    }
+    if(e.target.closest('#dictVidBtn,.dict-local a'))closeDict();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.altKey&&!e.ctrlKey&&!e.metaKey&&e.key.toLowerCase()==='l'){
+      e.preventDefault();
+      const pop=$('#dictPop');
+      if(!pop.hidden){closeDict();return;}
+      const sel=(window.getSelection&&window.getSelection().toString()||'').replace(/\s+/g,' ').trim();
+      openDict(sel&&sel.length<=80?sel:'');
+    }else if(e.key==='Escape'&&!$('#dictPop').hidden){
+      closeDict();
+    }
+  });
+  renderDictRecent();
+}
 refresh();
 route();
 })();
