@@ -78,6 +78,7 @@
 /* Appearance popover */
 .ap-pop{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--top,56px) + 8px);right:18px;z-index:64;width:min(336px,calc(100vw - 24px));max-height:min(82vh,640px);overflow-y:auto;padding:14px 15px 15px;border-radius:18px;background:color-mix(in srgb,var(--card) 96%,transparent);border:1px solid var(--line-hi);box-shadow:0 20px 56px rgba(15,23,42,.26);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:apIn .22s cubic-bezier(.22,1,.36,1)}
 body.focus-chrome .ap-pop{top:calc(env(safe-area-inset-top,0px) + var(--ub,52px) + 8px)}
+@media(max-width:600px){.ap-pop{left:12px;right:12px;width:auto;max-height:74vh}}
 @media(max-width:460px){.top .wrap{gap:6px}.top-r{gap:5px}.iconbtn{min-width:31px;height:31px;padding:0 7px;font-size:12.5px}.ov{font-size:11.5px}}
 .ap-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .ap-head b{font-size:14.5px;display:block;line-height:1.2}
@@ -104,7 +105,6 @@ body.focus-chrome .ap-pop{top:calc(env(safe-area-inset-top,0px) + var(--ub,52px)
 /* Draggable split-pane divider & paragraph focus */
 .split-res{display:none}
 @media(min-width:1024px){
- #units .unit.reading.active .panes{grid-template-columns:minmax(280px,calc(var(--split-pct,55) * 1% - 5px)) 12px minmax(260px,1fr);gap:6px}
  #units .unit.reading.active .split-res{display:flex;align-items:center;justify-content:center;cursor:col-resize;user-select:none;touch-action:none;border-radius:8px;transition:background .15s}
  #units .unit.reading.active .split-res::before{content:"";width:3px;height:44px;border-radius:99px;background:var(--line-hi);transition:background .15s,height .15s}
  #units .unit.reading.active .split-res:hover,#units .unit.reading.active .split-res.drag{background:color-mix(in srgb,var(--acc) 10%,transparent)}
@@ -420,7 +420,7 @@ sup.el{font:700 11px var(--mono);color:var(--acc);margin:0 2px 0 4px}
 .pane{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;min-width:0}
 .pane+.pane{margin-top:16px}
 @media(min-width:1024px){
- #units .unit.reading.active .panes{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:18px;height:calc(100dvh - env(safe-area-inset-top,0px) - var(--top) - var(--ub) - 24px);min-height:440px}
+ #units .unit.reading.active .panes{display:grid;grid-template-columns:minmax(280px,calc(var(--split-pct,55) * 1% - 6px)) 12px minmax(260px,1fr);gap:6px;height:calc(100dvh - env(safe-area-inset-top,0px) - var(--top) - var(--ub) - 24px);min-height:440px}
  .unit.reading .pane{overflow:auto;overscroll-behavior:contain}
  .unit.reading .pane+.pane{margin-top:0}
 }
@@ -1205,18 +1205,23 @@ function syncApUI(){
   const pf=$('#apPFocus'),mo=$('#apMotion'),sn=$('#apSounds');
   if(pf)pf.checked=PREFS.pFocus;if(mo)mo.checked=PREFS.motion==='reduced';if(sn)sn.checked=PREFS.sounds;
 }
+let vtClearT=null,activeVt=null;
 function runCircleTheme(btn,fn){
   if(!document.startViewTransition||motionReduced()||!btn){fn();return;}
   try{
+    if(activeVt&&activeVt.skipTransition)try{activeVt.skipTransition();}catch(e){}
+    clearTimeout(vtClearT);
     const r=btn.getBoundingClientRect();
     const x=r.left+r.width/2,y=r.top+r.height/2;
     const rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
     document.documentElement.classList.add('vt-circle');
-    const vt=document.startViewTransition(fn);
+    const vt=document.startViewTransition(fn);activeVt=vt;
     vt.ready.then(()=>{
-      document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:440,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'});
+      document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:420,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'});
     }).catch(()=>{});
-    vt.finished.finally(()=>document.documentElement.classList.remove('vt-circle'));
+    const done=()=>{if(activeVt===vt)activeVt=null;clearTimeout(vtClearT);document.documentElement.classList.remove('vt-circle');};
+    vt.finished.finally(done);
+    vtClearT=setTimeout(done,700);
   }catch(e){document.documentElement.classList.remove('vt-circle');fn();}
 }
 function toggleTheme(ev){
@@ -1244,20 +1249,25 @@ if($('#apBtn'))$('#apBtn').addEventListener('click',e=>toggleAp(e.currentTarget)
 if($('#uApBtn'))$('#uApBtn').addEventListener('click',e=>toggleAp(e.currentTarget));
 if($('#apClose'))$('#apClose').addEventListener('click',closeAp);
 if($('#apPop')){
-  $('#apPop').addEventListener('click',e=>{
-    const sw=e.target.closest('[data-skin]');if(sw){const sk=sw.dataset.skin;if(sk!==PREFS.skin)runCircleTheme(sw,()=>{PREFS.skin=sk;applyPrefs();savePrefs();});return;}
-    const ac=e.target.closest('[data-accent]');if(ac){PREFS.accent=ac.dataset.accent;applyPrefs();savePrefs();return;}
-    const rf=e.target.closest('[data-rfont]');if(rf){PREFS.rfont=rf.dataset.rfont;applyPrefs();savePrefs();return;}
-    const rw=e.target.closest('[data-rwidth]');if(rw){PREFS.rwidth=rw.dataset.rwidth;applyPrefs();savePrefs();return;}
-    const rl=e.target.closest('[data-rlh]');if(rl){PREFS.rlh=rl.dataset.rlh;applyPrefs();savePrefs();return;}
-    const dn=e.target.closest('[data-density]');if(dn){PREFS.density=dn.dataset.density;applyPrefs();savePrefs();return;}
-    if(e.target.id==='apReset'){runCircleTheme(e.target,()=>{PREFS=Object.assign({},DEF_PREFS);applyPrefs();savePrefs();toast('Appearance reset to defaults');});}
+  const ap=$('#apPop');
+  ap.addEventListener('mousedown',e=>e.stopPropagation());
+  ap.addEventListener('pointerdown',e=>e.stopPropagation());
+  $$('[data-skin]',ap).forEach(b=>b.addEventListener('click',()=>{
+    const sk=b.dataset.skin;if(sk!==PREFS.skin)runCircleTheme(b,()=>{PREFS.skin=sk;applyPrefs();savePrefs();});
+  }));
+  $$('[data-accent]',ap).forEach(b=>b.addEventListener('click',()=>{PREFS.accent=b.dataset.accent;applyPrefs();savePrefs();}));
+  $$('[data-rfont]',ap).forEach(b=>b.addEventListener('click',()=>{PREFS.rfont=b.dataset.rfont;applyPrefs();savePrefs();}));
+  $$('[data-rwidth]',ap).forEach(b=>b.addEventListener('click',()=>{PREFS.rwidth=b.dataset.rwidth;applyPrefs();savePrefs();}));
+  $$('[data-rlh]',ap).forEach(b=>b.addEventListener('click',()=>{PREFS.rlh=b.dataset.rlh;applyPrefs();savePrefs();}));
+  $$('[data-density]',ap).forEach(b=>b.addEventListener('click',()=>{PREFS.density=b.dataset.density;applyPrefs();savePrefs();}));
+  if($('#apReset'))$('#apReset').addEventListener('click',e=>{
+    runCircleTheme(e.currentTarget,()=>{PREFS=Object.assign({},DEF_PREFS);applyPrefs();savePrefs();toast('Appearance reset to defaults');});
   });
   $('#apPFocus').addEventListener('change',e=>{PREFS.pFocus=e.target.checked;applyPrefs();savePrefs();});
   $('#apMotion').addEventListener('change',e=>{PREFS.motion=e.target.checked?'reduced':'full';applyPrefs();savePrefs();});
   $('#apSounds').addEventListener('change',e=>{PREFS.sounds=e.target.checked;savePrefs();if(PREFS.sounds)uiSound('ok');});
-  document.addEventListener('mousedown',e=>{if(!$('#apPop').hidden&&!e.target.closest('#apPop,#apBtn,#uApBtn'))closeAp();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#apPop').hidden)closeAp();});
+  document.addEventListener('mousedown',e=>{if(!ap.hidden&&!e.target.closest('#apPop,#apBtn,#uApBtn'))closeAp();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ap.hidden)closeAp();});
 }
 /* Optional Web Audio UI tones (off by default) */
 let uiCtx=null;
@@ -2880,7 +2890,7 @@ function attachSplitResizer(u){
   res.addEventListener('dblclick',()=>{applyPct(55);try{localStorage.setItem(SPLIT_KEY,'55');}catch(e){}toast('Split reset (55 / 45)');});
   res.addEventListener('keydown',e=>{
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-      e.preventDefault();const cur=parseFloat(panes.style.getPropertyValue('--split-pct'))||55;
+      e.preventDefault();e.stopPropagation();const cur=parseFloat(panes.style.getPropertyValue('--split-pct'))||55;
       const pct=applyPct(cur+(e.key==='ArrowRight'?2:-2));try{localStorage.setItem(SPLIT_KEY,String(pct));}catch(err){}
     }
   });
