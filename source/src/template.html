@@ -210,6 +210,40 @@ body.p-focus .unit.reading .text p:hover,body.p-focus .unit.reading .text p.pf-c
 .wb-pex{font:italic 12.5px/1.45 var(--read);color:var(--mute);margin:0}
 .wb-src-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:11px;background:color-mix(in srgb,var(--w-col) 10%,var(--elev));border:1px solid color-mix(in srgb,var(--w-col) 28%,var(--line));font-size:13px}
 @media(max-width:680px){.wb-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-para-grid{grid-template-columns:1fr}}
+/* Watch Analyzer (#watch — 1,000 phrases, 5/day × 200 days) */
+.wa-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:14px;align-items:stretch}
+.wa-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.wa-kpi{padding:9px 11px;border-radius:12px;background:var(--elev);border:1px solid var(--line)}
+.wa-kpi b{display:block;font:800 19px var(--mono);color:var(--acc);font-variant-numeric:tabular-nums}
+.wa-kpi span{font-size:11.5px;color:var(--mute)}
+.wa-nav{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:12px 0 0}
+.wa-nav select,.wa-search input,.wa-custom input{padding:7px 11px;border-radius:10px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink);font:13.5px var(--ui)}
+.wa-custom{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:8px}
+.wa-custom input{flex:1 1 210px;min-width:0}
+.wa-player{margin-top:14px}
+.wa-player .yg-box{min-height:110px;border-radius:13px;border:1px solid var(--line);background:var(--elev);padding:10px;overflow:hidden;text-align:center}
+.wa-ext{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.wa-ext .btn{font-size:12px;padding:5px 10px}
+.wa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-top:14px}
+.wa-card{display:flex;flex-direction:column;gap:8px;padding:15px 17px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.wa-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.wa-card.done{border-color:color-mix(in srgb,var(--ok) 48%,var(--line));background:color-mix(in srgb,var(--ok) 5%,var(--card))}
+.wa-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wa-num{font:700 11.5px var(--mono);color:var(--mute)}
+.wa-phr{font:800 19px/1.28 var(--read);color:var(--ink);margin:0}
+.wa-ru{font:700 14px/1.35 var(--ui);color:var(--acc);margin:0}
+.wa-def{font-size:13.5px;line-height:1.48;color:var(--ink);margin:0}
+.wa-ex{font:italic 13.5px/1.5 var(--read);color:var(--mute);margin:0;padding-left:10px;border-left:2px solid var(--line-hi)}
+.wa-tip{font-size:12px;line-height:1.45;color:var(--mute);background:var(--elev);border:1px solid var(--line);border-radius:10px;padding:7px 9px;margin:0}
+.wa-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.wa-acts button{font:600 12px var(--ui);padding:5px 9px;border-radius:8px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink)}
+.wa-acts button:hover{border-color:var(--acc)}
+.wa-acts .wa-watch-btn{background:var(--acc);color:var(--on-acc);border-color:transparent;font-weight:700}
+.wa-acts .wa-done-btn[aria-pressed="true"]{background:var(--ok);color:#FFFFFF;border-color:transparent}
+:root[data-theme="dark"] .wa-acts .wa-done-btn[aria-pressed="true"]{color:#051F16}
+.wa-search{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.wa-search input{flex:1 1 220px;min-width:0}
+@media(max-width:860px){.wa-top{grid-template-columns:1fr}.wa-grid{grid-template-columns:1fr}}
 @media print{
   #top,#ubar,#dictFab,#dictPop,#apPop,#notePop,#revModal,.read-prog,.toast,.hlbar,.qjump,.split-res,.btns,.sec-only-btn,.q-flag-btn,.opt-x,.ftr,.confetti-cv{display:none!important}
   body,main,.card,.pane{background:#fff!important;color:#000!important;box-shadow:none!important;border-color:#ccc!important}
@@ -880,7 +914,7 @@ ol.ql li,ul.ql li{margin:6px 0}
 <!--BODY-->
 <header class="top" id="top"><div class="wrap">
 <a class="brand" href="#home"><i>IELTS</i>Skills Pack</a>
-<nav class="tabs" id="navTabs" aria-label="Sections"><a href="#home" data-tab="home">Home</a><a href="#reading" data-tab="reading">Reading</a><a href="#listening" data-tab="listening">Listening</a><a href="#writing" data-tab="writing">Writing</a><a href="#speaking" data-tab="speaking">Speaking</a><a href="#live" data-tab="live">Live Speaking</a><a href="#grammar" data-tab="grammar">Grammar</a><a href="#words" data-tab="words">Vocabulary</a></nav>
+<nav class="tabs" id="navTabs" aria-label="Sections"><a href="#home" data-tab="home">Home</a><a href="#reading" data-tab="reading">Reading</a><a href="#listening" data-tab="listening">Listening</a><a href="#writing" data-tab="writing">Writing</a><a href="#speaking" data-tab="speaking">Speaking</a><a href="#live" data-tab="live">Live Speaking</a><a href="#watch" data-tab="watch">Watch</a><a href="#grammar" data-tab="grammar">Grammar</a><a href="#words" data-tab="words">Vocabulary</a></nav>
 <div class="search" id="searchWrap"><input id="q" type="search" placeholder="Search (⌘K)…" autocomplete="off" aria-label="Search all study materials"></div>
 <div class="top-r">
  <div class="ov" title="Overall progress"><span class="bar"><i id="ovBar"></i></span><span id="ovPct">0%</span></div>
@@ -1143,6 +1177,11 @@ ol.ql li,ul.ql li{margin:6px 0}
 <div class="res" id="sRes"></div>
 </section>
 
+<section class="view wrap" id="v-watch" hidden>
+<div class="lhead"><div><p class="eyebrow" style="margin:0">Watch Analyzer · Real Video Clips · 5 Phrases / Day</p><h1 class="vh1" style="margin-top:4px">Watch Analyzer · 1,000 Phrases</h1><p class="lead">200 daily packs of 5 proverbs, movie lines, phrasal expressions &amp; IELTS idioms. Tap <b>Watch clips</b> on any card to hear native speakers say it in real captioned videos.</p></div><div class="stats-mini" id="waMini"></div></div>
+<div id="waRoot"><p class="lead">Loading 1,000 phrases…</p></div>
+</section>
+
 <section class="view wrap" id="v-mistakes" hidden>
 <div class="lhead"><div><h1 class="vh1">Mistake Notebook</h1><p class="lead">Every incorrect question from Reading, Listening, and Grammar is saved here automatically. Re-solve them until the queue hits zero.</p></div><div class="stats-mini" id="mMini"></div></div>
 <div class="card qt-stats" id="mStats" hidden></div>
@@ -1161,7 +1200,7 @@ ol.ql li,ul.ql li{margin:6px 0}
 </main>
 <footer class="ftr"><div class="wrap">
  <span>IELTS Skills Pack · IELTS Exam Preparation</span>
- <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#live">Live Speaking</a><a href="#grammar">Grammar</a><a href="#words">Vocabulary</a><a href="#mistakes">Mistakes</a></nav>
+ <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#live">Live Speaking</a><a href="#watch">Watch</a><a href="#grammar">Grammar</a><a href="#words">Vocabulary</a><a href="#mistakes">Mistakes</a></nav>
 </div></footer>
 <script type="application/json" id="mdata">{{MDATA}}</script>
 <div class="read-prog" id="readProg" aria-hidden="true"><i id="readProgBar"></i></div>
@@ -2334,8 +2373,8 @@ function enhanceSpeaking(){
 }
 
 /* ---------- views & lazy mounting ---------- */
-const views={words:$('#v-words'),live:$('#v-live'),grammar:$('#v-grammar'),gram:$('#v-gram'),home:$('#v-home'),reading:$('#v-reading'),listening:$('#v-listening'),writing:$('#v-writing'),speaking:$('#v-speaking'),search:$('#v-search'),mistakes:$('#v-mistakes'),unit:$('#v-unit')};
-const tabTitles={home:'Home',reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',live:'Live Speaking',grammar:'Grammar',words:'Vocabulary',search:'Search',mistakes:'Mistakes'};
+const views={words:$('#v-words'),live:$('#v-live'),watch:$('#v-watch'),grammar:$('#v-grammar'),gram:$('#v-gram'),home:$('#v-home'),reading:$('#v-reading'),listening:$('#v-listening'),writing:$('#v-writing'),speaking:$('#v-speaking'),search:$('#v-search'),mistakes:$('#v-mistakes'),unit:$('#v-unit')};
+const tabTitles={home:'Home',reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',live:'Live Speaking',watch:'Watch Analyzer',grammar:'Grammar',words:'Vocabulary',search:'Search',mistakes:'Mistakes'};
 let curView=null,curUnit=null,pendingFn=null;
 let wMounted=false,sMounted=false,lvInit=false,vInit=false,LD=null,VD=null,VDK=null;
 let wPart='p1',sPart='p1';
@@ -2728,6 +2767,7 @@ function route(){
   else if(h==='speaking-p3'){setSPart('p3');show('speaking',null);}
   else if(h==='speaking-idioms'||h==='idioms'){setSPart('idioms');show('speaking',null);}
   else if(h.startsWith('video=')){const q=h.slice(6).slice(0,120);setSPart('idioms');show('speaking',null).then(()=>{if(curView==='speaking'&&sPart==='idioms'&&idMounted)initIdiomsView(q);});}
+  else if(h.startsWith('watch=')){const q=h.slice(6).slice(0,120);show('watch',null).then(()=>{if(typeof waOpenPhrase==='function')waOpenPhrase(q);});}
   else if(h==='speaking-guide'){setSPart('guide');show('speaking',null);}
   else if(Object.hasOwn(views,h))show(h,null);
   else if(/^[cp]\d+$/.test(h))goTo('speaking',()=>document.getElementById(h));
@@ -3739,6 +3779,7 @@ function render(v){
   if(v==='listening')return renderListening();
   if(v==='search')return renderSearch();
   if(v==='mistakes')return renderMistakes();
+  if(v==='watch')return renderWatch();
 }
 /* ---------- Mistake Notebook (#mistakes) ---------- */
 let mFilter='all';
@@ -4062,6 +4103,7 @@ function renderHome(){
   const nxG=GD.topics.find(x=>(gStat(x.k+'-t')||0)<85);
   const customN=(S.customWords||[]).length;
   $('#hDock').innerHTML=`<a class="card dock-it" href="#live"><div><b>Live Speaking Room</b><span>Interactive Emma / James mock interview</span></div><span class="chip good">Open →</span></a>
+   <a class="card dock-it" href="#watch"><div><b>Watch Analyzer (1,000 Phrases)</b><span>5 phrases / day · real captioned video clips</span></div><span class="chip wip">Day →</span></a>
    <a class="card dock-it" href="${nxG?'#'+nxG.k:'#grammar'}"><div><b>Grammar Path (Stages 1–4)</b><span>${c.gd} of ${GT.length+GS.length} mastered (85%+)</span></div><span class="chip wip">${nxG?'Topic '+nxG.n:'All'} →</span></a>
    <a class="card dock-it" href="#words"><div><b>Vocabulary SRS</b><span>2,235+ cards${customN?' · '+customN+' saved':''} · Russian definitions</span></div><span class="chip new">Study →</span></a>`;
   animateHomeNums();
@@ -4229,7 +4271,7 @@ async function renderSearch(){
   const hits=INDEX.filter(x=>terms.every(t=>x.h.includes(t))).map(x=>({x,r:(terms.every(t=>x.w.includes(t))?0:1)}));
   hits.sort((a,b)=>a.r-b.r);
   info.hidden=false;info.textContent=hits.length?`Found: ${hits.length}`:'Nothing found. Try another keyword or root form.';
-  const groups=['Idioms','Vocabulary','Reading','Listening','Writing','Speaking','Grammar'];
+  const groups=['Watch','Idioms','Vocabulary','Reading','Listening','Writing','Speaking','Grammar'];
   out.innerHTML=groups.map(g=>{const list=hits.filter(h=>h.x.g===g).slice(0,40);if(!list.length)return '';
     return `<div class="grp"><h2>${g} · ${hits.filter(h=>h.x.g===g).length}</h2>`+list.map(h=>`<a class="hit" href="${esc(safeHref(h.x.go||'#'+h.x.v))}" data-i="${INDEX.indexOf(h.x)}"><b>${hl(h.x.t,terms)}</b><span>${esc(h.x.s)}</span></a>`).join('')+'</div>';}).join('');
 }
@@ -5595,6 +5637,218 @@ function attachListeningPen(u){
 }
 document.addEventListener('mousedown',ev=>{if(!ev.target.closest('.lpen-pop'))closeLPop();});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeLPop();});
+/* ---------- Watch Analyzer (#watch — 1,000 phrases, 5/day × 200 days, real captioned videos) ---------- */
+const WA_KEY='ielts-watch-v1';
+let WAD=null,waMounted=false,waDay=1,waQ='',waTopic=-1,waShowRu=true;
+let waYgWidget=null,waYgReady=false,waYgLoading=false,waYgPending=null,waYgErrT=null;
+function waLoadState(){
+  try{
+    const x=JSON.parse(localStorage.getItem(WA_KEY)||'{}');
+    return {done:x&&x.done&&typeof x.done==='object'?x.done:{},days:Array.isArray(x&&x.days)?x.days:[],lastDay:+((x&&x.lastDay)||0)};
+  }catch(e){return {done:{},days:[],lastDay:0};}
+}
+function waSaveState(st){try{localStorage.setItem(WA_KEY,JSON.stringify(st));}catch(e){}}
+function waTodayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function waStreak(st){
+  const set=new Set(st.days||[]);let n=0;const d=new Date();
+  if(!set.has(waTodayKey()))d.setDate(d.getDate()-1);
+  while(set.has(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())){n++;d.setDate(d.getDate()-1);}
+  return n;
+}
+function waFirstOpenDay(st){
+  if(!WAD)return 1;
+  const maxD=Math.ceil(WAD.items.length/5);
+  for(let d=1;d<=maxD;d++){
+    const start=(d-1)*5;
+    for(let i=start;i<Math.min(start+5,WAD.items.length);i++){if(!st.done[i])return d;}
+  }
+  return maxD;
+}
+function waUpdateExtLinks(q){
+  const term=(q||"The apple doesn't fall far from the tree").trim();
+  const enc=encodeURIComponent(term);
+  const pp=$('#waPP'),yr=$('#waYarn'),fm=$('#waFilmot'),yg=$('#waYgExt');
+  if(pp)pp.href='https://www.playphrase.me/#/search?q='+enc;
+  if(yr)yr.href='https://getyarn.io/yarn-find?text='+enc;
+  if(fm)fm.href='https://filmot.com/search/'+enc+'/1';
+  if(yg)yg.href='https://youglish.com/pronounce/'+enc+'/english';
+}
+function waShowFallback(msg,q){
+  const st=$('#waYgStatus');if(!st)return;
+  st.innerHTML=`<span>${esc(msg)}</span> <a href="https://youglish.com/pronounce/${encodeURIComponent(q||"The apple doesn't fall far from the tree")}/english" target="_blank" rel="noopener noreferrer">Open YouGlish ↗</a>`;
+}
+function waMountYg(){
+  const box=$('#waYgBox');if(!box||!window.YG||!window.YG.Widget)return;
+  clearTimeout(waYgErrT);
+  const w=Math.min(720,Math.max(260,(box.clientWidth||560)));
+  try{
+    waYgWidget=new window.YG.Widget('waYgBox',{
+      width:w,components:8415,
+      events:{
+        onFetchDone:e=>{
+          const st=$('#waYgStatus');if(!st)return;
+          if(e&&e.totalResult===0)waShowFallback(`No YouGlish clips for "${waYgPending?waYgPending.q:''}". Try PlayPhrase.me or GetYarn.io below!`,waYgPending?waYgPending.q:'');
+          else if(e&&e.totalResult>0)st.textContent=`Playing ${e.totalResult} real video clip(s) with subtitles — use arrows to cycle speakers.`;
+        },
+        onError:()=>{waShowFallback('Embedded YouGlish reached limit or unavailable — use movie links below.',waYgPending?waYgPending.q:'');}
+      }
+    });
+    waYgReady=true;
+    if(waYgPending){const {q,acc}=waYgPending;waYgWidget.fetch(q,'english',acc&&acc!=='all'?acc:undefined);}
+  }catch(err){waShowFallback('Embedded player unavailable — use the links below.',waYgPending?waYgPending.q:'');}
+}
+function waLoadClips(q,acc){
+  const term=String(q||'').trim().slice(0,120);if(!term)return;
+  const ci=$('#waCustomIn');if(ci)ci.value=term;
+  const lbl=$('#waNowPhrase');if(lbl)lbl.textContent=term;
+  waUpdateExtLinks(term);
+  const st=$('#waYgStatus'),box=$('#waYgBox');if(!box||!st)return;
+  st.textContent=`Searching real video clips for "${term}"…`;
+  waYgPending={q:term,acc:acc||'all'};
+  if(waYgWidget&&waYgReady){
+    try{waYgWidget.fetch(term,'english',acc&&acc!=='all'?acc:undefined);return;}catch(e){}
+  }
+  if(window.YG&&window.YG.Widget){waMountYg();return;}
+  if(waYgLoading)return;
+  waYgLoading=true;
+  const prevCb=window.onYouglishAPIReady;
+  window.onYouglishAPIReady=()=>{waYgLoading=false;if(typeof prevCb==='function')try{prevCb();}catch(e){}waMountYg();};
+  clearTimeout(waYgErrT);
+  waYgErrT=setTimeout(()=>{if(!waYgReady){waYgLoading=false;waShowFallback('Embedded player timed out or blocked offline — open clips with buttons below.',term);}},9000);
+  if(!document.querySelector('script[src*="youglish.com/public/emb/widget.js"]')){
+    const sc=document.createElement('script');sc.src='https://youglish.com/public/emb/widget.js';sc.async=true;sc.charset='utf-8';
+    sc.onerror=()=>{clearTimeout(waYgErrT);waYgLoading=false;waShowFallback('Could not load YouGlish widget — use PlayPhrase / GetYarn below.',term);};
+    document.head.appendChild(sc);
+  }
+}
+function waSpeak(phrase,rate){
+  try{
+    if(!('speechSynthesis' in window))return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(phrase);u.lang='en-US';u.rate=rate||1;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function waCardHTML(x,idx,st){
+  const done=!!st.done[idx],tname=WAD.topics[x[4]]||'Phrases';
+  const enc=encodeURIComponent(x[0]);
+  return `<article class="wa-card${done?' done':''}" data-wi="${idx}">`
+    +`<div class="wa-card-top"><span class="wa-num">#${idx+1} · Day ${Math.floor(idx/5)+1}</span><span class="tag">${esc(tname)}</span></div>`
+    +`<h3 class="wa-phr">${esc(x[0])}</h3>`
+    +(waShowRu?`<p class="wa-ru">${esc(x[1])}</p>`:'')
+    +`<p class="wa-def">${esc(x[2])}</p>`
+    +`<p class="wa-ex">“${esc(x[3])}”</p>`
+    +`<p class="wa-tip"><b>Watch &amp; IELTS tip:</b> ${esc(x[5])}</p>`
+    +`<div class="wa-acts">`
+      +`<button type="button" class="wa-watch-btn" data-wawatch="${esc(x[0])}" title="Load real native video clips">▶ Watch clips</button>`
+      +`<a class="btn" style="padding:5px 8px;font-size:12px" href="https://www.playphrase.me/#/search?q=${enc}" target="_blank" rel="noopener noreferrer" title="Search movie scenes">🎬 Movies</a>`
+      +`<button type="button" data-wasay="${esc(x[0])}" data-war="0.85" title="Slow pronunciation">🐢 0.85×</button>`
+      +`<button type="button" data-wasay="${esc(x[0])}" data-war="1" title="Natural pronunciation">🔊 1×</button>`
+      +`<button type="button" data-wadict="${esc(x[0])}" title="Open Quick Dictionary">📖 Dict</button>`
+      +`<button type="button" data-wasave="${idx}" title="Save to Vocabulary SRS">+ Save</button>`
+      +`<button type="button" class="wa-done-btn" data-wadone="${idx}" aria-pressed="${done}">${done?'✓ Watched':'Mark watched'}</button>`
+    +`</div></article>`;
+}
+function renderWatchGrid(){
+  if(!WAD)return;
+  const st=waLoadState();
+  const maxD=Math.ceil(WAD.items.length/5);
+  const doneAll=Object.keys(st.done).filter(k=>st.done[k]).length;
+  const dayStart=(waDay-1)*5,dayItems=WAD.items.slice(dayStart,dayStart+5);
+  const dayDone=dayItems.filter((_,i)=>st.done[dayStart+i]).length;
+  const streak=waStreak(st);
+  if($('#waMini'))$('#waMini').innerHTML=`<div><b>${doneAll}</b><span>of ${WAD.items.length} watched</span></div>`;
+  const kpi=$('#waKpis');
+  if(kpi)kpi.innerHTML=`<div class="wa-kpi"><b>${dayDone}/5</b><span>Day ${waDay} progress</span></div><div class="wa-kpi"><b>${streak}</b><span>day streak</span></div><div class="wa-kpi"><b>${Math.round(100*doneAll/WAD.items.length)}%</b><span>of 1,000 total</span></div>`;
+  const daySel=$('#waDaySel');if(daySel)daySel.value=String(waDay);
+  const pBtn=$('#waPrevDay'),nBtn=$('#waNextDay');
+  if(pBtn)pBtn.disabled=waDay<=1;if(nBtn)nBtn.disabled=waDay>=maxD;
+  const grid=$('#waGrid'),stat=$('#waListStat');if(!grid)return;
+  const q=fold(waQ.trim());
+  let rows;
+  if(q||waTopic>=0){
+    rows=WAD.items.map((x,idx)=>({x,idx})).filter(({x})=>{
+      if(waTopic>=0&&x[4]!==waTopic)return false;
+      if(q&&!fold(x[0]+' '+x[1]+' '+x[2]+' '+x[3]+' '+x[5]+' '+(WAD.topics[x[4]]||'')).includes(q))return false;
+      return true;
+    }).slice(0,40);
+    if(stat)stat.textContent=`Search results: ${rows.length}${rows.length===40?' (showing first 40)':''}`;
+  }else{
+    rows=dayItems.map((x,i)=>({x,idx:dayStart+i}));
+    if(stat)stat.textContent=`Day ${waDay} of ${maxD} · Phrases #${dayStart+1}–#${dayStart+rows.length}${dayDone===5?' · ✓ Day complete!':''}`;
+  }
+  grid.innerHTML=rows.length?rows.map(({x,idx})=>waCardHTML(x,idx,st)).join(''):'<p class="empty">No phrases match your filter.</p>';
+}
+async function waOpenPhrase(q){
+  await renderWatch();
+  const ci=$('#waCustomIn');if(ci)ci.value=q;
+  waLoadClips(q,'all');
+  const pl=$('.wa-player');if(pl)pl.scrollIntoView({block:'center',behavior:'smooth'});
+}
+async function renderWatch(){
+  const root=$('#waRoot');if(!root)return;
+  if(!WAD){
+    try{WAD=await loadChunk('watch');}catch(e){root.innerHTML='<p class="empty">Could not load Watch Analyzer data.</p>';return;}
+  }
+  if(!waMounted){
+    waMounted=true;
+    const st=waLoadState();
+    waDay=waFirstOpenDay(st);
+    const maxD=Math.ceil(WAD.items.length/5);
+    root.innerHTML=`<div class="wa-top">`
+      +`<div class="card">`
+        +`<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><b>Daily 5-Phrase Plan</b><button type="button" class="btn" id="waRuTog" aria-pressed="${waShowRu}" style="padding:4px 10px;font-size:12px">${waShowRu?'Hide Russian':'Show Russian'}</button></div>`
+        +`<div class="wa-kpis" id="waKpis"></div>`
+        +`<div class="wa-nav">`
+          +`<button type="button" class="btn" id="waPrevDay">← Prev day</button>`
+          +`<select id="waDaySel" aria-label="Select study day">${Array.from({length:maxD},(_,i)=>`<option value="${i+1}">Day ${i+1} (#${i*5+1}–#${i*5+5})</option>`).join('')}</select>`
+          +`<button type="button" class="btn pri" id="waNextDay">Next day →</button>`
+          +`<button type="button" class="btn" id="waTodayBtn">Today's 5</button>`
+        +`</div>`
+        +`<div class="wa-search">`
+          +`<input type="search" id="waSearch" placeholder="Search all 1,000 phrases, meanings or Russian…" aria-label="Search Watch Analyzer phrases">`
+          +`<select id="waTopicSel" aria-label="Filter by topic"><option value="-1">All topics</option>${WAD.topics.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('')}</select>`
+        +`</div>`
+      +`</div>`
+      +`<div class="card wa-player" style="margin-top:0">`
+        +`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>🎬 Live Video Analyzer</b><span class="chip wip" id="waNowPhrase">Pick a phrase</span></div>`
+        +`<form class="wa-custom" id="waForm"><input type="search" id="waCustomIn" placeholder="Type any movie/YouTube phrase…" aria-label="Custom phrase to watch"><select id="waAcc" aria-label="Accent"><option value="all">All accents</option><option value="us">US</option><option value="uk">UK</option><option value="aus">AU</option></select><button type="submit" class="btn pri">Watch</button></form>`
+        +`<p class="src" id="waYgStatus" style="margin:6px 0">Tap <b>▶ Watch clips</b> on any card below to play real captioned video clips right here.</p>`
+        +`<div class="yg-box" id="waYgBox"><p class="src" style="margin:26px 0">Real YouTube / native speaker video clips appear here.</p></div>`
+        +`<div class="wa-ext"><a id="waPP" class="btn" target="_blank" rel="noopener noreferrer">🎬 PlayPhrase.me</a><a id="waYarn" class="btn" target="_blank" rel="noopener noreferrer">📺 GetYarn.io</a><a id="waFilmot" class="btn" target="_blank" rel="noopener noreferrer">🔍 Filmot</a><a id="waYgExt" class="btn" target="_blank" rel="noopener noreferrer">▶ YouGlish ↗</a></div>`
+      +`</div>`
+    +`</div>`
+    +`<p class="src" id="waListStat" style="margin:14px 0 0"></p>`
+    +`<div class="wa-grid" id="waGrid"></div>`;
+    waUpdateExtLinks(WAD.items[0]?WAD.items[0][0]:"The apple doesn't fall far from the tree");
+    $('#waPrevDay').addEventListener('click',()=>{if(waDay>1){waDay--;waQ='';waTopic=-1;$('#waSearch').value='';$('#waTopicSel').value='-1';renderWatchGrid();}});
+    $('#waNextDay').addEventListener('click',()=>{if(waDay<maxD){waDay++;waQ='';waTopic=-1;$('#waSearch').value='';$('#waTopicSel').value='-1';renderWatchGrid();}});
+    $('#waDaySel').addEventListener('change',e=>{waDay=+e.target.value;waQ='';waTopic=-1;$('#waSearch').value='';$('#waTopicSel').value='-1';renderWatchGrid();});
+    $('#waTodayBtn').addEventListener('click',()=>{waDay=waFirstOpenDay(waLoadState());waQ='';waTopic=-1;$('#waSearch').value='';$('#waTopicSel').value='-1';renderWatchGrid();});
+    $('#waRuTog').addEventListener('click',e=>{waShowRu=!waShowRu;e.currentTarget.setAttribute('aria-pressed',String(waShowRu));e.currentTarget.textContent=waShowRu?'Hide Russian':'Show Russian';renderWatchGrid();});
+    $('#waSearch').addEventListener('input',e=>{waQ=e.target.value;renderWatchGrid();});
+    $('#waTopicSel').addEventListener('change',e=>{waTopic=+e.target.value;renderWatchGrid();});
+    $('#waForm').addEventListener('submit',e=>{e.preventDefault();waLoadClips($('#waCustomIn').value,$('#waAcc').value);});
+    $('#waGrid').addEventListener('click',e=>{
+      const w=e.target.closest('button[data-wawatch]');if(w){waLoadClips(w.dataset.wawatch,$('#waAcc').value);$('.wa-player').scrollIntoView({block:'nearest',behavior:'smooth'});return;}
+      const sy=e.target.closest('button[data-wasay]');if(sy){waSpeak(sy.dataset.wasay,parseFloat(sy.dataset.war)||1);return;}
+      const dt=e.target.closest('button[data-wadict]');if(dt){if(typeof openDict==='function')openDict(dt.dataset.wadict);return;}
+      const sv=e.target.closest('button[data-wasave]');if(sv){const it=WAD.items[+sv.dataset.wasave];if(it)saveCustomVocabItem(it[0],it[1],it[3],null,'dict');return;}
+      const dn=e.target.closest('button[data-wadone]');if(dn){
+        const idx=+dn.dataset.wadone,st2=waLoadState();
+        if(st2.done[idx])delete st2.done[idx];
+        else{
+          st2.done[idx]=1;const tk=waTodayKey();if(!st2.days.includes(tk))st2.days.push(tk);
+          const d0=Math.floor(idx/5)*5;
+          if([0,1,2,3,4].every(o=>d0+o>=WAD.items.length||st2.done[d0+o])){uiSound('done');boomConfetti();toast(`Day ${Math.floor(idx/5)+1} complete — 5/5 watched! 🎉`);}
+          else uiSound('ok');
+        }
+        waSaveState(st2);renderWatchGrid();
+      }
+    });
+  }
+  renderWatchGrid();
+}
 initPill($('#navTabs'),'a.on');
 initPill($('#wPartTabs'),'button[aria-selected="true"]');
 initPill($('#sPartTabs'),'button[aria-selected="true"]');

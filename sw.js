@@ -1,8 +1,8 @@
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'ielts-pack:' + ROOT.pathname + ':';
-const CACHE = PREFIX + '7c121e08beb71386';
+const CACHE = PREFIX + '9e719f3978e9216c';
 const CORE = ['./', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
-const DATA = new Set(["./data/reading.js", "./data/listening.js", "./data/grammar.js", "./data/writing.js", "./data/speaking.js", "./data/idioms.js", "./data/live.js", "./data/words.js", "./data/search.js"]);
+const DATA = new Set(["./data/reading.js", "./data/listening.js", "./data/grammar.js", "./data/writing.js", "./data/speaking.js", "./data/idioms.js", "./data/watch.js", "./data/live.js", "./data/words.js", "./data/search.js"]);
 const absolute = path => new URL(path, ROOT).href;
 const files = new Set([...CORE, ...DATA].map(absolute));
 const entry = absolute('./');

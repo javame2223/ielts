@@ -733,6 +733,46 @@ def build_idioms(errors):
     return {"topics": topics, "items": items}
 
 
+def build_watch(idioms_data, errors):
+    topics, items, seen = [], [], set()
+    tidx = {}
+    def add_item(phrase, ru, en_def, ex, topic, tip):
+        key = re.sub(r"[^a-z0-9]+", " ", phrase.lower()).strip()
+        if not key or key in seen:
+            return False
+        seen.add(key)
+        if topic not in tidx:
+            tidx[topic] = len(topics)
+            topics.append(topic)
+        items.append([phrase, ru, en_def, ex, tidx[topic], tip])
+        return True
+    for fname in ("watch_extra_1.txt", "watch_extra_2.txt"):
+        fpath = os.path.join(SRC, fname)
+        if not os.path.exists(fpath):
+            errors.append(f"Missing watch phrases file: {fname}")
+            continue
+        for ln_no, raw in enumerate(open(fpath, encoding="utf-8"), 1):
+            s = raw.strip()
+            if not s or s.startswith("#"):
+                continue
+            parts = [p.strip() for p in s.split("|")]
+            if len(parts) != 6 or not all(parts):
+                errors.append(f"{fname}:{ln_no}: malformed watch phrase line (need 6 fields)")
+                continue
+            add_item(parts[0], parts[1], parts[2], parts[3], parts[4], parts[5])
+    # Fill remaining slots up to 1,000 using existing Speaking idioms
+    for x in idioms_data["items"]:
+        if len(items) >= 1000:
+            break
+        tname = idioms_data["topics"][x[4]] if x[4] < len(idioms_data["topics"]) else "Speaking Idioms"
+        tip = f"IELTS Speaking idiom ({tname}). Notice stress & linking when native speakers say it at natural pace."
+        add_item(x[0], x[1], x[2], x[3], tname, tip)
+    items = items[:1000]
+    if len(items) < 1000:
+        errors.append(f"Watch Analyzer: expected 1000 unique phrases, got {len(items)}")
+    return {"topics": topics, "items": items}
+
+
 def with_script_policy(document):
     # Browsers normalise line endings before matching inline script hashes.
     scripts = re.findall(r"<script>(.*?)</script>", document, re.S)
@@ -766,15 +806,23 @@ def main():
     speaking_html = rd("speaking.html").replace("{{CARDS}}", build_cards(errors)[0]).replace("{{PART1}}", build_part1(errors))
     w_keys, w_search, sp_keys, sp_search = extract_doc_meta(writing_html, speaking_html)
     idioms_data = build_idioms(errors)
+    watch_data = build_watch(idioms_data, errors)
     i_search = [
         {"g": "Idioms", "t": f"{x[0]} — {x[1]}", "s": idioms_data["topics"][x[4]],
          "h": fold(f"{x[0]} {x[1]} {x[2]} {x[3]} {idioms_data['topics'][x[4]]}"),
          "go": f"#video={quote(x[0], safe='')}", "w": fold(x[0])}
         for x in idioms_data["items"]
     ]
+    w_existing = {x[0].lower() for x in idioms_data["items"]}
+    wa_search = [
+        {"g": "Watch", "t": f"{x[0]} — {x[1]}", "s": f"Day {idx // 5 + 1} · {watch_data['topics'][x[4]]}",
+         "h": fold(f"{x[0]} {x[1]} {x[2]} {x[3]} {x[5]} {watch_data['topics'][x[4]]}"),
+         "go": f"#watch={quote(x[0], safe='')}", "w": fold(x[0])}
+        for idx, x in enumerate(watch_data["items"]) if x[0].lower() not in w_existing
+    ]
     ldata = live_script()
-    search_index = r_search + l_search + w_search + g_search + sp_search + i_search
-    mdata = {"r": r_meta, "l": l_meta, "w": w_keys, "sp": sp_keys, "g": gdata, "ni": len(idioms_data["items"])}
+    search_index = r_search + l_search + w_search + g_search + sp_search + i_search + wa_search
+    mdata = {"r": r_meta, "l": l_meta, "w": w_keys, "sp": sp_keys, "g": gdata, "ni": len(idioms_data["items"]), "nw": len(watch_data["items"])}
 
     page = page.replace("{{NG}}", str(len(gt))).replace("{{NR}}", str(nr)).replace("{{NQ}}", str(nq)).replace("{{NL}}", str(nl))
     page = page.replace("{{MDATA}}", dump_js(mdata))
@@ -805,6 +853,7 @@ def main():
         "writing": writing_html,
         "speaking": speaking_html,
         "idioms": idioms_data,
+        "watch": watch_data,
         "live": ldata,
         "words": VOCAB,
         "search": search_index,
@@ -854,7 +903,7 @@ def main():
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(f):
                 shutil.copyfile(f, dst)
-    print(f"reading passages: {nr}, reading questions: {nq}, listening: {nl}, idioms: {len(idioms_data['items'])}")
+    print(f"reading passages: {nr}, reading questions: {nq}, listening: {nl}, idioms: {len(idioms_data['items'])}, watch: {len(watch_data['items'])}")
     print(f"site index: {os.path.join(site, 'index.html')} ({os.path.getsize(os.path.join(site, 'index.html'))//1024} KB)")
     print(f"data chunks: {sum(os.path.getsize(os.path.join(data_dir, f)) for f in os.listdir(data_dir))//1024} KB total")
     for e in errors:
