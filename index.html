@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Free complete IELTS preparation trainer: 102 Academic Reading passages, 52 Listening recordings, Band 9 Writing models, Speaking audio answers, 540 Speaking idioms, Live Speaking AI examiner, 27 Grammar topics, and 2311 vocabulary items.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UhrqJle3nFSbl3uP6jQNqKvopP0TO61ssinYSRCLVRc=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data: https://api.dictionaryapi.dev; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com https://api.dictionaryapi.dev https://api.mymemory.translated.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vYXhm4gIbvvJ4PIz2qtSrCXdvgGbS+7j8LtIbsLRf0g=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data: https://api.dictionaryapi.dev; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com https://api.dictionaryapi.dev https://api.mymemory.translated.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#EBF2FE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -268,6 +268,41 @@ body.p-focus .unit.reading .text p:hover,body.p-focus .unit.reading .text p.pf-c
 .wa-search{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 .wa-search input{flex:1 1 220px;min-width:0}
 @media(max-width:860px){.wa-top{grid-template-columns:1fr}.wa-grid{grid-template-columns:1fr}}
+/* Movies & Subtitles Studio (#movies — inside #v-watch) */
+.mv-search{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.mv-search input{flex:1 1 240px;min-width:0;padding:9px 12px;border-radius:11px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink);font:14px var(--ui)}
+.mv-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.mv-links .btn{font-size:12px;padding:5px 10px}
+.mv-lay{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.85fr);gap:14px;align-items:start;margin-top:14px}
+.mv-stage video{width:100%;max-height:430px;border-radius:13px;background:#000;display:block}
+.mv-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:13px;overflow:hidden;background:#000}
+.mv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mv-files{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px}
+.mv-file-lbl{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink);font:600 12.5px var(--ui);cursor:pointer}
+.mv-file-lbl:hover{border-color:var(--acc);color:var(--acc)}
+.mv-file-lbl input{display:none}
+.mv-sub-box{margin-top:10px;min-height:66px;padding:12px 14px;border-radius:13px;background:color-mix(in srgb,var(--ink) 88%,var(--bg));color:#F8FAFC;text-align:center;font:600 18px/1.55 var(--ui);display:flex;flex-wrap:wrap;gap:3px 5px;justify-content:center;align-items:center}
+.mv-sw{border:0;background:transparent;color:inherit;font:inherit;padding:2px 4px;border-radius:6px;cursor:pointer;transition:background .12s,color .12s}
+.mv-sw:hover,.mv-sw.on{background:var(--gold);color:#101114}
+.mv-script{margin-top:10px;max-height:190px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;background:var(--elev);padding:6px 9px}
+.mv-sline{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:8px;font-size:12.5px;cursor:pointer}
+.mv-sline:hover,.mv-sline.cur{background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.mv-sline time{font:700 11px var(--mono);color:var(--acc);flex:none;margin-top:2px}
+.mv-dict{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--top,56px) + 12px)}
+.mv-dform{display:flex;gap:6px;margin:8px 0}
+.mv-dform input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink);font:13.5px var(--ui)}
+.mv-dres{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;padding-right:2px}
+.mv-dctx{font:italic 12px/1.4 var(--read);color:var(--mute);padding:6px 9px;border-radius:8px;background:var(--elev);border-left:2px solid var(--acc);margin:0}
+.mv-wlog{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mv-wlog button{font:600 11.5px var(--ui);padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--elev);color:var(--mute);cursor:pointer}
+.mv-wlog button:hover{border-color:var(--acc);color:var(--ink)}
+.mv-cur-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:9px;margin-top:10px}
+.mv-ccard{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--elev);text-align:left;cursor:pointer;transition:border-color .14s,transform .12s}
+.mv-ccard:hover{border-color:var(--acc);transform:translateY(-1px)}
+.mv-ccard[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 11%,var(--card))}
+.mv-ccard b{font-size:13.5px;color:var(--ink);line-height:1.25}
+.mv-ccard span{font-size:11.5px;color:var(--mute)}
+@media(max-width:920px){.mv-lay{grid-template-columns:1fr}.mv-dict{position:static}}
 @media print{
   #top,#ubar,#dictFab,#dictPop,#apPop,#notePop,#revModal,.read-prog,.toast,.hlbar,.qjump,.split-res,.btns,.sec-only-btn,.q-flag-btn,.opt-x,.ftr,.confetti-cv{display:none!important}
   body,main,.card,.pane{background:#fff!important;color:#000!important;box-shadow:none!important;border-color:#ccc!important}
@@ -1205,8 +1240,13 @@ ol.ql li,ul.ql li{margin:6px 0}
 </section>
 
 <section class="view wrap" id="v-watch" hidden>
-<div class="lhead"><div><p class="eyebrow" style="margin:0">Watch Analyzer · Real Video Clips · 5 Phrases / Day</p><h1 class="vh1" style="margin-top:4px">Watch Analyzer · 1,000 Phrases</h1><p class="lead">200 daily packs of 5 proverbs, movie lines, phrasal expressions &amp; IELTS idioms. Tap <b>Watch clips</b> on any card to hear native speakers say it in real captioned videos.</p></div><div class="stats-mini" id="waMini"></div></div>
+<div class="lhead"><div><p class="eyebrow" style="margin:0">Watch Analyzer · Real Video Clips · Movies &amp; Subtitles</p><h1 class="vh1" style="margin-top:4px">Watch Analyzer · 1,000 Phrases</h1><p class="lead">200 daily packs of 5 phrases with real captioned videos — or open <b>Movies &amp; Subtitles</b> to search films, play open movies with English CC, or drop your own MP4 + SRT and click any word.</p></div><div class="stats-mini" id="waMini"></div></div>
+<div class="part-tabs" id="waModeTabs" role="tablist" aria-label="Watch modes" style="margin-bottom:12px">
+ <button type="button" role="tab" data-wmode="phrases" aria-selected="true">Phrases (1,000 · 5/day)</button>
+ <button type="button" role="tab" data-wmode="movies" aria-selected="false">🎬 Movies &amp; Subtitles</button>
+</div>
 <div id="waRoot"><p class="lead">Loading 1,000 phrases…</p></div>
+<div id="mvRoot" hidden></div>
 </section>
 
 <section class="view wrap" id="v-mistakes" hidden>
@@ -1552,6 +1592,7 @@ function syncAllPills(){
   movePill($('#navTabs'),'a.on');
   movePill($('#wPartTabs'),'button[aria-selected="true"]');
   movePill($('#sPartTabs'),'button[aria-selected="true"]');
+  movePill($('#waModeTabs'),'button[aria-selected="true"]');
 }
 document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
@@ -1898,6 +1939,7 @@ function wireListenAudio(u,onEndMock){
 }
 function stopMedia(){
   $$('.listen audio').forEach(a=>{if(!a.paused)a.pause();});
+  const mv=$('#mvVideo');if(mv&&!mv.paused)mv.pause();
   stopTts();stopSpSample();
   stopCueRecording();
   if(typeof stopLChk==='function')stopLChk();
@@ -2794,7 +2836,9 @@ function route(){
   else if(h==='speaking-p3'){setSPart('p3');show('speaking',null);}
   else if(h==='speaking-idioms'||h==='idioms'){setSPart('idioms');show('speaking',null);}
   else if(h.startsWith('video=')){const q=h.slice(6).slice(0,120);setSPart('idioms');show('speaking',null).then(()=>{if(curView==='speaking'&&sPart==='idioms'&&idMounted)initIdiomsView(q);});}
-  else if(h.startsWith('watch=')){const q=h.slice(6).slice(0,120);show('watch',null).then(()=>{if(typeof waOpenPhrase==='function')waOpenPhrase(q);});}
+  else if(h==='watch'){if(typeof setWaMode==='function')setWaMode('phrases');show('watch',null);}
+  else if(h==='movies'){show('watch',null).then(()=>{if(typeof setWaMode==='function')setWaMode('movies');});}
+  else if(h.startsWith('watch=')){const q=h.slice(6).slice(0,120);show('watch',null).then(()=>{if(typeof setWaMode==='function')setWaMode('phrases');if(typeof waOpenPhrase==='function')waOpenPhrase(q);});}
   else if(h==='speaking-guide'){setSPart('guide');show('speaking',null);}
   else if(Object.hasOwn(views,h))show(h,null);
   else if(/^[cp]\d+$/.test(h))goTo('speaking',()=>document.getElementById(h));
@@ -4131,6 +4175,7 @@ function renderHome(){
   const customN=(S.customWords||[]).length;
   $('#hDock').innerHTML=`<a class="card dock-it" href="#live"><div><b>Live Speaking Room</b><span>Interactive Emma / James mock interview</span></div><span class="chip good">Open →</span></a>
    <a class="card dock-it" href="#watch"><div><b>Watch Analyzer (1,000 Phrases)</b><span>5 phrases / day · real captioned video clips</span></div><span class="chip wip">Day →</span></a>
+   <a class="card dock-it" href="#movies"><div><b>Movies &amp; Subtitles Studio</b><span>Local MP4+SRT clickable subs &amp; open movies</span></div><span class="chip new">Watch →</span></a>
    <a class="card dock-it" href="${nxG?'#'+nxG.k:'#grammar'}"><div><b>Grammar Path (Stages 1–4)</b><span>${c.gd} of ${GT.length+GS.length} mastered (85%+)</span></div><span class="chip wip">${nxG?'Topic '+nxG.n:'All'} →</span></a>
    <a class="card dock-it" href="#words"><div><b>Vocabulary SRS</b><span>2,235+ cards${customN?' · '+customN+' saved':''} · Russian definitions</span></div><span class="chip new">Study →</span></a>`;
   animateHomeNums();
@@ -5876,6 +5921,262 @@ async function renderWatch(){
   }
   renderWatchGrid();
 }
+/* ---------- Movies & Subtitles Studio (#movies, inside #v-watch) ---------- */
+const MV_WORDS_KEY='ielts-mv-words-v1';
+const MV_CURATED=[
+  {id:'_cMxraX_5RE',t:'Sprite Fright',s:'Blender Studio · Comedy Open Movie · British dialogue'},
+  {id:'mN0zPOpADL4',t:'Agent 327: Operation Barbershop',s:'Blender Studio · Action Short · Fast native speech'},
+  {id:'R6MlUcmOul8',t:'Tears of Steel',s:'Blender Foundation · Sci-Fi Live Action (CC BY 3.0)'},
+  {id:'eRsGyueVLvQ',t:'Sintel',s:'Blender Foundation · Fantasy Open Movie'},
+  {id:'UXqq0ZvbOnk',t:'CHARGE',s:'Blender Studio · Sci-Fi Action Short'},
+  {id:'aqz-KE-bpKQ',t:'Big Buck Bunny',s:'Blender Foundation · Classic Animated Short'},
+  {id:'bNpx7gpSqbY',t:'Why start-ups succeed (Bill Gross)',s:'TED Talk · Clear English + CC subtitles'}
+];
+const MV_SAMPLE_CUES=[
+  {s:0,e:4,t:"Everyone knew Maya would open her own bakery — the apple doesn't fall far from the tree."},
+  {s:4,e:9,t:"She was reluctant to abandon her hometown, yet determined to overcome every obstacle."},
+  {s:9,e:14,t:"In the long run, persistence and curiosity outweigh fleeting talent."}
+];
+let waMode='phrases',mvMounted=false,mvObjUrl=null,mvCues=MV_SAMPLE_CUES.slice(),mvCurCtx='',mvLastLookup=null,mvSeq=0,mvSourceMode='curated',mvActiveVid=MV_CURATED[0].id;
+function setWaMode(m){
+  waMode=m==='movies'?'movies':'phrases';
+  $$('#waModeTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.wmode===waMode)));
+  requestAnimationFrame(()=>movePill($('#waModeTabs'),'button[aria-selected="true"]'));
+  if($('#waRoot'))$('#waRoot').hidden=waMode==='movies';
+  if($('#mvRoot'))$('#mvRoot').hidden=waMode!=='movies';
+  if(waMode==='movies')initMoviesStudio();
+  else{const v=$('#mvVideo');if(v&&!v.paused)v.pause();}
+}
+if($('#waModeTabs'))$('#waModeTabs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-wmode]');if(!b)return;
+  setWaMode(b.dataset.wmode);
+});
+function mvLoadLog(){try{const a=JSON.parse(localStorage.getItem(MV_WORDS_KEY)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,20):[];}catch(e){return [];}}
+function mvPushLog(w){
+  const term=String(w||'').trim();if(!term)return;
+  const list=[term,...mvLoadLog().filter(x=>x.toLowerCase()!==term.toLowerCase())].slice(0,20);
+  try{localStorage.setItem(MV_WORDS_KEY,JSON.stringify(list));}catch(e){}
+  mvRenderLog();
+}
+function mvRenderLog(){
+  const box=$('#mvWordLog');if(!box)return;
+  const list=mvLoadLog();
+  box.hidden=!list.length;
+  box.innerHTML=list.length?`<span class="src" style="width:100%;font-size:11px">Looked up while watching:</span>`+list.map(w=>`<button type="button" data-mvq="${esc(w)}">${esc(w)}</button>`).join(''):'';
+}
+function mvParseTime(ts){
+  const m=/(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})/.exec(ts||'');if(!m)return 0;
+  return (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)+(+m[4].padEnd(3,'0'))/1000;
+}
+function mvParseSubs(raw){
+  const txt=String(raw||'').replace(/^\uFEFF/,'').replace(/\r/g,'');
+  const blocks=txt.split(/\n{2,}/);
+  const out=[];
+  for(const bl of blocks){
+    const lines=bl.split('\n').map(x=>x.trim()).filter(Boolean);
+    const ti=lines.findIndex(x=>x.includes('-->'));
+    if(ti<0)continue;
+    const [a,b]=lines[ti].split('-->');
+    const body=lines.slice(ti+1).join(' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+    if(!body)continue;
+    out.push({s:mvParseTime(a),e:mvParseTime(b),t:body});
+  }
+  return out;
+}
+function mvFmtSec(sec){const s=Math.max(0,Math.floor(sec||0));const m=Math.floor(s/60);return `${m}:${String(s%60).padStart(2,'0')}`;}
+function mvUpdateTitleLinks(q){
+  const title=(q||'Inception').trim()||'Inception';
+  const enc=encodeURIComponent(title);
+  const slug=encodeURIComponent(title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+  const lYt=$('#mvLYt'),lJw=$('#mvLJw'),lPp=$('#mvLPp'),lYr=$('#mvLYr'),lOs=$('#mvLOs');
+  if(lYt)lYt.href=`https://www.youtube.com/results?search_query=${enc}+scene+english+subtitles`;
+  if(lJw)lJw.href=`https://www.justwatch.com/us/search?q=${enc}`;
+  if(lPp)lPp.href=`https://www.playphrase.me/#/search?q=${enc}`;
+  if(lYr)lYr.href=`https://getyarn.io/yarn-find?text=${enc}`;
+  if(lOs)lOs.href=`https://www.opensubtitles.org/en/search2/sublanguageid-eng/moviename-${slug||enc}`;
+}
+function mvRenderSubWords(text){
+  const box=$('#mvSubBox');if(!box)return;
+  mvCurCtx=text||'';
+  if(!text){box.innerHTML='<span class="src" style="color:#CBD5E1;font-size:13.5px;font-weight:400">Load a subtitle file (.srt / .vtt) or tap any word in the sample line below.</span>';return;}
+  const toks=text.split(/(\s+)/);
+  box.innerHTML=toks.map(tk=>{
+    if(/^\s+$/.test(tk))return '';
+    const clean=tk.replace(/^[^A-Za-z0-9'’-]+|[^A-Za-z0-9'’-]+$/g,'');
+    if(!clean)return `<span>${esc(tk)}</span>`;
+    return `<button type="button" class="mv-sw" data-mvw="${esc(clean)}">${esc(tk)}</button>`;
+  }).join('');
+}
+function mvRenderScript(curIdx){
+  const box=$('#mvScript');if(!box)return;
+  if(!mvCues.length){box.hidden=true;return;}
+  box.hidden=false;
+  box.innerHTML=mvCues.slice(0,250).map((c,i)=>`<div class="mv-sline${i===curIdx?' cur':''}" data-mvi="${i}"><time>${mvFmtSec(c.s)}</time><span>${esc(c.t)}</span></div>`).join('');
+}
+function mvSetStage(mode,vidId){
+  mvSourceMode=mode;
+  const ytWrap=$('#mvYtWrap'),locWrap=$('#mvLocalWrap');
+  if(ytWrap)ytWrap.hidden=mode!=='curated';
+  if(locWrap)locWrap.hidden=mode!=='local';
+  if(mode==='curated'&&vidId){
+    mvActiveVid=vidId;
+    const item=MV_CURATED.find(x=>x.id===vidId)||MV_CURATED[0];
+    if(ytWrap&&/^[A-Za-z0-9_-]{6,20}$/.test(item.id)){
+      ytWrap.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.id)}?cc_load_policy=1&amp;cc_lang_pref=en&amp;rel=0" title="${esc(item.t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    }
+    const v=$('#mvVideo');if(v&&!v.paused)v.pause();
+    $$('.mv-ccard').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.mvid===item.id)));
+  }else if(mode==='local'&&ytWrap){
+    ytWrap.innerHTML='';
+    $$('.mv-ccard').forEach(c=>c.setAttribute('aria-pressed','false'));
+  }
+}
+async function mvLookup(raw,ctx){
+  const term=String(raw||'').replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'').trim().slice(0,80);
+  if(!term)return;
+  const seq=++mvSeq;
+  const inp=$('#mvDictIn');if(inp)inp.value=term;
+  const box=$('#mvDictRes');if(!box)return;
+  const sentence=ctx!==undefined?ctx:mvCurCtx;
+  mvPushLog(term);
+  const localNow=typeof localDictMatch==='function'?localDictMatch(term):[];
+  box.innerHTML=(sentence?`<p class="mv-dctx">“${esc(sentence)}”</p>`:'')+`<p class="src" style="margin:4px 0">Looking up <b>${esc(term)}</b>…</p>`;
+  const localProm=vInit?Promise.resolve(localNow):ensureWords().then(()=>localDictMatch(term)).catch(()=>[]);
+  const isPhrase=term.split(/\s+/).length>2;
+  const defProm=isPhrase?Promise.resolve({notFound:true}):fetchDictDef(term).catch(()=>({err:true}));
+  const ruProm=fetchRuTrans(term).catch(()=>({main:'',alts:[],err:true}));
+  const [local,defRes,ruRes]=await Promise.all([localProm,defProm,ruProm]);
+  if(seq!==mvSeq)return;
+  mvLastLookup={term,sentence,local,def:defRes&&!defRes.err?defRes:null,ru:ruRes&&!ruRes.err?ruRes:null};
+  const parts=[];
+  if(sentence)parts.push(`<p class="mv-dctx">“${esc(sentence)}”</p>`);
+  if(mvLastLookup.ru&&mvLastLookup.ru.main){
+    parts.push(`<div class="dict-ru"><span class="dict-ru-lbl">Русский перевод</span><div class="dict-ru-main">${esc(mvLastLookup.ru.main)}</div>${mvLastLookup.ru.alts&&mvLastLookup.ru.alts.length?`<div class="dict-ru-alt">Also: ${esc(mvLastLookup.ru.alts.join(' · '))}</div>`:''}</div>`);
+  }
+  if(local&&local.length){
+    parts.push(`<div class="dict-local"><span class="dict-local-lbl">In this IELTS Pack (offline)</span>${local.map(c=>`<div class="dict-local-it"><b>${esc(c.w)}</b> — ${esc(c.m)}</div>`).join('')}</div>`);
+  }
+  if(mvLastLookup.def&&!mvLastLookup.def.notFound&&mvLastLookup.def.meanings&&mvLastLookup.def.meanings.length){
+    const d=mvLastLookup.def;
+    parts.push(`<div class="dict-hw"><b style="font-size:17px">${esc(d.word)}</b>${d.ipa?`<span class="dict-ipa">${esc(d.ipa)}</span>`:''}<button type="button" class="dict-play" id="mvPlayWord">🔊</button></div>`);
+    d.meanings.slice(0,2).forEach(m=>{
+      parts.push(`<div class="dict-mean"><span class="dict-pos">${esc(m.pos||'word')}</span>${m.defs.slice(0,2).map(df=>`<p class="dict-def">${esc(df.def)}</p>`).join('')}</div>`);
+    });
+  }else if(defRes&&defRes.err&&ruRes&&ruRes.err){
+    parts.push(`<p class="dict-msg">Offline or dictionary service unavailable right now.</p>`);
+  }
+  const camb=encodeURIComponent(term.toLowerCase().replace(/\s+/g,'-'));
+  parts.push(`<div class="dict-acts"><button type="button" class="btn pri" id="mvSaveWord">+ Save to Vocabulary</button><a class="btn" href="https://dictionary.cambridge.org/dictionary/english/${camb}" target="_blank" rel="noopener noreferrer">Cambridge ↗</a></div>`);
+  box.innerHTML=parts.join('');
+}
+function initMoviesStudio(){
+  const root=$('#mvRoot');if(!root||mvMounted)return;
+  mvMounted=true;
+  root.innerHTML=`<div class="card">`
+    +`<div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between;margin-bottom:8px"><b>Search any movie or series (legal English audio &amp; subtitles)</b><span class="src">1-click links + local MP4/SRT player</span></div>`
+    +`<form class="mv-search" id="mvTitleForm"><input type="search" id="mvTitleIn" placeholder="Movie or series title (e.g. Inception, Friends, Interstellar)…" aria-label="Movie or series title"><button type="submit" class="btn pri">Find movie</button></form>`
+    +`<div class="mv-links"><a id="mvLYt" class="btn" target="_blank" rel="noopener noreferrer">▶ YouTube Scenes (EN Sub)</a><a id="mvLJw" class="btn" target="_blank" rel="noopener noreferrer">🍿 Where to watch (JustWatch)</a><a id="mvLPp" class="btn" target="_blank" rel="noopener noreferrer">🎬 PlayPhrase.me</a><a id="mvLYr" class="btn" target="_blank" rel="noopener noreferrer">📺 GetYarn.io</a><a id="mvLOs" class="btn" target="_blank" rel="noopener noreferrer">💬 English .SRT (OpenSubtitles)</a></div>`
+    +`</div>`
+    +`<div class="mv-lay">`
+      +`<div class="card mv-stage">`
+        +`<div class="mv-files">`
+          +`<label class="mv-file-lbl">🎞 Load my video (.mp4/.webm)<input type="file" id="mvVidFile" accept="video/*"></label>`
+          +`<label class="mv-file-lbl">💬 Load .SRT / .VTT subs<input type="file" id="mvSubFile" accept=".srt,.vtt,.txt"></label>`
+          +`<label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mute);margin-left:auto"><input type="checkbox" id="mvAutoPause" checked> Pause on word click</label>`
+        +`</div>`
+        +`<div class="mv-frame" id="mvYtWrap"></div>`
+        +`<div id="mvLocalWrap" hidden><video id="mvVideo" controls playsinline></video></div>`
+        +`<div class="mv-sub-box" id="mvSubBox" aria-live="polite"></div>`
+        +`<p class="src" style="margin:6px 0 0">Tap any word above (or in the script below) to pause and get its English definition &amp; Russian translation →</p>`
+        +`<details style="margin-top:8px" open><summary style="cursor:pointer;font-size:13px;font-weight:700">Clickable subtitle script (<span id="mvCueCnt">${mvCues.length}</span> lines)</summary><div class="mv-script" id="mvScript"></div></details>`
+      +`</div>`
+      +`<aside class="card mv-dict" aria-label="Movie word lookup">`
+        +`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b>📖 Quick Word Lookup</b><span class="src">EN + RU</span></div>`
+        +`<form class="mv-dform" id="mvDictForm"><input type="search" id="mvDictIn" placeholder="Type an unknown word…" aria-label="Unknown word from movie"><button type="submit" class="btn pri" style="padding:7px 11px">Find</button></form>`
+        +`<div class="mv-dres" id="mvDictRes"><p class="src" style="margin:4px 0">While watching, click any subtitle word or type a word you just heard to see its <b>definition</b>, <b>Russian translation</b>, and save it with the movie quote.</p></div>`
+        +`<div class="mv-wlog" id="mvWordLog" hidden></div>`
+      +`</aside>`
+    +`</div>`
+    +`<div class="card" style="margin-top:14px">`
+      +`<div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between"><b>Free Legal Open Movies &amp; English Talks (with CC)</b><span class="src">Creative Commons &amp; official YouTube channels</span></div>`
+      +`<div class="mv-cur-grid" id="mvCurGrid">${MV_CURATED.map(m=>`<button type="button" class="mv-ccard" data-mvid="${esc(m.id)}" aria-pressed="${m.id===mvActiveVid}"><b>${esc(m.t)}</b><span>${esc(m.s)}</span></button>`).join('')}</div>`
+    +`</div>`;
+  mvUpdateTitleLinks('Inception');
+  mvSetStage('curated',mvActiveVid);
+  mvRenderSubWords(MV_SAMPLE_CUES[0].t);
+  mvRenderScript(0);
+  mvRenderLog();
+  $('#mvTitleForm').addEventListener('submit',e=>{
+    e.preventDefault();const q=$('#mvTitleIn').value.trim();mvUpdateTitleLinks(q);toast(`Links updated for "${q||'Inception'}"`);
+  });
+  $('#mvTitleIn').addEventListener('input',e=>mvUpdateTitleLinks(e.target.value));
+  $('#mvCurGrid').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-mvid]');if(!b)return;
+    mvSetStage('curated',b.dataset.mvid);
+  });
+  $('#mvVidFile').addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    if(mvObjUrl)try{URL.revokeObjectURL(mvObjUrl);}catch(err){}
+    mvObjUrl=URL.createObjectURL(f);
+    const v=$('#mvVideo');v.src=mvObjUrl;
+    mvSetStage('local');
+    toast(`Loaded local video: ${f.name}`);
+  });
+  $('#mvSubFile').addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const cues=mvParseSubs(rd.result);
+      if(!cues.length){toast('No valid .srt / .vtt subtitles found');return;}
+      mvCues=cues;$('#mvCueCnt').textContent=String(cues.length);
+      mvRenderSubWords(cues[0].t);mvRenderScript(0);
+      toast(`Loaded ${cues.length} clickable subtitle lines!`);
+    };
+    rd.readAsText(f,'utf-8');
+  });
+  const v=$('#mvVideo');let lastCue=-1;
+  v.addEventListener('timeupdate',()=>{
+    const t=v.currentTime||0;
+    const idx=mvCues.findIndex(c=>t>=c.s&&t<=c.e);
+    if(idx!==lastCue){
+      lastCue=idx;
+      if(idx>=0)mvRenderSubWords(mvCues[idx].t);
+      $$('.mv-sline').forEach((el,i)=>el.classList.toggle('cur',i===idx));
+    }
+  });
+  $('#mvSubBox').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-mvw]');if(!b)return;
+    if($('#mvAutoPause').checked&&!v.paused)v.pause();
+    $$('#mvSubBox .mv-sw').forEach(x=>x.classList.toggle('on',x===b));
+    mvLookup(b.dataset.mvw,mvCurCtx);
+  });
+  $('#mvScript').addEventListener('click',e=>{
+    const ln=e.target.closest('.mv-sline');if(!ln)return;
+    const c=mvCues[+ln.dataset.mvi];if(!c)return;
+    if(mvSourceMode==='local'&&v.src){v.currentTime=c.s;v.play().catch(()=>{});}
+    mvRenderSubWords(c.t);
+    $$('.mv-sline').forEach(x=>x.classList.toggle('cur',x===ln));
+  });
+  $('#mvDictForm').addEventListener('submit',e=>{
+    e.preventDefault();if($('#mvAutoPause').checked&&!v.paused)v.pause();
+    mvLookup($('#mvDictIn').value,mvCurCtx);
+  });
+  $('#mvWordLog').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-mvq]');if(b)mvLookup(b.dataset.mvq,mvCurCtx);
+  });
+  $('#mvDictRes').addEventListener('click',e=>{
+    if(e.target.closest('#mvPlayWord')&&mvLastLookup){dictPlayWord(mvLastLookup.def&&mvLastLookup.def.word||mvLastLookup.term,mvLastLookup.def&&mvLastLookup.def.audio);return;}
+    if(e.target.closest('#mvSaveWord')&&mvLastLookup){
+      const d=mvLastLookup;
+      const w=(d.def&&d.def.word)||d.term;
+      const locM=d.local&&d.local[0]&&d.local[0].m;
+      const ruM=d.ru&&d.ru.main;
+      const def0=d.def&&d.def.meanings&&d.def.meanings[0]&&d.def.meanings[0].defs[0];
+      saveCustomVocabItem(w,locM||ruM||(def0&&def0.def)||'',d.sentence||w,null,'dict');
+    }
+  });
+}
+initPill($('#waModeTabs'),'button[aria-selected="true"]');
 initPill($('#navTabs'),'a.on');
 initPill($('#wPartTabs'),'button[aria-selected="true"]');
 initPill($('#sPartTabs'),'button[aria-selected="true"]');
