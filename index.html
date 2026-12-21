@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Free complete IELTS preparation trainer: 102 Academic Reading passages, 52 Listening recordings, Band 9 Writing models, Speaking audio answers, 540 Speaking idioms, Live Speaking AI examiner, 27 Grammar topics, and 2311 vocabulary items.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-e8aGZMSenzg7lAF7GrdQadfziAJSFbOZaMi4yz0M/kE=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data: https://api.dictionaryapi.dev; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com https://api.dictionaryapi.dev https://api.mymemory.translated.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qxrTI9Cqr9K9KptVRhnsWge1qtvede/P0XFWWtGmAQs=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data: https://api.dictionaryapi.dev; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com https://api.dictionaryapi.dev https://api.mymemory.translated.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#EBF2FE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -189,6 +189,49 @@ body.p-focus .unit.reading .text p:hover,body.p-focus .unit.reading .text p.pf-c
 .skim-grp .skim-tog[aria-pressed="true"]{background:var(--acc)!important;color:var(--on-acc)!important}
 .sk-w.sk-on{background:color-mix(in srgb,var(--acc) 26%,transparent);border-radius:4px;box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 18%,transparent)}
 @media(max-width:760px){.note-pop{left:12px;right:12px;width:auto;bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
+/* Step-by-Step Essay Builder & Academic Paraphrase Cheat Sheet */
+.wb-wrap{display:flex;flex-direction:column;gap:16px}
+.wb-top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+.wb-top select{font:600 13.5px var(--ui);padding:7px 11px;border-radius:10px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink);max-width:100%}
+.wb-prompt{width:100%;min-height:60px;resize:vertical;padding:9px 12px;border-radius:11px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink);font:14px/1.5 var(--ui)}
+.wb-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wb-step{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;border-radius:13px;border:1.5px solid var(--line);background:var(--elev);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
+.wb-step:hover{border-color:var(--w-col)}
+.wb-step[aria-selected="true"]{border-color:var(--w-col);background:color-mix(in srgb,var(--w-col) 12%,var(--card));box-shadow:0 4px 14px color-mix(in srgb,var(--w-col) 18%,transparent)}
+.wb-step.done-st .wb-sn{color:var(--ok)}
+.wb-sn{font:700 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.wb-st{font:700 13.5px/1.25 var(--ui);color:var(--ink)}
+.wb-sw{font:600 11.5px var(--mono);color:var(--mute)}
+.wb-blk-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.wb-blk-head h3{margin:0;font-size:17px}
+.wb-goal{font:600 13px var(--ui);color:var(--mute);margin:0 0 10px}
+.wb-tpls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.wb-tpl{font:500 12px/1.35 var(--ui);padding:5px 10px;border-radius:9px;border:1px dashed color-mix(in srgb,var(--w-col) 48%,var(--line-hi));background:color-mix(in srgb,var(--w-col) 7%,var(--elev));color:var(--ink);text-align:left;cursor:pointer}
+.wb-tpl:hover{border-style:solid;border-color:var(--w-col);background:color-mix(in srgb,var(--w-col) 14%,var(--card))}
+.wb-ta{width:100%;min-height:140px;resize:vertical;padding:12px 14px;border-radius:12px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink);font:15.5px/1.68 var(--read)}
+.wb-ta:focus{outline:none;border-color:var(--w-col);background:var(--card)}
+.wb-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.wb-chk label{display:flex;align-items:flex-start;gap:7px;font-size:13px;color:var(--ink);cursor:pointer;line-height:1.4}
+.wb-chk input{accent-color:var(--w-col);margin-top:3px;flex:none}
+.wb-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:12px}
+.wb-prev{font:15px/1.7 var(--read);color:var(--ink);white-space:pre-wrap;padding:13px 15px;border-radius:12px;background:var(--elev);border:1px solid var(--line);max-height:300px;overflow-y:auto}
+.wb-para-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.wb-para-ctrl input{flex:1 1 210px;min-width:0;padding:8px 11px;border-radius:10px;border:1px solid var(--line-hi);background:var(--elev);color:var(--ink);font:13.5px var(--ui)}
+.wb-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.wb-cats button{font:600 12px var(--ui);padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--elev);color:var(--mute)}
+.wb-cats button[aria-pressed="true"]{background:var(--w-col);color:#FFFFFF;border-color:transparent}
+:root[data-theme="dark"] .wb-cats button[aria-pressed="true"]{color:#130D24}
+.wb-para-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px}
+.wb-pcard{padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--elev);display:flex;flex-direction:column;gap:6px}
+.wb-phead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wb-pbase{font:700 13.5px var(--ui);color:var(--bad);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 55%,transparent)}
+.wb-pcat{font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.wb-pupg{display:flex;flex-wrap:wrap;gap:5px}
+.wb-pupg button{font:600 12px var(--ui);padding:3px 8px;border-radius:8px;border:1px solid var(--line-hi);background:var(--card);color:var(--w-col);cursor:pointer}
+.wb-pupg button:hover{background:color-mix(in srgb,var(--w-col) 14%,var(--card));border-color:var(--w-col)}
+.wb-pex{font:italic 12.5px/1.45 var(--read);color:var(--mute);margin:0}
+.wb-src-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:11px;background:color-mix(in srgb,var(--w-col) 10%,var(--elev));border:1px solid color-mix(in srgb,var(--w-col) 28%,var(--line));font-size:13px}
+@media(max-width:680px){.wb-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-para-grid{grid-template-columns:1fr}}
 @media print{
   #top,#ubar,#dictFab,#dictPop,#apPop,#notePop,#revModal,.read-prog,.toast,.hlbar,.qjump,.split-res,.btns,.sec-only-btn,.q-flag-btn,.opt-x,.ftr,.confetti-cv{display:none!important}
   body,main,.card,.pane{background:#fff!important;color:#000!important;box-shadow:none!important;border-color:#ccc!important}
@@ -973,10 +1016,12 @@ ol.ql li,ul.ql li{margin:6px 0}
 <div class="part-tabs" id="wPartTabs" role="tablist" aria-label="Writing tasks">
  <button type="button" role="tab" data-part="p1" aria-selected="true">Task 1 · Graphs &amp; Letters <span class="pt-cnt" id="wCntP1">0</span></button>
  <button type="button" role="tab" data-part="p2" aria-selected="false">Task 2 · Essays &amp; Plans <span class="pt-cnt" id="wCntP2">0</span></button>
+ <button type="button" role="tab" data-part="builder" aria-selected="false">🧱 Builder &amp; Paraphrase</button>
  <button type="button" role="tab" data-part="guide" aria-selected="false">Guide &amp; Videos</button>
 </div>
 <div class="doclay"><details class="side" open><summary>Contents</summary><div class="prog" id="wProg"></div><nav id="wToc"></nav></details>
-<div class="doc" id="wDoc"><p class="lead">Loading Writing tasks…</p></div></div>
+<div class="doc" id="wDoc"><p class="lead">Loading Writing tasks…</p></div>
+<div class="doc" id="wBuilderRoot" hidden></div></div>
 </section>
 
 <section class="view wrap" id="v-speaking" hidden>
@@ -2121,7 +2166,7 @@ function toggleWritingWork(btn){
   const criteria=isT1?['Task Achievement','Coherence & Cohesion','Lexical Resource','Grammar']:['Task Response','Coherence & Cohesion','Lexical Resource','Grammar'];
   const gHint=`<div class="gchips"><span>Useful grammar:</span><a href="#g13">Comparatives</a><a href="#g14">Tenses</a><a href="#g17">Passive Voice</a><a href="#g19">Relative Clauses</a><a href="#g16">Conditionals</a><a href="#g22">Inversion</a><a href="#g27">Band 8+ Structures</a></div>`;
   box=document.createElement('div');box.className='wwork';box.dataset.goal=String(goal);
-  box.innerHTML=`<div class="whead"><div class="wt-g"><div class="w-seg"><button type="button" data-wm="write" aria-pressed="true">Write</button><button type="button" data-wm="inspect" aria-pressed="false">Inspect</button><button type="button" data-wm="report" aria-pressed="false">AI Report</button></div><button type="button" class="wfocus-go">⛶ Focus</button><button type="button" class="wtimer" data-sec="${mins*60}" data-def="${mins*60}">▶ ${mins}:00</button><button type="button" class="wtrst">Reset</button><button type="button" class="wcopy">📋 Copy AI</button><span class="wcnt">${countWords(d.txt||'')} words · target ${goal}+</span></div><label><input type="checkbox" class="wspell"> Spellcheck</label></div>`
+  box.innerHTML=`<div class="whead"><div class="wt-g"><div class="w-seg"><button type="button" data-wm="write" aria-pressed="true">Write</button><button type="button" data-wm="inspect" aria-pressed="false">Inspect</button><button type="button" data-wm="report" aria-pressed="false">AI Report</button></div><button type="button" class="wfocus-go">⛶ Focus</button><button type="button" class="wbuilder-go" title="Build paragraph-by-paragraph with templates &amp; checklists">🧱 Builder</button><button type="button" class="wtimer" data-sec="${mins*60}" data-def="${mins*60}">▶ ${mins}:00</button><button type="button" class="wtrst">Reset</button><button type="button" class="wcopy">📋 Copy AI</button><span class="wcnt">${countWords(d.txt||'')} words · target ${goal}+</span></div><label><input type="checkbox" class="wspell"> Spellcheck</label></div>`
     +`<div class="wp-write"><textarea class="w-ed" rows="8" spellcheck="false" aria-label="Essay editor" placeholder="Write your response here (${isT1?'150+':'250+'} words)…"></textarea>`
     +`<div class="wcheck">${criteria.map((c,i)=>`<label><input type="checkbox" data-ci="${i}"> ${c}</label>`).join('')}</div>${gHint}</div>`
     +`<div class="wp-inspect" hidden></div>`
@@ -2200,6 +2245,7 @@ function toggleWritingWork(btn){
   tm.addEventListener('click',toggleTm);
   rst.addEventListener('click',()=>{clearInterval(tInt2);running=false;tm.dataset.sec=tm.dataset.def;drawT();});
   $('.wfocus-go',box).addEventListener('click',()=>openFocusWrite(box,ta,goal,getPromptTxt(),drawT,toggleTm,()=>saveDraft()));
+  $('.wbuilder-go',box).addEventListener('click',()=>openInEssayBuilder(k,isT1?'t1':'t2',inferSubType(),getPromptTxt()));
   ta.focus();
 }
 function enhanceWriting(){
@@ -2295,9 +2341,14 @@ let wMounted=false,sMounted=false,lvInit=false,vInit=false,LD=null,VD=null,VDK=n
 let wPart='p1',sPart='p1';
 const isWT1=k=>/^w-[tg]\d+$/.test(k);
 function setWPart(p){
-  wPart=['p1','p2','guide'].includes(p)?p:'p1';
+  wPart=['p1','p2','builder','guide'].includes(p)?p:'p1';
   $$('#wPartTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.part===wPart)));
   requestAnimationFrame(()=>movePill($('#wPartTabs'),'button[aria-selected="true"]'));
+  const lay=$('#v-writing .doclay');if(lay)lay.classList.toggle('full-idioms',wPart==='builder');
+  const wdoc=$('#wDoc'),wb=$('#wBuilderRoot');
+  if(wdoc)wdoc.hidden=wPart==='builder';
+  if(wb)wb.hidden=wPart!=='builder';
+  if(wPart==='builder'){if(typeof initEssayBuilder==='function')initEssayBuilder();docProgress();return;}
   if(!wMounted)return;
   $$('#wDoc .w-part').forEach(el=>el.classList.toggle('active',el.dataset.part===wPart));
   const part=$('#wDoc .w-part.active');
@@ -2670,6 +2721,7 @@ function route(){
   else if(h==='writing-exam-t2'){setWPart('p2');show('writing',null).then(()=>startWritingExam('t2'));}
   else if(h==='writing-t1'){setWPart('p1');show('writing',null);}
   else if(h==='writing-t2'){setWPart('p2');show('writing',null);}
+  else if(h==='writing-builder'){setWPart('builder');show('writing',null);}
   else if(h==='writing-guide'){setWPart('guide');show('writing',null);}
   else if(h==='speaking-p1'){setSPart('p1');show('speaking',null);}
   else if(h==='speaking-p2'){setSPart('p2');show('speaking',null);}
@@ -4998,6 +5050,327 @@ function attachSkimmer(bar,textEl){
     tog.setAttribute('aria-pressed','true');tog.textContent=`■ Stop (${spd}×)`;
     skimState={textEl,tog,spd,step,timer:setInterval(step,Math.max(80,Math.round(780/spd)))};
     step();
+  });
+}
+/* ---------- Step-by-Step Essay Builder & Offline Academic Paraphrase Cheat Sheet ---------- */
+const WB_KEY='ielts-wb-v1';
+const WB_TYPES={
+  't1-chart':{lbl:'Task 1 · Graph / Chart / Table',task:'t1',sub:'chart',goal:150,blocks:[
+    {id:'intro',title:'Introduction',range:'20–35 w',min:18,tip:'Paraphrase the chart prompt (what, where, when, units) without copying verbatim.',
+      tpls:['The chart illustrates changes in [topic] across [groups] between [year] and [year].','The table compares the proportion of [metric] in [places] over a [N]-year period.','Provided is a breakdown of [topic], measured in [units], from [year] to [year].'],
+      chk:['Names the chart type & exact topic','Includes location, timeframe & units','Paraphrases prompt words in your own phrasing']},
+    {id:'over',title:'Overview',range:'30–45 w',min:25,tip:'State the 2–3 biggest overall trends or extremes — NO specific figures here.',
+      tpls:['Overall, it is immediately apparent that [A] followed an upward trajectory, whereas [B] declined steadily.','At first glance, [X] remained by far the largest category throughout the period, while [Y] saw the sharpest expansion.','In general, the total volume rose substantially despite minor fluctuations mid-period.'],
+      chk:['Starts with a clear signal (Overall / In general)','Reports 2 major trends or highest/lowest categories','Contains zero copied statistics or exact dates']},
+    {id:'b1',title:'Body 1 · Key Group A',range:'50–70 w',min:40,tip:'Group the highest/rising categories logically with accurate numbers, comparisons, and time links.',
+      tpls:['Looking first at [group A], the figure started at [X] in [year] before climbing sharply to peak at [Y].','By contrast, [item] experienced a modest decline of [N%], falling from [X] to [Y].','Throughout this timeframe, [A] consistently outpaced [B] by approximately [difference].'],
+      chk:['Groups related items instead of listing row-by-row','Quotes exact figures with correct units (%, million)','Uses accurate trend verbs & comparative prepositions (by / to)']},
+    {id:'b2',title:'Body 2 · Key Group B',range:'50–70 w',min:40,tip:'Cover the remaining categories, draw direct contrasts back to Body 1, and highlight convergence or gaps.',
+      tpls:['Turning to the remaining categories, [C] displayed a far more volatile pattern, fluctuating between [X] and [Y].','Meanwhile, [D] remained largely stagnant at around [X] for the entire period.','By the final year, the gap between [A] and [B] had narrowed markedly to just [Z].'],
+      chk:['Covers all remaining categories / time periods','Includes at least one comparison across groups','Avoids giving personal opinions or outside reasons']}
+  ]},
+  't1-map':{lbl:'Task 1 · Map Comparison',task:'t1',sub:'map',goal:150,blocks:[
+    {id:'intro',title:'Introduction',range:'20–35 w',min:18,tip:'Paraphrase what location the two maps show and the years being compared.',
+      tpls:['The two maps illustrate the layout of [place] in [year 1] and the redevelopment seen in [year 2].','The diagrams depict the transformation of [town/site] between [year 1] and the present day.'],
+      chk:['Mentions both maps / plans clearly','States the place and both time points','Uses neutral academic synonyms (layout / transformation)']},
+    {id:'over',title:'Overview',range:'30–45 w',min:25,tip:'Summarise the biggest shift (e.g., rural → commercial, more access/housing, loss of green space).',
+      tpls:['Overall, [place] underwent extensive modernisation, shifting from a quiet [type] area into a more accessible [type] hub.','In general, the most noticeable developments involved the expansion of transport links and the replacement of open land with facilities.'],
+      chk:['Captures the overall character of the change','Mentions what stayed largely unchanged (if any)','Uses passive/past tense correctly for completed changes']},
+    {id:'b1',title:'Body 1 · Major Changes',range:'50–70 w',min:40,tip:'Organise spatially (north/south, east/west, or coast vs inland) and use compass directions + passive voice.',
+      tpls:['In the northern section of the map, the former [X] was demolished to make way for a modern [Y].','To the east, a new [road/bridge] was constructed, linking [A] directly with [B].','Adjacent to the [landmark], the existing [Z] was expanded considerably.'],
+      chk:['Uses compass points (north, south-east, adjacent to)','Uses passive voice (was demolished / was replaced)','Explains spatial relationships clearly']},
+    {id:'b2',title:'Body 2 · Remaining & Unchanged',range:'50–70 w',min:40,tip:'Describe secondary zones and explicitly note features that remained untouched.',
+      tpls:['Moving south, the [old feature] remained intact, although it was surrounded by newly built [housing/paths].','On the western edge, the [park/farmland] was converted into [recreation/parking].','Finally, [feature] stayed in its original location with no noticeable alteration.'],
+      chk:['Covers the other half of the map','Notes at least one unchanged feature','Avoids inventing reasons for redevelopment']}
+  ]},
+  't1-process':{lbl:'Task 1 · Process Diagram',task:'t1',sub:'process',goal:150,blocks:[
+    {id:'intro',title:'Introduction',range:'20–35 w',min:18,tip:'Paraphrase what the diagram shows — natural cycle or manufacturing sequence.',
+      tpls:['The diagram outlines the sequential stages involved in producing [product].','The flow chart illustrates how [raw material] is transformed into [final product].'],
+      chk:['States the end product or cycle clearly','Paraphrases "shows the process of"','Identifies whether it is linear or cyclical']},
+    {id:'over',title:'Overview',range:'25–40 w',min:22,tip:'Count the total stages, name the first input and final output (or cycle loop).',
+      tpls:['Overall, this linear process consists of [N] distinct stages, beginning with [input] and culminating in [output].','In total, there are [N] main phases, which can be divided into preparation, processing, and distribution.'],
+      chk:['Gives total number of stages','Names starting point and finishing point','Contains no step-by-step micro details']},
+    {id:'b1',title:'Body 1 · Early Stages',range:'50–70 w',min:40,tip:'Walk cleanly through the first half using sequence linkers and Present Simple passive.',
+      tpls:['At the initial stage, [raw material] is harvested and transported to [facility].','Once collected, the material is sorted and passed through [machine] in order to [purpose].','Following this, it is heated to [temp] before being transferred to the next chamber.'],
+      chk:['Uses Present Simple Passive for man-made steps','Uses varied sequence linkers (Initially, Once, Following this)','Explains what happens in logical order']},
+    {id:'b2',title:'Body 2 · Final Stages',range:'50–70 w',min:40,tip:'Finish every remaining step up to packaging, distribution, or loop restart.',
+      tpls:['In the subsequent stage, the mixture is cooled and moulded into [shape].','After undergoing quality checks, the finished [product] is packaged for retail distribution.','Ultimately, the cycle repeats itself as [output] re-enters the starting phase.'],
+      chk:['Includes every remaining stage without skipping','Uses purpose clauses (in order to / so that)','Ends cleanly on the final step']}
+  ]},
+  't1-letter':{lbl:'Task 1 · General Letter',task:'t1',sub:'letter',goal:150,blocks:[
+    {id:'intro',title:'Greeting & Opening Purpose',range:'25–40 w',min:20,tip:'Match register (formal: Dear Sir/Madam, semi-formal: Dear Mr Smith, informal: Dear Sam) and state why you are writing.',
+      tpls:['Dear Sir or Madam, I am writing to express my concern regarding [issue] and to request [action].','Dear [Name], I hope this letter finds you well. I am writing to explain the details of [situation].','Hi [Name], Just a quick note to let you know about [event] and see if you are free to join.'],
+      chk:['Opening greeting matches tone (formal vs informal)','First sentence clearly states the purpose','No contractions in formal letters']},
+    {id:'b1',title:'Bullet Point 1',range:'40–55 w',min:32,tip:'Fully develop the first prompt bullet with concrete dates, places, or facts.',
+      tpls:['To give you some background, on [date] I purchased [item] from your [location] branch.','Specifically, the issue first arose when [event happened], which disrupted [impact].'],
+      chk:['Directly answers bullet point 1','Adds realistic specific detail (date, name, context)','Keeps consistent register throughout']},
+    {id:'b2',title:'Bullet Points 2 & 3',range:'55–75 w',min:45,tip:'Address both remaining bullets clearly — explain consequences and make a polite request or suggestion.',
+      tpls:['As a result, I was forced to [consequence], causing significant inconvenience.','Therefore, I would be grateful if you could [exact request] at your earliest convenience.','Could we possibly arrange [option A] or [option B] instead? Let me know what suits you best.'],
+      chk:['Both bullet 2 AND bullet 3 are clearly developed','Request / suggestion matches the tone','Uses clear paragraph breaks']},
+    {id:'close',title:'Closing & Sign-off',range:'15–30 w',min:10,tip:'Pair closing sentence with exact matching sign-off (Yours faithfully / sincerely / Best wishes).',
+      tpls:['I look forward to hearing from you soon. Yours faithfully, [Full Name]','Thank you in advance for your prompt assistance. Yours sincerely, [Full Name]','Can’t wait to catch up soon! Warm wishes, [First Name]'],
+      chk:['Closing line is natural and polite','Sign-off matches greeting (Madam → faithfully)','Includes sender name']}
+  ]},
+  't2-opinion':{lbl:'Task 2 · Opinion (Agree / Disagree)',task:'t2',sub:'opinion',goal:250,blocks:[
+    {id:'intro',title:'Introduction & Thesis',range:'40–55 w',min:32,tip:'Paraphrase the debate and state ONE unmistakable position (fully agree, fully disagree, or balanced partial view).',
+      tpls:['In contemporary society, there is growing debate over whether [topic]. Although some argue [other side], I firmly believe that [position].','It is frequently contended that [statement]. While I acknowledge [concession], I largely agree that [position] for two primary reasons.'],
+      chk:['Paraphrases the question accurately','States a crystal-clear thesis matching your body paragraphs','No sweeping clichés ("Since the dawn of time")']},
+    {id:'b1',title:'Body 1 · Primary Reason',range:'85–110 w',min:70,tip:'PEEL structure: Point → Explanation → Specific Example → Link back to thesis.',
+      tpls:['The principal argument in favour of this stance is that [main idea]. This is largely because [mechanism/explanation].','For instance, [concrete real-world or plausible example] clearly demonstrates how [link to claim].','Consequently, [tie back directly to your opinion].'],
+      chk:['Clear topic sentence aligned with thesis','Explains "why / how" (cause → effect chain)','Includes one focused, developed example (not a list)']},
+    {id:'b2',title:'Body 2 · Second Reason / Concession',range:'85–110 w',min:70,tip:'Develop a distinct second argument (or briefly rebut the opposing view, then reinforce your stance).',
+      tpls:['Beyond [Body 1 theme], another compelling factor is [second idea].','Critics occasionally maintain that [counter-argument]; nevertheless, [rebuttal explaining why your view outweighs it].','For example, [second specific scenario], underscoring why [conclusion].'],
+      chk:['Idea is clearly distinct from Body 1','Cohesion uses referencing (this shift, such measures)','Reinforces the same thesis without contradicting it']},
+    {id:'concl',title:'Conclusion',range:'30–45 w',min:25,tip:'Restate your position in fresh words and summarise both main reasons — NO brand-new arguments.',
+      tpls:['In conclusion, although [brief concession], I remain convinced that [paraphrased thesis] owing to [reason 1] and [reason 2].','To sum up, the evidence strongly suggests that [position], as it both [benefit 1] and [benefit 2].'],
+      chk:['Restates opinion clearly with paraphrasing','Recaps Body 1 & Body 2 concisely','Introduces zero new ideas or statistics']}
+  ]},
+  't2-discuss':{lbl:'Task 2 · Discuss Both Views',task:'t2',sub:'discuss',goal:250,blocks:[
+    {id:'intro',title:'Introduction',range:'40–55 w',min:32,tip:'Acknowledge both sides neutrally and state your own opinion upfront.',
+      tpls:['While some observers maintain that [View A], others contend that [View B]. This essay will examine both perspectives before explaining why I lean towards [choice].','Debate persists over whether [View A] or [View B]. Although each viewpoint holds merit, I personally believe that [stance].'],
+      chk:['Mentions both sides accurately','States your own opinion clearly','Paraphrases prompt keywords']},
+    {id:'b1',title:'Body 1 · View A',range:'85–110 w',min:70,tip:'Explain fairly why proponents hold View A using objective attribution.',
+      tpls:['Proponents of [View A] argue that [reason]. From their perspective, [explanation of mechanism].','A telling example is [example], which helps explain why many favour this approach.'],
+      chk:['Uses objective framing (Proponents argue / Supporters claim)','Develops the reasoning fully with an example','Does not sound dismissive']},
+    {id:'b2',title:'Body 2 · View B + Your Stance',range:'85–110 w',min:70,tip:'Present View B fairly and show clearly why you prefer your chosen side.',
+      tpls:['On the other hand, advocates of [View B] place greater emphasis on [reason].','I largely share this conviction because [stronger rationale / long-term effect].','For instance, [specific example] highlights why [View B] proves more sustainable in practice.'],
+      chk:['Covers View B thoroughly','Makes your own position unmistakable','Uses contrast linkers naturally (On the other hand / Conversely)']},
+    {id:'concl',title:'Conclusion',range:'30–45 w',min:25,tip:'Weigh both perspectives briefly and affirm your final verdict.',
+      tpls:['In conclusion, although [View A] offers [merit], I believe that [View B] is ultimately more convincing because [summary reason].'],
+      chk:['References both perspectives','Confirms your own opinion clearly','No brand-new arguments']}
+  ]},
+  't2-adv':{lbl:'Task 2 · Advantages & Disadvantages',task:'t2',sub:'adv',goal:250,blocks:[
+    {id:'intro',title:'Introduction',range:'40–55 w',min:32,tip:'Paraphrase the trend/policy and clearly state whether the benefits outweigh the drawbacks.',
+      tpls:['[Trend] has become increasingly widespread in recent years. While this development brings undeniable drawbacks, I believe its advantages clearly outweigh the disadvantages.','There is ongoing debate surrounding the merits and risks of [topic]. Overall, the potential benefits appear more significant than the accompanying challenges.'],
+      chk:['Paraphrases the trend cleanly','Explicitly states which side outweighs the other (if asked)','Avoids copying whole phrases']},
+    {id:'b1',title:'Body 1 · Advantages',range:'85–110 w',min:70,tip:'Develop 1–2 strong benefits with clear cause-and-effect and an example.',
+      tpls:['Chief among the advantages is [benefit 1], which enables [outcome].','Furthermore, [benefit 2] can significantly reduce [cost/pressure], as demonstrated when [example].'],
+      chk:['Focuses on 1–2 well-explained benefits (not a vague list)','Supports claims with logical explanation & example','Uses academic collocations']},
+    {id:'b2',title:'Body 2 · Disadvantages',range:'85–110 w',min:70,tip:'Examine key drawbacks fairly and explain why they are smaller (or manageable) if arguing outweigh.',
+      tpls:['Nevertheless, [topic] is not without drawbacks. The primary concern is [risk], which can lead to [consequence].','Even so, with thoughtful [safeguards/regulation], these limitations are largely manageable compared with the broader gains.'],
+      chk:['Explains real drawbacks objectively','Links back to the "outweigh" judgment','Uses concession (Nevertheless / Admittedly)']},
+    {id:'concl',title:'Conclusion',range:'30–45 w',min:25,tip:'Summarise the balance of pros and cons and restate your final verdict.',
+      tpls:['In summary, despite valid concerns regarding [drawback], the overall benefits of [topic]—particularly [adv 1] and [adv 2]—make it a largely positive shift.'],
+      chk:['Recaps both pros and cons','Reaffirms the weighing judgment','Concise 1–2 sentences']}
+  ]},
+  't2-prob':{lbl:'Task 2 · Problem & Solution / Causes',task:'t2',sub:'prob',goal:250,blocks:[
+    {id:'intro',title:'Introduction',range:'40–55 w',min:32,tip:'Introduce the issue neutrally and preview that you will analyse its root causes/problems and practical solutions.',
+      tpls:['In many parts of the world, [issue] has emerged as a pressing challenge. This essay will identify the principal causes behind this trend before proposing targeted remedies.','The rise of [problem] presents serious implications for [group]. Fortunately, several coordinated measures could alleviate its impact.'],
+      chk:['Paraphrases the core issue','Previews both causes/problems AND solutions','Avoids premature anecdotes']},
+    {id:'b1',title:'Body 1 · Root Causes / Problems',range:'85–110 w',min:70,tip:'Pinpoint 2 concrete causes/problems and explain the mechanism driving them.',
+      tpls:['Two interconnected factors largely account for [issue]. First and foremost, [cause 1] stems from [driver].','A compounding issue is [cause 2], which frequently results in [consequence]. For example, [brief illustration].'],
+      chk:['Identifies 2 distinct causes or consequences','Traces cause → effect explicitly','Matches every item mentioned in the prompt']},
+    {id:'b2',title:'Body 2 · Practical Solutions',range:'85–110 w',min:70,tip:'Match solutions DIRECTLY to the causes in Body 1 and specify who acts (governments, schools, individuals).',
+      tpls:['Addressing these challenges requires action on multiple fronts. To counter [cause 1], governments could [specific policy].','Simultaneously, [schools/employers/communities] can tackle [cause 2] by [practical measure], thereby [expected result].'],
+      chk:['Directly mirrors Body 1 causes/problems','Names concrete actors & realistic mechanisms','Uses modal/conditional nuance (could / would help)']},
+    {id:'concl',title:'Conclusion',range:'30–45 w',min:25,tip:'Recap root cause and core remedy in a crisp closing thought.',
+      tpls:['In conclusion, while [issue] is driven primarily by [cause 1] and [cause 2], combining [solution 1] with [solution 2] offers a realistic path forward.'],
+      chk:['Summarises both causes and solutions','No brand-new policies added','Ends with an academic tone']}
+  ]}
+};
+const WB_PARAS=[
+  {c:'Trends (T1)',b:'increase / go up',u:['rise sharply','climb steadily','surge','experience an upward trend'],ex:'Solar capacity surged by 42% between 2018 and 2024.'},
+  {c:'Trends (T1)',b:'decrease / go down',u:['decline','drop markedly','fall substantially','contract'],ex:'Coal consumption declined steadily over the decade.'},
+  {c:'Trends (T1)',b:'big change',u:['substantial shift','dramatic rise','considerable drop','marked expansion'],ex:'There was a substantial shift toward remote employment.'},
+  {c:'Trends (T1)',b:'small change',u:['modest rise','marginal dip','slight fluctuation','negligible shift'],ex:'Prices recorded only a marginal dip in the final quarter.'},
+  {c:'Trends (T1)',b:'stay the same',u:['remain stable','plateau','level off','hold steady'],ex:'Enrolment plateaued at roughly 12,000 students.'},
+  {c:'Trends (T1)',b:'reach the top',u:['peak at','reach a high of','hit a maximum of'],ex:'Tourist arrivals peaked at 3.4 million in August.'},
+  {c:'Trends (T1)',b:'go up and down',u:['fluctuate','oscillate','follow an erratic pattern'],ex:'Rainfall fluctuated sharply between May and September.'},
+  {c:'Trends (T1)',b:'about / around',u:['approximately','roughly','just under / just over','nearly'],ex:'Approximately 60% of households recycled weekly.'},
+  {c:'Trends (T1)',b:'make up (a %)',u:['account for','constitute','represent','comprise'],ex:'Renewables accounted for nearly a third of output.'},
+  {c:'Trends (T1)',b:'show',u:['illustrate','depict','compare','outline','reveal'],ex:'The line graph illustrates shifts in household spending.'},
+  {c:'Maps & Process (T1)',b:'was built',u:['was constructed','was erected','was established'],ex:'A pedestrian bridge was constructed across the river.'},
+  {c:'Maps & Process (T1)',b:'was destroyed / removed',u:['was demolished','was knocked down','was cleared'],ex:'The disused warehouse was demolished to create a park.'},
+  {c:'Maps & Process (T1)',b:'was turned into',u:['was converted into','was redeveloped into','was replaced by'],ex:'The old library was converted into a digital learning hub.'},
+  {c:'Maps & Process (T1)',b:'got bigger',u:['was expanded','was extended','was enlarged'],ex:'The eastern car park was substantially expanded.'},
+  {c:'Maps & Process (T1)',b:'next / then',u:['subsequently','following this','once completed','thereafter'],ex:'Subsequently, the filtered water enters a storage tank.'},
+  {c:'Maps & Process (T1)',b:'finally',u:['ultimately','at the final stage','culminating in'],ex:'Ultimately, the finished panels are packaged for shipping.'},
+  {c:'Opinion (T2)',b:'I think',u:['I contend that','I am firmly convinced that','from my perspective'],ex:'I am firmly convinced that early coding literacy is vital.'},
+  {c:'Opinion (T2)',b:'agree / disagree',u:['endorse','share the view','take issue with','remain sceptical of'],ex:'Many economists remain sceptical of short-term subsidies.'},
+  {c:'Opinion (T2)',b:'important',u:['crucial','pivotal','paramount','indispensable'],ex:'Public transit plays a pivotal role in urban air quality.'},
+  {c:'Opinion (T2)',b:'nowadays / today',u:['in contemporary society','in recent decades','increasingly'],ex:'In contemporary society, digital skills shape mobility.'},
+  {c:'Opinion (T2)',b:'people',u:['individuals','citizens','residents','members of the public'],ex:'Citizens increasingly demand transparent municipal budgets.'},
+  {c:'Opinion (T2)',b:'a lot of',u:['a substantial number of','numerous','widespread','considerable'],ex:'Numerous studies highlight the cognitive value of sleep.'},
+  {c:'Opinion (T2)',b:'good / bad',u:['beneficial / advantageous','detrimental / counterproductive'],ex:'Unregulated screen time can be detrimental to attention.'},
+  {c:'Opinion (T2)',b:'very / really',u:['markedly','exceptionally','particularly','strikingly'],ex:'Housing affordability has become particularly acute.'},
+  {c:'Causes & Effects (T2)',b:'because of',u:['owing to','stemming from','as a consequence of','driven by'],ex:'Congestion surged owing to rapid suburban expansion.'},
+  {c:'Causes & Effects (T2)',b:'leads to / causes',u:['gives rise to','triggers','exacerbates','contributes to'],ex:'Poor drainage exacerbates seasonal flooding.'},
+  {c:'Causes & Effects (T2)',b:'solve a problem',u:['alleviate','mitigate','address','remedy','tackle'],ex:'Targeted scholarships help mitigate unequal access.'},
+  {c:'Causes & Effects (T2)',b:'problem',u:['challenge','pressing issue','bottleneck','predicament'],ex:'Water scarcity remains a pressing regional challenge.'},
+  {c:'Causes & Effects (T2)',b:'advantage / benefit',u:['merit','upside','asset','tangible benefit'],ex:'Flexible hours offer tangible benefits for working parents.'},
+  {c:'Causes & Effects (T2)',b:'disadvantage',u:['drawback','limitation','shortcoming','downside'],ex:'High initial cost is a major limitation of rail expansion.'},
+  {c:'Causes & Effects (T2)',b:'effect / result',u:['implication','repercussion','ramification','outcome'],ex:'Automation carries long-term social implications.'},
+  {c:'Causes & Effects (T2)',b:'make better',u:['enhance','bolster','strengthen','refine','elevate'],ex:'Mentorship programmes bolster teacher retention.'},
+  {c:'Cohesion (T2)',b:'however / but',u:['nevertheless','nonetheless','conversely','yet'],ex:'Costs are high; nevertheless, long-term savings are larger.'},
+  {c:'Cohesion (T2)',b:'also / besides',u:['furthermore','moreover','in addition','equally important'],ex:'Moreover, bilingualism strengthens executive control.'},
+  {c:'Cohesion (T2)',b:'for example',u:['for instance','to illustrate','notably','a telling case is'],ex:'Notably, Tallinn eliminated fares for local residents.'},
+  {c:'Cohesion (T2)',b:'so / therefore',u:['consequently','thus','accordingly','as a result'],ex:'Accordingly, stricter building codes were introduced.'},
+  {c:'Cohesion (T2)',b:'although',u:['albeit','even though','despite the fact that','while'],ex:'Progress was slow, albeit consistent over five years.'},
+  {c:'Cohesion (T2)',b:'in conclusion',u:['to sum up','overall','taken together','in summary'],ex:'Taken together, the evidence favours preventative care.'},
+  {c:'Cohesion (T2)',b:'money / pay',u:['funding','revenue','expenditure','financial allocation'],ex:'Higher education requires sustained public funding.'},
+  {c:'Cohesion (T2)',b:'use',u:['utilise','leverage','adopt','employ','harness'],ex:'Cities can harness surplus wind power for heating.'},
+  {c:'Cohesion (T2)',b:'need / must',u:['require','necessitate','it is imperative that','warrant'],ex:'Aging grids warrant immediate capital investment.'},
+  {c:'Cohesion (T2)',b:'help',u:['facilitate','enable','assist','support','foster'],ex:'Open data platforms facilitate independent research.'}
+];
+let wbState=null,wbStep=0,wbParaCat='All',wbParaQ='',wbLinkedKey=null;
+function wbLoad(){
+  try{const x=JSON.parse(localStorage.getItem(WB_KEY)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}catch(e){return {};}
+}
+function wbSave(){try{localStorage.setItem(WB_KEY,JSON.stringify(wbState));}catch(e){}}
+function wbCurData(){
+  if(!wbState)wbState=wbLoad();
+  const tid=wbState.curType&&WB_TYPES[wbState.curType]?wbState.curType:'t2-opinion';
+  wbState.curType=tid;
+  if(!wbState.items||typeof wbState.items!=='object')wbState.items={};
+  if(!wbState.items[tid])wbState.items[tid]={prompt:'',texts:{},cks:{}};
+  return {tid,cfg:WB_TYPES[tid],data:wbState.items[tid]};
+}
+function openInEssayBuilder(taskKey,task,subType,promptTxt){
+  if(!wbState)wbState=wbLoad();
+  const mapT={'t1:chart':'t1-chart','t1:map':'t1-map','t1:process':'t1-process','t1:letter':'t1-letter','t2:opinion':'t2-opinion','t2:discuss':'t2-discuss','t2:adv':'t2-adv','t2:prob':'t2-prob','t2:posneg':'t2-opinion'};
+  const tid=mapT[task+':'+subType]||(task==='t1'?'t1-chart':'t2-opinion');
+  wbState.curType=tid;
+  if(!wbState.items)wbState.items={};
+  const cur=wbState.items[tid]||{prompt:'',texts:{},cks:{}};
+  if(promptTxt)cur.prompt=promptTxt.slice(0,1200);
+  wbState.items[tid]=cur;wbLinkedKey=taskKey||null;wbStep=0;wbSave();
+  setWPart('builder');
+  const root=$('#wBuilderRoot');if(root)root.scrollIntoView({block:'start',behavior:'smooth'});
+  toast('Opened in Step-by-Step Builder');
+}
+function wbAssembleText(cfg,data){
+  return cfg.blocks.map(b=>((data.texts&&data.texts[b.id])||'').trim()).filter(Boolean).join('\n\n');
+}
+function renderWbParaGrid(){
+  const host=$('#wbParaGrid');if(!host)return;
+  const q=fold(wbParaQ.trim());
+  const rows=WB_PARAS.filter(p=>(wbParaCat==='All'||p.c===wbParaCat)&&(!q||fold(p.b+' '+p.u.join(' ')+' '+p.ex+' '+p.c).includes(q)));
+  host.innerHTML=rows.length?rows.map(p=>`<div class="wb-pcard"><div class="wb-phead"><span class="wb-pbase">${esc(p.b)}</span><span class="wb-pcat">${esc(p.c)}</span></div><div class="wb-pupg">${p.u.map(u=>`<button type="button" data-wbins="${esc(u)}" title="Click to insert into current paragraph or copy">${esc(u)}</button>`).join('')}</div><p class="wb-pex">“${esc(p.ex)}”</p></div>`).join(''):'<p class="src">No paraphrase entries match your search.</p>';
+}
+function initEssayBuilder(){
+  const root=$('#wBuilderRoot');if(!root)return;
+  const {tid,cfg,data}=wbCurData();
+  if(wbStep>=cfg.blocks.length)wbStep=0;
+  const blk=cfg.blocks[wbStep];
+  const fullTxt=wbAssembleText(cfg,data),totW=countWords(fullTxt);
+  const catsP=['All',...new Set(WB_PARAS.map(p=>p.c))];
+  root.innerHTML=`<div class="wb-wrap">`
+    +`<div class="card">`
+      +`<div class="wb-top"><div><p class="eyebrow" style="margin:0 0 2px">Step-by-Step Essay Builder</p><h2 style="margin:0;font-size:20px">Build your IELTS essay block by block</h2></div>`
+      +`<select id="wbTypeSel" aria-label="Essay structure type">${Object.entries(WB_TYPES).map(([id,t])=>`<option value="${id}" ${id===tid?'selected':''}>${esc(t.lbl)}</option>`).join('')}</select></div>`
+      +(wbLinkedKey?`<div class="wb-src-bar" style="margin-top:10px"><span>Linked task: <b>${esc(wbLinkedKey)}</b> — your finished essay can be saved straight into its draft.</span><button type="button" class="btn" id="wbUnlink" style="padding:3px 9px;font-size:12px">Unlink</button></div>`:'')
+      +`<div style="margin-top:10px"><label class="ap-lbl" for="wbPrompt">Task prompt (optional — used by the Writing9 grader)</label><textarea class="wb-prompt" id="wbPrompt" placeholder="Paste or type your Task 1 / Task 2 question here…">${esc(data.prompt||'')}</textarea></div>`
+      +`<div class="wb-steps" style="margin-top:12px" role="tablist" aria-label="Essay blocks">${cfg.blocks.map((b,i)=>{
+        const tw=countWords((data.texts&&data.texts[b.id])||'');
+        const cArr=(data.cks&&data.cks[b.id])||[];
+        const ok=tw>=b.min&&b.chk.every((_,ci)=>cArr[ci]);
+        return `<button type="button" role="tab" class="wb-step ${ok?'done-st':''}" data-wbs="${i}" aria-selected="${i===wbStep}"><span class="wb-sn">${ok?'✓ ':''}Step ${i+1}</span><span class="wb-st">${esc(b.title)}</span><span class="wb-sw">${tw} words · ${esc(b.range)}</span></button>`;
+      }).join('')}</div>`
+    +`</div>`
+    +`<div class="card">`
+      +`<div class="wb-blk-head"><h3>Step ${wbStep+1}: ${esc(blk.title)}</h3><span class="chip ${countWords((data.texts&&data.texts[blk.id])||'')>=blk.min?'good':'new'}" id="wbBlkCnt">${countWords((data.texts&&data.texts[blk.id])||'')} words · ${esc(blk.range)}</span></div>`
+      +`<p class="wb-goal">${esc(blk.tip)}</p>`
+      +`<div class="wb-tpls" aria-label="Sentence starters">${blk.tpls.map(t=>`<button type="button" class="wb-tpl" data-wbtpl="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>`
+      +`<textarea class="wb-ta" id="wbTa" placeholder="Write your ${esc(blk.title)} paragraph here…">${esc((data.texts&&data.texts[blk.id])||'')}</textarea>`
+      +`<div class="wb-chk">${blk.chk.map((c,ci)=>`<label><input type="checkbox" data-wbck="${ci}" ${(data.cks&&data.cks[blk.id]&&data.cks[blk.id][ci])?'checked':''}> ${esc(c)}</label>`).join('')}</div>`
+      +`<div class="wb-nav"><button type="button" class="btn" id="wbPrev" ${wbStep===0?'disabled':''}>← Previous block</button><button type="button" class="btn pri" id="wbNext" style="background:var(--w-col)" ${wbStep===cfg.blocks.length-1?'disabled':''}>Next block →</button></div>`
+    +`</div>`
+    +`<div class="card">`
+      +`<div class="wb-blk-head"><h3>Assembled Essay</h3><span class="chip ${totW>=cfg.goal?'good':'wip'}" id="wbTotCnt">${totW} words · target ${cfg.goal}+</span></div>`
+      +`<div class="wb-prev" id="wbPreview">${fullTxt?esc(fullTxt):'Start writing in any block above — your complete essay assembles here automatically.'}</div>`
+      +`<div class="acts">`
+        +`<button type="button" class="btn pri" id="wbGrade" style="background:var(--w-col)">Check with Writing9 Grader</button>`
+        +(wbLinkedKey?`<button type="button" class="btn" id="wbSaveTask">Save to task draft</button>`:'')
+        +`<button type="button" class="btn" id="wbCopyEssay">Copy essay</button>`
+        +`<button type="button" class="btn" id="wbCopyAi">📋 Copy AI prompt</button>`
+        +`<button type="button" class="btn" id="wbClear">Clear all blocks</button>`
+      +`</div>`
+      +`<div id="wbInspectOut" style="margin-top:12px"></div>`
+    +`</div>`
+    +`<div class="card" id="wbParaBox">`
+      +`<div class="wb-blk-head"><h3>Academic Paraphrase Cheat Sheet (Offline)</h3><span class="chip new">${WB_PARAS.length} upgrades</span></div>`
+      +`<p class="wb-goal">Click any purple Band 7.5–9 phrase to insert it straight into your active paragraph (or copy it if the block is empty).</p>`
+      +`<div class="wb-para-ctrl"><input type="search" id="wbParaSearch" value="${esc(wbParaQ)}" placeholder="Search basic word or academic upgrade (e.g. increase, solve, however)…" aria-label="Search paraphrase cheat sheet"></div>`
+      +`<div class="wb-cats" id="wbParaCats">${catsP.map(c=>`<button type="button" data-wbc="${esc(c)}" aria-pressed="${wbParaCat===c}">${esc(c)}</button>`).join('')}</div>`
+      +`<div class="wb-para-grid" id="wbParaGrid"></div>`
+    +`</div>`
+  +`</div>`;
+  renderWbParaGrid();
+  const refreshLive=()=>{
+    const tw=countWords((data.texts&&data.texts[blk.id])||'');
+    const full=wbAssembleText(cfg,data),allW=countWords(full);
+    const bc=$('#wbBlkCnt');if(bc){bc.textContent=`${tw} words · ${blk.range}`;bc.className=`chip ${tw>=blk.min?'good':'new'}`;}
+    const tc=$('#wbTotCnt');if(tc){tc.textContent=`${allW} words · target ${cfg.goal}+`;tc.className=`chip ${allW>=cfg.goal?'good':'wip'}`;}
+    const pv=$('#wbPreview');if(pv)pv.textContent=full||'Start writing in any block above — your complete essay assembles here automatically.';
+    $$('.wb-step',root).forEach((btn,i)=>{
+      const b=cfg.blocks[i],bw=countWords((data.texts&&data.texts[b.id])||''),ca=(data.cks&&data.cks[b.id])||[];
+      const ok=bw>=b.min&&b.chk.every((_,ci)=>ca[ci]);
+      btn.classList.toggle('done-st',ok);
+      const sn=$('.wb-sn',btn),sw=$('.wb-sw',btn);
+      if(sn)sn.textContent=(ok?'✓ ':'')+'Step '+(i+1);
+      if(sw)sw.textContent=`${bw} words · ${b.range}`;
+    });
+  };
+  $('#wbTypeSel').addEventListener('change',e=>{wbState.curType=e.target.value;wbStep=0;wbSave();initEssayBuilder();});
+  if($('#wbUnlink'))$('#wbUnlink').addEventListener('click',()=>{wbLinkedKey=null;initEssayBuilder();});
+  $('#wbPrompt').addEventListener('input',e=>{data.prompt=e.target.value;wbSave();});
+  $$('.wb-step',root).forEach(b=>b.addEventListener('click',()=>{wbStep=+b.dataset.wbs;initEssayBuilder();}));
+  $('#wbPrev').addEventListener('click',()=>{if(wbStep>0){wbStep--;initEssayBuilder();}});
+  $('#wbNext').addEventListener('click',()=>{if(wbStep<cfg.blocks.length-1){wbStep++;initEssayBuilder();}});
+  const ta=$('#wbTa');
+  ta.addEventListener('input',()=>{if(!data.texts)data.texts={};data.texts[blk.id]=ta.value;wbSave();refreshLive();});
+  $$('.wb-tpl',root).forEach(b=>b.addEventListener('click',()=>{
+    const ins=b.dataset.wbtpl;
+    ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+ins;
+    if(!data.texts)data.texts={};data.texts[blk.id]=ta.value;wbSave();refreshLive();ta.focus();
+  }));
+  $$('[data-wbck]',root).forEach(cb=>cb.addEventListener('change',()=>{
+    if(!data.cks)data.cks={};
+    const arr=(data.cks[blk.id]||[]).slice();arr[+cb.dataset.wbck]=cb.checked;data.cks[blk.id]=arr;wbSave();refreshLive();
+  }));
+  $('#wbGrade').addEventListener('click',()=>{
+    const full=wbAssembleText(cfg,data).trim();
+    if(!full){toast('Write at least one paragraph first');ta.focus();return;}
+    const ev=evaluateWritingExam(full,{task:cfg.task,subType:cfg.sub,promptTxt:data.prompt||'',goal:cfg.goal});
+    const out=$('#wbInspectOut');out.innerHTML=renderHemInspectHTML(ev);bindHemCanvas(out);
+    out.scrollIntoView({block:'nearest',behavior:'smooth'});
+  });
+  if($('#wbSaveTask'))$('#wbSaveTask').addEventListener('click',()=>{
+    const full=wbAssembleText(cfg,data).trim();
+    if(!full){toast('Nothing to save yet');return;}
+    const prev=(S.drafts&&S.drafts[wbLinkedKey])||{};
+    S.drafts=Object.assign({},S.drafts,{[wbLinkedKey]:Object.assign({},prev,{txt:full,at:now()})});
+    saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
+    toast(`Saved to ${wbLinkedKey} draft!`);
+  });
+  $('#wbCopyEssay').addEventListener('click',()=>{
+    const full=wbAssembleText(cfg,data).trim();if(!full){toast('Write something first');return;}
+    copyText(full).then(()=>toast('Essay copied!'));
+  });
+  $('#wbCopyAi').addEventListener('click',()=>{
+    const full=wbAssembleText(cfg,data).trim();if(!full){toast('Write something first');return;}
+    const pr=`You are a senior IELTS Writing examiner. Grade my ${cfg.lbl} strictly using the 4 official IELTS criteria (0.5 band steps): Task ${cfg.task==='t1'?'Achievement':'Response'}, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy.\n\nPrompt:\n${data.prompt||'(custom prompt)'}\n\nMy response (${countWords(full)} words):\n${full}`;
+    copyText(pr).then(()=>toast('AI grading prompt copied!'));
+  });
+  $('#wbClear').addEventListener('click',()=>{
+    if(!confirm('Clear all paragraphs in this template?'))return;
+    data.texts={};data.cks={};wbSave();initEssayBuilder();toast('All blocks cleared');
+  });
+  $('#wbParaSearch').addEventListener('input',e=>{wbParaQ=e.target.value;renderWbParaGrid();});
+  $('#wbParaCats').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-wbc]');if(!b)return;
+    wbParaCat=b.dataset.wbc;
+    $$('#wbParaCats button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    renderWbParaGrid();
+  });
+  $('#wbParaGrid').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-wbins]');if(!b)return;
+    const phr=b.dataset.wbins;
+    const sep=ta.value.length&&!/\s$/.test(ta.value)?' ':'';
+    ta.value=ta.value+sep+phr;
+    if(!data.texts)data.texts={};data.texts[blk.id]=ta.value;wbSave();refreshLive();
+    copyText(phr).catch(()=>{});
+    toast(`Inserted "${phr}"`);
   });
 }
 initPill($('#navTabs'),'a.on');

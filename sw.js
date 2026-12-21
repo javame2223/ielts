@@ -1,6 +1,6 @@
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'ielts-pack:' + ROOT.pathname + ':';
-const CACHE = PREFIX + 'd11cc522eb0b14ab';
+const CACHE = PREFIX + '81b99b838ac44a5b';
 const CORE = ['./', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const DATA = new Set(["./data/reading.js", "./data/listening.js", "./data/grammar.js", "./data/writing.js", "./data/speaking.js", "./data/idioms.js", "./data/live.js", "./data/words.js", "./data/search.js"]);
 const absolute = path => new URL(path, ROOT).href;
