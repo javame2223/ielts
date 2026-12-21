@@ -629,6 +629,28 @@ body.no-dict #dictFab,body.no-dict #dictPop{display:none!important}
 .player audio{flex:1 1 280px;min-width:0;max-width:100%;height:40px}
 .player .dl{font-size:12.5px}
 .ctx{font-style:italic;color:var(--mute);margin:0 0 6px}
+.unit.listen .qgroup{scroll-margin-top:150px}
+/* Listening Keyword Pen (Circle / Mark / Underline) & Check Notes Timers */
+.lpenbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin:6px 0 12px;padding:8px 11px;border-radius:12px;border:1px solid var(--line);background:var(--elev);font-size:12.5px}
+.lpen-g,.lchk-g{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.lpenbar button{font:600 12px var(--ui);padding:4px 9px;border-radius:8px;border:1px solid var(--line-hi);background:var(--card);color:var(--ink)}
+.lpenbar button:hover{border-color:var(--l-col)}
+.lpenbar button[aria-pressed="true"]{background:var(--l-col);color:#FFFFFF;border-color:transparent}
+:root[data-theme="dark"] .lpenbar button[aria-pressed="true"]{color:#1C0F06}
+.lpen-clr{opacity:.85}
+.lchk-disp{font:700 12.5px var(--mono);font-variant-numeric:tabular-nums;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--l-col) 15%,var(--card));color:var(--l-col);border:1px solid color-mix(in srgb,var(--l-col) 35%,transparent)}
+.lchk-disp.warn{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad);border-color:var(--bad);animation:lvpulse 1s ease-in-out infinite}
+.unit.listen.pen-on .q .qt,.unit.listen.pen-on .instr,.unit.listen.pen-on .ctx,.unit.listen.pen-on ul.opts li{cursor:crosshair}
+mark.lmk{background:transparent;color:inherit;cursor:pointer;position:relative;transition:opacity .12s}
+mark.lmk-circle{display:inline;border:2px solid var(--bad);border-radius:52% 44% 50% 45% / 58% 46% 56% 44%;padding:0 5px;margin:0 -2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--bad) 18%,transparent) inset;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.lmk-mark{background:rgba(250,204,21,.42);color:#0F172A;border-radius:4px;padding:1px 3px}
+:root[data-theme="dark"] mark.lmk-mark{background:color-mix(in srgb,var(--gold) 32%,transparent);color:inherit}
+mark.lmk-ul{border-bottom:2.5px solid var(--l-col);padding-bottom:1px}
+mark.lmk:hover{opacity:.75}
+.lpen-pop{position:fixed;z-index:56;display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:5px 7px;border-radius:11px;background:var(--card);border:1px solid var(--line-hi);box-shadow:var(--shadow);font-size:12px}
+.lpen-pop button{padding:4px 8px;font-size:12px;border-radius:7px;background:var(--elev);border:1px solid var(--line);color:var(--ink)}
+.lpen-pop button:hover{border-color:var(--l-col)}
+@media print{.lpenbar,.lpen-pop{display:none!important}}
 .script{margin-top:16px}
 .script p{margin:6px 0;font-size:15px}
 .script p.now{background:var(--elev)}
@@ -1812,6 +1834,8 @@ function stopMedia(){
   $$('.listen audio').forEach(a=>{if(!a.paused)a.pause();});
   stopTts();stopSpSample();
   stopCueRecording();
+  if(typeof stopLChk==='function')stopLChk();
+  if(typeof closeLPop==='function')closeLPop();
 }
 if('speechSynthesis' in window){speechSynthesis.getVoices();}
 
@@ -3037,6 +3061,7 @@ function restoreSingleUnit(u,k){
   if(k[0]==='r'){attachHighlighter(u);attachSplitResizer(u);}
   attachSectionFocus(u);
   attachQJump(u);
+  if(k[0]==='l')attachListeningPen(u);
   if(typeof updateReadProg==='function')requestAnimationFrame(updateReadProg);
   const st=S.units[k],cs=ctrls(u);
   $$('.q',u).forEach(q=>q.classList.remove('ok','bad','show'));
@@ -5349,6 +5374,227 @@ function initEssayBuilder(){
     toast(`Inserted "${phr}"`);
   });
 }
+/* ---------- Listening Keyword Pen (Circle / Mark / Underline) & Check Notes Timers ---------- */
+const LM_KEY='ielts-lmarks-v1';
+let lChkTimer=null,lChkBtn=null,lChkDisp=null,lChkSec=0,lChkLbl='';
+function loadLMarks(){try{const x=JSON.parse(localStorage.getItem(LM_KEY)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{};}catch(e){return {};}}
+function saveLMarks(m){try{localStorage.setItem(LM_KEY,JSON.stringify(m));}catch(e){}}
+function closeLPop(){const p=$('.lpen-pop');if(p)p.remove();}
+function stopLChk(){
+  if(lChkTimer){clearInterval(lChkTimer);lChkTimer=null;}
+  if(lChkBtn){lChkBtn.setAttribute('aria-pressed','false');lChkBtn=null;}
+  if(lChkDisp){lChkDisp.hidden=true;lChkDisp.classList.remove('warn');lChkDisp=null;}
+  lChkSec=0;lChkLbl='';
+}
+function startLChk(btn,disp,sec,lbl){
+  const same=lChkBtn===btn&&lChkTimer;
+  stopLChk();
+  if(same)return;
+  lChkBtn=btn;lChkDisp=disp;lChkSec=sec;lChkLbl=lbl;
+  btn.setAttribute('aria-pressed','true');
+  const draw=()=>{
+    if(!disp)return;
+    disp.hidden=false;disp.textContent=`${lbl} ${fmt(lChkSec)}`;
+    disp.classList.toggle('warn',lChkSec<=10);
+  };
+  draw();
+  lChkTimer=setInterval(()=>{
+    lChkSec--;
+    if(lChkSec<=0){
+      const doneLbl=lChkLbl;stopLChk();
+      uiSound('done');toast(`${doneLbl} finished — review complete!`);
+      return;
+    }
+    draw();
+  },1000);
+}
+function lMarkSkipEl(el){
+  return !el||!!el.closest('button,input,select,option,textarea,.ans,.sec-only-btn,.opt-x,.q-flag-btn,.n');
+}
+function lTextNodes(box){
+  const out=[];
+  const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){if(n.nodeValue&&!lMarkSkipEl(n.parentElement))out.push(n);}
+  return out;
+}
+function unwrapLMarks(box){
+  $$('mark.lmk',box).forEach(m=>{while(m.firstChild)m.parentNode.insertBefore(m.firstChild,m);m.remove();});
+  box.normalize();
+}
+function applyLMarksToTargets(targets,list){
+  targets.forEach((box,ti)=>{
+    unwrapLMarks(box);
+    const mine=(list||[]).filter(x=>x.t===ti&&x.e>x.s).sort((a,b)=>b.s-a.s);
+    if(!mine.length)return;
+    for(const mk of mine){
+      const nodes=lTextNodes(box);
+      let pos=0,sn=null,so=0,en=null,eo=0;
+      for(const n of nodes){
+        const len=n.nodeValue.length;
+        if(!sn&&mk.s>=pos&&mk.s<pos+len){sn=n;so=mk.s-pos;}
+        if(mk.e>pos&&mk.e<=pos+len){en=n;eo=mk.e-pos;break;}
+        pos+=len;
+      }
+      if(!sn||!en||sn!==en)continue;
+      try{
+        const rg=document.createRange();rg.setStart(sn,so);rg.setEnd(en,eo);
+        const m=document.createElement('mark');
+        const st=['circle','mark','ul'].includes(mk.st)?mk.st:'circle';
+        m.className='lmk lmk-'+st;
+        m.dataset.ti=String(ti);m.dataset.s=String(mk.s);m.dataset.e=String(mk.e);
+        m.title='Click to remove mark';
+        rg.surroundContents(m);
+      }catch(e){}
+    }
+  });
+}
+function wordOffsetsAtPoint(box,cx,cy){
+  let node=null,off=0;
+  if(document.caretRangeFromPoint){
+    const r=document.caretRangeFromPoint(cx,cy);if(r){node=r.startContainer;off=r.startOffset;}
+  }else if(document.caretPositionFromPoint){
+    const p=document.caretPositionFromPoint(cx,cy);if(p){node=p.offsetNode;off=p.offset;}
+  }
+  if(!node||node.nodeType!==3||!box.contains(node)||lMarkSkipEl(node.parentElement))return null;
+  const nodes=lTextNodes(box);
+  let pos=0,found=false;
+  for(const n of nodes){if(n===node){found=true;break;}pos+=n.nodeValue.length;}
+  if(!found)return null;
+  const txt=node.nodeValue;
+  const isW=ch=>/[A-Za-z0-9'’-]/i.test(ch||'');
+  let a=Math.min(off,txt.length),b=a;
+  if(a>0&&!isW(txt[a])&&isW(txt[a-1])){a--;b=a;}
+  if(!isW(txt[a]))return null;
+  while(a>0&&isW(txt[a-1]))a--;
+  while(b<txt.length&&isW(txt[b]))b++;
+  if(b<=a)return null;
+  return {s:pos+a,e:pos+b};
+}
+function selOffsetsInBox(box,rg){
+  if(!box.contains(rg.commonAncestorContainer))return null;
+  const nodes=lTextNodes(box);
+  let pos=0,s=null,e=null;
+  for(const n of nodes){
+    if(n===rg.startContainer)s=pos+rg.startOffset;
+    if(n===rg.endContainer)e=pos+rg.endOffset;
+    pos+=n.nodeValue.length;
+  }
+  if(s==null||e==null||e<=s)return null;
+  // Restrict to single text node so surroundContents never corrupts inputs/dropdowns
+  if(rg.startContainer!==rg.endContainer)return null;
+  return {s,e};
+}
+function attachListeningPen(u){
+  if($('.lpenbar',u))return;
+  const k=u.dataset.k||'';
+  const qsBox=$('.qs',u);if(!qsBox)return;
+  const targets=[...$$('.ctx',u),...$$('.instr',u),...$$('.q .qt',u),...$$('ul.opts li',u)];
+  const bar=document.createElement('div');bar.className='lpenbar';
+  bar.innerHTML=`<div class="lpen-g" role="group" aria-label="Keyword pen">`
+    +`<button type="button" data-pm="circle" aria-pressed="false" title="Tap any word or select phrase to circle">⭕ Circle</button>`
+    +`<button type="button" data-pm="mark" aria-pressed="false" title="Highlight keyword">🖍 Mark</button>`
+    +`<button type="button" data-pm="ul" aria-pressed="false" title="Underline keyword">_ Line</button>`
+    +`<button type="button" class="lpen-clr" title="Remove all circles &amp; marks on this track">Clear marks</button>`
+    +`</div>`
+    +`<div class="lchk-g" role="group" aria-label="Prep and check notes timers">`
+    +`<span class="lchk-disp" hidden></span>`
+    +`<button type="button" data-lsec="30" data-llbl="Prep" aria-pressed="false" title="30s to read questions &amp; circle keywords before listening">Prep 0:30</button>`
+    +`<button type="button" data-lsec="120" data-llbl="Check" aria-pressed="false" title="2 min to check answers &amp; notes after audio ends">Check 2:00</button>`
+    +`<button type="button" data-lsec="600" data-llbl="Check" aria-pressed="false" title="10 min paper-style answer review">Check 10:00</button>`
+    +`</div>`;
+  qsBox.before(bar);
+  let penMode='';
+  const disp=$('.lchk-disp',bar);
+  const allMarks=()=>loadLMarks()[k]||[];
+  const setMarks=list=>{const m=loadLMarks();if(list.length)m[k]=list.slice(0,200);else delete m[k];saveLMarks(m);applyLMarksToTargets(targets,list);};
+  applyLMarksToTargets(targets,allMarks());
+  const addMark=(ti,s,e,st)=>{
+    const cur=allMarks().filter(x=>!(x.t===ti&&x.s<e&&x.e>s));
+    cur.push({t:ti,s,e,st});
+    setMarks(cur);
+    uiSound('flip');
+  };
+  const removeMark=(ti,s,e)=>{
+    setMarks(allMarks().filter(x=>!(x.t===ti&&x.s===s&&x.e===e)));
+  };
+  const setMode=m=>{
+    penMode=penMode===m?'':m;
+    $$('[data-pm]',bar).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pm===penMode)));
+    u.classList.toggle('pen-on',!!penMode);
+    closeLPop();
+    if(penMode)toast(`${penMode==='circle'?'⭕ Circle':penMode==='mark'?'🖍 Mark':'_ Underline'} ON — tap any word or select a phrase`);
+  };
+  $$('[data-pm]',bar).forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.pm)));
+  $('.lpen-clr',bar).addEventListener('click',()=>{setMarks([]);closeLPop();toast('Marks cleared');});
+  $$('[data-lsec]',bar).forEach(b=>b.addEventListener('click',()=>{
+    startLChk(b,disp,+b.dataset.lsec,b.dataset.llbl);
+  }));
+  // Auto-start 2:00 Check Notes countdown when track audio finishes
+  const au=$('audio',u);
+  if(au&&!au.dataset.lchkBound){
+    au.dataset.lchkBound='1';
+    au.addEventListener('ended',()=>{
+      const btn2=$('button[data-lsec="120"]',bar);
+      if(btn2&&!lChkTimer){
+        startLChk(btn2,disp,120,'Check');
+        toast('Audio ended — 2:00 Check Notes timer started!');
+      }
+    });
+  }
+  const showLPop=(rect,ti,s,e,selTxt)=>{
+    closeLPop();
+    const pop=document.createElement('div');pop.className='lpen-pop';
+    const topPos=Math.max(10,rect.top>56?rect.top-44:rect.bottom+8);
+    const leftPos=Math.min(Math.max(10,rect.left),Math.max(10,innerWidth-290));
+    pop.style.top=topPos+'px';pop.style.left=leftPos+'px';
+    pop.innerHTML=`<button type="button" data-lp="circle">⭕ Circle</button><button type="button" data-lp="mark">🖍 Mark</button><button type="button" data-lp="ul">_ Line</button><button type="button" data-lp="dict">📖 Dict</button>`;
+    pop.addEventListener('click',ev=>{
+      const b=ev.target.closest('button[data-lp]');if(!b)return;
+      const act=b.dataset.lp;closeLPop();
+      const sel=window.getSelection();if(sel)sel.removeAllRanges();
+      if(act==='dict'){if(typeof openDict==='function')openDict(selTxt);return;}
+      addMark(ti,s,e,act);
+    });
+    document.body.appendChild(pop);
+  };
+  targets.forEach((box,ti)=>{
+    box.addEventListener('click',ev=>{
+      if(lMarkSkipEl(ev.target))return;
+      const mk=ev.target.closest('mark.lmk');
+      if(mk){
+        ev.preventDefault();ev.stopPropagation();
+        if(penMode&&!mk.classList.contains('lmk-'+penMode)){
+          addMark(+mk.dataset.ti,+mk.dataset.s,+mk.dataset.e,penMode);
+        }else{
+          removeMark(+mk.dataset.ti,+mk.dataset.s,+mk.dataset.e);
+        }
+        return;
+      }
+      if(!penMode)return;
+      const sel=window.getSelection();
+      if(sel&&!sel.isCollapsed&&sel.toString().trim().length>0)return;
+      const rng=wordOffsetsAtPoint(box,ev.clientX,ev.clientY);
+      if(rng){ev.preventDefault();ev.stopPropagation();addMark(ti,rng.s,rng.e,penMode);}
+    });
+    const onSelEnd=()=>{
+      setTimeout(()=>{
+        const sel=window.getSelection();
+        if(!sel||sel.isCollapsed||!sel.rangeCount)return;
+        const txt=sel.toString().replace(/\s+/g,' ').trim();
+        if(!txt||txt.length>120)return;
+        const rg=sel.getRangeAt(0);
+        const off=selOffsetsInBox(box,rg);
+        if(!off)return;
+        if(penMode){sel.removeAllRanges();addMark(ti,off.s,off.e,penMode);return;}
+        showLPop(rg.getBoundingClientRect(),ti,off.s,off.e,txt);
+      },25);
+    };
+    box.addEventListener('mouseup',onSelEnd);
+    box.addEventListener('touchend',onSelEnd);
+  });
+}
+document.addEventListener('mousedown',ev=>{if(!ev.target.closest('.lpen-pop'))closeLPop();});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeLPop();});
 initPill($('#navTabs'),'a.on');
 initPill($('#wPartTabs'),'button[aria-selected="true"]');
 initPill($('#sPartTabs'),'button[aria-selected="true"]');
