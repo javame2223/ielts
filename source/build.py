@@ -839,11 +839,11 @@ def main():
         "<meta property=\"og:type\" content=\"website\">\n"
         "<meta property=\"og:title\" content=\"IELTS Skills Pack — Free Band 9 Prep Studio\">\n"
         f"<meta property=\"og:description\" content=\"{nr} Reading passages, {nl} Cambridge-level Listening tracks, Writing Mock &amp; Writing9 grader, {len(idioms_data['items'])} Speaking idioms &amp; video finder, Live AI Examiner, and {len(gt)} Grammar lessons.\">\n"
-        "<meta property=\"og:url\" content=\"https://javame2223.github.io/ielts/\">\n"
-        "<meta property=\"og:image\" content=\"https://javame2223.github.io/ielts/og-image.png\">\n"
+        "<meta property=\"og:url\" content=\"https://ielts-daily.netlify.app/\">\n"
+        "<meta property=\"og:image\" content=\"https://ielts-daily.netlify.app/og-image.png\">\n"
         "<meta name=\"twitter:card\" content=\"summary_large_image\">\n"
         "<meta name=\"twitter:title\" content=\"IELTS Skills Pack — Free Band 9 Prep Studio\">\n"
-        "<meta name=\"twitter:image\" content=\"https://javame2223.github.io/ielts/og-image.png\">\n"
+        "<meta name=\"twitter:image\" content=\"https://ielts-daily.netlify.app/og-image.png\">\n"
     )
 
     chunks = {

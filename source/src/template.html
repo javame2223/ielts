@@ -5043,7 +5043,8 @@ function ensureShareBtn(u,k,ok,n,bnd){
   const ttl=(byK[k]&&((k[0]==='r'?'Reading ':'Listening ')+byK[k].n+'. '+byK[k].title))||k;
   const pct=n?Math.round(100*ok/n):0;
   b.onclick=()=>{
-    const txt=`IELTS Skills Pack · ${ttl}: ${ok}/${n} (${pct}%)${bnd?' ≈ Band '+bnd:''} — https://javame2223.github.io/ielts/#${k}`;
+    const baseUrl=location.protocol==='file:'?'https://ielts-daily.netlify.app/':(location.origin+location.pathname);
+    const txt=`IELTS Skills Pack · ${ttl}: ${ok}/${n} (${pct}%)${bnd?' ≈ Band '+bnd:''} — ${baseUrl}#${k}`;
     copyText(txt).then(()=>toast('Score summary copied to clipboard!'));
   };
 }

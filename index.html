@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Free complete IELTS preparation trainer: 102 Academic Reading passages, 52 Listening recordings, Band 9 Writing models, Speaking audio answers, 540 Speaking idioms, Live Speaking AI examiner, 27 Grammar topics, and 2311 vocabulary items.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vYXhm4gIbvvJ4PIz2qtSrCXdvgGbS+7j8LtIbsLRf0g=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data: https://api.dictionaryapi.dev; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com https://api.dictionaryapi.dev https://api.mymemory.translated.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-G5hxKzl2XIh5uIy4dBgaaVTnCwIgJA+yKtEQ4lQXieQ=' https://youglish.com https://*.youglish.com https://www.youtube.com; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://youglish.com https://*.youglish.com; media-src 'self' blob: data: https://api.dictionaryapi.dev; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://youglish.com https://*.youglish.com; connect-src 'self' https://youglish.com https://*.youglish.com https://api.dictionaryapi.dev https://api.mymemory.translated.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#EBF2FE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -15,11 +15,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="IELTS Skills Pack — Free Band 9 Prep Studio">
 <meta property="og:description" content="102 Reading passages, 52 Cambridge-level Listening tracks, Writing Mock &amp; Writing9 grader, 540 Speaking idioms &amp; video finder, Live AI Examiner, and 27 Grammar lessons.">
-<meta property="og:url" content="https://javame2223.github.io/ielts/">
-<meta property="og:image" content="https://javame2223.github.io/ielts/og-image.png">
+<meta property="og:url" content="https://ielts-daily.netlify.app/">
+<meta property="og:image" content="https://ielts-daily.netlify.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IELTS Skills Pack — Free Band 9 Prep Studio">
-<meta name="twitter:image" content="https://javame2223.github.io/ielts/og-image.png">
+<meta name="twitter:image" content="https://ielts-daily.netlify.app/og-image.png">
 <title>IELTS Skills Pack</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -5067,7 +5067,8 @@ function ensureShareBtn(u,k,ok,n,bnd){
   const ttl=(byK[k]&&((k[0]==='r'?'Reading ':'Listening ')+byK[k].n+'. '+byK[k].title))||k;
   const pct=n?Math.round(100*ok/n):0;
   b.onclick=()=>{
-    const txt=`IELTS Skills Pack · ${ttl}: ${ok}/${n} (${pct}%)${bnd?' ≈ Band '+bnd:''} — https://javame2223.github.io/ielts/#${k}`;
+    const baseUrl=location.protocol==='file:'?'https://ielts-daily.netlify.app/':(location.origin+location.pathname);
+    const txt=`IELTS Skills Pack · ${ttl}: ${ok}/${n} (${pct}%)${bnd?' ≈ Band '+bnd:''} — ${baseUrl}#${k}`;
     copyText(txt).then(()=>toast('Score summary copied to clipboard!'));
   };
 }
