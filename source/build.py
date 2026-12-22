@@ -256,6 +256,16 @@ def build_reading(errors):
     for t in exts:
         if t not in used:
             errors.append(f"extension '{t}' matches no passage")
+    # Automated validation for the official-length Academic Reading mock (last 3 passages: r103..r105)
+    if len(meta) >= 105:
+        off_set = meta[102:105]
+        off_words = sum(x["words"] for x in off_set)
+        off_qs = sum(x["nq"] for x in off_set)
+        if off_qs != 40:
+            errors.append(f"Official Reading Mock 35: expected 40 questions, got {off_qs}")
+        if not (2150 <= off_words <= 2750):
+            errors.append(f"Official Reading Mock 35: expected 2150-2750 words, got {off_words}")
+        print(f"official reading mock 35: {off_words} words, {off_qs} questions ({[x['nq'] for x in off_set]})")
     return num, total_q, units, meta, search
 
 
@@ -331,7 +341,7 @@ def build_listening(errors):
             f"<label class='exam-lbl'><input type='checkbox' class='exam-lock'> Exam mode (play once)</label>"
             f"<a class='dl' href='{audio}' download>mp3</a>"
             f"<span class='tts' hidden><button class='play'>▶ Play browser voice</button>"
-            f"<button class='stop'>■ Stop</button></span><span class='pstat'></span></div>"
+            f"<button class='stop'>■ Stop</button></span><span class='synth-badge' title='Newly rendered neural voices (not copyrighted Cambridge recordings)'>AI neural audio</span><span class='pstat'></span></div>"
             f"{map_html}<div class='qs'>{qhtml}</div>"
             f"<details class='script'><summary>Transcript (open only after checking)</summary>"
             f"{''.join(script)}</details></section>")
@@ -807,21 +817,45 @@ def main():
     w_keys, w_search, sp_keys, sp_search = extract_doc_meta(writing_html, speaking_html)
     idioms_data = build_idioms(errors)
     watch_data = build_watch(idioms_data, errors)
-    i_search = [
-        {"g": "Idioms", "t": f"{x[0]} — {x[1]}", "s": idioms_data["topics"][x[4]],
-         "h": fold(f"{x[0]} {x[1]} {x[2]} {x[3]} {idioms_data['topics'][x[4]]}"),
-         "go": f"#video={quote(x[0], safe='')}", "w": fold(x[0])}
-        for x in idioms_data["items"]
-    ]
-    w_existing = {x[0].lower() for x in idioms_data["items"]}
+    def norm_phrase(s):
+        return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+    wa_by_key = {}
+    for idx, x in enumerate(watch_data["items"]):
+        wa_by_key[norm_phrase(x[0])] = (idx // 5 + 1, x)
+    i_keys = set()
+    i_search = []
+    for x in idioms_data["items"]:
+        pk = norm_phrase(x[0])
+        i_keys.add(pk)
+        hit = wa_by_key.get(pk)
+        entry = {
+            "g": "Idioms & Watch" if hit else "Idioms",
+            "t": f"{x[0]} — {x[1]}",
+            "s": (f"Day {hit[0]} · " if hit else "") + idioms_data["topics"][x[4]],
+            "h": fold(f"{x[0]} {x[1]} {x[2]} {x[3]} {idioms_data['topics'][x[4]]}" + (f" day {hit[0]} {hit[1][5]}" if hit else "")),
+            "go": f"#video={quote(x[0], safe='')}",
+            "w": fold(x[0]),
+        }
+        if hit:
+            entry["day"] = hit[0]
+            entry["wgo"] = f"#watch={quote(hit[1][0], safe='')}"
+            entry["vgo"] = f"#video={quote(x[0], safe='')}"
+        i_search.append(entry)
     wa_search = [
         {"g": "Watch", "t": f"{x[0]} — {x[1]}", "s": f"Day {idx // 5 + 1} · {watch_data['topics'][x[4]]}",
-         "h": fold(f"{x[0]} {x[1]} {x[2]} {x[3]} {x[5]} {watch_data['topics'][x[4]]}"),
-         "go": f"#watch={quote(x[0], safe='')}", "w": fold(x[0])}
-        for idx, x in enumerate(watch_data["items"]) if x[0].lower() not in w_existing
+         "h": fold(f"{x[0]} {x[1]} {x[2]} {x[3]} {x[5]} {watch_data['topics'][x[4]]} day {idx // 5 + 1}"),
+         "go": f"#watch={quote(x[0], safe='')}", "day": idx // 5 + 1,
+         "wgo": f"#watch={quote(x[0], safe='')}", "vgo": f"#video={quote(x[0], safe='')}",
+         "w": fold(x[0])}
+        for idx, x in enumerate(watch_data["items"]) if norm_phrase(x[0]) not in i_keys
+    ]
+    wv_search = [
+        {"g": "Vocabulary", "t": f"{w[0]} — {w[1]}", "s": f"Writing model {w[3]}",
+         "h": fold(f"{w[0]} {w[1]} {w[2]}"), "go": f"#w-{w[3]}", "w": fold(w[0])}
+        for w in VOCAB["w"]
     ]
     ldata = live_script()
-    search_index = r_search + l_search + w_search + g_search + sp_search + i_search + wa_search
+    search_index = r_search + l_search + w_search + wv_search + g_search + sp_search + i_search + wa_search
     mdata = {"r": r_meta, "l": l_meta, "w": w_keys, "sp": sp_keys, "g": gdata, "ni": len(idioms_data["items"]), "nw": len(watch_data["items"])}
 
     page = page.replace("{{NG}}", str(len(gt))).replace("{{NR}}", str(nr)).replace("{{NQ}}", str(nq)).replace("{{NL}}", str(nl))

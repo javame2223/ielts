@@ -470,8 +470,53 @@ main{flex:1 0 auto;padding-bottom:64px}
 .lvmodes button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--elev)}
 .lvmodes button span{font-size:12.5px;color:var(--mute);font-weight:400}
 .lvmodes button[aria-pressed="true"]{border-color:var(--s-col);background:color-mix(in srgb,var(--s-col) 12%,var(--card))}
-.lvopts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:8px 0 4px;font-size:14px}
-.lvopts select{max-width:100%;text-overflow:ellipsis;border-radius:8px;padding:4px 8px;border:1px solid var(--line)}
+.lvopts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:8px 0 4px;font-size:14px;min-width:0}
+.lvopts label{max-width:100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lvopts select{width:auto;max-width:100%;min-width:0;box-sizing:border-box;text-overflow:ellipsis;border-radius:8px;padding:4px 8px;border:1px solid var(--line)}
+@media(max-width:600px){.lvopts{flex-direction:column;align-items:stretch;gap:10px}.lvopts label{width:100%}.lvopts select{width:100%;max-width:100%}}
+#lvCardPreview{margin:6px 0 2px;padding:7px 10px;border-radius:9px;background:var(--elev);border:1px solid var(--line);font-size:12.5px;color:var(--mute);line-height:1.4;overflow-wrap:anywhere}
+/* Mobile bottom navigation */
+.done-p3{background:var(--elev);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:6px 11px;font:600 12.5px var(--ui);cursor:pointer}
+.done-p3.on{background:color-mix(in srgb,var(--ok) 18%,transparent);border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok)}
+.mob-bnav{display:none}
+@media(max-width:768px){
+ body{padding-bottom:68px}
+ .mob-bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))}
+ .mob-bnav a,.mob-bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;color:var(--mute);font:600 10.5px var(--ui);padding:5px 2px;text-decoration:none;border-radius:8px;cursor:pointer}
+ .mob-bnav .ico{font-size:17px;line-height:1.1}
+ .mob-bnav .on{color:var(--acc)}
+ .mob-bnav-sheet{position:fixed;left:10px;right:10px;bottom:70px;z-index:85;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 12px 36px rgba(0,0,0,.22);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mob-bnav-sheet[hidden]{display:none!important}
+ .mob-bnav-sheet a{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--elev);text-decoration:none;font:600 13px var(--ui);color:var(--ink);display:flex;align-items:center;gap:7px}
+}
+/* Writing dual-task full mock tabs */
+.wf-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.wf-tabs button[aria-pressed="true"]{background:var(--w-col);color:#fff;border-color:transparent}
+/* Smart mistakes & reason tags */
+.mist-reasons{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.mist-reasons button{font:600 11.5px var(--ui);padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--elev);color:var(--mute);cursor:pointer}
+.mist-reasons button[aria-pressed="true"]{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+/* Unified search actions */
+.hit-card{display:flex;flex-direction:column;gap:5px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.hit-card-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.hit-card-acts a,.hit-card-acts button{font:600 12px var(--ui);padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--elev);color:var(--ink);text-decoration:none;cursor:pointer}
+.hit-card-acts a:hover,.hit-card-acts button:hover{border-color:var(--acc);color:var(--acc)}
+/* Language toggle + Coach / Study Plan / Topic Hub */
+.lang-btn{font:700 11.5px var(--mono);padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--elev);color:var(--ink);cursor:pointer}
+.coach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.coach-box{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--elev)}
+.plan-week{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:10px}
+.plan-day{padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:var(--elev);font-size:12.5px}
+.plan-day b{display:block;font-size:13px;margin-bottom:3px}
+.plan-day.today{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.hub-chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 10px}
+.hub-chips button{font:600 12.5px var(--ui);padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--elev);cursor:pointer}
+.hub-chips button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:transparent}
+.mv-demo-badge{display:inline-flex;align-items:center;gap:5px;font:700 11px var(--ui);padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold);margin-bottom:6px}
+.sim-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.sim-step{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--elev)}
+.sim-step.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--card))}
+.imp-preview{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:var(--elev);font-size:13.5px}
 .lvstage{display:grid;grid-template-columns:68px 1fr auto;gap:16px;align-items:center;border-left:3px solid var(--s-col)}
 .lvav{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--s-col);color:#051F16;font:800 24px var(--mono);transition:box-shadow .2s}
 .lvav.talk{animation:lvpulse 1.1s ease-in-out infinite}
@@ -928,6 +973,12 @@ ol.ql li,ul.ql li{margin:6px 0}
 .hlbar button[aria-pressed="true"]{background:var(--gold);color:#101114;border-color:transparent}
 .mock-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
 .mock-tabs button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);border-color:transparent}
+.q.skip input,.q.skip select{border-color:var(--warn)!important;background:color-mix(in srgb,var(--warn) 10%,var(--card))!important}
+.q.skip::after{content:"skipped";display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font:700 11px var(--ui);background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);vertical-align:middle}
+.synth-badge{display:inline-flex;align-items:center;gap:4px;font:700 11px var(--ui);padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--l-col) 15%,transparent);color:var(--l-col);border:1px solid color-mix(in srgb,var(--l-col) 28%,transparent)}
+.mock-banner{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:10px 14px;margin-bottom:12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:color-mix(in srgb,var(--acc) 8%,var(--card));font-size:13.5px}
+.unit.mock-locked details.script,.unit.mock-locked button.shw{display:none!important}
+.unit.mock-locked .exam-lbl{display:none!important}
 .mock-sum{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
 .exam-lbl{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--mute)}
 .calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
@@ -956,6 +1007,7 @@ ol.ql li,ul.ql li{margin:6px 0}
 <div class="search" id="searchWrap"><input id="q" type="search" placeholder="Search (⌘K)…" autocomplete="off" aria-label="Search all study materials"></div>
 <div class="top-r">
  <div class="ov" title="Overall progress"><span class="bar"><i id="ovBar"></i></span><span id="ovPct">0%</span></div>
+ <button type="button" class="lang-btn" id="langBtn" aria-label="Switch interface language" title="Interface language EN / RU">EN</button>
  <button type="button" class="iconbtn" id="apBtn" aria-expanded="false" aria-controls="apPop" aria-label="Appearance settings" title="Appearance &amp; Reading">🎨</button>
  <button type="button" class="iconbtn" id="themeBtn" aria-label="Switch to dark theme" title="Dark theme">🌙</button>
  <button type="button" class="iconbtn mob-only" id="searchToggle" aria-label="Search" aria-expanded="false" aria-controls="searchWrap">🔍</button>
@@ -986,6 +1038,7 @@ ol.ql li,ul.ql li{margin:6px 0}
  <div class="card cont" id="hCont"></div>
 </div>
 <div class="hgrid">
+ <div class="card full" id="hCoach"></div>
  <div class="skills">
   <div class="card skill-card" data-skill="r" id="hs-reading"></div>
   <div class="card skill-card" data-skill="l" id="hs-listening"></div>
@@ -994,6 +1047,9 @@ ol.ql li,ul.ql li{margin:6px 0}
  </div>
  <div class="tools-dock" id="hDock"></div>
  <div class="card full plan" id="hPlan"></div>
+ <div class="card full" id="hStudyPlan"></div>
+ <div class="card full" id="hFullSim"></div>
+ <div class="card full" id="hTopicHub"></div>
  <div class="card stats" id="hStats"></div>
  <div class="card recent"><p class="eyebrow">Recent scores</p><div id="hRecent"></div></div>
  <div class="card cal"><p class="eyebrow">7-day output &amp; 4-week heatmap</p><div id="hCal"></div></div>
@@ -1007,6 +1063,7 @@ ol.ql li,ul.ql li{margin:6px 0}
    <label class="btn" style="cursor:pointer">⬆ Import (.json)<input type="file" id="impFile" accept=".json,application/json" hidden></label>
    <button type="button" class="btn-danger" id="rstAllBtn">Reset progress</button>
   </div>
+  <div id="impPreview" class="imp-preview" hidden></div>
  </div>
  <details class="card full"><summary><b>How to use this site</b></summary>
  <ul class="ql">
@@ -1024,7 +1081,7 @@ ol.ql li,ul.ql li{margin:6px 0}
 <div class="grid" id="rList"></div>
 <div class="card" style="margin-top:24px">
 <h3>Full Reading Mock Tests: 3 passages in 60 minutes</h3>
-<p class="lead">The real Academic Reading test has 3 passages (39–40 questions) in 60 minutes with no break. Pick a mock set below to complete 3 passages under one timer with an overall Band estimate.</p>
+<p class="lead">The official IELTS Academic Reading test has 3 passages, <b>40 questions</b>, and <b>2,150–2,750 words</b> in 60 minutes with no break. <b>Mock 35 (Official Format)</b> at the top matches those exact requirements; sets 1–34 below are shorter timed practice mocks (39 questions, 1,133–1,614 words). Each mock attempt is stored separately from standalone passage practice.</p>
 <div class="tw"><table class="tests" id="rMocks"></table></div>
 </div>
 </section>
@@ -1068,16 +1125,21 @@ ol.ql li,ul.ql li{margin:6px 0}
   <span class="src">Pick a task &amp; timer — get a random chart, map, process, letter, or essay and instant 4-criteria Band scoring.</span>
  </div>
  <div class="w-exam-ctrl">
+  <select id="wExMode" aria-label="Exam mode">
+   <option value="ac">Academic</option>
+   <option value="gt">General Training</option>
+  </select>
   <select id="wExTask" aria-label="Exam task">
    <option value="t1">Task 1 (20 min · 150+ w)</option>
    <option value="t2">Task 2 (40 min · 250+ w)</option>
+   <option value="full">Full Mock: T1 + T2 (60 min)</option>
   </select>
   <select id="wExSub" aria-label="Topic category"></select>
   <select id="wExMins" aria-label="Timer minutes">
    <option value="20">20:00</option>
    <option value="40">40:00</option>
    <option value="15">15:00 (sprint)</option>
-   <option value="60">60:00 (full)</option>
+   <option value="60">60:00 (full T1+T2)</option>
   </select>
   <button type="button" class="btn pri" id="wExStart" style="background:var(--w-col)">&#127922; Start Mock Exam</button>
  </div>
@@ -1121,6 +1183,7 @@ ol.ql li,ul.ql li{margin:6px 0}
   </div>
   <div class="lvopts">
    <label>Part 2 cue card: <select id="lvCardSel"><option value="">Random</option></select></label>
+   <div id="lvCardPreview" hidden></div>
    <label>Examiner voice: <select id="lvVoice"><option value="f">Female (Emma)</option><option value="m">Male (James)</option></select></label>
    <label><input type="checkbox" id="lvSubs" checked> Show question subtitles</label>
    <label><input type="checkbox" id="lvStrict"> Strict mode (exam style: no examiner comments)</label>
@@ -1241,6 +1304,23 @@ ol.ql li,ul.ql li{margin:6px 0}
 <div class="wrap" id="units"></div>
 </section>
 </main>
+<nav class="mob-bnav" id="mobBnav" aria-label="Mobile navigation">
+ <a href="#home" data-mb="home"><span class="ico">🏠</span><span data-i18n="navHome">Home</span></a>
+ <button type="button" data-mb="practice" aria-expanded="false" aria-controls="mobPracticeSheet"><span class="ico">📚</span><span data-i18n="navPractice">Practice</span></button>
+ <a href="#reading" data-mb="mock" id="mobMockBtn"><span class="ico">🧪</span><span data-i18n="navMock">Mock</span></a>
+ <a href="#mistakes" data-mb="review"><span class="ico">📓</span><span data-i18n="navReview">Review</span></a>
+ <a href="#hCoach" data-mb="profile" id="mobProfBtn"><span class="ico">👤</span><span data-i18n="navProfile">Profile</span></a>
+</nav>
+<div class="mob-bnav-sheet" id="mobPracticeSheet" hidden>
+ <a href="#reading">📖 Reading</a>
+ <a href="#listening">🎧 Listening</a>
+ <a href="#writing">✍ Writing</a>
+ <a href="#speaking">🗣 Speaking</a>
+ <a href="#live">🎙 Live Speaking</a>
+ <a href="#grammar">🧩 Grammar</a>
+ <a href="#words">🗂 Vocabulary</a>
+ <a href="#watch">🎬 Watch &amp; Movies</a>
+</div>
 <footer class="ftr"><div class="wrap">
  <span>IELTS Skills Pack · IELTS Exam Preparation</span>
  <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#live">Live Speaking</a><a href="#watch">Watch</a><a href="#grammar">Grammar</a><a href="#words">Vocabulary</a><a href="#mistakes">Mistakes</a></nav>
@@ -1595,22 +1675,46 @@ navTabs.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
 
 /* ---------- progress state ---------- */
 const KEY='ielts-pack-progress-v1';
-const blank=()=>({v:1,units:{},done:{},drafts:{},qstats:{},mistakes:{},flags:{},hl:{},hlNotes:{},customWords:[],examHistory:[],calc:{l:6.5,r:6.5,w:6.0,s:6.5,goal:7.0},last:null,lastAt:0,hist:[]});
+const blank=()=>({v:2,units:{},done:{},sp3Done:{},drafts:{},qstats:{},mistakes:{},flags:{},hl:{},hlNotes:{},customWords:[],examHistory:[],mocks:{},mockHist:[],vocabLog:{},profile:{examType:'ac',level:'b2',target:7.0,examDate:'',dailyMins:45,weakest:'reading',lang:'en',onboarded:false},sim:null,calc:{l:null,r:null,w:null,s:null,goal:7.0,src:''},last:null,lastAt:0,hist:[]});
 function normalize(x){
   const s=blank(); if(!x||typeof x!=='object'||Array.isArray(x))return s;
   s.units=cleanObj(x.units);
   s.done=cleanObj(x.done);
+  s.sp3Done=cleanObj(x.sp3Done);
   s.drafts=cleanObj(x.drafts);
   s.qstats=cleanObj(x.qstats);
   s.mistakes=cleanObj(x.mistakes);
   s.flags=cleanObj(x.flags);
+  s.mocks=cleanObj(x.mocks);
+  if(Array.isArray(x.mockHist))s.mockHist=x.mockHist.filter(e=>e&&typeof e.k==='string'&&+e.at).slice(-40);
+  s.vocabLog=cleanObj(x.vocabLog);
+  if(x.profile&&typeof x.profile==='object'&&!Array.isArray(x.profile)){
+    s.profile=Object.assign(s.profile,{
+      examType:x.profile.examType==='gt'?'gt':'ac',
+      level:String(x.profile.level||'b2').slice(0,12),
+      target:Math.max(4,Math.min(9,+x.profile.target||7)),
+      examDate:String(x.profile.examDate||'').slice(0,10),
+      dailyMins:Math.max(15,Math.min(240,+x.profile.dailyMins||45)),
+      weakest:String(x.profile.weakest||'reading').slice(0,16),
+      lang:x.profile.lang==='ru'?'ru':'en',
+      onboarded:!!x.profile.onboarded
+    });
+  }
+  if(x.sim&&typeof x.sim==='object'&&!Array.isArray(x.sim))s.sim=x.sim;
   const mk=Object.keys(s.mistakes);
   if(mk.length>150)mk.sort((a,b)=>(+((s.mistakes[a]||{}).at)||0)-(+((s.mistakes[b]||{}).at)||0)).slice(0,mk.length-150).forEach(k=>{delete s.mistakes[k];});
   s.hl=cleanObj(x.hl);
   s.hlNotes=cleanObj(x.hlNotes);
   if(Array.isArray(x.customWords))s.customWords=x.customWords.filter(w=>w&&typeof w.w==='string').slice(0,500).map(w=>({id:typeof w.id==='string'?w.id:'saved|'+w.w.toLowerCase(),w:w.w.slice(0,120),m:String(w.m||'').slice(0,400),c:String(w.c||'').slice(0,400),src:safeHref(w.src||'#reading'),sl:String(w.sl||'Saved').slice(0,120),at:+w.at||0}));
   if(Array.isArray(x.examHistory))s.examHistory=x.examHistory.filter(e=>e&&typeof e.k==='string'&&+e.at).slice(-25).map(e=>({k:e.k.slice(0,32),title:String(e.title||'').slice(0,140),task:e.task==='t1'?'t1':'t2',subType:String(e.subType||'').slice(0,24),wc:+e.wc||0,overall:String(e.overall||''),tr:String(e.tr||''),cc:String(e.cc||''),lr:String(e.lr||''),gr:String(e.gr||''),at:+e.at||0}));
-  if(x.calc&&typeof x.calc==='object'&&!Array.isArray(x.calc)){['l','r','w','s','goal'].forEach(k=>{const v=+x.calc[k];if(Number.isFinite(v)&&v>=4&&v<=9)s.calc[k]=v;});if(+x.calc.at)s.calc.at=+x.calc.at;}
+  if(x.calc&&typeof x.calc==='object'&&!Array.isArray(x.calc)){
+    ['l','r','w','s','goal'].forEach(k=>{
+      if(x.calc[k]===null||x.calc[k]===''||x.calc[k]===undefined){if(k!=='goal')s.calc[k]=null;return;}
+      const v=+x.calc[k];if(Number.isFinite(v)&&v>=4&&v<=9)s.calc[k]=v;
+    });
+    if(+x.calc.at)s.calc.at=+x.calc.at;
+    if(typeof x.calc.src==='string')s.calc.src=x.calc.src.slice(0,80);
+  }
   if(typeof x.last==='string')s.last=x.last.slice(0,32); s.lastAt=+x.lastAt||0;
   if(Array.isArray(x.hist))s.hist=x.hist.filter(h=>h&&typeof h.k==='string'&&+h.at).slice(-400);
   return s;
@@ -1619,10 +1723,17 @@ function merge(a,b){
   const s=blank();
   new Set([...Object.keys(a.units),...Object.keys(b.units)]).forEach(k=>{const x=a.units[k],y=b.units[k];s.units[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.done),...Object.keys(b.done)]).forEach(k=>{const x=a.done[k],y=b.done[k];s.done[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
+  new Set([...Object.keys(a.sp3Done||{}),...Object.keys(b.sp3Done||{})]).forEach(k=>{const x=a.sp3Done[k],y=b.sp3Done[k];s.sp3Done[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.drafts),...Object.keys(b.drafts)]).forEach(k=>{const x=a.drafts[k],y=b.drafts[k];s.drafts[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.qstats||{}),...Object.keys(b.qstats||{})]).forEach(k=>{const x=a.qstats[k],y=b.qstats[k];s.qstats[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.mistakes||{}),...Object.keys(b.mistakes||{})]).forEach(k=>{const x=a.mistakes[k],y=b.mistakes[k];s.mistakes[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.flags||{}),...Object.keys(b.flags||{})]).forEach(k=>{const x=a.flags[k],y=b.flags[k];s.flags[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
+  new Set([...Object.keys(a.mocks||{}),...Object.keys(b.mocks||{})]).forEach(k=>{const x=a.mocks[k],y=b.mocks[k];s.mocks[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
+  new Set([...Object.keys(a.vocabLog||{}),...Object.keys(b.vocabLog||{})]).forEach(k=>{const arr=[...new Set([...(Array.isArray(a.vocabLog[k])?a.vocabLog[k]:[]),...(Array.isArray(b.vocabLog[k])?b.vocabLog[k]:[])])];if(arr.length)s.vocabLog[k]=arr.slice(-300);});
+  s.profile=Object.assign({},a.profile||{},b.profile&&b.profile.onboarded?b.profile:(a.profile&&a.profile.onboarded?a.profile:(b.profile||{})));
+  s.sim=b.sim&&(+b.sim.at||0)>(+(a.sim&&a.sim.at)||0)?b.sim:(a.sim||b.sim||null);
+  const mhSeen=new Set();
+  s.mockHist=[...(a.mockHist||[]),...(b.mockHist||[])].filter(e=>{if(!e||!e.k)return false;const id=e.k+'@'+e.at;if(mhSeen.has(id))return false;mhSeen.add(id);return true;}).sort((p,q)=>p.at-q.at).slice(-40);
   new Set([...Object.keys(a.hl||{}),...Object.keys(b.hl||{})]).forEach(k=>{const x=a.hl[k],y=b.hl[k];s.hl[k]=!x?y:!y?x:((+y.at||0)>(+x.at||0)?y:x);});
   new Set([...Object.keys(a.hlNotes||{}),...Object.keys(b.hlNotes||{})]).forEach(k=>{const x=a.hlNotes[k],y=b.hlNotes[k];s.hlNotes[k]=!x?y:!y?x:Object.assign({},x,y);});
   const cwMap=new Map();
@@ -1686,38 +1797,115 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
   }catch(e){ref=null;setSync(e&&e.code==='timeout'?'Account timed out: progress saved in this browser.':'Progress is saved in this browser.');}
 })();
 
-/* ---------- export / import / reset ---------- */
+/* ---------- export / import / reset (v2 full backup with preview) ---------- */
+const EXTRA_STORE_KEYS=['ielts-notes-v1','ielts-wb-v1','ielts-lmarks-v1','ielts-watch-v1','ielts-mv-words-v1','ielts-dict-recent','ielts-prefs-v1','ielts-theme-v2','ielts-focus-skin-v2','ielts-read-fs','ielts-split-pct'];
+function collectExtraStores(){
+  const extras={};
+  EXTRA_STORE_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)extras[k]=v;}catch(e){}});
+  return extras;
+}
+function mergeExtraStores(extras){
+  if(!extras||typeof extras!=='object')return;
+  const mergeObjKey=(k)=>{
+    if(extras[k]==null)return;
+    try{
+      const inc=JSON.parse(extras[k]);if(!inc||typeof inc!=='object'||Array.isArray(inc))return;
+      const cur=JSON.parse(localStorage.getItem(k)||'{}')||{};
+      localStorage.setItem(k,JSON.stringify(Object.assign({},cur,inc)));
+    }catch(e){}
+  };
+  const mergeArrKey=(k,maxLen)=>{
+    if(extras[k]==null)return;
+    try{
+      const inc=JSON.parse(extras[k]);if(!Array.isArray(inc))return;
+      const cur=JSON.parse(localStorage.getItem(k)||'[]')||[];
+      const seen=new Set();const out=[];
+      [...cur,...inc].forEach(x=>{const id=typeof x==='string'?x.toLowerCase():JSON.stringify(x);if(!seen.has(id)){seen.add(id);out.push(x);}});
+      localStorage.setItem(k,JSON.stringify(out.slice(0,maxLen)));
+    }catch(e){}
+  };
+  mergeObjKey('ielts-notes-v1');
+  mergeObjKey('ielts-wb-v1');
+  mergeObjKey('ielts-lmarks-v1');
+  if(extras['ielts-watch-v1']!=null){
+    try{
+      const inc=JSON.parse(extras['ielts-watch-v1'])||{};
+      const cur=JSON.parse(localStorage.getItem('ielts-watch-v1')||'{}')||{};
+      const seen=new Set([...(Array.isArray(cur.done)?cur.done:[]),...(Array.isArray(inc.done)?inc.done:[])]);
+      const days=Object.assign({},cur.days||{},inc.days||{});
+      localStorage.setItem('ielts-watch-v1',JSON.stringify(Object.assign({},cur,inc,{done:[...seen],days})));
+    }catch(e){}
+  }
+  mergeArrKey('ielts-mv-words-v1',20);
+  mergeArrKey('ielts-dict-recent',20);
+  ['ielts-prefs-v1','ielts-theme-v2','ielts-focus-skin-v2','ielts-read-fs','ielts-split-pct'].forEach(k=>{
+    if(extras[k]!=null){try{localStorage.setItem(k,String(extras[k]));}catch(e){}}
+  });
+}
+function summarizeBackupObj(obj){
+  const ex=(obj&&obj.extras&&typeof obj.extras==='object')?obj.extras:{};
+  const tryJson=(s,fb)=>{try{return s?JSON.parse(s):fb;}catch(e){return fb;}};
+  const notes=tryJson(ex['ielts-notes-v1'],{});
+  const watch=tryJson(ex['ielts-watch-v1'],{});
+  const wb=tryJson(ex['ielts-wb-v1'],{});
+  const lm=tryJson(ex['ielts-lmarks-v1'],{});
+  const words=Array.isArray(obj.customWords)?obj.customWords.length:0;
+  const attempts=Object.keys(obj.units||{}).length+Object.keys(obj.mocks||{}).length+(Array.isArray(obj.mockHist)?obj.mockHist.length:0);
+  const watchDone=Array.isArray(watch.done)?watch.done.length:0;
+  const noteCnt=Object.keys(notes||{}).filter(k=>String(notes[k]||'').trim()).length;
+  const wbCnt=Object.keys(wb||{}).length;
+  const lmCnt=Object.keys(lm||{}).length;
+  return {ver:obj.backupVersion||1,words,attempts,mistakes:Object.keys(obj.mistakes||{}).length,notes:noteCnt,watch:watchDone,builder:wbCnt,lmarks:lmCnt,hasAudio:false};
+}
 $('#expBtn').addEventListener('click',()=>{
   saveLocalNow();
-  const payload=JSON.stringify(Object.assign({},S,{exportedAt:new Date().toISOString()}),null,2);
+  const payload=JSON.stringify(Object.assign({},S,{backupVersion:2,extras:collectExtraStores(),audioIncluded:false,exportedAt:new Date().toISOString()}),null,2);
   const blob=new Blob([payload],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='ielts-progress-'+new Date().toISOString().slice(0,10)+'.json';
+  a.download='ielts-progress-v2-'+new Date().toISOString().slice(0,10)+'.json';
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
-  toast('Progress file downloaded');
+  toast('Full v2 backup downloaded (all stores; audio recordings not included)');
 });
+let pendingImportObj=null;
 $('#impFile').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
-  if(f.size>2*1024*1024){toast('Backup file is too large (max 2 MB)');e.target.value='';return;}
+  if(f.size>5*1024*1024){toast('Backup file is too large (max 5 MB)');e.target.value='';return;}
   const rd=new FileReader();
   rd.onload=()=>{
     try{
       const obj=JSON.parse(rd.result);
-      if(!obj||typeof obj!=='object'||(!obj.units&&!obj.done&&!obj.drafts))throw new Error('bad');
-      S=merge(S,normalize(obj));saveLocalNow();
-      if(curView==='unit'&&curUnit)openUnit(curUnit);
-      else if(curView==='gram'&&curUnit)openGram(curUnit);
-      else{restoreWex();syncWritingDrafts();}
-      refresh();toast(storageFailed?'Progress imported for this session only. Export a backup before leaving.':'Progress imported');
+      if(!obj||typeof obj!=='object'||(!obj.units&&!obj.done&&!obj.drafts&&!obj.extras))throw new Error('bad');
+      pendingImportObj=obj;
+      const sum=summarizeBackupObj(obj);
+      const pv=$('#impPreview');
+      if(pv){
+        pv.hidden=false;
+        pv.innerHTML=`<b>Backup preview (v${sum.ver}):</b> ${sum.attempts} attempts · ${sum.words} saved words · ${sum.mistakes} mistakes · ${sum.notes} notes · ${sum.watch} Watch phrases · ${sum.builder} Builder drafts · ${sum.lmarks} Listening mark sets.<br><span class="src">Audio recordings included: <b>No</b> (browser text &amp; progress only). Re-importing merges without duplicates.</span><div class="acts" style="margin-top:8px"><button type="button" class="btn pri" id="impConfirm">Confirm import</button><button type="button" class="btn" id="impCancel">Cancel</button></div>`;
+        $('#impConfirm').addEventListener('click',()=>{
+          if(!pendingImportObj)return;
+          const o=pendingImportObj;pendingImportObj=null;
+          S=merge(S,normalize(o));saveLocalNow();
+          if(o.extras)mergeExtraStores(o.extras);
+          pv.hidden=true;pv.innerHTML='';
+          if(curView==='unit'&&curUnit)openUnit(curUnit);
+          else if(curView==='gram'&&curUnit)openGram(curUnit);
+          else{restoreWex();syncWritingDrafts();}
+          if(typeof rebuildSavedDeck==='function')rebuildSavedDeck();
+          if(typeof renderWatch==='function'&&curView==='watch')renderWatch();
+          refresh();toast(storageFailed?'Imported for this session only. Export a backup before leaving.':'Full backup imported cleanly (no duplicates)');
+        });
+        $('#impCancel').addEventListener('click',()=>{pendingImportObj=null;pv.hidden=true;pv.innerHTML='';});
+      }
     }catch(err){toast('Invalid JSON file format');}
     e.target.value='';
   };
   rd.readAsText(f);
 });
 $('#rstAllBtn').addEventListener('click',()=>{
-  if(!confirm('Reset all progress, Writing drafts, and vocabulary stats? This cannot be undone.'))return;
+  if(!confirm('Reset all progress, mocks, Writing drafts, notes, Watch progress, and vocabulary stats? This cannot be undone.'))return;
   S=blank();saveLocalNow();
-  $$('.unit').forEach(u=>{$$('.q',u).forEach(q=>{q.classList.remove('ok','bad','show');const c=q.querySelector('input,select');if(c)c.value='';});const sc=$('.score',u);if(sc)sc.textContent='';$$('.pane-text .text .rw-note-tag',u).forEach(t=>t.remove());$$('.pane-text .text mark.rhl',u).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();});syncQJump(u);});
+  EXTRA_STORE_KEYS.forEach(k=>{if(k!=='ielts-theme-v2'&&k!=='ielts-prefs-v1'){try{localStorage.removeItem(k);}catch(e){}}});
+  $$('.unit').forEach(u=>{$$('.q',u).forEach(q=>{q.classList.remove('ok','bad','show','skip');const c=q.querySelector('input,select');if(c)c.value='';});const sc=$('.score',u);if(sc)sc.textContent='';$$('.pane-text .text .rw-note-tag',u).forEach(t=>t.remove());$$('.pane-text .text mark.rhl',u).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();});syncQJump(u);});
   if(typeof rebuildSavedDeck==='function')rebuildSavedDeck();
   syncWritingDrafts();refresh();toast('All progress reset');
 });
@@ -1742,36 +1930,76 @@ function setUnit(k,patch){const t=now();S.units=Object.assign({},S.units,{[k]:Ob
 function pushHist(h){S.hist=[...S.hist,h].slice(-400);}
 
 /* ---------- checking answers ---------- */
-function mark(u){
-  const qs=$$('.q',u);let ok=0;
-  qs.forEach(q=>{const c=q.querySelector('input,select');const good=q.dataset.a.split('/').map(norm);const hit=good.includes(norm(c?c.value:''));
-    q.classList.remove('ok','bad','show');q.classList.add(hit?'ok':'bad');if(hit)ok++;});
-  return [ok,qs.length];
+function visibleQs(u){
+  const qsBox=$('.qs',u);
+  const all=$$('.q',u);
+  if(!qsBox||!qsBox.classList.contains('sec-focus-on'))return all;
+  return all.filter(q=>!q.closest('.sec-hid'));
 }
-function scoreText(k,ok,n){
+function mark(u,onlyVisible=true){
+  const all=$$('.q',u);
+  const qs=onlyVisible?visibleQs(u):all;
+  const isPartial=qs.length<all.length;
+  let ok=0,skipped=0;
+  qs.forEach(q=>{
+    const c=q.querySelector('input,select');
+    const rawVal=norm(c?c.value:'');
+    const good=q.dataset.a.split('/').map(norm);
+    q.classList.remove('ok','bad','show','skip');
+    if(!rawVal){q.classList.add('skip');skipped++;}
+    else if(good.includes(rawVal)){q.classList.add('ok');ok++;}
+    else{q.classList.add('bad');}
+  });
+  return [ok,qs.length,skipped,isPartial];
+}
+function scoreText(k,ok,n,skipped=0,isPartial=false){
   const p=n?Math.round(100*ok/n):0;
-  const b=(k[0]==='r'||k[0]==='l')?estBand(ok,n):null;
-  return `${ok} / ${n} (${p}%)${b?' · ≈ Band '+b:''}`;
+  const b=(!isPartial&&(k[0]==='r'||k[0]==='l')&&n>=10)?estBand(ok,n):null;
+  const skTxt=skipped?` · ${skipped} skipped`:'';
+  if(isPartial)return `Section: ${ok} / ${n} (${p}%)${skTxt} · partial practice (no Band yet)`;
+  return `${ok} / ${n} (${p}%)${skTxt}${b?' · ≈ Band '+b:''}`;
 }
 let toastT=null;
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2600);}
 const pend={};
 document.addEventListener('input',e=>{
   const c=e.target.closest('.q input,.q select');if(!c)return;
-  const u=c.closest('.unit');const q=c.closest('.q');q.classList.remove('ok','bad','show');
+  const u=c.closest('.unit');const q=c.closest('.q');q.classList.remove('ok','bad','show','skip');
   syncQJump(u);
-  const k=u.dataset.k;clearTimeout(pend[k]);
+  const mk=u.dataset.mockKey;
+  const k=u.dataset.k;
+  if(mk){
+    clearTimeout(pend[mk+':'+k]);
+    pend[mk+':'+k]=setTimeout(()=>{
+      const m=S.mocks[mk]=Object.assign({id:'m-'+now(),mode:'exam',startedAt:now(),answers:{},scores:{},examLock:true},S.mocks[mk]||{});
+      m.answers=Object.assign({},m.answers,{[k]:ctrls(u).map(x=>x.value)});
+      m.at=now();
+      saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
+    },350);
+    return;
+  }
+  clearTimeout(pend[k]);
   pend[k]=setTimeout(()=>{setUnit(k,{a:ctrls(u).map(x=>x.value)});changed();},400);
 });
 document.addEventListener('change',e=>{if(e.target.matches('.q select'))e.target.dispatchEvent(new Event('input',{bubbles:true}));});
-function recordQStats(k,u){
-  const map={};
+function recordQStats(k,u,onlyVisible=true){
+  const all=$$('.q',u);
+  const vis=onlyVisible?visibleQs(u):all;
+  const isPartial=vis.length<all.length;
+  const prevMap=(S.qstats&&S.qstats[k]&&S.qstats[k].q)||{};
+  const map=isPartial?Object.assign({},prevMap):{};
   const nextM=Object.assign({},S.mistakes||{});
   const sec=/^r\d+$/.test(k)?'r':/^l\d+$/.test(k)?'l':/^gs?\d+/.test(k)?'g':'other';
-  const unitTitle=(byK[k]&&((sec==='r'?'Passage ':'Listening ')+byK[k].n+'. '+byK[k].title))||k;
-  $$('.q',u).forEach((q,idx)=>{
+  const unitTitle=(byK[k]&&((sec==='r'?'Passage ':'Listening ')+byK[k].n+'. '+byK[k].title))||(gTitle(k)||k);
+  const perQt={};
+  vis.forEach(q=>{
+    const idx=all.indexOf(q);
+    if(idx<0)return;
     const qt=q.dataset.qt||'';
-    if(qt){const cur=map[qt]||(map[qt]=[0,0]);cur[1]++;if(q.classList.contains('ok'))cur[0]++;}
+    if(qt&&!q.classList.contains('skip')){
+      const cur=perQt[qt]||(perQt[qt]=[0,0]);
+      cur[1]++;if(q.classList.contains('ok'))cur[0]++;
+    }
     const mid=k+':'+idx;
     if(q.classList.contains('ok')){delete nextM[mid];}
     else if(q.classList.contains('bad')&&q.dataset.a){
@@ -1781,13 +2009,31 @@ function recordQStats(k,u){
       const sel=q.querySelector('select');
       const selOpts=sel?[...sel.options].map(o=>o.value||o.textContent).filter(Boolean).slice(0,12):[];
       const opts=$$('ul.opts li',q).map(li=>li.textContent.replace(/×$/,'').trim()).slice(0,8);
-      nextM[mid]={k,qi:idx,sec,qt,title:unitTitle,text:qTxt||('Question '+(idx+1)),opts,selOpts,a:q.dataset.a,at:now()};
+      const existing=nextM[mid]||{};
+      const paraHint=sec==='r'?findReadingEvidence(u,q.dataset.a,qTxt):'';
+      nextM[mid]=Object.assign({stage:0,nextDue:now()+864e5,reason:''},existing,{k,qi:idx,sec,qt,title:unitTitle,text:qTxt||('Question '+(idx+1)),opts,selOpts,a:q.dataset.a,ev:paraHint||existing.ev||'',at:now()});
     }
   });
+  Object.entries(perQt).forEach(([qt,v])=>{map[qt]=v;});
   const mKeys=Object.keys(nextM);
   if(mKeys.length>150)mKeys.sort((a,b)=>(+((nextM[a]||{}).at)||0)-(+((nextM[b]||{}).at)||0)).slice(0,mKeys.length-150).forEach(x=>{delete nextM[x];});
   S.qstats=Object.assign({},S.qstats,{[k]:{q:map,at:now()}});
   S.mistakes=nextM;
+}
+function findReadingEvidence(u,ans,qTxt){
+  if(!u)return '';
+  const words=(qTxt||'').toLowerCase().match(/[a-z]{4,}/g)||[];
+  const stop=new Set(['with','that','this','from','were','have','been','more','less','than','about','into','most','very','usually','often','found','said','their','there','which','would','could','should','false','true','given']);
+  const kw=[...new Set(words.filter(w=>!stop.has(w)))].slice(0,6);
+  let bestP='',bestScore=0,bestLbl='';
+  $$('.pane-text .text p',u).forEach(p=>{
+    const pl=$('.pl',p),lbl=pl?pl.textContent.trim():'';
+    const raw=p.textContent.replace(/^\s*[A-Z]\s*/,'').trim().toLowerCase();
+    let sc=0;kw.forEach(w=>{if(raw.includes(w))sc++;});
+    if(sc>bestScore){bestScore=sc;bestP=p.textContent.trim().slice(0,220);bestLbl=lbl;}
+  });
+  if(!bestP||bestScore<1)return '';
+  return (bestLbl?'Para '+bestLbl+': ':'')+bestP+(bestP.length>=220?'…':'');
 }
 function fallbackCopy(txt){
   const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';
@@ -1859,21 +2105,46 @@ document.addEventListener('click',e=>{
   }
   const u=b.closest('.unit');if(!u)return;
   const k=u.dataset.k;
+  const mk=u.dataset.mockKey;
   if(b.classList.contains('chk')){
-    clearTimeout(pend[k]);const [ok,n]=mark(u);recordQStats(k,u);syncQJump(u);
-    $('.score',u).textContent=scoreText(k,ok,n);
-    setUnit(k,{a:ctrls(u).map(x=>x.value),s:ok,t:n,ck:1});pushHist({k,s:ok,t:n,at:now()});changed();
-    if(updateMockSummaryFn)updateMockSummaryFn();
-    const bnd=(k[0]==='r'||k[0]==='l')?estBand(ok,n):null;
+    clearTimeout(pend[k]);clearTimeout(pend[mk+':'+k]);
+    const [ok,n,skipped,isPartial]=mark(u,true);
+    recordQStats(k,u,true);syncQJump(u);
+    $('.score',u).textContent=scoreText(k,ok,n,skipped,isPartial);
     const pct=n?Math.round(100*ok/n):0;
+    if(mk){
+      const m=S.mocks[mk]=Object.assign({id:'m-'+now(),mode:'exam',startedAt:now(),answers:{},scores:{},examLock:true},S.mocks[mk]||{});
+      m.answers=Object.assign({},m.answers,{[k]:ctrls(u).map(x=>x.value)});
+      m.scores=Object.assign({},m.scores,{[k]:{s:ok,t:n,skip:skipped,partial:isPartial}});
+      m.at=now();
+      saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
+      if(updateMockSummaryFn)updateMockSummaryFn();
+      toast(`Mock part saved: ${ok}/${n} (${pct}%)${skipped?' · '+skipped+' skipped':''}`);
+      return;
+    }
+    if(isPartial){
+      setUnit(k,{a:ctrls(u).map(x=>x.value)});
+      pushHist({k,s:ok,t:n,skip:skipped,partial:1,at:now()});changed();
+      if(pct>=85)uiSound('ok');else if(pct<60)uiSound('bad');
+      toast(`Section only: ${ok}/${n} (${pct}%)${skipped?' · '+skipped+' skipped':''} — hidden questions untouched`);
+      return;
+    }
+    setUnit(k,{a:ctrls(u).map(x=>x.value),s:ok,t:n,skip:skipped,ck:1});pushHist({k,s:ok,t:n,skip:skipped,at:now()});changed();
+    if(updateMockSummaryFn)updateMockSummaryFn();
+    const bnd=((k[0]==='r'||k[0]==='l')&&n>=10)?estBand(ok,n):null;
     if(pct>=85){uiSound('done');boomConfetti();}else if(pct>=60)uiSound('ok');else uiSound('bad');
-    toast(`Saved: ${ok} of ${n} (${pct}%)${bnd?' · ≈ Band '+bnd:''}`);
+    toast(`Saved: ${ok} of ${n} (${pct}%)${skipped?' · '+skipped+' skipped':''}${bnd?' · ≈ Band '+bnd:''}`);
     ensureShareBtn(u,k,ok,n,bnd);
-  }else if(b.classList.contains('shw')){$$('.q',u).forEach(q=>q.classList.add('show'));}
+  }else if(b.classList.contains('shw')){
+    if(u.classList.contains('mock-locked')){toast('Answers are locked during Exam mode — submit the test first');return;}
+    visibleQs(u).forEach(q=>q.classList.add('show'));
+  }
   else if(b.classList.contains('rst')){
-    clearTimeout(pend[k]);$$('.q',u).forEach(q=>{q.classList.remove('ok','bad','show');const c=q.querySelector('input,select');if(c)c.value='';});
+    clearTimeout(pend[k]);$$('.q',u).forEach(q=>{q.classList.remove('ok','bad','show','skip');const c=q.querySelector('input,select');if(c)c.value='';});
     syncQJump(u);
-    $('.score',u).textContent='';S.qstats=Object.assign({},S.qstats,{[k]:{q:{},at:now()}});setUnit(k,{a:[],s:null,t:null,ck:0});changed();
+    $('.score',u).textContent='';
+    if(mk&&S.mocks[mk]){delete S.mocks[mk].answers[k];delete S.mocks[mk].scores[k];S.mocks[mk].at=now();saveLocal();if(updateMockSummaryFn)updateMockSummaryFn();toast('Section answers cleared');return;}
+    S.qstats=Object.assign({},S.qstats,{[k]:{q:{},at:now()}});setUnit(k,{a:[],s:null,t:null,skip:0,ck:0});changed();
     if(updateMockSummaryFn)updateMockSummaryFn();
     toast('Answers cleared');
   }else if(b.classList.contains('play')){play(u);}
@@ -1896,22 +2167,31 @@ function play(u){
     ut.lang='en-GB';ut.rate=rate;if(vs.length)ut.voice=vs[k%vs.length];ut.pitch=[1,.75,1.25,.9][k%4];
     stat.textContent='Playing line '+i+' / '+lines.length;ut.onend=()=>setTimeout(next,350);ut.onerror=()=>{if(my===token)setTimeout(next,200)};speechSynthesis.speak(ut);})();
 }
-function wireListenAudio(u,onEndMock){
+function wireListenAudio(u,onEndMock,sharedLockFn){
   const au=$('audio',u),sel=$('.rate',u),lock=$('.exam-lock',u);if(!au||!sel)return;
   let maxT=0,locked=false,endedLock=false;
-  const upd=()=>{locked=!!(lock&&lock.checked);if(lock)sel.disabled=locked;if(locked)au.playbackRate=1;};
+  const isLocked=()=>sharedLockFn?!!sharedLockFn():!!(lock&&lock.checked);
+  const upd=()=>{
+    locked=isLocked();
+    if(sel)sel.disabled=locked;
+    if(locked)au.playbackRate=1;
+    if(lock&&sharedLockFn)lock.checked=locked;
+  };
+  u._syncExamLock=upd;
   if(lock)lock.addEventListener('change',()=>{upd();if(locked){maxT=au.currentTime||0;toast('Exam mode: audio plays once with no backward seeking');}else endedLock=false;});
   au.addEventListener('error',()=>{au.hidden=true;const d=$('.dl',u);if(d)d.hidden=true;$('.tts',u).hidden=false;$('.pstat',u).textContent='Audio file failed to load: browser voice playback enabled.';});
   au.addEventListener('timeupdate',()=>{if(au.currentTime>maxT)maxT=au.currentTime;});
-  au.addEventListener('seeking',()=>{if(locked&&au.currentTime<maxT-0.8){au.currentTime=maxT;toast('Backward seeking is disabled in Exam mode');}});
-  au.addEventListener('ended',()=>{if(locked)endedLock=true;if(onEndMock)onEndMock();});
+  au.addEventListener('seeking',()=>{if(isLocked()&&au.currentTime<maxT-0.8){au.currentTime=maxT;toast('Backward seeking is disabled in Exam mode');}});
+  au.addEventListener('ended',()=>{if(isLocked())endedLock=true;if(onEndMock)onEndMock();});
   au.addEventListener('play',()=>{
-    if(locked&&endedLock){au.pause();toast('In Exam mode, each recording can be played only once');return;}
-    au.playbackRate=locked?1:parseFloat(sel.value);
+    upd();
+    if(isLocked()&&endedLock){au.pause();toast('In Exam mode, each recording can be played only once');return;}
+    au.playbackRate=isLocked()?1:parseFloat(sel.value);
     $$('.listen audio').forEach(o=>{if(o!==au)o.pause();});
     stopSpSample();
   });
-  sel.addEventListener('change',()=>{au.playbackRate=locked?1:parseFloat(sel.value);});
+  sel.addEventListener('change',()=>{au.playbackRate=isLocked()?1:parseFloat(sel.value);});
+  upd();
 }
 function stopMedia(){
   $$('.listen audio').forEach(a=>{if(!a.paused)a.pause();});
@@ -2099,46 +2379,40 @@ function evaluateWritingExam(txt,opts={}){
     const hasEx=/\b(?:for example|for instance|such as|this means that|consequently|as a result|specifically|one key reason)\b/i.test(txt);
     const hasCon=/\b(?:in conclusion|to conclude|to summarise|to summarize|all in all|on balance)\b/i.test(txt);
     const hasConcess=/\b(?:however|nevertheless|on the other hand|although|despite|while|whereas|admittedly)\b/i.test(txt);
-    addChk('Clear position / thesis statement',hasPos,'State your stance explicitly in the intro and sustain it throughout.');
-    addChk('Developed examples & reasoning',hasEx,'Support main points with specific illustrations ("For instance…", "Consequently…").');
-    addChk('Nuance / contrast signalling',hasConcess,'Balance arguments or address counter-views with However, Although, Whereas.');
-    addChk('Dedicated concluding summary',hasCon,'Wrap up in a short concluding paragraph restating your judgement.');
+    addChk('Position phrase present (relevance not verified)',hasPos,'State a clear stance in the intro and sustain it throughout (verify relevance to the prompt).');
+    addChk('Example / link phrase present (quality not verified)',hasEx,'Check manually or with AI that each example actually proves your argument.');
+    addChk('Contrast / nuance linker present',hasConcess,'Balance arguments or address counter-views with However, Although, Whereas.');
+    addChk('Concluding phrase present',hasCon,'Wrap up in a short concluding paragraph restating your judgement.');
   }
-  const passRatio=checks.filter(c=>c.ok).length/Math.max(1,checks.length);
-  const wcFrac=Math.min(1,wc/goal);
-  let tr=4.0+passRatio*3.0+(wc>=goal*1.12?0.5:0)+(relHits>=2?0.5:0);
-  if(wc<40)tr=Math.min(tr,3.5);
-  else if(wcFrac<0.65)tr=Math.min(tr,4.5);
-  else if(wcFrac<0.95)tr=Math.min(tr,5.5);
-  let cc=4.5+(paras>=minPara?1.5:paras>=2?0.75:0)+Math.min(1.5,linkers.size*0.35)+(wc>=goal*0.8?0.5:0)-Math.min(1.0,hem.reps.length*0.25);
-  let lr=4.5+Math.min(1.75,hem.vocCnt*0.35)+(uniqRatio>0.55?1.0:uniqRatio>0.46?0.5:0)+(wc>=goal?0.5:0)-Math.min(1.5,hem.lexCnt*0.45)-Math.min(1.0,hem.reps.length*0.25);
-  let gr=5.0+Math.min(1.5,compCnt*0.28)+(avg>=13&&avg<=24?1.0:avg>=10?0.5:0)+(hem.passCnt>=1?0.5:0)-Math.min(2.0,hem.errCnt*0.5)-Math.min(1.0,hem.vlong*0.35);
-  if(wc<60){cc=Math.min(cc,4.5);lr=Math.min(lr,4.5);gr=Math.min(gr,4.5);}
-  tr=clampBand(tr);cc=clampBand(cc);lr=clampBand(lr);gr=clampBand(gr);
-  const overall=clampBand((tr+cc+lr+gr)/4);
+  const linkerRate=wc?linkers.size/(Math.max(1,wc)/50):0;
+  if(linkers.size>=9||linkerRate>2.2)addChk('Overuse of linkers warning',false,`Found ${linkers.size} linker phrases — avoid mechanical linking; use pronouns and referencing instead.`);
   const well=checks.filter(c=>c.ok).slice(0,3).map(c=>c.lbl);
-  if(hem.vocCnt>=3&&well.length<4)well.push(`${hem.vocCnt} Band 7–9 expressions / linkers used`);
-  if(compCnt>=3&&well.length<4)well.push(`${compCnt} complex / subordinate clauses detected`);
+  if(compCnt>=3&&well.length<4)well.push(`${compCnt} subordinate/complex connectors spotted`);
   const back=checks.filter(c=>!c.ok).slice(0,3).map(c=>c.lbl);
-  if(hem.errCnt)back.push(`${hem.errCnt} grammar / agreement warning(s)`);
+  if(hem.errCnt)back.push(`${hem.errCnt} possible grammar warning(s)`);
   if(hem.lexCnt)back.push(`${hem.lexCnt} spelling / register warning(s)`);
   const fixes=[];
   hem.errList.forEach(e=>fixes.push({tag:'Grammar',bad:e.sent||e.bad,good:`Fix "${e.bad}"`,why:e.tip}));
   hem.lexList.slice(0,Math.max(1,4-fixes.length)).forEach(e=>fixes.push({tag:'Vocabulary / Register',bad:e.sent||e.bad,good:`Upgrade "${e.bad}"`,why:e.tip}));
-  if(hem.reps.length&&fixes.length<4)fixes.push({tag:'Repetition',bad:`Repeated "${hem.reps[0][0]}" (${hem.reps[0][1]}×)`,good:'Replace 1–2 uses with context-specific synonyms or pronouns',why:'Avoiding word repetition directly lifts Coherence and Lexical Resource.'});
-  const next=checks.filter(c=>!c.ok).slice(0,3).map(c=>c.tip);
-  if(!next.length)next.push('Review Band 8–9 model phrases below and test yourself on a harder prompt.');
+  if(hem.reps.length&&fixes.length<4)fixes.push({tag:'Repetition',bad:`Repeated "${hem.reps[0][0]}" (${hem.reps[0][1]}×)`,good:'Replace 1–2 uses with context-specific synonyms or pronouns',why:'Avoiding word repetition improves readability and Lexical Resource.'});
+  const next=['Explain in 1 sentence how each body paragraph directly answers the prompt.'];
+  checks.filter(c=>!c.ok).slice(0,2).forEach(c=>next.push(c.tip));
+  next.push('Use "Copy for External AI Review" for real semantic grading on all 4 IELTS criteria.');
   return {
-    report:{overall:overall.toFixed(1),tr:tr.toFixed(1),cc:cc.toFixed(1),lr:lr.toFixed(1),gr:gr.toFixed(1),well,back,fixes:fixes.slice(0,5),next},
-    hem,checks
+    report:{overall:'—',tr:null,cc:null,lr:null,gr:null,localOnly:true,well,back,fixes:fixes.slice(0,5),next},
+    hem,checks,stats:{wc,paras,avg,uniqRatio:Math.round(uniqRatio*100),linkers:linkers.size,compCnt,relHits}
   };
 }
 function renderHemInspectHTML(ev){
   const res=ev.hem;
-  const chkHtml=ev.checks&&ev.checks.length?`<div class="note" style="margin-bottom:10px"><b>Writing9 Criteria Checklist:</b><ul class="ql" style="margin:6px 0 0">${ev.checks.map(c=>`<li style="color:${c.ok?'var(--ok)':'var(--warn)'}">${c.ok?'✓':'○'} <b>${esc(c.lbl)}</b>${c.ok?'':` — <span class="src">${esc(c.tip)}</span>`}</li>`).join('')}</ul></div>`:'';
-  return `${renderWsReportHTML(ev.report,false)}${chkHtml}<div class="hem-wrap" style="margin-top:12px"><div class="hem-canvas">${res.html}<div class="hm-tip-box" hidden></div></div><div class="hem-side">`
+  const st=ev.stats||{wc:res.wc,paras:res.paras,avg:res.avg,uniqRatio:0,linkers:0};
+  const notice=`<div class="note" style="margin-bottom:10px;border-left:3px solid var(--warn)"><b>Free Instant Check (formal signals only):</b> Task relevance, argument logic, and example quality are <b>not verified locally</b>, so no IELTS Band score is shown here. Use <b>Copy for AI Review</b> for a real 4-criteria evaluation.</div>`;
+  const met=`<div class="lvsum" style="margin:8px 0 12px"><div><b>${st.wc}</b><span>words</span></div><div><b>${st.paras}</b><span>paragraphs</span></div><div><b>${st.avg}</b><span>avg w/sentence</span></div><div><b>${st.linkers}</b><span>linker phrases</span></div><div><b>${res.reps.length}</b><span>repeated (3+×)</span></div><div><b>${res.errCnt}</b><span>grammar flags</span></div></div>`;
+  const chkHtml=ev.checks&&ev.checks.length?`<div class="note" style="margin-bottom:10px"><b>Structural Checklist (verify meaning manually):</b><ul class="ql" style="margin:6px 0 0">${ev.checks.map(c=>`<li style="color:${c.ok?'var(--ok)':'var(--warn)'}">${c.ok?'✓':'○'} <b>${esc(c.lbl)}</b>${c.ok?'':` — <span class="src">${esc(c.tip)}</span>`}</li>`).join('')}</ul></div>`:'';
+  const fixes=ev.report&&Array.isArray(ev.report.fixes)&&ev.report.fixes.length?`<div class="ws-report" style="margin-bottom:10px"><b>Surface Flags to Review</b>${ev.report.fixes.map((fx,i)=>`<div class="ws-fix"><div><span class="chip wip">#${i+1} ${esc(fx.tag||'Fix')}</span></div>${fx.bad?`<div class="ws-bad">${esc(fx.bad)}</div>`:''}${fx.good?`<div class="ws-good">${esc(fx.good)}</div>`:''}${fx.why?`<span class="src">${esc(fx.why)}</span>`:''}</div>`).join('')}</div>`:'';
+  return `${notice}${met}${chkHtml}${fixes}<div class="hem-wrap" style="margin-top:12px"><div class="hem-canvas">${res.html}<div class="hm-tip-box" hidden></div></div><div class="hem-side">`
     +`<div class="hem-card"><b>${res.wc} words · ${res.sTot} sent</b><br><span class="src">Avg ${res.avg} w/sent · ${res.paras} paragraphs</span></div>`
-    +`<button type="button" class="hem-card hm-tog" data-cls="hm-off-err"><span class="sp-badge warn" style="background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)">${res.errCnt}</span> Grammar errors</button>`
+    +`<button type="button" class="hem-card hm-tog" data-cls="hm-off-err"><span class="sp-badge warn" style="background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)">${res.errCnt}</span> Grammar flags</button>`
     +`<button type="button" class="hem-card hm-tog" data-cls="hm-off-lex"><span class="sp-badge warn" style="background:color-mix(in srgb,var(--gold) 24%,transparent);color:var(--gold)">${res.lexCnt}</span> Spelling &amp; register</button>`
     +`<button type="button" class="hem-card hm-tog" data-cls="hm-off"><span class="sp-badge warn" style="background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)">${res.vlong}</span> Very long (≥32w)</button>`
     +`<button type="button" class="hem-card hm-tog" data-cls="hm-off-long"><span class="sp-badge warn">${res.longS}</span> Long (22–31w)</button>`
@@ -2410,10 +2684,25 @@ function toggleSpeakingWork(btn){
 function enhanceSpeaking(){
   $$('#sDoc .cue').forEach(c=>{
     const b=$('button.done',c);if(!b||b.parentElement.classList.contains('wacts'))return;
+    const ck=b.dataset.k||c.dataset.k||'';
     const wrap=document.createElement('div');wrap.className='wacts';
     b.before(wrap);wrap.appendChild(b);
+    b.classList.add('sp-p2-only');
     const sb=document.createElement('button');sb.type='button';sb.className='spopen';sb.setAttribute('aria-expanded','false');
     sb.textContent='⏱ Timer 1+2 min';wrap.appendChild(sb);
+    if(ck&&/^c\d+$/.test(ck)){
+      const p3b=document.createElement('button');p3b.type='button';p3b.className='done-p3 sp-p3-only';p3b.dataset.p3k=ck;
+      const on=!!(S.sp3Done&&S.sp3Done[ck]&&S.sp3Done[ck].v);
+      p3b.classList.toggle('on',on);p3b.textContent=on?'✓ Part 3 Done':'Mark Part 3 done';
+      p3b.addEventListener('click',()=>{
+        const next=!(S.sp3Done&&S.sp3Done[ck]&&S.sp3Done[ck].v);
+        S.sp3Done=Object.assign({},S.sp3Done,{[ck]:{v:next,at:now()}});
+        if(next)pushHist({k:'sp3-'+ck,d:1,at:now()});
+        p3b.classList.toggle('on',next);p3b.textContent=next?'✓ Part 3 Done':'Mark Part 3 done';
+        changed();toast(next?'Part 3 marked as done':'Part 3 mark removed');
+      });
+      wrap.appendChild(p3b);
+    }
   });
 }
 
@@ -2625,10 +2914,22 @@ const EX_SUB_OPTS={
 };
 const EX_LABELS={chart:'Academic · Chart / Table',map:'Academic · Map Comparison',process:'Academic · Process Diagram',letter:'General Training · Letter',opinion:'Task 2 · Opinion Essay',discuss:'Task 2 · Discussion Essay',adv:'Task 2 · Advantages / Disadvantages',prob:'Task 2 · Problems & Solutions',posneg:'Task 2 · Positive / Negative / Two-Part'};
 function syncExSubOpts(){
-  const tSel=$('#wExTask'),sSel=$('#wExSub'),mSel=$('#wExMins');if(!tSel||!sSel)return;
-  const t=tSel.value==='t2'?'t2':'t1',cur=sSel.value;
-  sSel.innerHTML=EX_SUB_OPTS[t].map(([v,lbl])=>`<option value="${v}">${lbl}</option>`).join('');
-  if(EX_SUB_OPTS[t].some(o=>o[0]===cur))sSel.value=cur;
+  const tSel=$('#wExTask'),sSel=$('#wExSub'),mSel=$('#wExMins'),modeSel=$('#wExMode');if(!tSel||!sSel)return;
+  const tv=tSel.value;
+  if(tv==='full'){
+    sSel.innerHTML='<option value="all">Full Mock: Task 1 + Task 2</option>';
+    sSel.disabled=true;
+    if(mSel)mSel.value='60';
+    return;
+  }
+  sSel.disabled=false;
+  const t=tv==='t2'?'t2':'t1',cur=sSel.value;
+  let opts=EX_SUB_OPTS[t];
+  if(t==='t1'&&modeSel){
+    opts=modeSel.value==='gt'?opts.filter(o=>o[0]==='letter'):opts.filter(o=>o[0]!=='letter');
+  }
+  sSel.innerHTML=opts.map(([v,lbl])=>`<option value="${v}">${lbl}</option>`).join('');
+  if(opts.some(o=>o[0]===cur))sSel.value=cur;
   if(mSel)mSel.value=t==='t1'?'20':'40';
 }
 function collectWritingPool(task){
@@ -2675,11 +2976,89 @@ function renderExamHistory(){
   const list=(S.examHistory||[]).slice(-5).reverse();
   if(!list.length){wrap.innerHTML='';wrap.hidden=true;return;}
   wrap.hidden=false;
-  wrap.innerHTML=`<p class="eyebrow" style="margin:0 0 8px">Recent Mock Exam Evaluations</p><div style="display:grid;gap:6px">${list.map(e=>`<div class="weak-row" style="padding:6px 0"><span><b>${e.task==='t1'?'T1':'T2'}</b> · ${esc((e.title||e.k).slice(0,68))}${(e.title||'').length>68?'…':''} <span class="src">(${e.wc}w · ${when(e.at)})</span></span><span class="chip ${+e.overall>=7?'good':+e.overall>=6?'mid':'low'}">Band ${esc(e.overall)}</span></div>`).join('')}</div>`;
+  wrap.innerHTML=`<p class="eyebrow" style="margin:0 0 8px">Recent Writing Submissions</p><div style="display:grid;gap:6px">${list.map(e=>{
+    const hasBand=e.overall&&e.overall!=='—'&&!isNaN(+e.overall);
+    const chipTxt=hasBand?`AI Band ${esc(e.overall)}`:'Local check';
+    const chipCls=hasBand?(+e.overall>=7?'good':+e.overall>=6?'mid':'low'):'wip';
+    return `<div class="weak-row" style="padding:6px 0"><span><b>${e.task==='full'?'T1+T2':e.task==='t1'?'T1':'T2'}</b> · ${esc((e.title||e.k).slice(0,68))}${(e.title||'').length>68?'…':''} <span class="src">(${e.wc}w · ${when(e.at)})</span></span><span class="chip ${chipCls}">${chipTxt}</span></div>`;
+  }).join('')}</div>`;
+}
+async function startFullWritingMock(){
+  if(!wMounted)await ensureWriting();
+  const mode=($('#wExMode')&&$('#wExMode').value)||((S.profile&&S.profile.examType)||'ac');
+  const box=$('#wExamBox');
+  const t1All=collectWritingPool('t1').filter(x=>mode==='gt'?x.subType==='letter':x.subType!=='letter');
+  const t2All=collectWritingPool('t2');
+  if(!t1All.length||!t2All.length){toast('Could not load both Writing tasks');return;}
+  const t1=t1All[Math.floor(Math.random()*t1All.length)];
+  const t2=t2All[Math.floor(Math.random()*t2All.length)];
+  stopExamTimer();
+  const secTotal=60*60;
+  const extract=(it)=>{
+    const cl=it.hostEl.cloneNode(true);
+    $$('.wacts,.wwork,.unit.wex',cl).forEach(x=>x.remove());
+    $$('canvas.chart',cl).forEach(cv=>{const wrap=cv.parentElement;if(wrap&&wrap!==cl&&!wrap.classList.contains('tw'))wrap.remove();});
+    const models=$$('details.model',cl).map(d=>{const m=d.cloneNode(true);m.open=false;d.remove();return m;});
+    return {html:cl.tagName==='LI'?`<div class="task">${cl.innerHTML}</div>`:cl.innerHTML,models};
+  };
+  const d1=extract(t1),d2=extract(t2);
+  const p1Prev=(S.drafts&&S.drafts[t1.k]&&S.drafts[t1.k].txt)||'';
+  const p2Prev=(S.drafts&&S.drafts[t2.k]&&S.drafts[t2.k].txt)||'';
+  box.hidden=false;
+  box.innerHTML=`<div class="card" style="margin-bottom:14px;border-color:color-mix(in srgb,var(--w-col) 36%,var(--line))">`
+    +`<div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px">`
+    +`<div><span class="w-exam-badge">Full ${mode==='gt'?'General Training':'Academic'} Writing Mock</span> <span class="src">60:00 shared timer · Task 2 carries 2× weight</span></div>`
+    +`<div class="wt-g"><button type="button" class="wtimer run" data-sec="${secTotal}" data-def="${secTotal}">⏸ ${fmt(secTotal)}</button><button type="button" class="btn" id="wFmClose">✕ Close</button></div></div>`
+    +`<div class="wf-tabs" id="wfTabs"><button type="button" class="btn" data-wt="1" aria-pressed="true">Task 1 (${mode==='gt'?'Letter':'Report'} · 150+ w)</button><button type="button" class="btn" data-wt="2" aria-pressed="false">Task 2 (Essay · 250+ w · 2× weight)</button></div>`
+    +`<div id="wfPane1" class="w-exam-stage"><div class="card w-exam-prompt"><p class="eyebrow" style="margin:0 0 6px">Task 1 Prompt (recommended ~20 min)</p><div id="wfP1Host">${d1.html}</div><div id="wfM1" hidden></div></div>`
+    +`<div class="card"><div class="src" id="wfC1" style="margin-bottom:6px">${countWords(p1Prev)} / 150+ words</div><textarea class="w-exam-ta" id="wfTa1" spellcheck="false" placeholder="Write Task 1 (150+ words)…"></textarea></div></div>`
+    +`<div id="wfPane2" class="w-exam-stage" hidden><div class="card w-exam-prompt"><p class="eyebrow" style="margin:0 0 6px">Task 2 Prompt (recommended ~40 min · 2× weight)</p><div id="wfP2Host">${d2.html}</div><div id="wfM2" hidden></div></div>`
+    +`<div class="card"><div class="src" id="wfC2" style="margin-bottom:6px">${countWords(p2Prev)} / 250+ words</div><textarea class="w-exam-ta" id="wfTa2" spellcheck="false" placeholder="Write Task 2 (250+ words)…"></textarea></div></div>`
+    +`<div class="acts" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn pri" id="wfSubmit" style="background:var(--w-col)">✓ Submit Both &amp; Inspect</button><button type="button" class="btn" id="wfCopyAi">📋 Copy Both for External AI Review</button></div>`
+    +`<div id="wfResult" style="margin-top:12px"></div><div id="wExHist" class="note" style="margin-top:12px" hidden></div></div>`;
+  d1.models.forEach(m=>$('#wfM1').appendChild(m));d2.models.forEach(m=>$('#wfM2').appendChild(m));
+  initChartsAndMaps($('#wfP1Host'));initChartsAndMaps($('#wfP2Host'));
+  const ta1=$('#wfTa1'),ta2=$('#wfTa2'),tm=$('.wtimer',box);
+  ta1.value=p1Prev;ta2.value=p2Prev;
+  const updC=()=>{
+    $('#wfC1').textContent=`${countWords(ta1.value)} / 150+ words`;
+    $('#wfC2').textContent=`${countWords(ta2.value)} / 250+ words`;
+  };
+  let sv1=null,sv2=null,running=true;
+  ta1.addEventListener('input',()=>{updC();clearTimeout(sv1);sv1=setTimeout(()=>{S.drafts=Object.assign({},S.drafts,{[t1.k]:{txt:ta1.value,at:now()}});saveLocal();},400);});
+  ta2.addEventListener('input',()=>{updC();clearTimeout(sv2);sv2=setTimeout(()=>{S.drafts=Object.assign({},S.drafts,{[t2.k]:{txt:ta2.value,at:now()}});saveLocal();},400);});
+  $('#wfTabs').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-wt]');if(!b)return;
+    const is1=b.dataset.wt==='1';
+    $$('#wfTabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    $('#wfPane1').hidden=!is1;$('#wfPane2').hidden=is1;
+  });
+  const drawT=()=>{const s=+tm.dataset.sec;tm.textContent=s===0?'Time is up':(running?'⏸ ':'▶ ')+fmt(s);tm.classList.toggle('run',running);tm.classList.toggle('over',s===0);};
+  const tick=()=>{const s=+tm.dataset.sec-1;tm.dataset.sec=String(Math.max(0,s));if(s<=0){running=false;stopExamTimer();toast('60 minutes finished — submit both tasks!');}drawT();};
+  exTimerInt=setInterval(tick,1000);
+  tm.addEventListener('click',()=>{running=!running;stopExamTimer();if(running)exTimerInt=setInterval(tick,1000);drawT();});
+  $('#wFmClose').addEventListener('click',()=>{stopExamTimer();box.hidden=true;box.innerHTML='';});
+  $('#wfCopyAi').addEventListener('click',()=>{
+    const p=`You are a certified IELTS Writing examiner. Grade BOTH tasks below strictly using the 4 official criteria (0.5 steps). Note: overall Writing Band weights Task 2 TWICE as heavily as Task 1 ((T1 + 2×T2)/3).\n\n=== TASK 1 (${countWords(ta1.value)}w) ===\nPrompt: ${$('#wfP1Host').textContent.trim()}\nResponse:\n${ta1.value.trim()}\n\n=== TASK 2 (${countWords(ta2.value)}w) ===\nPrompt: ${$('#wfP2Host').textContent.trim()}\nResponse:\n${ta2.value.trim()}`;
+    copyText(p).then(()=>toast('Both tasks copied for external AI grading (with 2× T2 weight note)'));
+  });
+  $('#wfSubmit').addEventListener('click',()=>{
+    running=false;stopExamTimer();drawT();
+    const e1=evaluateWritingExam(ta1.value,{task:'t1',subType:t1.subType,promptTxt:$('#wfP1Host').textContent.trim(),hostEl:t1.hostEl,goal:150});
+    const e2=evaluateWritingExam(ta2.value,{task:'t2',subType:t2.subType,promptTxt:$('#wfP2Host').textContent.trim(),hostEl:t2.hostEl,goal:250});
+    S.examHistory=[...(S.examHistory||[]),{k:t1.k+'+'+t2.k,title:`Full ${mode==='gt'?'GT':'AC'} Mock`,task:'full',subType:mode,wc:e1.hem.wc+e2.hem.wc,overall:'—',tr:'',cc:'',lr:'',gr:'',at:now()}].slice(-25);
+    pushHist({k:t1.k,at:now()});pushHist({k:t2.k,at:now()});changed();
+    $('#wfResult').innerHTML=`<h3>Task 1 — Instant Formal Check</h3>${renderHemInspectHTML(e1)}<h3 style="margin-top:14px">Task 2 — Instant Formal Check (2× weight)</h3>${renderHemInspectHTML(e2)}`;
+    $$('#wfResult .hem-wrap').forEach(bindHemCanvas);
+    $('#wfM1').hidden=false;$('#wfM2').hidden=false;renderExamHistory();
+    toast('Both tasks inspected locally — copy for AI review to get official Band scores');
+  });
+  renderExamHistory();box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 async function startWritingExam(forceTask,forceSub){
   if(!wMounted)await ensureWriting();
   const tSel=$('#wExTask'),sSel=$('#wExSub'),mSel=$('#wExMins'),box=$('#wExamBox');
+  if(!forceTask&&tSel&&tSel.value==='full')return startFullWritingMock();
   if(forceTask&&tSel){tSel.value=forceTask;syncExSubOpts();}
   if(forceSub&&sSel&&[...sSel.options].some(o=>o.value===forceSub))sSel.value=forceSub;
   const task=tSel&&tSel.value==='t2'?'t2':'t1';
@@ -2760,7 +3139,7 @@ async function startWritingExam(forceTask,forceSub){
     bindHemCanvas(resDiv);
     unlockModels();renderExamHistory();
     resDiv.scrollIntoView({behavior:'smooth',block:'nearest'});
-    toast(`Estimated Band ${ev.report.overall} · Feedback & Model unlocked`);
+    toast('Local check complete (Band not scored locally) — use Copy for AI Review');
   });
   box.scrollIntoView({behavior:'smooth',block:'start'});
   setTimeout(()=>ta.focus({preventScroll:true}),120);
@@ -2768,6 +3147,7 @@ async function startWritingExam(forceTask,forceSub){
 if($('#wExTask')){
   syncExSubOpts();
   $('#wExTask').addEventListener('change',syncExSubOpts);
+  if($('#wExMode'))$('#wExMode').addEventListener('change',syncExSubOpts);
   $('#wExStart').addEventListener('click',()=>startWritingExam());
 }
 
@@ -2796,9 +3176,17 @@ const nLTests=()=>Math.min(...['Section 1','Section 2','Section 3','Section 4'].
 function route(){
   const h=safeDecode((location.hash||'').slice(1))||'home';
   const rmm=/^rmock(\d+)$/.exec(h),ltm=/^ltest(\d+)$/.exec(h);
+  const gDeep=/^(g\d+)-(p\d+|t)$/.exec(h);
   if(/^[rl]\d+$/.test(h)&&byK[h])show('unit',h);
   else if(rmm&&+rmm[1]>=1&&+rmm[1]<=Math.floor(R.length/3))show('unit','rmock'+rmm[1]);
   else if(ltm&&+ltm[1]>=1&&+ltm[1]<=nLTests())show('unit','ltest'+ltm[1]);
+  else if(gDeep&&GD.topics.some(x=>x.k===gDeep[1])){
+    pendingFn=()=>{
+      const u=document.querySelector(`#v-gram .unit[data-k="${h}"]`)||document.querySelector(`#v-gram [data-k="${h}"]`);
+      return u||document.getElementById(gDeep[1]);
+    };
+    show('gram',gDeep[1]);
+  }
   else if(/^gs?\d+$/.test(h)&&GD.topics.concat(GD.tests).some(x=>x.k===h))show('gram',h);
   else if(h==='writing-exam'){show('writing',null).then(()=>startWritingExam());}
   else if(h==='writing-exam-t1'){setWPart('p1');show('writing',null).then(()=>startWritingExam('t1'));}
@@ -3143,18 +3531,35 @@ function attachSplitResizer(u){
     }
   });
 }
-function restoreSingleUnit(u,k){
+function restoreSingleUnit(u,k,mockKey){
   initChartsAndMaps(u);
-  if(k[0]==='r'){attachHighlighter(u);attachSplitResizer(u);}
+  if(k[0]==='r'){
+    attachHighlighter(u);attachSplitResizer(u);
+    if(matchMedia('(max-width:768px)').matches){const vd=$('details.vocab',u);if(vd)vd.open=false;}
+  }
   attachSectionFocus(u);
   attachQJump(u);
   if(k[0]==='l')attachListeningPen(u);
   if(typeof updateReadProg==='function')requestAnimationFrame(updateReadProg);
+  if(mockKey){
+    u.dataset.mockKey=mockKey;
+    const m=S.mocks&&S.mocks[mockKey];
+    const ma=(m&&m.answers&&m.answers[k])||[];
+    const ms=m&&m.scores&&m.scores[k];
+    const cs=ctrls(u);
+    $$('.q',u).forEach(q=>q.classList.remove('ok','bad','show','skip'));
+    cs.forEach((c,j)=>{c.value=ma[j]||'';});
+    const sc=$('.score',u);if(sc)sc.textContent='';
+    if(ms&&m.completedAt){mark(u,false);if(sc)sc.textContent=scoreText(k,ms.s,ms.t,ms.skip||0,false);}
+    syncQJump(u);
+    return;
+  }
+  delete u.dataset.mockKey;
   const st=S.units[k],cs=ctrls(u);
-  $$('.q',u).forEach(q=>q.classList.remove('ok','bad','show'));
+  $$('.q',u).forEach(q=>q.classList.remove('ok','bad','show','skip'));
   cs.forEach((c,j)=>{c.value=(st&&Array.isArray(st.a)&&st.a[j])||'';});
   const sc=$('.score',u);if(sc)sc.textContent='';
-  if(st&&st.s!=null){if(st.ck&&st.ck>=st.at){mark(u);if(sc)sc.textContent=scoreText(k,st.s,st.t);ensureShareBtn(u,k,st.s,st.t,(k[0]==='r'||k[0]==='l')?estBand(st.s,st.t):null);}else if(sc)sc.textContent='Last score: '+scoreText(k,st.s,st.t);}
+  if(st&&st.s!=null){if(st.ck&&st.ck>=st.at){mark(u,false);if(sc)sc.textContent=scoreText(k,st.s,st.t,st.skip||0,false);ensureShareBtn(u,k,st.s,st.t,((k[0]==='r'||k[0]==='l')&&st.t>=10)?estBand(st.s,st.t):null);}else if(sc)sc.textContent='Last score: '+scoreText(k,st.s,st.t,st.skip||0,false);}
   syncQJump(u);
 }
 async function openMock(k){
@@ -3168,7 +3573,7 @@ async function openMock(k){
   const pref=isR?'rmock':'ltest';
   const totQ=set.reduce((a,u)=>a+(isR?u.nq:10),0);
   $('#uTitle').textContent=isR?`Reading Mock ${idx} (3 passages)`:`Listening Full Test ${idx} (4 sections)`;
-  $('#uMeta').textContent=isR?`3 passages · ${totQ} questions · 60 minutes`:`Sections 1–4 · ${totQ} questions`;
+  $('#uMeta').textContent=isR?`3 passages · ${totQ} questions · 60 minutes (isolated practice mock)`:`Sections 1–4 · ${totQ} questions (isolated attempt)`;
   const back=$('#uBack');back.href=isR?'#reading':'#listening';back.textContent=isR?'← All passages':'← All recordings';
   const pv=$('#uPrev'),nx=$('#uNext');
   if(idx>1){pv.href='#'+pref+(idx-1);pv.setAttribute('aria-disabled','false');pv.removeAttribute('tabindex');}
@@ -3176,49 +3581,91 @@ async function openMock(k){
   if(idx<maxN){nx.href='#'+pref+(idx+1);nx.setAttribute('aria-disabled','false');nx.removeAttribute('tabindex');}
   else{nx.removeAttribute('href');nx.setAttribute('aria-disabled','true');nx.tabIndex=-1;}
   tBtn.hidden=!isR;tReset(isR?3600:1200);
-  $('#units').innerHTML='<div class="mock-tabs" id="mockTabs"></div>'+set.map(u=>map[u.k]||'').join('')
+  let mState=S.mocks&&S.mocks[k];
+  const hadProgress=!!(mState&&!mState.completedAt&&mState.answers&&Object.values(mState.answers).some(arr=>Array.isArray(arr)&&arr.some(Boolean)));
+  const wasCompleted=!!(mState&&mState.completedAt);
+  if(!mState||wasCompleted){
+    // Start every new mock cleanly — completely isolated from standalone practice S.units
+    mState=S.mocks[k]={id:'m-'+now(),mode:'exam',startedAt:now(),completedAt:0,answers:{},scores:{},examLock:!isR,at:now()};
+    saveLocal();
+  }
+  const bannerHTML=hadProgress
+    ?`<div class="mock-banner" id="mockBanner"><span><b>In-progress mock attempt</b> (started ${when(mState.startedAt)}). Your standalone practice answers are separate.</span><div class="acts" style="margin:0"><button type="button" class="btn" id="mockNewAttempt">Start new blank attempt</button></div></div>`
+    :`<div class="mock-banner" id="mockBanner"><span><b>Fresh isolated attempt.</b> Answers here do not mix with standalone ${isR?'Reading':'Listening'} practice.</span>${wasCompleted?`<span class="chip good">Last completed saved in history</span>`:''}</div>`;
+  $('#units').innerHTML=bannerHTML+'<div class="mock-tabs" id="mockTabs"></div>'+set.map(u=>map[u.k]||'').join('')
     +`<div class="card mock-sum"><div class="acts" style="margin-top:0"><button type="button" class="btn pri" id="mockChkAll">Check entire test</button><button type="button" class="btn" id="mockRstAll">Reset entire test</button></div><span class="score" id="mockTotal"></span></div>`;
   const subs=$$('#units .unit');let cur=0;
+  const applyExamLockToAll=()=>{
+    const locked=!isR&&!!mState.examLock&&!mState.completedAt;
+    subs.forEach(su=>{
+      su.classList.toggle('mock-locked',locked);
+      if(locked)$$('details.script',su).forEach(d=>{d.open=false;});
+      if(typeof su._syncExamLock==='function')su._syncExamLock();
+    });
+  };
   const switchTab=j=>{
     cur=j;stopMedia();
     subs.forEach((su,i)=>su.classList.toggle('active',i===j));
     $$('#mockTabs button[data-mi]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)));
     $$('.pane',subs[j]).forEach(p=>{p.scrollTop=0;});
+    applyExamLockToAll();
   };
   subs.forEach((su,i)=>{
     const uk=su.dataset.k;
-    restoreSingleUnit(su,uk);
-    if(!isR)wireListenAudio(su,()=>{if(i<subs.length-1&&$('#mockAuto')&&$('#mockAuto').checked){switchTab(i+1);const na=$('audio',subs[i+1]);if(na)setTimeout(()=>{if(na.isConnected&&curView==='unit'&&curUnit===k&&cur===i+1)na.play().catch(()=>{});},1200);}});
+    restoreSingleUnit(su,uk,k);
+    if(!isR)wireListenAudio(su,()=>{if(i<subs.length-1&&$('#mockAuto')&&$('#mockAuto').checked){switchTab(i+1);const na=$('audio',subs[i+1]);if(na)setTimeout(()=>{if(na.isConnected&&curView==='unit'&&curUnit===k&&cur===i+1)na.play().catch(()=>{});},1200);}},()=>!!mState.examLock&&!mState.completedAt);
   });
   const drawTabs=()=>{
     const wasAuto=$('#mockAuto')?$('#mockAuto').checked:true;
-    const tHtml=set.map((u,i)=>{const st=S.units[u.k];const s=(st&&st.s!=null)?` · ${st.s}/${st.t}`:'';
+    const tHtml=set.map((u,i)=>{const sc=mState.scores&&mState.scores[u.k];const s=sc?` · ${sc.s}/${sc.t}`:'';
       return `<button type="button" class="btn" data-mi="${i}" aria-pressed="${i===cur}">${isR?'Passage ':'Section '}${i+1}${s}</button>`;}).join('');
-    $('#mockTabs').innerHTML=tHtml+(!isR?`<label class="exam-lbl" style="margin-left:auto"><input type="checkbox" id="mockAuto"${wasAuto?' checked':''}> Auto-advance to next section</label>`:'');
+    $('#mockTabs').innerHTML=tHtml+(!isR?`<label class="exam-lbl" style="margin-left:auto"><input type="checkbox" id="mockExamMode"${mState.examLock?' checked':''}> Exam Mode (all 4 parts: play once, hide transcript)</label><label class="exam-lbl"><input type="checkbox" id="mockAuto"${wasAuto?' checked':''}> Auto-advance</label>`:'');
+    const em=$('#mockExamMode');
+    if(em)em.addEventListener('change',()=>{
+      mState.examLock=em.checked;mState.at=now();saveLocal();applyExamLockToAll();
+      toast(em.checked?'Exam Mode ON for all 4 sections (1× play, transcripts locked)':'Practice Mode ON (replays & transcripts unlocked)');
+    });
   };
   updateMockSummaryFn=()=>{
-    let s=0,t=0,all=true;
-    set.forEach(u=>{const st=S.units[u.k];if(st&&st.s!=null){s+=st.s;t+=st.t;}else{all=false;t+=(isR?u.nq:10);}});
-    const bnd=all?estBand(s,t):null;
-    $('#mockTotal').textContent=s||all?`Total: ${s} / ${t}${bnd?' · ≈ Band '+bnd:''}`:'Complete all parts and click "Check entire test"';
-    $('#uStatus').innerHTML=all?`<span class="chip ${s/t>=.8?'good':s/t>=.6?'mid':'low'}">${s} / ${t}${bnd?' · ≈ '+bnd:''}</span>`:'<span class="chip wip">full test</span>';
-    drawTabs();
+    let s=0,t=0,sk=0,all=true;
+    set.forEach(u=>{const sc=mState.scores&&mState.scores[u.k];if(sc){s+=sc.s;t+=sc.t;sk+=sc.skip||0;}else{all=false;t+=(isR?u.nq:10);}});
+    const bnd=(all&&mState.completedAt)?estBand(s,t):null;
+    $('#mockTotal').textContent=all?`Total: ${s} / ${t}${sk?' · '+sk+' skipped':''}${bnd?' · ≈ Band '+bnd:''}`:'Complete all parts and click "Check entire test"';
+    $('#uStatus').innerHTML=all?`<span class="chip ${s/t>=.8?'good':s/t>=.6?'mid':'low'}">${s} / ${t}${bnd?' · ≈ '+bnd:''}</span>`:'<span class="chip wip">isolated mock</span>';
+    drawTabs();applyExamLockToAll();
   };
   $('#mockTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-mi]');if(b)switchTab(+b.dataset.mi);});
+  const newBtn=$('#mockNewAttempt');
+  if(newBtn)newBtn.addEventListener('click',()=>{
+    mState=S.mocks[k]={id:'m-'+now(),mode:'exam',startedAt:now(),completedAt:0,answers:{},scores:{},examLock:!isR,at:now()};
+    saveLocal();
+    subs.forEach(su=>{$$('.q',su).forEach(q=>{q.classList.remove('ok','bad','show','skip');const c=q.querySelector('input,select');if(c)c.value='';});const sc=$('.score',su);if(sc)sc.textContent='';syncQJump(su);});
+    const bn=$('#mockBanner');if(bn)bn.innerHTML='<span><b>Fresh blank attempt started.</b></span>';
+    updateMockSummaryFn();toast('Started fresh blank mock attempt');
+  });
   $('#mockChkAll').addEventListener('click',()=>{
-    let s=0,t=0;
-    subs.forEach(su=>{const uk=su.dataset.k;clearTimeout(pend[uk]);const [ok,n]=mark(su);recordQStats(uk,su);syncQJump(su);
-      const sc=$('.score',su);if(sc)sc.textContent=scoreText(uk,ok,n);
-      setUnit(uk,{a:ctrls(su).map(x=>x.value),s:ok,t:n,ck:1});pushHist({k:uk,s:ok,t:n,at:now()});s+=ok;t+=n;});
-    changed();updateMockSummaryFn();
+    let s=0,t=0,sk=0;
+    mState.completedAt=now();
+    subs.forEach(su=>{
+      const uk=su.dataset.k;clearTimeout(pend[uk]);clearTimeout(pend[k+':'+uk]);
+      const [ok,n,skipped]=mark(su,false);recordQStats(uk,su,false);syncQJump(su);
+      const sc=$('.score',su);if(sc)sc.textContent=scoreText(uk,ok,n,skipped,false);
+      mState.answers[uk]=ctrls(su).map(x=>x.value);
+      mState.scores[uk]={s:ok,t:n,skip:skipped};
+      s+=ok;t+=n;sk+=skipped;
+    });
     const bnd=estBand(s,t);
-    toast(`Full test: ${s} of ${t} (${Math.round(100*s/t)}%)${bnd?' · ≈ Band '+bnd:''}`);
+    mState.totalS=s;mState.totalT=t;mState.band=bnd;mState.at=now();
+    S.mockHist=[...(S.mockHist||[]),{k,isR,s,t,skip:sk,band:bnd,at:now()}].slice(-40);
+    pushHist({k,s,t,skip:sk,mock:1,at:now()});
+    changed();updateMockSummaryFn();
+    toast(`Mock completed: ${s} of ${t} (${Math.round(100*s/t)}%)${sk?' · '+sk+' skipped':''}${bnd?' · ≈ Band '+bnd:''} — transcripts unlocked`);
   });
   $('#mockRstAll').addEventListener('click',()=>{
-    subs.forEach(su=>{const uk=su.dataset.k;clearTimeout(pend[uk]);$$('.q',su).forEach(q=>{q.classList.remove('ok','bad','show');const c=q.querySelector('input,select');if(c)c.value='';});
-      syncQJump(su);
-      const sc=$('.score',su);if(sc)sc.textContent='';S.qstats=Object.assign({},S.qstats,{[uk]:{q:{},at:now()}});setUnit(uk,{a:[],s:null,t:null,ck:0});});
-    changed();updateMockSummaryFn();toast('Entire test reset');
+    mState=S.mocks[k]={id:'m-'+now(),mode:'exam',startedAt:now(),completedAt:0,answers:{},scores:{},examLock:!isR,at:now()};
+    subs.forEach(su=>{const uk=su.dataset.k;clearTimeout(pend[uk]);clearTimeout(pend[k+':'+uk]);$$('.q',su).forEach(q=>{q.classList.remove('ok','bad','show','skip');const c=q.querySelector('input,select');if(c)c.value='';});
+      syncQJump(su);const sc=$('.score',su);if(sc)sc.textContent='';});
+    changed();updateMockSummaryFn();toast('Mock attempt cleared');
   });
   drawTabs();switchTab(0);updateMockSummaryFn();refreshBar();
 }
@@ -3307,8 +3754,24 @@ async function vStart(mode){
   await ensureWords();
   const deck=vGetDeck(vDeck),st=vSt(),t=now();
   if(!deck.length){toast(vDeck==='saved'?'Выделите незнакомое слово в Reading и нажмите «+ Save to #words»':(vDeck==='hard'?'Сложных слов пока нет — сначала потренируйтесь':'В этом наборе пока нет слов'));return;}
-  const due=vShuf(deck.filter(c=>!st[c.id]||st[c.id][1]<=t)).slice(0,20);
-  const q=vDeck==='hard'?vShuf(deck).slice(0,20):due;
+  let q;
+  if(vDeck==='hard'){
+    q=vShuf(deck).slice(0,20);
+  }else{
+    // Strict SRS priority: 1) overdue reviews, 2) recently missed/hard, 3) due today, 4) new words
+    const overdue=[],missed=[],dueToday=[],fresh=[];
+    deck.forEach(c=>{
+      const s=st[c.id];
+      if(!s){fresh.push(c);return;}
+      if(s[0]===0||s[2]){if(s[1]<=t)missed.push(c);return;}
+      if(s[1]<=t-DAY)overdue.push(c);
+      else if(s[1]<=t)dueToday.push(c);
+    });
+    overdue.sort((a,b)=>(st[a.id][1])-(st[b.id][1]));
+    missed.sort((a,b)=>(st[a.id][1])-(st[b.id][1]));
+    dueToday.sort((a,b)=>(st[a.id][1])-(st[b.id][1]));
+    q=[...overdue,...missed,...dueToday,...vShuf(fresh)].slice(0,20);
+  }
   if(!q.length){toast('Все запланированные слова этого набора на сегодня пройдены');return;}
   VS={mode,q,i:0,ok:0,bad:0,deck:vDeck==='hard'?VDK.all:deck,again:[]};$('#vHome').hidden=true;$('#vDone').hidden=true;$('#vSess').hidden=false;vShow();
 }
@@ -3354,6 +3817,11 @@ function checkSpellAnswer(){
 }
 function vMark(known){
   const c=VS.q[VS.i],s=vSt()[c.id];const box=s?s[0]:0;
+  const td=day(now());
+  if(!S.vocabLog||typeof S.vocabLog!=='object')S.vocabLog={};
+  const arr=Array.isArray(S.vocabLog[td])?S.vocabLog[td].slice():[];
+  if(!arr.includes(c.id))arr.push(c.id);
+  S.vocabLog=Object.assign({},S.vocabLog,{[td]:arr.slice(-300)});
   if(known){VS.ok++;vPut(c.id,Math.min(box+1,6));}else{VS.bad++;vPut(c.id,0,true);VS.again.push(c);}
   VS.i++;vShow();
 }
@@ -3398,9 +3866,10 @@ $('#vGoQuiz').addEventListener('click',()=>vStart('quiz'));
 $('#vGoSpell').addEventListener('click',()=>vStart('spell'));
 function vEnd(){
   if(!VS)return;const r=VS;VS=null;$('#vSess').hidden=true;
-  if(r.ok+r.bad>0){pushHist({k:'words',at:now()});changed();}
+  const td=day(now()),todayUnique=(S.vocabLog&&Array.isArray(S.vocabLog[td]))?S.vocabLog[td].length:0;
+  if(r.ok+r.bad>0){pushHist({k:'words',n:todayUnique,at:now()});changed();}
   if(r.ok>=5&&r.ok/(r.ok+r.bad)>=0.85){uiSound('done');boomConfetti();}
-  $('#vDone').innerHTML=`<div class="card vcard"><p class="eyebrow">Сессия завершена</p><h2>Карточек пройдено: ${r.ok+r.bad}</h2><p>Ответил сразу: <b>${r.ok}</b> · Ошибок: <b>${r.bad}</b> (эти слова вернутся на повтор быстрее)</p>
+  $('#vDone').innerHTML=`<div class="card vcard"><p class="eyebrow">Сессия завершена</p><h2>Карточек пройдено: ${r.ok+r.bad} · Сегодня уникальных: ${todayUnique}/20</h2><p>Ответил сразу: <b>${r.ok}</b> · Ошибок: <b>${r.bad}</b> (эти слова вернутся на повтор быстрее)</p>
    <div class="acts"><button type="button" class="btn pri" id="vMore">Ещё 20 слов</button><button type="button" class="btn" id="vBackHome">К наборам слов</button></div></div>`;
   $('#vDone').hidden=false;renderWords();
   $('#vMore').addEventListener('click',()=>vStart(r.mode));
@@ -3410,20 +3879,25 @@ function vEnd(){
 /* ---------- daily plan ---------- */
 function renderPlan(){
   const today=day(now()),hist=S.hist.filter(x=>day(x.at)===today);
-  const did=re=>hist.some(x=>re.test(x.k));
+  const did=re=>hist.some(x=>re.test(x.k)&&!x.partial);
+  const didPartial=re=>hist.some(x=>re.test(x.k)&&x.partial);
   const nextR=firstOpen(R),nextL=firstOpen(L),nextG=GD.topics.find(x=>(gStat(x.k+'-t')||0)<85);
+  const vTodayCnt=(S.vocabLog&&Array.isArray(S.vocabLog[today]))?S.vocabLog[today].length:0;
+  const spDone=did(/^c\d+$/)||did(/^sp3-c\d+$/)||did(/^live$/);
+  const spPart=!spDone&&didPartial(/^live$/);
   const items=[
     {on:did(/^r\d+$/),href:nextR?'#'+nextR.k:'#reading',t:'Reading',s:nextR?`Passage ${nextR.n}: ${nextR.title}`:'All passages done — review any'},
     {on:did(/^l\d+$/),href:nextL?'#'+nextL.k:'#listening',t:'Listening',s:nextL?`Track ${nextL.n}: ${nextL.title}`:'All tracks done — review any'},
     {on:did(/^g/),href:nextG?'#'+nextG.k:'#grammar',t:'Grammar',s:nextG?`Topic ${nextG.n}: ${nextG.title}`:'All topics mastered'},
     {on:did(/^w-[tg]\d+$/),href:'#writing-t1',t:'Writing · Task 1',s:'Report a chart, map, process, or write a formal/informal letter'},
-    {on:did(/^w-(?![tg]\d+$)/),href:'#writing-t2',t:'Writing · Task 2',s:'Write a Band 9 structured essay & inspect with Hemingway/AI'},
-    {on:did(/^live$/),href:'#speaking-p2',t:'Speaking · Part 2 / Live',s:'2-min cue card monologue or interactive Emma / James mock interview'},
-    {on:did(/^words$/),href:'#words',t:'20 words',s:'Flashcards or spelling practice in Vocabulary (RU)'},
+    {on:did(/^w-(?![tg]\d+$)/),href:'#writing-t2',t:'Writing · Task 2',s:'Write a structured essay & review with formal check + AI prompt'},
+    {on:spDone,href:'#speaking-p2',t:'Speaking · Part 2 / Live',s:spPart?'Partial Live session — finish a full mode or complete 1 cue card':'2-min cue card monologue, Part 3, or full Live interview'},
+    {on:vTodayCnt>=20,href:'#words',t:`Vocabulary (${Math.min(vTodayCnt,20)}/20)`,s:vTodayCnt>=20?`Great! ${vTodayCnt} unique cards reviewed today`:`${vTodayCnt} of 20 unique cards reviewed today (overdue due first)`},
   ];
   const n=items.filter(x=>x.on).length;
-  $('#hPlan').innerHTML=`<div class="hd" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><p class="eyebrow">Today's plan</p><b style="font-size:18px">${n===items.length?'All done — great session!':n+' of '+items.length+' completed'}</b></div><div class="bar" style="width:200px"><i style="width:${100*n/items.length}%"></i></div></div>
-   <div class="items">${items.map(x=>`<a class="it${x.on?' on':''}" href="${x.href}"><span class="ck">${x.on?'✓':''}</span><span><b>${x.t}</b><span>${esc(x.s)}</span></span></a>`).join('')}</div>`;
+  const mins=(S.profile&&S.profile.dailyMins)||45;
+  $('#hPlan').innerHTML=`<div class="hd" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><p class="eyebrow">Today's plan · ${mins} min goal</p><b style="font-size:18px">${n===items.length?'All done — great session!':n+' of '+items.length+' completed'}</b></div><div class="bar" style="width:200px"><i style="width:${100*n/items.length}%"></i></div></div>
+   <div class="items">${items.map(x=>`<a class="it${x.on?' on':''}" href="${x.href}"><span class="ck">${x.on?'✓':''}</span><span><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span></a>`).join('')}</div>`;
 }
 /* ---------- live speaking ---------- */
 const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -3463,6 +3937,14 @@ async function renderLive(){
   $('#lvRec').checked=true;
   lvRefreshMics();
   $('#lvCardSel').insertAdjacentHTML('beforeend',LD.cards.map(c=>`<option value="${c.n}">${c.n}. ${esc(c.t.replace(/^Describe /,'').replace(/\.$/,''))}</option>`).join(''));
+  const updCardPrev=()=>{
+    const pv=$('#lvCardPreview');if(!pv)return;
+    const v=$('#lvCardSel').value;
+    if(!v){pv.hidden=true;pv.textContent='';return;}
+    const card=LD.cards[+v-1];if(!card){pv.hidden=true;return;}
+    pv.hidden=false;pv.textContent=card.t;
+  };
+  $('#lvCardSel').addEventListener('change',updCardPrev);updCardPrev();
   $('#lvSupport').textContent=SRec?'Speech recognition is available in this browser: each answer is transcribed automatically AND recorded as clean audio so you can replay your real voice.'
     :'Speech recognition is unavailable in this browser: each answer will still be recorded as voice audio (use Chrome or Edge for live transcripts).';
 }
@@ -3683,8 +4165,11 @@ function lvFinish(){
   releaseMic(L);
   $('#lvRoom').hidden=true;syncFocusChrome();
   if(!L.turns.length){$('#lvSetup').hidden=false;return;}
+  const minExp=L.mode==='p1'?4:L.mode==='p2'?1:L.mode==='p23'?3:6;
+  const nonIntro=L.turns.filter(t=>!/^Introduction/.test(t.part)).length;
+  L.partial=nonIntro<minExp;
   lvResults(L,null);
-  pushHist({k:'live',at:now()});changed();
+  pushHist(L.partial?{k:'live',partial:1,at:now()}:{k:'live',at:now()});changed();
 }
 function lvResults(L,blob){
   const T=L.turns.filter(t=>!/^Introduction/.test(t.part));
@@ -3697,15 +4182,18 @@ function lvResults(L,blob){
   const p2=T.find(t=>t.p2);const hasText=all.length>0;
   const shortT=t=>{const n=words(t.a).length;return t.p2?((!L.typed&&t.ms<75000)||(hasText&&n<120)):/^Part 3/.test(t.part)?(hasText&&n<30):(hasText&&n<12);};
   const tips=[];
+  if(L.typed)tips.push('Text mode: Pace, fluency, and pronunciation were NOT evaluated (no voice recording was made).');
+  if(L.partial)tips.push('Session ended early — Daily Plan marks it as partially completed until you finish a full mode.');
   if(hasText){
-    if(wpm!=null&&wpm<100)tips.push('Pace is below 100 words/min — try using the "answer + reason + example" structure to reduce pauses.');
-    if(wpm!=null&&wpm>190)tips.push('Pace is very fast (over 190 words/min) — pause slightly between clauses so the examiner can follow easily.');
+    if(!L.typed&&wpm!=null&&wpm<100)tips.push('Pace is below 100 words/min — try using the "answer + reason + example" structure to reduce pauses.');
+    if(!L.typed&&wpm!=null&&wpm>190)tips.push('Pace is very fast (over 190 words/min) — pause slightly between clauses so the examiner can follow easily.');
     const sh=T.filter(shortT).length;if(sh)tips.push(`Short turns flagged: ${sh}. Aim for 2–3 sentences in Part 1 and 4–6 sentences in Part 3.`);
     if(fill>5)tips.push(`Filler words detected (um, uh, you know, kind of…): ${fill}. Replace them with natural discourse markers: Well, … / Let me think… / That's an interesting question.`);
     if(rep.length)tips.push('Repeated words: '+rep.map(([w,n])=>w+' ×'+n).join(', ')+'. Swap in natural synonyms to boost Lexical Resource.');
   }
   if(p2&&!L.typed&&p2.ms<90000)tips.push(`Part 2 lasted ${lvClock(Math.round(p2.ms/1000))}. Aim close to 2 minutes by covering every bullet point plus a personal reflection.`);
-  if(!tips.length&&hasText)tips.push('Solid performance: speaking length and pace are well balanced. Compare your answers with the Band 8 samples and adopt 5 natural phrases.');
+  if(!tips.length&&hasText&&!L.typed)tips.push('Audio recorded: review your speaking time, pace, and sample answers below. External AI review is recommended for official Band estimation.');
+  if(L.typed&&hasText&&tips.length<=2)tips.push('Content analysis complete. Record your voice with a microphone to measure speaking pace and fluency.');
   const links=[...new Map(T.filter(t=>t.src).map(t=>[t.src,t])).values()].map(t=>{const isC=t.src[0]==='c';const name=isC?'Part 2–3: '+(L.card?L.card.t:''):'Part 1: '+t.part.replace(/^Part 1 · /,'');
     return `<li><a href="#${t.src}">${esc(name)}</a></li>`;}).join('');
   lvRevokeUrls();
@@ -3725,11 +4213,15 @@ function lvResults(L,blob){
     +`<div class="lv-bub-me">${badges?`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px">${badges}</div>`:''}${aHtml}<div class="aa">${hlTxt}</div><div class="mm">${lvClock(Math.round(t.ms/1000))} · ${n} words · auto-transcript</div></div></div>`;}).join('');
   const anyAudio=L.turns.some(t=>t.blob||t.fuBlob);
   const flRate=all.length?fill/all.length:0;
-  const estFl=!hasText?'—':(Math.max(4,Math.min(8.5,Math.round((5.0+(wpm&&wpm>=115&&wpm<=175?1.5:wpm?0.5:0.8)+(flRate<0.02?1.0:flRate<0.05?0.4:-0.5)+(all.length>=180?0.7:all.length>=80?0.3:-0.3))*2)/2)).toFixed(1));
-  $('#lvResult').innerHTML=`<div class="card"><p class="eyebrow">Results · WritSpeak View</p><h2>Speaking Test Complete</h2>
+  const estFl=(L.typed||!anyAudio||!hasText||speakMs<15000)?'N/A':(Math.max(4,Math.min(8.5,Math.round((5.0+(wpm&&wpm>=115&&wpm<=175?1.5:wpm?0.5:0.8)+(flRate<0.02?1.0:flRate<0.05?0.4:-0.5)+(all.length>=180?0.7:all.length>=80?0.3:-0.3))*2)/2)).toFixed(1));
+  const modeNote=L.typed
+    ?`<div class="note" style="margin:8px 0;border-left:3px solid var(--warn)"><b>Text mode active:</b> Pace, fluency, and pronunciation were <b>not evaluated</b> because no microphone audio was recorded. Only text content, fillers, repetitions, and vocabulary variety are shown.</div>`
+    :`<div class="note" style="margin:8px 0"><b>How this works:</b> Pre-recorded examiner prompts · Automatic browser transcript · Measurable audio stats below. Use <b>Copy for AI Evaluation</b> for full criteria feedback.</div>`;
+  $('#lvResult').innerHTML=`<div class="card"><p class="eyebrow">${L.partial?'Partial Session · ':''}Results · ${L.typed?'Text Practice':'Audio Practice'}</p><h2>${L.partial?'Speaking Session Ended Early':'Speaking Test Complete'}</h2>
+   ${modeNote}
    <div class="lvsum"><div><b>${L.typed?'—':lvClock(Math.round(speakMs/1000))}</b><span>speaking time</span></div><div><b>${hasText?all.length:'—'}</b><span>words</span></div>
-   <div><b>${wpm??'—'}</b><span>words/min (target 120–170)</span></div><div><b>${hasText?fill:'—'}</b><span>filler words</span></div>
-   <div><b>${hasText&&content.length?Math.round(100*uniq/content.length)+'%':'—'}</b><span>lexical variety</span></div><div><b>${estFl}</b><span>est. fluency band</span></div></div>
+   <div><b>${wpm??'—'}</b><span>words/min (audio only)</span></div><div><b>${hasText?fill:'—'}</b><span>filler words</span></div>
+   <div><b>${hasText&&content.length?Math.round(100*uniq/content.length)+'%':'—'}</b><span>lexical variety</span></div><div><b>${estFl}</b><span>${L.typed||!anyAudio?'fluency (needs audio)':'est. fluency indicator'}</span></div></div>
    ${anyAudio?'<p class="src" style="margin-top:8px"><b>Tip:</b> Each answer below includes its own clean voice recording (without examiner echo) with inline filler highlighting (<span class="lv-fill">um / like / you know</span>).</p>':''}
    <h3>How to improve</h3><ul class="ql">${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    ${links?`<h3>Band 8 model answers for these questions</h3><ul class="ql">${links}</ul>`:''}
@@ -3828,38 +4320,49 @@ function render(v){
   if(v==='mistakes')return renderMistakes();
   if(v==='watch')return renderWatch();
 }
-/* ---------- Mistake Notebook (#mistakes) ---------- */
+/* ---------- Smart Mistake Notebook (#mistakes) ---------- */
+const MIST_STAGES=[1,3,7,14];
+const MIST_REASONS=['Unknown word','Misread question','FALSE vs NG','Time pressure','Spelling','Distractor'];
 let mFilter='all';
 function renderMistakes(){
+  const tNow=now();
   const allM=Object.entries(S.mistakes||{}).map(([id,m])=>Object.assign({id},m)).sort((a,b)=>(+b.at||0)-(+a.at||0));
-  const countsM={all:allM.length,r:allM.filter(x=>x.sec==='r').length,l:allM.filter(x=>x.sec==='l').length,g:allM.filter(x=>x.sec==='g').length};
-  if($('#mMini'))$('#mMini').innerHTML=`<div><b>${allM.length}</b><span>to review</span></div>`;
+  const dueM=allM.filter(m=>!m.nextDue||m.nextDue<=tNow);
+  const countsM={all:allM.length,due:dueM.length,r:allM.filter(x=>x.sec==='r').length,l:allM.filter(x=>x.sec==='l').length,g:allM.filter(x=>x.sec==='g').length};
+  if($('#mMini'))$('#mMini').innerHTML=`<div><b>${dueM.length}</b><span>due now (${allM.length} total)</span></div>`;
   const stBox=$('#mStats');
   if(stBox){
     const agg={};
     Object.values(S.qstats||{}).forEach(u=>{if(!u||!u.q)return;Object.entries(u.q).forEach(([qt,v])=>{if(!Array.isArray(v)||!v[1])return;const a=agg[qt]||(agg[qt]=[0,0]);a[0]+=+v[0]||0;a[1]+=+v[1]||0;});});
+    const rAgg={};allM.forEach(m=>{if(m.reason)rAgg[m.reason]=(rAgg[m.reason]||0)+1;});
     const rows=Object.entries(agg).filter(([qt,v])=>v[1]>0&&QT_NAME[qt]).sort((a,b)=>(a[1][0]/a[1][1])-(b[1][0]/b[1][1]));
-    if(rows.length){
+    const rTags=Object.entries(rAgg).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span class="chip low">${esc(k)}: ${n}</span>`).join(' ');
+    if(rows.length||rTags){
       stBox.hidden=false;
-      stBox.innerHTML='<h3>Accuracy by Question Type</h3><div class="qt-grid">'+rows.map(([qt,[ok,tot]])=>{
+      stBox.innerHTML=(rTags?`<div style="margin-bottom:10px"><b>Top mistake reasons:</b> ${rTags}</div>`:'')+(rows.length?'<h3>Accuracy by Question Type</h3><div class="qt-grid">'+rows.map(([qt,[ok,tot]])=>{
         const pct=Math.round(100*ok/tot);
         const col=pct>=80?'var(--ok)':pct>=60?'var(--warn)':'var(--bad)';
         const isL=qt.startsWith('L');
         return `<div class="qt-row"><div class="qt-row-top"><b>${esc(QT_NAME[qt])}</b><span>${ok}/${tot} · ${pct}%</span></div><div class="bar"><i style="width:${pct}%;background:${col}"></i></div><a href="#${isL?'listening':'reading'}" data-qtjump="${esc(qt)}">Practice →</a></div>`;
-      }).join('')+'</div>';
+      }).join('')+'</div>':'');
     }else{stBox.hidden=true;stBox.innerHTML='';}
   }
-  if($('#mFilters'))$('#mFilters').innerHTML=[['all','All'],['r','Reading'],['l','Listening'],['g','Grammar']].map(([v,lbl])=>`<button type="button" data-mf="${v}" aria-pressed="${mFilter===v}">${lbl} · ${countsM[v]}</button>`).join('')+(allM.length?'<button type="button" class="btn-danger" id="mClearAll" style="margin-left:auto">Clear all</button>':'');
-  const list=mFilter==='all'?allM:allM.filter(x=>x.sec===mFilter);
+  if($('#mFilters'))$('#mFilters').innerHTML=[['all','All'],['due','Due now'],['r','Reading'],['l','Listening'],['g','Grammar']].map(([v,lbl])=>`<button type="button" data-mf="${v}" aria-pressed="${mFilter===v}">${lbl} · ${countsM[v]}</button>`).join('')+(allM.length?'<button type="button" class="btn-danger" id="mClearAll" style="margin-left:auto">Clear all</button>':'');
+  const list=mFilter==='all'?allM:mFilter==='due'?dueM:allM.filter(x=>x.sec===mFilter);
   const host=$('#mList');if(!host)return;
   host.innerHTML=list.length?list.map(m=>{
+    const stg=+m.stage||0;
+    const dueTxt=m.nextDue&&m.nextDue>tNow?`Next review in ${Math.max(1,Math.ceil((m.nextDue-tNow)/864e5))}d`:'Due now';
     const ctrl=m.selOpts&&m.selOpts.length?`<select class="m-in" aria-label="Your answer"><option value="">—</option>${m.selOpts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input type="text" class="m-in" placeholder="Type answer…" aria-label="Your answer">`;
     const opts=m.opts&&m.opts.length?`<ul class="ql src" style="margin:0">${m.opts.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:'';
+    const rBtns=MIST_REASONS.map(r=>`<button type="button" data-mr="${esc(r)}" aria-pressed="${m.reason===r}">${esc(r)}</button>`).join('');
+    const evBlock=m.ev?`<div class="note m-ev" hidden style="margin-top:8px"><b>Passage clue:</b> ${esc(m.ev)}</div>`:'';
     return `<div class="card mist-card" data-mid="${esc(m.id)}" data-a="${esc(m.a)}">`
-      +`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><span class="chip low">${esc(QT_NAME[m.qt]||(m.sec==='g'?'Grammar':m.sec==='r'?'Reading':'Listening'))}</span><a class="src" href="#${esc(m.k)}">${esc(m.title||m.k)} ↗</a></div>`
+      +`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="chip low">${esc(QT_NAME[m.qt]||(m.sec==='g'?'Grammar':m.sec==='r'?'Reading':'Listening'))}</span><span class="chip new">SRS ${stg}/${MIST_STAGES.length} · ${dueTxt}</span></div><a class="src" href="#${esc(m.k)}">${esc(m.title||m.k)} ↗</a></div>`
       +`<div class="mist-q">${esc(m.text)}</div>${opts}`
-      +`<div class="mist-ctrl">${ctrl}<button type="button" class="btn pri m-chk">Check</button><button type="button" class="btn m-shw">Show answer</button><button type="button" class="btn m-del" title="Dismiss">Dismiss</button><span class="src m-fb"></span></div></div>`;
-  }).join(''):`<div class="card"><p class="empty">${allM.length?'No mistakes in this category yet.':'🎉 Your Mistake Notebook is empty! Check any Reading, Listening, or Grammar test — missed questions appear here automatically.'}</p></div>`;
+      +`<div class="mist-ctrl">${ctrl}<button type="button" class="btn pri m-chk">Check</button><button type="button" class="btn m-shw">Show answer &amp; clue</button><button type="button" class="btn m-del" title="Dismiss">Dismiss</button><span class="src m-fb"></span></div>`
+      +`${evBlock}<div class="mist-reasons">${rBtns}</div></div>`;
+  }).join(''):`<div class="card"><p class="empty">${allM.length?'No mistakes in this category right now.':'🎉 Your Mistake Notebook is empty! Check any Reading, Listening, or Grammar test — missed questions appear here automatically.'}</p></div>`;
 }
 if($('#mFilters'))$('#mFilters').addEventListener('click',e=>{
   if(e.target.id==='mClearAll'){if(confirm('Clear all saved mistakes?')){S.mistakes={};changed();renderMistakes();}return;}
@@ -3867,17 +4370,33 @@ if($('#mFilters'))$('#mFilters').addEventListener('click',e=>{
 });
 if($('#mList'))$('#mList').addEventListener('click',e=>{
   const card=e.target.closest('.mist-card');if(!card)return;
-  const id=card.dataset.mid,fb=$('.m-fb',card);
+  const id=card.dataset.mid,fb=$('.m-fb',card),ev=$('.m-ev',card);
+  const mr=e.target.closest('button[data-mr]');
+  if(mr&&S.mistakes[id]){
+    const val=mr.dataset.mr;
+    S.mistakes[id].reason=S.mistakes[id].reason===val?'':val;
+    $$('.mist-reasons button',card).forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mr===S.mistakes[id].reason)));
+    saveLocal();return;
+  }
   if(e.target.classList.contains('m-del')){delete S.mistakes[id];changed();renderMistakes();return;}
-  if(e.target.classList.contains('m-shw')){if(fb)fb.innerHTML=`Answer: <b>${esc(card.dataset.a.split(' / ')[0])}</b>`;return;}
+  if(e.target.classList.contains('m-shw')){if(fb)fb.innerHTML=`Answer: <b>${esc(card.dataset.a.split(' / ')[0])}</b>`;if(ev)ev.hidden=false;return;}
   if(e.target.classList.contains('m-chk')){
     const val=($('.m-in',card)||{}).value||'';
     const good=card.dataset.a.split('/').map(norm);
+    if(ev)ev.hidden=false;
     if(good.includes(norm(val))){
-      card.classList.add('solved');if(fb)fb.innerHTML='<b style="color:var(--ok)">✓ Fixed! Removed from Mistake Notebook.</b>';
-      delete S.mistakes[id];saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
-      setTimeout(()=>{if(curView==='mistakes')renderMistakes();},650);
-    }else if(fb)fb.innerHTML='<b style="color:var(--bad)">✗ Not quite — try again or click Show answer.</b>';
+      const cur=S.mistakes[id];const stg=(+(cur&&cur.stage)||0)+1;
+      if(stg>=MIST_STAGES.length){
+        card.classList.add('solved');if(fb)fb.innerHTML='<b style="color:var(--ok)">✓ Mastered after all SRS reviews! Removed.</b>';
+        delete S.mistakes[id];
+      }else{
+        const days=MIST_STAGES[stg-1];
+        S.mistakes[id]=Object.assign({},cur,{stage:stg,nextDue:now()+days*864e5,at:now()});
+        if(fb)fb.innerHTML=`<b style="color:var(--ok)">✓ Correct! Stage ${stg}/${MIST_STAGES.length} — scheduled again in ${days} day(s).</b>`;
+      }
+      saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
+      setTimeout(()=>{if(curView==='mistakes')renderMistakes();},850);
+    }else if(fb)fb.innerHTML='<b style="color:var(--bad)">✗ Not quite — review the clue and try again.</b>';
   }
 });
 /* ---------- global trainer keyboard shortcuts ---------- */
@@ -3916,18 +4435,33 @@ const SKILL_SVG={
 };
 function renderHeroBand(){
   const el=$('#hHeroBand');if(!el)return;
-  const st=Object.assign({l:6.5,r:6.5,w:6.0,s:6.5,goal:7.0},S.calc||{});
+  const st=S.calc||{};
+  const hasScores=st.l!=null&&st.r!=null&&st.w!=null&&st.s!=null;
+  const goal=+(st.goal||(S.profile&&S.profile.target)||7.0);
+  if(!hasScores){
+    el.innerHTML=`<div class="band-arc-wrap"><svg width="124" height="78" viewBox="0 0 124 78" role="img" aria-label="Overall Band not calculated yet">
+      <path d="M 18 64 A 44 44 0 0 1 106 64" fill="none" stroke="var(--elev)" stroke-width="9" stroke-linecap="round"/>
+      <text x="62" y="49" text-anchor="middle" font-size="20" font-weight="800" font-family="var(--mono)" fill="var(--mute)">—</text>
+      <text x="62" y="67" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--mute)">Target ${goal.toFixed(1)}</text>
+    </svg></div>
+    <div style="min-width:0;flex:1"><p class="eyebrow">Your IELTS Readiness</p><b style="font-size:15.5px;display:block;line-height:1.25">Not calculated yet</b>
+     <p class="src" style="margin:5px 0 6px">Complete a mock test or enter your own Band scores to unlock readiness tracking.</p>
+     <div style="display:flex;flex-wrap:wrap;gap:6px"><a class="btn pri" style="padding:5px 10px;font-size:12.5px" href="#r1">Start diagnostic →</a><a class="btn" style="padding:5px 10px;font-size:12.5px" href="#hBand" id="hbJump">Enter scores</a></div></div>`;
+    const jmp=$('#hbJump');if(jmp)jmp.addEventListener('click',e=>{e.preventDefault();const t=$('#hBand');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});});
+    return;
+  }
   const ov=roundIELTS((+st.l + +st.r + +st.w + +st.s)/4);
   const ratio=Math.max(0,Math.min(1,ov/9)),arcLen=138,fill=+(arcLen*ratio).toFixed(1);
+  const srcNote=st.src?` · ${esc(st.src)}`:(st.at?` · ${when(st.at)}`:'');
   el.innerHTML=`<div class="band-arc-wrap"><svg width="124" height="78" viewBox="0 0 124 78" role="img" aria-label="Estimated Overall Band ${ov.toFixed(1)}">
     <path d="M 18 64 A 44 44 0 0 1 106 64" fill="none" stroke="var(--elev)" stroke-width="9" stroke-linecap="round"/>
     <path d="M 18 64 A 44 44 0 0 1 106 64" fill="none" stroke="var(--s-col)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${fill} ${arcLen}"/>
     <text x="62" y="49" text-anchor="middle" font-size="22" font-weight="800" font-family="var(--mono)" fill="var(--ink)">${ov.toFixed(1)}</text>
-    <text x="62" y="67" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--mute)">Target ${(+st.goal||7).toFixed(1)}</text>
+    <text x="62" y="67" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--mute)">Target ${goal.toFixed(1)}</text>
   </svg></div>
-  <div style="min-width:0;flex:1"><p class="eyebrow">Your IELTS Readiness</p><b style="font-size:16.5px;display:block;line-height:1.25">${ov>=st.goal?'Target reached!':'+'+(Math.max(0,st.goal-ov)).toFixed(1)+' to Band '+st.goal.toFixed(1)}</b>
+  <div style="min-width:0;flex:1"><p class="eyebrow">Your IELTS Readiness${srcNote}</p><b style="font-size:16.5px;display:block;line-height:1.25">${ov>=goal?'Target reached!':'+'+(Math.max(0,goal-ov)).toFixed(1)+' to Band '+goal.toFixed(1)}</b>
    <div class="band-pills"><span class="bpill r">R ${(+st.r).toFixed(1)}</span><span class="bpill l">L ${(+st.l).toFixed(1)}</span><span class="bpill w">W ${(+st.w).toFixed(1)}</span><span class="bpill s">S ${(+st.s).toFixed(1)}</span></div>
-   <p class="src" style="margin:6px 0 0"><a href="#hBand" id="hbJump" style="text-decoration:none">Adjust Band Calculator ↓</a></p></div>`;
+   <p class="src" style="margin:6px 0 0"><a href="#hBand" id="hbJump" style="text-decoration:none">Adjust scores ↓</a></p></div>`;
   const jmp=$('#hbJump');if(jmp)jmp.addEventListener('click',e=>{e.preventDefault();const t=$('#hBand');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});});
 }
 /* ---------- 3D IELTS Skills Orbit + Apple Craft Pointer-Tilt + Staggered Entrance ---------- */
@@ -4109,15 +4643,20 @@ function renderHome(){
   renderHeroBand();
   const last=S.last&&byK[S.last]?S.last:null;
   const nextR=firstOpen(R),nextL=firstOpen(L);
+  const mistN=Object.keys(S.mistakes||{}).length;
   let h;
   if(last){const st=status(last);
-    h=`<div><p class="eyebrow">Pick up where you left off</p><h2>${esc(label(last))}</h2><div style="margin-top:6px">${chip(last)} <span class="src">${S.lastAt?'opened '+when(S.lastAt):''}</span></div></div>
-    <div class="acts"><a class="btn pri" href="#${last}">${st==='done'?'Review again':'Continue →'}</a>${nextR&&nextR.k!==last?`<a class="btn" href="#${nextR.k}">Passage ${nextR.n}</a>`:''}${nextL&&nextL.k!==last?`<a class="btn" href="#${nextL.k}">Track ${nextL.n}</a>`:''}</div>`;
+    h=`<div><p class="eyebrow">Next step · pick up where you left off</p><h2>${esc(label(last))}</h2><div style="margin-top:6px">${chip(last)} <span class="src">${S.lastAt?'opened '+when(S.lastAt):''}</span></div></div>
+    <div class="acts"><a class="btn pri" href="#${last}">${st==='done'?'Review again':'Continue →'}</a>${mistN?`<a class="btn" href="#mistakes">Review ${mistN} mistake${mistN===1?'':'s'} · ${Math.max(3,mistN*2)} min</a>`:''}</div>`;
+  }else if(mistN){
+    h=`<div><p class="eyebrow">Recommended next action · ~${Math.max(3,mistN*2)} min</p><h2>Review ${mistN} mistake${mistN===1?'':'s'} in Mistake Notebook</h2></div>
+    <div class="acts"><a class="btn pri" href="#mistakes">Start review →</a></div>`;
   }else{
-    h=`<div><p class="eyebrow">Where to start</p><h2>Start with Reading Passage 1</h2><p class="lead" style="margin:4px 0 0">Focused 10-minute session with Readwise highlights &amp; Russian glossary, 13 questions, and auto-saved Band progress.</p></div>
-    <div class="acts"><a class="btn pri" href="#r1">Open Reading 1 →</a><a class="btn" href="#l1">Listening 1</a></div>`;
+    h=`<div><p class="eyebrow">Where to start · 20 min</p><h2>Start with Reading Passage 1</h2><p class="lead" style="margin:4px 0 0">Timed 20-minute session with highlights, Russian glossary, 13 questions, and auto-saved progress.</p></div>
+    <div class="acts"><a class="btn pri" href="#r1">Start Reading 1 (20 min) →</a></div>`;
   }
   $('#hCont').innerHTML=h;renderPlan();
+  if(typeof renderCoachAndFeatures==='function')renderCoachAndFeatures(c);
   const days=new Set(S.hist.map(x=>day(x.at)));
   let streak=0;{const d=new Date();if(!days.has(day(d)))d.setDate(d.getDate()-1);while(days.has(day(d))){streak++;d.setDate(d.getDate()-1);}}
   const checks=S.hist.filter(x=>x.s!=null);
@@ -4141,10 +4680,11 @@ function renderHome(){
   }
   {
     const sp1=SP.filter(k=>k[0]==='p'),sp2=SP.filter(k=>k[0]==='c'),sp1d=sp1.filter(isDone).length,sp2d=sp2.filter(isDone).length;
+    const sp3d=sp2.filter(k=>S.sp3Done&&S.sp3Done[k]&&S.sp3Done[k].v).length;
     $('#hs-speaking').innerHTML=`<div class="skill-top"><div class="skill-ico">${SKILL_SVG.s}</div><span class="tag">Part 1 · 2 · 3 · Idioms</span></div>
      <div class="hd"><b>Speaking</b></div>
      <div class="nums">${c.sd} <small>of ${SP.length}</small></div><div class="bar"><i style="width:${100*c.sd/Math.max(1,SP.length)}%;background:var(--s-col)"></i></div>
-     <div class="sub">Part 1: <b>${sp1d}/${sp1.length}</b> · Part 2 &amp; 3: <b>${sp2d}/${sp2.length}</b> · ${MD.ni||'500+'} idioms &amp; video</div>
+     <div class="sub">P1: <b>${sp1d}/${sp1.length}</b> · P2: <b>${sp2d}/${sp2.length}</b> · P3: <b>${sp3d}/${sp2.length}</b> · ${MD.ni||'500+'} idioms</div>
      <div class="acts"><a class="btn-skill s" href="#speaking-p1">Part 1 →</a><a class="btn" style="padding:7px 10px;font-size:12.5px" href="#speaking-p2">P2</a><a class="btn" style="padding:7px 10px;font-size:12.5px" href="#speaking-p3">P3</a><a class="btn" style="padding:7px 10px;font-size:12.5px" href="#speaking-idioms">Idioms</a></div>`;
   }
   const nxG=GD.topics.find(x=>(gStat(x.k+'-t')||0)<85);
@@ -4175,29 +4715,35 @@ const BAND_OPTS=[9,8.5,8,7.5,7,6.5,6,5.5,5,4.5,4];
 const roundIELTS=x=>Math.round(x*2)/2;
 function renderBandCalc(c){
   const el=$('#hBand');if(!el)return;
-  const st=Object.assign({l:6.5,r:6.5,w:6,s:6.5,goal:7},S.calc||{});
-  const sel=(id,val)=>`<select id="calc_${id}">${BAND_OPTS.map(b=>`<option value="${b}"${+val===b?' selected':''}>${b.toFixed(1)}</option>`).join('')}</select>`;
+  const st=S.calc||{};
+  const goal=+(st.goal||(S.profile&&S.profile.target)||7.0);
+  const sel=(id,val)=>`<select id="calc_${id}"><option value="">—</option>${BAND_OPTS.map(b=>`<option value="${b}"${val!=null&&+val===b?' selected':''}>${b.toFixed(1)}</option>`).join('')}</select>`;
   el.innerHTML=`<p class="eyebrow">Official IELTS Overall Band Calculator</p>
     <div class="calc-grid"><label>Listening${sel('l',st.l)}</label><label>Reading${sel('r',st.r)}</label><label>Writing${sel('w',st.w)}</label><label>Speaking${sel('s',st.s)}</label></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
-     <label style="font-size:13px;color:var(--mute)">Target: <select id="calc_goal" style="font:600 13.5px var(--ui);padding:4px 6px;border:1px solid var(--line);border-radius:7px">${BAND_OPTS.slice(0,7).map(b=>`<option value="${b}"${+st.goal===b?' selected':''}>${b.toFixed(1)}</option>`).join('')}</select></label>
+     <label style="font-size:13px;color:var(--mute)">Target: <select id="calc_goal" style="font:600 13.5px var(--ui);padding:4px 6px;border:1px solid var(--line);border-radius:7px">${BAND_OPTS.slice(0,7).map(b=>`<option value="${b}"${goal===b?' selected':''}>${b.toFixed(1)}</option>`).join('')}</select></label>
      <button type="button" class="btn" id="calcFill" style="font-size:12.5px;padding:5px 10px">Use my L / R</button>
     </div>
     <div class="calc-res" id="calcRes"></div>`;
-  const upd=(save)=>{
-    const l=+$('#calc_l').value,r=+$('#calc_r').value,w=+$('#calc_w').value,s=+$('#calc_s').value,goal=+$('#calc_goal').value;
-    const avg=(l+r+w+s)/4,ov=roundIELTS(avg);
-    const needMin=(goal-0.25)*4,diff=needMin-(l+r+w+s),steps=diff>0?Math.ceil(diff*2):0;
-    $('#calcRes').innerHTML=`<div><span class="src">Overall Band (official IELTS rounding)</span><div class="big">${ov.toFixed(1)}</div></div><div class="src">Mean: <b>${avg.toFixed(2)}</b><br>${steps>0?`Need <b>+${(steps*0.5).toFixed(1)}</b> across the 4 skills for ${goal.toFixed(1)}`:`<b style="color:var(--ok)">✓ Target ${goal.toFixed(1)} reached</b>`}</div>`;
-    if(save){S.calc={l,r,w,s,goal,at:now()};saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}renderHeroBand();}
+  const upd=(save,srcLbl)=>{
+    const lv=$('#calc_l').value,rv=$('#calc_r').value,wv=$('#calc_w').value,sv=$('#calc_s').value,g=+$('#calc_goal').value;
+    const l=lv?+lv:null,r=rv?+rv:null,w=wv?+wv:null,s=sv?+sv:null;
+    if(l==null||r==null||w==null||s==null){
+      $('#calcRes').innerHTML=`<div><span class="src">Overall Band</span><div class="big" style="font-size:20px;color:var(--mute)">Not calculated yet</div></div><div class="src">Enter all 4 skill scores above or finish mock tests.</div>`;
+    }else{
+      const avg=(l+r+w+s)/4,ov=roundIELTS(avg);
+      const needMin=(g-0.25)*4,diff=needMin-(l+r+w+s),steps=diff>0?Math.ceil(diff*2):0;
+      $('#calcRes').innerHTML=`<div><span class="src">Overall Band (official IELTS rounding)</span><div class="big">${ov.toFixed(1)}</div></div><div class="src">Mean: <b>${avg.toFixed(2)}</b><br>${steps>0?`Need <b>+${(steps*0.5).toFixed(1)}</b> across the 4 skills for ${g.toFixed(1)}`:`<b style="color:var(--ok)">✓ Target ${g.toFixed(1)} reached</b>`}</div>`;
+    }
+    if(save){S.calc={l,r,w,s,goal:g,at:now(),src:srcLbl||'Manual'};saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}renderHeroBand();}
   };
-  el.onchange=()=>upd(true);
+  el.onchange=()=>upd(true,'Manual');
   $('#calcFill').addEventListener('click',()=>{
     const lb=c.la!=null?parseFloat(estBand(c.la,100)):null,rb=c.ra!=null?parseFloat(estBand(c.ra,100)):null;
     let changedAny=false;
     if(lb&&!isNaN(lb)){$('#calc_l').value=String(Math.max(4,lb));changedAny=true;}
     if(rb&&!isNaN(rb)){$('#calc_r').value=String(Math.max(4,rb));changedAny=true;}
-    upd(changedAny);toast(changedAny?'Listening & Reading scores filled in':'Check at least one Reading or Listening unit first');
+    upd(changedAny,'From practice L/R');toast(changedAny?'Listening & Reading scores filled in':'Check at least one Reading or Listening unit first');
   });
   upd(false);
 }
@@ -4241,14 +4787,21 @@ function renderReading(){
   const list=R.filter(u=>(rf.st==='all'||status(u.k)===rf.st)&&(rf.cat==='all'||u.cat===rf.cat)&&(rf.qt==='all'||(u.qt||[]).includes(rf.qt)));
   $('#rList').innerHTML=list.length?list.map(itemHTML).join(''):'<p class="empty">No passages match this filter.</p>';
   const nRM=Math.floor(R.length/3);
-  let rRows='<tr><th>Set</th><th>Passage 1</th><th>Passage 2</th><th>Passage 3</th><th>Total</th><th></th></tr>';
-  for(let i=0;i<nRM;i++){
+  let rRows='<tr><th>Set</th><th>Passage 1</th><th>Passage 2</th><th>Passage 3</th><th>Last Mock</th><th></th></tr>';
+  const order=[];
+  if(nRM>=35)order.push(34);
+  for(let i=0;i<nRM;i++){if(i!==34)order.push(i);}
+  order.forEach(i=>{
+    const mk='rmock'+(i+1);
     const set=[R[i*3],R[i*3+1],R[i*3+2]];
+    const totW=set.reduce((a,u)=>a+(u.words||0),0),totQ=set.reduce((a,u)=>a+(u.nq||0),0);
+    const isOfficial=(totQ===40&&totW>=2150&&totW<=2750);
+    const lbl=isOfficial?`<b>Mock ${i+1}</b> <span class="chip good" style="margin-left:4px">Official · ${totQ}Q · ${totW}w</span>`:`Mock ${i+1}`;
     const cells=set.map(u=>{const k=u.k,s=status(k),st=S.units[k];return `<td><a href="#${k}"><span class="dot ${s}"></span>${u.n}${s==='done'?` · ${st.s}/${st.t}`:''}</a></td>`;}).join('');
-    const all=set.every(u=>status(u.k)==='done'),sum=set.reduce((a,u)=>a+((S.units[u.k]||{}).s||0),0),tot=set.reduce((a,u)=>a+((S.units[u.k]||{}).t||u.nq),0);
-    const bnd=all?estBand(sum,tot):null;
-    rRows+=`<tr><td>Mock ${i+1}</td>${cells}<td>${all?`<b>${sum}/${tot}</b> · ≈ ${bnd}`:'—'}</td><td><a class="btn" href="#rmock${i+1}">Start 60-min test</a></td></tr>`;
-  }
+    const mh=(S.mockHist||[]).filter(e=>e.k===mk).slice(-1)[0];
+    const inProg=S.mocks&&S.mocks[mk]&&!S.mocks[mk].completedAt&&Object.values(S.mocks[mk].answers||{}).some(a=>Array.isArray(a)&&a.some(Boolean));
+    rRows+=`<tr${isOfficial?' style="background:color-mix(in srgb,var(--ok) 7%,transparent)"':''}><td>${lbl}</td>${cells}<td>${mh?`<b>${mh.s}/${mh.t}</b> · ≈ ${mh.band}`:(inProg?'<span class="chip wip">In progress</span>':'—')}</td><td><a class="btn${isOfficial?' pri':''}" href="#${mk}">${inProg?'Continue mock':(isOfficial?'Start official 60m':'New 60-min mock')}</a></td></tr>`;
+  });
   $('#rMocks').innerHTML=rRows;
 }
 $('#rFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-st]');if(!b)return;rf.st=b.dataset.st;renderReading();});
@@ -4261,12 +4814,13 @@ function renderListening(){
   const bySec=sec=>L.filter(u=>u.cat===sec);
   const S1=bySec('Section 1'),S2=bySec('Section 2'),S3=bySec('Section 3'),S4=bySec('Section 4');
   const band=n=>n>=39?9:n>=37?8.5:n>=35?8:n>=32?7.5:n>=30?7:n>=26?6.5:n>=23?6:n>=18?5.5:n>=16?5:n>=13?4.5:4;
-  let rows='<tr><th>Test</th><th>Section 1</th><th>Section 2</th><th>Section 3</th><th>Section 4</th><th>Total</th><th></th></tr>';
+  let rows='<tr><th>Test</th><th>Section 1</th><th>Section 2</th><th>Section 3</th><th>Section 4</th><th>Last Mock</th><th></th></tr>';
   const nT=Math.min(S1.length,S2.length,S3.length,S4.length);
-  for(let i=0;i<nT;i++){const set=[S1[i],S2[i],S3[i],S4[i]];
+  for(let i=0;i<nT;i++){const mk='ltest'+(i+1),set=[S1[i],S2[i],S3[i],S4[i]];
     const cells=set.map(u=>{const k=u.k,s=status(k),st=S.units[k];return `<td><a href="#${k}"><span class="dot ${s}"></span>${u.n}${s==='done'?` · ${st.s}/${st.t}`:''}</a></td>`;}).join('');
-    const all=set.every(u=>status(u.k)==='done');const sum=set.reduce((a,u)=>a+((S.units[u.k]||{}).s||0),0);
-    rows+=`<tr><td>Test ${i+1}</td>${cells}<td>${all?`<b>${sum}/40</b> · ≈ ${band(sum)}`:'—'}</td><td><a class="btn" href="#ltest${i+1}">Take full test</a></td></tr>`;}
+    const mh=(S.mockHist||[]).filter(e=>e.k===mk).slice(-1)[0];
+    const inProg=S.mocks&&S.mocks[mk]&&!S.mocks[mk].completedAt&&Object.values(S.mocks[mk].answers||{}).some(a=>Array.isArray(a)&&a.some(Boolean));
+    rows+=`<tr><td>Test ${i+1}</td>${cells}<td>${mh?`<b>${mh.s}/${mh.t}</b> · ≈ ${mh.band}`:(inProg?'<span class="chip wip">In progress</span>':'—')}</td><td><a class="btn" href="#${mk}">${inProg?'Continue test':'New full test'}</a></td></tr>`;}
   $('#lTests').innerHTML=rows;
 }
 $('#lFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-st]');if(!b)return;lf.st=b.dataset.st;renderListening();});
@@ -4290,20 +4844,21 @@ function docProgress(){
   const wp1d=wp1.filter(isDone).length,wp2d=wp2.filter(isDone).length;
   const sp1=SP.filter(k=>k[0]==='p'),sp2=SP.filter(k=>k[0]==='c');
   const sp1d=sp1.filter(isDone).length,sp2d=sp2.filter(isDone).length;
+  const sp3d=sp2.filter(k=>S.sp3Done&&S.sp3Done[k]&&S.sp3Done[k].v).length;
   if($('#wCntP1'))$('#wCntP1').textContent=`${wp1d}/${wp1.length}`;
   if($('#wCntP2'))$('#wCntP2').textContent=`${wp2d}/${wp2.length}`;
   if($('#sCntP1'))$('#sCntP1').textContent=`${sp1d}/${sp1.length}`;
   if($('#sCntP2'))$('#sCntP2').textContent=`${sp2d}/${sp2.length}`;
-  if($('#sCntP3'))$('#sCntP3').textContent=`${sp2.length}`;
+  if($('#sCntP3'))$('#sCntP3').textContent=`${sp3d}/${sp2.length}`;
   if($('#sCntId')){const idTot=(IDD&&IDD.items&&IDD.items.length)||MD.ni||0;const idD=Object.keys(S.done||{}).filter(k=>k.startsWith('id-')&&isDone(k)).length;$('#sCntId').textContent=idTot?`${idD}/${idTot}`:'500+';}
   const wCur=wPart==='p1'?wp1:wPart==='p2'?wp2:W;
   const wCurD=wPart==='p1'?wp1d:wPart==='p2'?wp2d:wd;
   const wLbl=wPart==='p1'?'Part 1':wPart==='p2'?'Part 2':'All tasks';
   $('#wProg').innerHTML=`${wLbl}: ${wCurD} of ${wCur.length}${wPart!=='guide'?` · Total ${wd}/${W.length}`:''}<div class="bar"><i style="width:${wCur.length?100*wCurD/wCur.length:0}%"></i></div>`;
   const sCur=sPart==='p1'?sp1:(sPart==='p2'||sPart==='p3')?sp2:SP;
-  const sCurD=sPart==='p1'?sp1d:(sPart==='p2'||sPart==='p3')?sp2d:sd;
+  const sCurD=sPart==='p1'?sp1d:sPart==='p2'?sp2d:sPart==='p3'?sp3d:sd;
   const sLbl=sPart==='p1'?'Part 1':sPart==='p2'?'Part 2':sPart==='p3'?'Part 3':'All topics';
-  $('#sProg').innerHTML=`${sLbl}: ${sCurD} of ${sCur.length}${sPart!=='guide'?` · Total ${sd}/${SP.length}`:''}<div class="bar"><i style="width:${sCur.length?100*sCurD/sCur.length:0}%"></i></div>`;
+  $('#sProg').innerHTML=`${sLbl}: ${sCurD} of ${sCur.length}${sPart!=='guide'?` · Total P1+P2 ${sd}/${SP.length} · P3 ${sp3d}/${sp2.length}`:''}<div class="bar"><i style="width:${sCur.length?100*sCurD/sCur.length:0}%"></i></div>`;
 }
 
 /* ---------- search (prebuilt index) ---------- */
@@ -4312,16 +4867,26 @@ let INDEX=null,lastQ='';
 function hl(t,terms){let s=esc(t);terms.forEach(x=>{if(x.length<2)return;const re=new RegExp('('+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');s=s.replace(re,'<mark>$1</mark>');});return s;}
 async function renderSearch(){
   const q=$('#q').value.trim();lastQ=q;const info=$('#sInfo'),out=$('#sRes');
-  if(q.length<2){info.hidden=false;info.textContent='Type a keyword or topic in the top search box — e.g. volcano, drought, museum, describe a person.';out.innerHTML='';return;}
+  if(q.length<2){info.hidden=false;info.textContent='Type a keyword or topic in the top search box — e.g. volcano, drought, museum, hit the ground running.';out.innerHTML='';return;}
   if(!INDEX){info.hidden=false;info.textContent='Loading search index…';INDEX=await loadChunk('search');}
   if($('#q').value.trim()!==q)return;
   const terms=fold(q).split(/\s+/).filter(Boolean);
   const hits=INDEX.filter(x=>terms.every(t=>x.h.includes(t))).map(x=>({x,r:(terms.every(t=>x.w.includes(t))?0:1)}));
   hits.sort((a,b)=>a.r-b.r);
   info.hidden=false;info.textContent=hits.length?`Found: ${hits.length}`:'Nothing found. Try another keyword or root form.';
-  const groups=['Watch','Idioms','Vocabulary','Reading','Listening','Writing','Speaking','Grammar'];
+  const groups=['Idioms & Watch','Watch','Idioms','Vocabulary','Reading','Listening','Writing','Speaking','Grammar'];
   out.innerHTML=groups.map(g=>{const list=hits.filter(h=>h.x.g===g).slice(0,40);if(!list.length)return '';
-    return `<div class="grp"><h2>${g} · ${hits.filter(h=>h.x.g===g).length}</h2>`+list.map(h=>`<a class="hit" href="${esc(safeHref(h.x.go||'#'+h.x.v))}" data-i="${INDEX.indexOf(h.x)}"><b>${hl(h.x.t,terms)}</b><span>${esc(h.x.s)}</span></a>`).join('')+'</div>';}).join('');
+    return `<div class="grp"><h2>${g} · ${hits.filter(h=>h.x.g===g).length}</h2>`+list.map(h=>{
+      const x=h.x,idx=INDEX.indexOf(x);
+      if(x.wgo||x.day){
+        return `<div class="hit-card"><div><b>${hl(x.t,terms)}</b><div class="src">${esc(x.s)}</div></div>`
+          +`<div class="hit-card-acts">`
+          +`${x.vgo?`<a href="${esc(safeHref(x.vgo))}">🎬 Video</a>`:''}`
+          +`${x.wgo?`<a href="${esc(safeHref(x.wgo))}">📅 ${x.day?'Day '+x.day:'Watch'}</a>`:''}`
+          +`<a href="#words">🔁 Review</a></div></div>`;
+      }
+      return `<a class="hit" href="${esc(safeHref(x.go||'#'+x.v))}" data-i="${idx}"><b>${hl(x.t,terms)}</b><span>${esc(x.s)}</span></a>`;
+    }).join('')+'</div>';}).join('');
 }
 $('#sRes').addEventListener('click',e=>{
   const a=e.target.closest('a.hit');if(!a||!INDEX)return;
@@ -5914,7 +6479,7 @@ const MV_SAMPLE_CUES=[
   {s:4,e:9,t:"She was reluctant to abandon her hometown, yet determined to overcome every obstacle."},
   {s:9,e:14,t:"In the long run, persistence and curiosity outweigh fleeting talent."}
 ];
-let waMode='phrases',mvMounted=false,mvObjUrl=null,mvCues=MV_SAMPLE_CUES.slice(),mvCurCtx='',mvLastLookup=null,mvSeq=0,mvSourceMode='curated',mvActiveVid=MV_CURATED[0].id;
+let waMode='phrases',mvMounted=false,mvObjUrl=null,mvCues=[],mvCurCtx='',mvCurSec=0,mvLastLookup=null,mvSeq=0,mvSourceMode='curated',mvActiveVid=MV_CURATED[0].id,mvSubLabel='',mvSubKind='none';
 function setWaMode(m){
   waMode=m==='movies'?'movies':'phrases';
   $$('#waModeTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.wmode===waMode)));
@@ -5972,10 +6537,27 @@ function mvUpdateTitleLinks(q){
   if(lYr)lYr.href=`https://getyarn.io/yarn-find?text=${enc}`;
   if(lOs)lOs.href=`https://www.opensubtitles.org/en/search2/sublanguageid-eng/moviename-${slug||enc}`;
 }
-function mvRenderSubWords(text){
+function mvRenderSubWords(text,sec=0){
   const box=$('#mvSubBox');if(!box)return;
-  mvCurCtx=text||'';
-  if(!text){box.innerHTML='<span class="src" style="color:#CBD5E1;font-size:13.5px;font-weight:400">Load a subtitle file (.srt / .vtt) or tap any word in the sample line below.</span>';return;}
+  mvCurCtx=text||'';mvCurSec=sec||0;
+  const badge=$('#mvSubBadge');
+  if(badge){
+    if(mvSubKind==='demo')badge.innerHTML='<span class="mv-demo-badge">DEMO subtitles — not from this film</span>';
+    else if(mvSubKind==='file')badge.innerHTML=`<span class="chip good">Loaded subtitle file: ${esc(mvSubLabel||'local .srt')}</span>`;
+    else badge.innerHTML='';
+  }
+  if(!text){
+    const curItem=MV_CURATED.find(x=>x.id===mvActiveVid);
+    const title=mvSourceMode==='local'?'your local video':(curItem?curItem.t:'this video');
+    box.innerHTML=`<span class="src" style="color:#CBD5E1;font-size:13.5px;font-weight:400">No synced .SRT loaded for <b>${esc(title)}</b>. Turn on <b>CC</b> inside the player above or load a local <code>.srt / .vtt</code> file. <button type="button" class="btn" id="mvLoadDemoBtn" style="margin-left:6px;padding:3px 9px;font-size:12px">Load demo lines</button></span>`;
+    const db=$('#mvLoadDemoBtn');
+    if(db)db.addEventListener('click',()=>{
+      mvCues=MV_SAMPLE_CUES.slice();mvSubKind='demo';mvSubLabel='Demo (Maya’s bakery)';
+      const cnt=$('#mvCueCnt');if(cnt)cnt.textContent=String(mvCues.length);
+      mvRenderSubWords(mvCues[0].t,mvCues[0].s);mvRenderScript(0);
+    });
+    return;
+  }
   const toks=text.split(/(\s+)/);
   box.innerHTML=toks.map(tk=>{
     if(/^\s+$/.test(tk))return '';
@@ -5986,11 +6568,13 @@ function mvRenderSubWords(text){
 }
 function mvRenderScript(curIdx){
   const box=$('#mvScript');if(!box)return;
-  if(!mvCues.length){box.hidden=true;return;}
+  const cnt=$('#mvCueCnt');if(cnt)cnt.textContent=String(mvCues.length);
+  if(!mvCues.length){box.hidden=true;box.innerHTML='';return;}
   box.hidden=false;
   box.innerHTML=mvCues.slice(0,250).map((c,i)=>`<div class="mv-sline${i===curIdx?' cur':''}" data-mvi="${i}"><time>${mvFmtSec(c.s)}</time><span>${esc(c.t)}</span></div>`).join('');
 }
 function mvSetStage(mode,vidId){
+  const changedVid=(mode==='curated'&&vidId&&vidId!==mvActiveVid);
   mvSourceMode=mode;
   const ytWrap=$('#mvYtWrap'),locWrap=$('#mvLocalWrap');
   if(ytWrap)ytWrap.hidden=mode!=='curated';
@@ -6003,9 +6587,14 @@ function mvSetStage(mode,vidId){
     }
     const v=$('#mvVideo');if(v&&!v.paused)v.pause();
     $$('.mv-ccard').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.mvid===item.id)));
+    if(changedVid||mvSubKind==='demo'){
+      mvCues=[];mvSubKind='none';mvSubLabel='';
+      mvRenderSubWords('',0);mvRenderScript(-1);
+    }
   }else if(mode==='local'&&ytWrap){
     ytWrap.innerHTML='';
     $$('.mv-ccard').forEach(c=>c.setAttribute('aria-pressed','false'));
+    if(mvSubKind==='demo'){mvCues=[];mvSubKind='none';mvSubLabel='';mvRenderSubWords('',0);mvRenderScript(-1);}
   }
 }
 async function mvLookup(raw,ctx){
@@ -6063,6 +6652,7 @@ function initMoviesStudio(){
         +`</div>`
         +`<div class="mv-frame" id="mvYtWrap"></div>`
         +`<div id="mvLocalWrap" hidden><video id="mvVideo" controls playsinline></video></div>`
+        +`<div id="mvSubBadge" style="margin-top:8px"></div>`
         +`<div class="mv-sub-box" id="mvSubBox" aria-live="polite"></div>`
         +`<p class="src" style="margin:6px 0 0">Tap any word above (or in the script below) to pause and get its English definition &amp; Russian translation →</p>`
         +`<details style="margin-top:8px" open><summary style="cursor:pointer;font-size:13px;font-weight:700">Clickable subtitle script (<span id="mvCueCnt">${mvCues.length}</span> lines)</summary><div class="mv-script" id="mvScript"></div></details>`
@@ -6080,8 +6670,8 @@ function initMoviesStudio(){
     +`</div>`;
   mvUpdateTitleLinks('Inception');
   mvSetStage('curated',mvActiveVid);
-  mvRenderSubWords(MV_SAMPLE_CUES[0].t);
-  mvRenderScript(0);
+  mvRenderSubWords('',0);
+  mvRenderScript(-1);
   mvRenderLog();
   $('#mvTitleForm').addEventListener('submit',e=>{
     e.preventDefault();const q=$('#mvTitleIn').value.trim();mvUpdateTitleLinks(q);toast(`Links updated for "${q||'Inception'}"`);
@@ -6105,9 +6695,10 @@ function initMoviesStudio(){
     rd.onload=()=>{
       const cues=mvParseSubs(rd.result);
       if(!cues.length){toast('No valid .srt / .vtt subtitles found');return;}
-      mvCues=cues;$('#mvCueCnt').textContent=String(cues.length);
-      mvRenderSubWords(cues[0].t);mvRenderScript(0);
-      toast(`Loaded ${cues.length} clickable subtitle lines!`);
+      mvCues=cues;mvSubKind='file';mvSubLabel=f.name;
+      $('#mvCueCnt').textContent=String(cues.length);
+      mvRenderSubWords(cues[0].t,cues[0].s);mvRenderScript(0);
+      toast(`Loaded ${cues.length} subtitle lines from ${f.name}`);
     };
     rd.readAsText(f,'utf-8');
   });
@@ -6117,7 +6708,7 @@ function initMoviesStudio(){
     const idx=mvCues.findIndex(c=>t>=c.s&&t<=c.e);
     if(idx!==lastCue){
       lastCue=idx;
-      if(idx>=0)mvRenderSubWords(mvCues[idx].t);
+      if(idx>=0)mvRenderSubWords(mvCues[idx].t,mvCues[idx].s);
       $$('.mv-sline').forEach((el,i)=>el.classList.toggle('cur',i===idx));
     }
   });
@@ -6131,7 +6722,7 @@ function initMoviesStudio(){
     const ln=e.target.closest('.mv-sline');if(!ln)return;
     const c=mvCues[+ln.dataset.mvi];if(!c)return;
     if(mvSourceMode==='local'&&v.src){v.currentTime=c.s;v.play().catch(()=>{});}
-    mvRenderSubWords(c.t);
+    mvRenderSubWords(c.t,c.s);
     $$('.mv-sline').forEach(x=>x.classList.toggle('cur',x===ln));
   });
   $('#mvDictForm').addEventListener('submit',e=>{
@@ -6149,10 +6740,159 @@ function initMoviesStudio(){
       const locM=d.local&&d.local[0]&&d.local[0].m;
       const ruM=d.ru&&d.ru.main;
       const def0=d.def&&d.def.meanings&&d.def.meanings[0]&&d.def.meanings[0].defs[0];
-      saveCustomVocabItem(w,locM||ruM||(def0&&def0.def)||'',d.sentence||w,null,'dict');
+      const curItem=MV_CURATED.find(x=>x.id===mvActiveVid);
+      const srcName=mvSubKind==='file'?mvSubLabel:(curItem?curItem.t:'Movies');
+      const ts=mvFmtSec(mvCurSec);
+      const ctxFull=`[${srcName} @ ${ts}] ${d.sentence||w}`;
+      saveCustomVocabItem(w,locM||ruM||(def0&&def0.def)||'',ctxFull,null,'dict');
     }
   });
 }
+/* ---------- Personal IELTS Coach, Study Plan, Full Simulator, Topic Hub, EN/RU & Mobile Nav ---------- */
+const I18N_UI={
+  en:{home:'Home',reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',live:'Live Speaking',watch:'Watch',grammar:'Grammar',words:'Vocabulary',navHome:'Home',navPractice:'Practice',navMock:'Mock',navReview:'Review',navProfile:'Profile'},
+  ru:{home:'Главная',reading:'Чтение',listening:'Аудирование',writing:'Письмо',speaking:'Говорение',live:'Экзаменатор',watch:'Видео',grammar:'Грамматика',words:'Словарь',navHome:'Главная',navPractice:'Практика',navMock:'Пробник',navReview:'Ошибки',navProfile:'Профиль'}
+};
+function applyUiLang(){
+  const lang=(S.profile&&S.profile.lang==='ru')?'ru':'en';
+  const dict=I18N_UI[lang];
+  const lb=$('#langBtn');if(lb)lb.textContent=lang.toUpperCase();
+  $$('#navTabs a[data-tab]').forEach(a=>{const k=a.dataset.tab;if(dict[k])a.textContent=dict[k];});
+  $$('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(dict[k])el.textContent=dict[k];});
+  document.documentElement.setAttribute('data-ui-lang',lang);
+}
+if($('#langBtn'))$('#langBtn').addEventListener('click',()=>{
+  const next=(S.profile&&S.profile.lang==='ru')?'en':'ru';
+  S.profile=Object.assign({},S.profile,{lang:next});
+  saveLocal();applyUiLang();toast(next==='ru'?'Интерфейс: Русский (задания IELTS остаются на английском)':'Interface: English');
+});
+(function initMobBnav(){
+  const bnav=$('#mobBnav'),sheet=$('#mobPracticeSheet');
+  if(!bnav||!sheet)return;
+  const pBtn=$('button[data-mb="practice"]',bnav);
+  if(pBtn)pBtn.addEventListener('click',()=>{
+    const open=sheet.hidden;sheet.hidden=!open;pBtn.setAttribute('aria-expanded',String(open));
+  });
+  sheet.addEventListener('click',e=>{if(e.target.closest('a')){sheet.hidden=true;if(pBtn)pBtn.setAttribute('aria-expanded','false');}});
+  const prof=$('#mobProfBtn');
+  if(prof)prof.addEventListener('click',e=>{
+    e.preventDefault();location.hash='#home';
+    setTimeout(()=>{const t=$('#hCoach');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},120);
+  });
+  document.addEventListener('click',e=>{if(!sheet.hidden&&!e.target.closest('#mobPracticeSheet,#mobBnav')){sheet.hidden=true;if(pBtn)pBtn.setAttribute('aria-expanded','false');}});
+})();
+const TOPIC_HUB_ITEMS=[
+  {id:'env',label:'Environment',q:'climate'},
+  {id:'edu',label:'Education',q:'education'},
+  {id:'tech',label:'Technology',q:'technology'},
+  {id:'health',label:'Health',q:'health'},
+  {id:'work',label:'Work & Career',q:'work'},
+  {id:'city',label:'Cities & Transport',q:'city'},
+  {id:'media',label:'Media & Ads',q:'advertising'},
+  {id:'sci',label:'Science & Space',q:'science'}
+];
+let hubActive='env',planHorizon=30;
+function renderCoachAndFeatures(c){
+  const p=S.profile=Object.assign({examType:'ac',level:'b2',target:7.0,examDate:'',dailyMins:45,weakest:'reading',lang:'en',onboarded:false},S.profile||{});
+  const ru=p.lang==='ru';
+  // 1) Personal IELTS Coach + Onboarding Profile
+  const coachEl=$('#hCoach');
+  if(coachEl){
+    const agg={};
+    Object.values(S.qstats||{}).forEach(u=>{if(!u||!u.q)return;Object.entries(u.q).forEach(([qt,[ok,tot]])=>{const a=agg[qt]||(agg[qt]=[0,0]);a[0]+=ok;a[1]+=tot;});});
+    const worst=Object.entries(agg).filter(([,v])=>v[1]>=2).map(([qt,[ok,tot]])=>({qt,ok,tot,p:Math.round(100*ok/tot)})).sort((a,b)=>a.p-b.p)[0];
+    const mistArr=Object.values(S.mistakes||{});
+    const dueMist=mistArr.filter(m=>!m.nextDue||m.nextDue<=now()).length;
+    const reasons={};mistArr.forEach(m=>{if(m.reason)reasons[m.reason]=(reasons[m.reason]||0)+1;});
+    const topReason=Object.entries(reasons).sort((a,b)=>b[1]-a[1])[0];
+    const daysLeft=p.examDate?Math.ceil((new Date(p.examDate+'T00:00:00')-new Date())/864e5):null;
+    const weakHref=p.weakest==='listening'?'#listening':p.weakest==='writing'?'#writing':p.weakest==='speaking'?'#speaking':'#reading';
+    const advice=worst
+      ?`Weakest question type: <b>${esc(QT_NAME[worst.qt]||worst.qt)}</b> (${worst.p}% — ${worst.ok}/${worst.tot}).${dueMist?` Plus <b>${dueMist}</b> mistake(s) due for review.`:''}`
+      :(dueMist?`You have <b>${dueMist}</b> mistake(s) due in Smart Mistake Notebook.`:`No diagnostic data yet — start Reading 1 (20 min) or complete a Listening track to unlock personalized coaching.`);
+    const actHref=dueMist?'#mistakes':(worst?(worst.qt.startsWith('L')?'#listening':'#reading'):weakHref);
+    const actLbl=dueMist?(ru?'Разобрать ошибки':'Review due mistakes'):(worst?(ru?'Тренировать слабое место':'Practice weak type'):(ru?'Начать тренировку':'Start focus session'));
+    coachEl.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between">`
+      +`<div><p class="eyebrow">⭐ ${ru?'Персональный IELTS Coach':'Personal IELTS Coach'}</p><b style="font-size:17px">${p.examType==='gt'?'General Training':'Academic'} · Target ${(+p.target).toFixed(1)}${daysLeft!=null&&daysLeft>=0?` · ${daysLeft}d left`:''} · ${p.dailyMins} min/day</b></div>`
+      +`<a class="btn pri" href="${actHref}">${actLbl} →</a></div>`
+      +`<div class="coach-grid">`
+      +`<div class="coach-box"><div class="src" style="margin-bottom:4px">Coach insight</div><div>${advice}</div>${topReason?`<div class="src" style="margin-top:6px">Top error reason: <b>${esc(topReason[0])}</b> (${topReason[1]}×)</div>`:''}</div>`
+      +`<div class="coach-box"><div class="src" style="margin-bottom:6px">${ru?'Профиль подготовки':'Study profile'}</div>`
+      +`<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">`
+      +`<select id="pfType" aria-label="Exam type"><option value="ac"${p.examType==='ac'?' selected':''}>Academic</option><option value="gt"${p.examType==='gt'?' selected':''}>General Training</option></select>`
+      +`<select id="pfTarget" aria-label="Target Band">${[6,6.5,7,7.5,8,8.5].map(b=>`<option value="${b}"${+p.target===b?' selected':''}>Target ${b.toFixed(1)}</option>`).join('')}</select>`
+      +`<select id="pfMins" aria-label="Daily minutes">${[20,30,45,60,90,120].map(m=>`<option value="${m}"${+p.dailyMins===m?' selected':''}>${m} min/day</option>`).join('')}</select>`
+      +`<input type="date" id="pfDate" value="${esc(p.examDate)}" aria-label="Exam date" style="padding:4px 7px;border:1px solid var(--line);border-radius:7px;font:12.5px var(--ui)">`
+      +`<select id="pfWeak" aria-label="Hardest skill"><option value="reading"${p.weakest==='reading'?' selected':''}>Focus: Reading</option><option value="listening"${p.weakest==='listening'?' selected':''}>Focus: Listening</option><option value="writing"${p.weakest==='writing'?' selected':''}>Focus: Writing</option><option value="speaking"${p.weakest==='speaking'?' selected':''}>Focus: Speaking</option></select>`
+      +`</div></div></div>`;
+    const savePf=()=>{
+      S.profile=Object.assign({},S.profile,{
+        examType:$('#pfType').value,target:+$('#pfTarget').value,dailyMins:+$('#pfMins').value,
+        examDate:$('#pfDate').value,weakest:$('#pfWeak').value,onboarded:true
+      });
+      if(!S.calc)S.calc={l:null,r:null,w:null,s:null,goal:S.profile.target,src:''};
+      else S.calc.goal=S.profile.target;
+      saveLocal();if(ref){clearTimeout(rt);rt=setTimeout(flush,2500);}
+      renderHeroBand();renderPlan();renderCoachAndFeatures(c);
+    };
+    ['pfType','pfTarget','pfMins','pfDate','pfWeak'].forEach(id=>{const el=$('#'+id);if(el)el.addEventListener('change',savePf);});
+  }
+  // 2) Adaptive Study Plan (7 / 14 / 30 / 60 / 90 days)
+  const spEl=$('#hStudyPlan');
+  if(spEl){
+    const dIdx=(new Date().getDay()+6)%7;
+    const wdays=[
+      ['Mon','Reading focus','Vocabulary SRS','#reading','#words'],
+      ['Tue','Writing Task 2','Grammar drills','#writing-t2','#grammar'],
+      ['Wed','Listening track','Speaking Part 1','#listening','#speaking-p1'],
+      ['Thu','Writing Task 1','Vocabulary SRS','#writing-t1','#words'],
+      ['Fri','Speaking P2–P3','Mistake review','#speaking-p2','#mistakes'],
+      ['Sat','Isolated Mock Test','Score check','#rmock1','#ltest1'],
+      ['Sun','Review & Watch','Rest / Light clip','#mistakes','#watch']
+    ];
+    spEl.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">`
+      +`<div><p class="eyebrow">📅 ${ru?'План подготовки':'Study Plan'} · ${planHorizon} ${ru?'дней':'days'}</p><span class="src">${p.dailyMins} min/day · adapts automatically to your weak skill (${esc(p.weakest)})</span></div>`
+      +`<div class="acts" style="margin:0">${[7,14,30,60,90].map(d=>`<button type="button" class="btn${planHorizon===d?' pri':''}" data-ph="${d}" style="padding:4px 10px;font-size:12px">${d}d</button>`).join('')}</div></div>`
+      +`<div class="plan-week">${wdays.map(([dn,main,ext,h1,h2],i)=>`<div class="plan-day${i===dIdx?' today':''}"><b>${dn}${i===dIdx?' · Today':''}</b><div><a href="${h1}">${main}</a></div><div class="src"><a href="${h2}">${ext}</a></div></div>`).join('')}</div>`;
+    $$('button[data-ph]',spEl).forEach(b=>b.addEventListener('click',()=>{planHorizon=+b.dataset.ph;renderCoachAndFeatures(c);}));
+  }
+  // 3) Full IELTS Exam Simulator (4 sections chained)
+  const simEl=$('#hFullSim');
+  if(simEl){
+    const sim=S.sim||{id:'sim-'+now(),startedAt:0,done:{l:false,r:false,w:false,s:false}};
+    const steps=[
+      {k:'l',lbl:'1. Listening (~30 min)',href:'#ltest1',note:'4 sections, 40 Q, Exam Mode'},
+      {k:'r',lbl:'2. Reading (60 min)',href:'#rmock35',note:'Official format: 3 passages, 40 Q'},
+      {k:'w',lbl:'3. Writing (60 min)',href:'#writing-exam',note:'Task 1 + Task 2 (2× weight)'},
+      {k:'s',lbl:'4. Speaking (11–14 min)',href:'#live',note:'Live interview (Emma / James)'}
+    ];
+    const doneCnt=steps.filter(st=>sim.done&&sim.done[st.k]).length;
+    simEl.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">`
+      +`<div><p class="eyebrow">🏁 Full IELTS Exam Simulator</p><b style="font-size:16px">${doneCnt}/4 sections completed in current simulation</b></div>`
+      +`<div class="acts" style="margin:0"><a class="btn pri" href="${(steps.find(st=>!(sim.done&&sim.done[st.k]))||steps[0]).href}">${doneCnt&&doneCnt<4?'Resume next →':'Start simulator →'}</a><button type="button" class="btn" id="simResetBtn">Reset</button></div></div>`
+      +`<div class="sim-steps">${steps.map(st=>{const on=!!(sim.done&&sim.done[st.k]);return `<div class="sim-step${on?' done':''}"><b>${st.lbl}</b><div class="src">${st.note}</div><div style="display:flex;gap:6px;margin-top:8px"><a class="btn" style="padding:3px 9px;font-size:12px" href="${st.href}">Open</a><button type="button" class="btn" style="padding:3px 9px;font-size:12px" data-simtog="${st.k}">${on?'✓ Done':'Mark done'}</button></div></div>`;}).join('')}</div>`;
+    $$('button[data-simtog]',simEl).forEach(b=>b.addEventListener('click',()=>{
+      const sk=b.dataset.simtog;
+      S.sim=Object.assign({id:'sim-'+now(),startedAt:now(),done:{}},S.sim||{},{at:now()});
+      S.sim.done=Object.assign({},S.sim.done,{[sk]:!S.sim.done[sk]});
+      saveLocal();renderCoachAndFeatures(c);
+    }));
+    const rb=$('#simResetBtn');if(rb)rb.addEventListener('click',()=>{S.sim={id:'sim-'+now(),startedAt:now(),done:{l:false,r:false,w:false,s:false},at:now()};saveLocal();renderCoachAndFeatures(c);toast('Full simulator reset');});
+  }
+  // 4) Topic Hub
+  const hubEl=$('#hTopicHub');
+  if(hubEl){
+    const cur=TOPIC_HUB_ITEMS.find(x=>x.id===hubActive)||TOPIC_HUB_ITEMS[0];
+    hubEl.innerHTML=`<p class="eyebrow">🌐 Topic Hub — study one theme across all skills</p>`
+      +`<div class="hub-chips">${TOPIC_HUB_ITEMS.map(t=>`<button type="button" data-hub="${t.id}" aria-pressed="${t.id===cur.id}">${esc(t.label)}</button>`).join('')}</div>`
+      +`<div style="display:flex;flex-wrap:wrap;gap:8px">`
+      +`<button type="button" class="btn pri" id="hubSearchGo">Search "${esc(cur.q)}" across all skills →</button>`
+      +`<a class="btn" href="#reading">Reading</a><a class="btn" href="#listening">Listening</a><a class="btn" href="#writing-t2">Writing T2</a><a class="btn" href="#speaking-p3">Speaking P3</a><a class="btn" href="#watch">Watch clips</a></div>`;
+    $$('button[data-hub]',hubEl).forEach(b=>b.addEventListener('click',()=>{hubActive=b.dataset.hub;renderCoachAndFeatures(c);}));
+    const sg=$('#hubSearchGo');if(sg)sg.addEventListener('click',()=>{$('#q').value=cur.q;location.hash='#search';if(curView==='search')renderSearch();});
+  }
+}
+applyUiLang();
 initPill($('#waModeTabs'),'button[aria-selected="true"]');
 initPill($('#navTabs'),'a.on');
 initPill($('#wPartTabs'),'button[aria-selected="true"]');
